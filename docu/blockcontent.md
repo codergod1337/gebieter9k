@@ -248,6 +248,16 @@ Drei Seiten in Mathe → Analysis 1 → Differentialrechnung („Taylor-Polynom�
 6. **Fallunterscheidung:** `\begin{cases} … & \text{für } x \neq 0 \\ … \end{cases}` wird gezeichnet.
 7. **Übungsseite:** elf Aufgaben mit 22 Aufklappern; jede Gleichung zählt mit (29 Nummern), auch die in den Lösungen. Eine Aufgabe ohne eigene Gleichung (Stellung nur als Satz) geht auch.
 
+## Was an den Seiten zu Analysis 2 aufgefallen ist (2026-11-29)
+
+Zwei Seiten in Mathe → Analysis 2 → Mehrdimensionale Differentialrechnung („Partielle Ableitungen“, „Jacobi-Matrix“), ohne Änderung am Code.
+
+1. **Kurve im Raum:** `curve3d(view, fx, fy, fz, [a, b])` zeichnet eine Kurve aus drei Funktionen eines Parameters. Zusammen mit Punkten, deren Koordinaten Funktionen sind (`point3d(view, function () { … }, …)`), und `line3d` entsteht eine Fläche mit den beiden Schnittkurven durch einen Punkt und deren Tangenten; den Punkt bewegen zwei Regler.
+2. **Große Klammern:** Nach `\bigl(` und vor `\bigr)` fehlt der Abstand zum Gleichheitszeichen („=(“ klebt zusammen). Mit `\left(` und `\right)` stimmt er.
+3. **Brüche in einer Matrix:** Mit `\frac` werden sie klein und die Zeilen berühren sich. Lesbar mit `\dfrac` und `\\[1.2ex]` zwischen den Zeilen.
+4. **Zeilenvektor mit langen Einträgen:** Ein Produkt „Zeile mal Matrix“ mit ausgeschriebenen Einträgen wird bei 760 Pixeln verkleinert. Besser je Eintrag eine eigene Gleichung und am Ende das Ergebnis.
+5. **Verweis im Satz:** Der Verweis zeichnet seine Klammern selbst; steht er am Ende einer eigenen Klammer, entsteht „(… (↗))“. Den Satz so bauen, dass keine eigene Klammer nötig ist.
+
 ## Getestet
 
 2026-11-29, 09:45, auf dem Pi (Stand `fd80fac`, von außen im Firefox ohne Fenster): „Skalarprodukt“ und „Bewegung“ bei 1300, 1000 und 760 Pixeln Fensterbreite ohne Maßstab an einer Zeile; bei 500 Pixeln je sieben Zeilen mit Maßstab (0,47 bis 0,97), nichts steht über.

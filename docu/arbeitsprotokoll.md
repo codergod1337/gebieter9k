@@ -25,6 +25,83 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-11-29 17:24 – Analysis 2: Partielle Ableitungen und Jacobi-Matrix (zwei Seiten)
+
+- Ansage: „weiter“ (auf meinen Vorschlag von 17:22: „Als Nächstes würde ich die Jacobi-Matrix angehen: ein neues
+  Kapitel „Analysis 2“ mit „Partielle Ableitungen“ und „Jacobi-Matrix“, mit Anschluss an „Koordinatentransformation“.“)
+- Hintergrund: Wunsch des Nutzers vom Vormittag („jakobimatrix war glaube ich auch ganz wichtig“).
+- Plan:
+  1. Gliederung: Kapitel `ANALYSIS_ZWEI` „Analysis 2“ in Mathe und darin EIN Unterkapitel
+     `MEHRDIMENSIONALE_DIFFERENTIALRECHNUNG` „Mehrdimensionale Differentialrechnung“. Die übrige Gliederung von
+     Analysis 2 lege ich nicht ungefragt an (nur das nächste Stück); die Reihenfolge lässt sich jetzt ziehen.
+  2. `PARTIELLE_ABLEITUNGEN` „Partielle Ableitungen“: Funktionen mehrerer Veränderlicher, Definition und Rechnen,
+     Gradient mit Höhenlinien, zweite Ableitungen und Satz von Schwarz, Warnung (partiell differenzierbar heißt nicht
+     stetig). Figuren: Fläche mit Punkt und den beiden Schnittkurven; Höhenlinien mit Gradient zum Ziehen.
+  3. `JACOBI_MATRIX` „Jacobi-Matrix“: Abbildungen mit mehreren Komponenten, Definition, beste lineare Näherung,
+     Polarkoordinaten (Determinante r und woher das r im Flächenelement kommt), Kettenregel als Matrixprodukt,
+     Sonderfälle Gradient und Geschwindigkeit, Umkehrung, Rechenbeispiel. Figur: Polargitter mit den Spalten der
+     Jacobi-Matrix als Pfeile.
+  Je Seite: schreiben, ohne Pi prüfen (Leser, Formeln, Figuren, Messen bei 1300/1000/760, Zahlen nachrechnen), dann
+  beide anlegen (Art: Theorie), von außen ansehen, eintragen.
+- Räumliche Figur ausprobiert: `curve3d(view, fx, fy, fz, [a, b])` und Punkte mit berechneten Koordinaten gehen
+  (bisher nur Flächen als Gitter, Strecken und Kugeln benutzt). Damit lässt sich eine Fläche mit den beiden
+  Schnittkurven durch einen Punkt und deren Tangenten zeichnen.
+- Seite 1 „Partielle Ableitungen“ geschrieben und ohne Pi geprüft (17:29): 13 Gleichungen, 2 Figuren (räumlich: Fläche
+  f = 3 − x²/4 − y²/2 mit Reglern für den Punkt, Schnittkurven und Tangenten, Steigungen als Zahlen; eben:
+  Höhenlinien derselben Funktion mit ziehbarem Punkt, Gradient und Richtung der Höhenlinie). Ableitungen numerisch
+  nachgerechnet (alle Beispiele, gemischte zweite Ableitung, Gegenbeispiel xy/(x² + y²)). In der Vorschau bei 1300,
+  1000 und 760 Pixeln keine Zeile verkleinert (die Fallunterscheidung als Ganzes gesetzt). Noch NICHT auf dem Pi.
+- Seite 2 „Jacobi-Matrix“ geschrieben und ohne Pi geprüft (17:36): 18 Gleichungen, 1 Figur (Polarkoordinaten: Gitter aus
+  Kreisen und Strahlen, ziehbarer Punkt, die beiden Spalten der Jacobi-Matrix als Pfeile, kleines Flächenstück mit
+  der Fläche 0,5 · 0,3 · r). Nachgerechnet: Jacobi-Matrix des Beispiels in (1, 2) numerisch, lineare Näherung
+  (2,45; 5,3; 2,25) gegen genau (2,4805; 5,3025; 2,255), det J = r, J · J⁻¹ = E, Kettenregel (2r, 0). In der
+  Vorschau zuerst eine Zeile bei 760 Pixeln verkleinert (Produkt der Kettenregel, 0,84) → in drei Gleichungen
+  geteilt; danach bei 1300, 1000 und 760 Pixeln nichts verkleinert. Dabei gefunden und behoben: doppelte Klammern
+  um zwei Verweise, zu enge Brüche in der Matrix der Definition, fehlender Abstand nach `\bigl(` (jetzt `\left(`,
+  auch auf Seite 1).
+- Auf dem Pi angelegt 17:36 (eine Anmeldung, abgemeldet 204): Kapitel `ANALYSIS_ZWEI` „Analysis 2“
+  (`knowledge_section` id 49, in Mathe an fünfter Stelle, hinter Lineare Algebra 1), Unterkapitel
+  `MEHRDIMENSIONALE_DIFFERENTIALRECHNUNG` (id 50), Seiten `PARTIELLE_ABLEITUNGEN` (Platz 1, 13 Gleichungen) und
+  `JACOBI_MATRIX` (Platz 2, 18 Gleichungen), beide veröffentlicht, Art `THEORY` (vom Backend beim Anlegen gesetzt:
+  das war das erste echte Anlegen seit dem Feld `pageKind`).
+- Von außen ohne Anmeldung angesehen (Firefox ohne Fenster, 1300 Pixel): beide Seiten zeichnen alle Gleichungen und
+  alle drei Figuren, keine Fehler. NICHT gesehen: die Nummern 5, 5.1, 5.1.1 und 5.1.2 in der Übersicht (das Bild
+  zeigt nur den Anfang der Rubrik; die Plätze stimmen laut Schnittstelle), Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, Regel `knowledge-base-module`. Vorgemerkt mit
+  `git add -A code docu`, nicht committet.
+- **Fertig 17:39.** Offen als Richtung: Übungsseite zu partiellen Ableitungen und Jacobi-Matrix; „Analysis 2“ steht
+  hinter Lineare Algebra 1 (lässt sich in der Wissensdatenbank ziehen).
+
+## 2026-11-29 17:19 – Art der Seite: Feld im Kern anlegen, Bau auf dem Pi, Übungsseiten markieren
+
+- Ansage: „ist gepusht mach weiter“
+- Plan, in dieser Reihenfolge (wie im Eintrag darunter festgehalten): (1) Stand im Git ansehen; (2) Feld `pageKind` im
+  Kern `KNOWLEDGE` über den SolrManager anlegen, Vorlage `pageKey`; (3) Backend und Frontend bauen und starten, Log
+  ansehen; (4) die sieben Übungsseiten auf `EXERCISE` stellen; (5) von außen ansehen; (6) Feldtabelle in der Doku
+  nachtragen, eintragen.
+- (1) Gepusht ist `707205d` („solrmapping15“, 17:18): Art der Seite mit Symbol, 20 Dateien; `main` gleich `origin/main`.
+- (2) 17:19 unter dem Konto des Nutzers (abgemeldet 204): Der Kern `KNOWLEDGE` hatte 20 Felder, `pageKind` fehlte.
+  Angelegt über `POST /api/admin/solr-field` nach der Vorlage `pageKey` (STRING, indexiert, gespeichert, docValues,
+  „vom Client“ ja, lesen ab `ANY`, nicht Pflicht), Anzeigename „Art“, Position 20: 201, id 63.
+- (3) Pi, 17:20: vorher Last 0,00, 12 GiB RAM verfügbar, Platte 13 %, 44,6 °C. Abgekoppeltes Skript: Images als
+  `:vorher` (Backend `dfb8ed27cc39`, Frontend `9bd290b415f2`), `git pull --ff-only` von `dac5ad3` auf `707205d`,
+  `backend` gebaut (24 s), `frontend` gebaut (8 s), beide gestartet 17:20:39. Backend: „Started Gebiter9kApplication
+  in 16.863 seconds“ (17:20:56), 0 ERROR, 0 WARN; „Solr-Abgleich KNOWLEDGE: 24 Felder in Solr, 0 neu, 0 angepasst“.
+  Der neue YAML-Schlüssel greift also. Neue Images: Backend `027c4af3cd97`, Frontend `6fa9d0371ee2`. Danach 49,0 °C,
+  `/tmp` leer, Verbindung zu.
+- (4) 17:21 unter dem Konto des Nutzers (abgemeldet 204): unbekannte Art `QUATSCH` → 400; die sieben Übungsseiten auf
+  `EXERCISE` gestellt, je 200 (Vollständige Induktion, Taylor, Basis und Koordinaten, Basiswechsel bei Abbildungen,
+  Determinanten, Eigenwerte und Diagonalisieren, Jordan-Normalform). Danach 7 Seiten mit `EXERCISE`, 26 ohne Feld
+  (gelten als Theorie). Welche Seiten Übungsseiten sind, habe ich hier einmal von Hand festgelegt (es sind die sieben,
+  die ich als Übungsseiten geschrieben habe); ab jetzt steht es im Feld.
+- (5) 17:22 von außen ohne Anmeldung im Firefox ohne Fenster: `/wissen/mathe` mit 7 Symbolen „Übung“ (2.1.3, 2.8.4,
+  4.4.3, 4.5.2, 4.6.2, 4.7.5, 4.7.9) und 24 „Theorie“, `/wissen/physik` mit 2 „Theorie“, keine Griffe. Bild gesehen:
+  Buch vor Theorieseiten, Klemmbrett mit Haken vor Übungsseiten.
+- (6) Feldtabelle in `docu/solr-cores/KNOWLEDGE.md` nachgetragen (Position 20, id 63), private Anleitung ergänzt.
+- **Fertig 17:22.** NICHT geprüft: eine Seite mit Art neu anlegen (kein Probe-Dokument im echten Kern angelegt; dass Solr
+  das Feld annimmt, zeigen die sieben Änderungen), die Zeile „Art“ im Editor am echten Pi, Handy, Chrome. Doku mit
+  `git add` vorgemerkt, nicht committet. Nächster Schritt: wartet auf die Ansage des Nutzers.
+
 ## 2026-11-29 16:56 – Übungsseite Eigenwerte; Übungsseiten mit eigenem Symbol kennzeichnen
 
 - Ansage: „ja mach weiter, noch ein nachtrag die übungsseiten bitte einheitlich mit einem eigenen symbol

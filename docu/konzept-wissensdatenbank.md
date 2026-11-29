@@ -142,8 +142,12 @@ von fraktalgrenzen“).
   letzter Stelle: „Übungen: Basis und Koordinaten“ (12 Aufgaben), „Übungen: Basiswechsel bei Abbildungen“ (9),
   „Übungen: Determinanten“ (10), „Übungen: Jordan-Normalform“ (11). Offen: eine Übungsseite zu Eigenwerten,
   Eigenvektoren und Diagonalisieren.
-- **Vorgemerkt (Nutzer, 2026-11-29), nicht geschrieben:** Jacobi-Matrix („war glaube ich auch ganz wichtig“; gehört zu
-  Analysis 2, schließt an „Koordinatentransformation“ an). Kugelflächenfunktionen und Orbitale („für einen dgl ansatz
+- **Analysis 2 angefangen (2026-11-29, auf „weiter“):** Kapitel `ANALYSIS_ZWEI` mit bisher EINEM Unterkapitel
+  `MEHRDIMENSIONALE_DIFFERENTIALRECHNUNG` und zwei Seiten: „Partielle Ableitungen“ (Fläche mit Schnittkurven als
+  räumliche Figur, Gradient mit Höhenlinien, Satz von Schwarz, Warnung) und „Jacobi-Matrix“ (sein Wunsch „war glaube
+  ich auch ganz wichtig“: Definition, beste lineare Näherung, Polarkoordinaten mit der Determinante r, Kettenregel,
+  Umkehrung). Die übrige Gliederung von Analysis 2 ist nicht angelegt; offen ist eine Übungsseite dazu.
+- **Vorgemerkt (Nutzer, 2026-11-29), nicht geschrieben:** Kugelflächenfunktionen und Orbitale („für einen dgl ansatz
   nehmen wir doch die kugelflächenfunktion und lösen damit die schrödinger gleichung und bekommen so die coolen
   orbitale“): Physik → Kapitel „Quantenmechanik“ mit „Schrödinger-Gleichung als Eigenwertgleichung“, „Trennung in
   Kugelkoordinaten“, „Kugelflächenfunktionen“, „Wasserstoffatom: Radialteil und Orbitale“; davor „Zylinder- und

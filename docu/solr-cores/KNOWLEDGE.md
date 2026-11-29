@@ -19,7 +19,7 @@ Wie beim Kern FILE geht eine Seite als **Feld-Map** zum Client (jedes Feld unter
 
 ## Felder
 
-Stand 2026-11-27 (`solr_field` ids 44–61 und 62 für `equationGuids`, dazu die Referenz `wtf`; `equationGuids` am 2026-11-27, 16:24, auf dem Pi angelegt über `POST /api/admin/solr-field`).
+Stand 2026-11-27 (`solr_field` ids 44–61 und 62 für `equationGuids`, dazu die Referenz `wtf`; `equationGuids` am 2026-11-27, 16:24, auf dem Pi angelegt über `POST /api/admin/solr-field`; `pageKind` (id 63) am 2026-11-29, 17:19, auf demselben Weg, Vorlage `pageKey`).
 
 | Pos. | Feld | Typ | indexiert | gespeichert | mehrwertig | docValues | Pflicht | Suggest | NGram | vom Client | Suchgewicht | lesen ab | Anzeigename | Beschreibung |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -43,6 +43,7 @@ Stand 2026-11-27 (`solr_field` ids 44–61 und 62 für `equationGuids`, dazu die
 | 17 | `createdAt` | DATE | ja | ja |  | ja |  |  |  |  | -1 | ANY | Angelegt am | Zeitpunkt des Anlegens. Setzt das Backend. |
 | 18 | `lastChangedAt` | DATE | ja | ja |  | ja |  |  |  |  | -1 | ANY | Zuletzt geändert | Zeitpunkt der letzten Änderung. Setzt das Backend. |
 | 19 | `equationGuids` | STRING | ja | ja | ja | ja |  |  |  |  | -1 | ANY | Gleichungen | Die GUIDs der Gleichungen im Inhalt der Seite, je Gleichung ein Wert. Setzt das Backend aus dem Inhalt, bei jedem Anlegen und bei jeder Änderung des Inhalts. Damit löst man zu einer Gleichung ihre Seite auf. |
+| 20 | `pageKind` | STRING | ja | ja |  | ja |  |  |  | ja | -1 | ANY | Art | Art der Seite: THEORY (Theorie) oder EXERCISE (Übung); ohne Wert gilt die Seite als Theorie. Jede Art hat überall dasselbe Symbol. Angelegt am 2026-11-29 (`solr_field` id 63). |
 
 Später, eigener Gang (Nutzer): die aus `content` aufbereiteten Schlagwörter für die Suche als eigenes Feld, das nur das Backend setzt.
 
@@ -140,6 +141,8 @@ Der Inhalt ist das allgemeine Format der Plattform für Inhalte aus Elementen (n
 ## Getestet
 
 2026-11-29, Art der Seite, auf dem Laptop: Backend `clean compile` ohne Fehler (kein Kontextstart; der neue YAML-Schlüssel `gebiter.knowledge.field.page-kind` und sein `@Value` von Hand abgeglichen), Typprüfung und Bau des Frontends ohne Fehler. Im Firefox ohne Fenster gegen das nachgestellte Backend (Kopie der 33 Seiten vom Pi, die sieben Übungsseiten nur in der Kopie als `EXERCISE` markiert): `/wissen/mathe` mit 7 Symbolen „Übung“ und 24 „Theorie“, z. B. vor „4.7.5 Übungen: Eigenwerte und Diagonalisieren“; Reiter „Seiten“ 7 und 26; Box „Seiten“ in „Eigenwerte“ 2 und 7; im Editor in der Zeile „Art“ von Theorie auf Übung gestellt → `PUT /api/admin/knowledge-page` mit `{"pageKind": "EXERCISE"}`, Symbol wechselt. NICHT geprüft: das echte Backend (Feld gibt es im Kern noch nicht), das Anlegen einer Seite mit Art, Handy, Chrome.
+
+2026-11-29, 17:19 bis 17:22, auf dem Pi (Stand `707205d`, gebaut 17:20): Feld `pageKind` über `POST /api/admin/solr-field` angelegt (201, id 63); beim Start des neuen Backends „Solr-Abgleich KNOWLEDGE: 24 Felder in Solr, 0 neu“ (Solr kannte das Feld schon seit dem Anlegen). Unter dem Konto des Nutzers: `PUT /api/admin/knowledge-page` mit `{"pageKind": "QUATSCH"}` → 400 „Die Art QUATSCH einer Seite gibt es nicht.“; die sieben Übungsseiten auf `EXERCISE` gestellt (je 200), danach beim Auflösen 7 Seiten mit `EXERCISE`, 26 ohne Feld. Von außen ohne Anmeldung im Firefox ohne Fenster: `/wissen/mathe` 7 Symbole „Übung“ (2.1.3, 2.8.4, 4.4.3, 4.5.2, 4.6.2, 4.7.5, 4.7.9) und 24 „Theorie“, `/wissen/physik` 2 „Theorie“, keine Griffe. NICHT geprüft: eine Seite mit Art neu anlegen, die Zeile „Art“ im Editor am echten Pi, Handy, Chrome.
 
 2026-11-29, 16:49, auf dem Pi (Stand `dac5ad3`, Frontend gebaut 16:48), Firefox ohne Fenster unter `/wissen/mathe`: ohne Anmeldung 0 Griffe; angemeldet unter dem Konto des Nutzers 42 Griffe. Mit der Maus am Griff: Unterkapitel „Vektorräume“ hinter „Lineare Abbildungen“ und zurück (Griff je nach 1,4 s wieder frei), Seite „Basis“ hinter „Koordinaten und Basiswechsel“ (im Kern nachgelesen), zurück über die Schnittstelle. Danach von außen nachgelesen: Reihenfolge wie vorher. NICHT geprüft: ein Kapitel am Pi in der Lese-Ansicht ziehen, Handy, Chrome.
 
