@@ -30,12 +30,12 @@ type KnowledgeSectionLevelBoxProps = {
   knowledgeSections: KnowledgeSection[] | null
   /** Fehler beim Laden der Stammdaten, `null` wenn keiner. */
   loadErrorMessage: string | null
-  /** Wie viele Punkte unter einem Punkt dieser Ebene hängen; `null` auf der untersten Ebene: Dort gibt es nichts darunter. */
-  countChildren: ((knowledgeSection: KnowledgeSection) => number) | null
+  /** Wie viel unter einem Punkt dieser Ebene hängt: Kapitel einer Rubrik, Unterkapitel eines Kapitels, Seiten eines Unterkapitels. */
+  countChildren: (knowledgeSection: KnowledgeSection) => number
   /** Die id des Punkts dieser Ebene, dessen Inhalt gerade in der Box darunter steht; `null` wenn keiner. */
   selectedKnowledgeSectionId: number | null
-  /** Zeigt die Punkte unter einem Punkt dieser Ebene; `null` auf der untersten Ebene. */
-  onSelect: ((knowledgeSection: KnowledgeSection) => void) | null
+  /** Zeigt in der Box darunter, was unter einem Punkt dieser Ebene hängt. */
+  onSelect: (knowledgeSection: KnowledgeSection) => void
   /** Nach jedem Anlegen, Umbenennen und Umsortieren: die Gliederung neu laden. */
   onChanged: () => Promise<void>
   /**
@@ -53,9 +53,10 @@ function getKnowledgeSectionRowKey(knowledgeSection: KnowledgeSection): string {
  * Eine Ebene der Gliederung im Wissensmanager als ContentBox mit der zentralen Tabelle: die Rubriken, die Kapitel der
  * gewählten Rubrik oder die Unterkapitel des gewählten Kapitels. Alles direkt in der Zeile: Klick auf den Namen öffnet
  * das kleine Popup zum Umbenennen, Klick auf den Key das zum Ändern des Keys (alles darunter bekommt ihn mit), die
- * Reihenfolge ändert sich am Griff links, angelegt wird über den Knopf oben
+ * Reihenfolge ändert sich am Griff links (die Spalte „Nr.“ daneben zeigt den Platz; Nutzer 2026-11-29: „die kapitel wie
+ * auch die untrekapitel nummerieren“), angelegt wird über den Knopf oben
  * rechts im Popup (Key und Anzeigename; die Keys der Ebenen darüber kommen vom gewählten Punkt). Der Knopf „Darin“
- * zeigt in der Box darunter die Punkte unter einer Zeile. Dieselbe Box für alle drei Ebenen, eingestellt über `level` und die Texte.
+ * zeigt in der Box darunter, was unter einer Zeile hängt. Dieselbe Box für alle drei Ebenen, eingestellt über `level` und die Texte.
  */
 export function KnowledgeSectionLevelBox({
   level,
@@ -202,44 +203,63 @@ export function KnowledgeSectionLevelBox({
     )
   }
 
+  /** Die Nummer einer Zeile: ihr Platz in der Liste, so wie sie gerade dasteht (auch während eine neue Reihenfolge gespeichert wird). */
+  function renderNumberCell(knowledgeSection: KnowledgeSection) {
+    if (shownKnowledgeSections === null) {
+      return null
+    }
+    const rowIndex = shownKnowledgeSections.indexOf(knowledgeSection)
+    return rowIndex + 1
+  }
+
+  function renderChildrenCell(knowledgeSection: KnowledgeSection) {
+    const childCount = countChildren(knowledgeSection)
+    let childrenButtonText = getTextInCurrentLanguageWithValues(levelTexts.childrenButton, { count: String(childCount) })
+    if (childCount === 1) {
+      childrenButtonText = getTextInCurrentLanguage(levelTexts.childrenButtonOne)
+    }
+    const selected = knowledgeSection.id === selectedKnowledgeSectionId
+    let buttonVariant = 'outline-secondary'
+    if (selected) {
+      buttonVariant = 'primary'
+    }
+    return (
+      <Button size="sm" variant={buttonVariant} className="text-nowrap" onClick={() => onSelect(knowledgeSection)}>
+        {childrenButtonText}
+        <i className="bi bi-chevron-right ms-1" aria-hidden="true"></i>
+      </Button>
+    )
+  }
+
   const columns: TableColumn<KnowledgeSection>[] = [
+    {
+      header: getTextInCurrentLanguage(KNOWLEDGE_SECTION_TEXTS.numberHeader),
+      key: 'NUMBER',
+      headerHint: getTextInCurrentLanguage(KNOWLEDGE_SECTION_TEXTS.numberHeaderHint),
+      width: '6rem',
+      cell: renderNumberCell,
+    },
     {
       header: getTextInCurrentLanguage(levelTexts.displayNameHeader),
       key: 'DISPLAY_NAME',
       headerHint: getTextInCurrentLanguage(levelTexts.displayNameHeaderHint),
       cell: renderDisplayNameCell,
     },
-  ]
-  if (countChildren !== null && onSelect !== null) {
-    columns.push({
+    {
       header: getTextInCurrentLanguage(levelTexts.childrenHeader),
       key: 'CHILDREN',
       headerHint: getTextInCurrentLanguage(levelTexts.childrenHeaderHint),
       width: '14rem',
-      cell: (knowledgeSection) => {
-        const childCount = countChildren(knowledgeSection)
-        const childrenButtonText = getTextInCurrentLanguageWithValues(levelTexts.childrenButton, { count: String(childCount) })
-        const selected = knowledgeSection.id === selectedKnowledgeSectionId
-        let buttonVariant = 'outline-secondary'
-        if (selected) {
-          buttonVariant = 'primary'
-        }
-        return (
-          <Button size="sm" variant={buttonVariant} className="text-nowrap" onClick={() => onSelect(knowledgeSection)}>
-            {childrenButtonText}
-            <i className="bi bi-chevron-right ms-1" aria-hidden="true"></i>
-          </Button>
-        )
-      },
-    })
-  }
-  columns.push({
-    header: getTextInCurrentLanguage(KNOWLEDGE_SECTION_TEXTS.keyHeader),
-    key: 'KEY',
-    headerHint: getTextInCurrentLanguage(KNOWLEDGE_SECTION_TEXTS.keyHeaderHint),
-    width: '18rem',
-    cell: renderKeyCell,
-  })
+      cell: renderChildrenCell,
+    },
+    {
+      header: getTextInCurrentLanguage(KNOWLEDGE_SECTION_TEXTS.keyHeader),
+      key: 'KEY',
+      headerHint: getTextInCurrentLanguage(KNOWLEDGE_SECTION_TEXTS.keyHeaderHint),
+      width: '18rem',
+      cell: renderKeyCell,
+    },
+  ]
 
   function getRowClassName(knowledgeSection: KnowledgeSection): string | undefined {
     if (knowledgeSection.id === selectedKnowledgeSectionId) {

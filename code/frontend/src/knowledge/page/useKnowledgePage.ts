@@ -44,7 +44,10 @@ export function useKnowledgePage(): KnowledgePageHook {
     })
   }, [sendForData])
 
-  /** CREATE (ADMIN): Legt eine Seite am Ende ihres Kapitels an und liefert sie; ohne Status ist sie ein Entwurf. */
+  /**
+   * CREATE (ADMIN): Legt eine Seite hinter der letzten ihrer Geschwister an (Seiten desselben Kapitels und
+   * Unterkapitels) und liefert sie; ohne Status ist sie ein Entwurf.
+   */
   const createKnowledgePage = useCallback((fieldValuesByFieldName: KnowledgePageDocument) => {
     const newKnowledgePage = { fieldValuesByFieldName }
     return sendForData<KnowledgePageDocument>({ method: 'POST', path: '/api/admin/knowledge-page', body: newKnowledgePage })
@@ -67,7 +70,8 @@ export function useKnowledgePage(): KnowledgePageHook {
 
   /**
    * UPDATE (ADMIN): Ändert eine Seite: nur die genannten Felder, ein leerer Wert nimmt das Feld heraus. Liefert die
-   * Seite nach der Änderung.
+   * Seite nach der Änderung. Auch der Platz in der Reihenfolge ändert sich so (Feld `listingPosition`): Die Seite rückt
+   * an den genannten Platz, ihre Geschwister rücken im Backend auf.
    */
   const changeKnowledgePage = useCallback((knowledgePageId: string, fieldValuesByFieldName: KnowledgePageDocument) => {
     const knowledgePageChangeRequest = { id: knowledgePageId, fieldValuesByFieldName }

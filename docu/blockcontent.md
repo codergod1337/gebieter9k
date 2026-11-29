@@ -236,6 +236,18 @@ Sieben Seiten in Mathe → Lineare Algebra 1 („Basis“, „Koordinaten und Ba
 5. **Folge über einen Regler:** je Glied ein Punkt mit einer Funktion als y-Wert (`point(7, function () { return lam.Value()^7; })`), dazu der Graph gestrichelt; 42 Punkte laufen flüssig. Achsen dürfen verschieden gestreckt sein (die Figur hält kein Seitenverhältnis der Einheiten).
 6. **Tabellen fehlen weiter** (die Fälle „welche Blöcke bei welchem a und g“ stehen als Liste da).
 
+## Was an den Taylor-Seiten aufgefallen ist (2026-11-29)
+
+Drei Seiten in Mathe → Analysis 1 → Differentialrechnung („Taylor-Polynom“, „Taylorreihe“, „Übungen: Taylor“), ohne Änderung am Code.
+
+1. **Ableitungsstrich im Text:** `\'` ist in einer Formel ein Akzent, kein Strich (aus `f\'\'\'` wurde ein `f` mit Akzent, ohne Fehlermeldung). Richtig ist `f'''` oder `f^{\prime\prime\prime}`. Vor dem Anlegen den Inhalt nach `\'` durchsuchen.
+2. **Lange Summe umbrechen:** Bei „links = rechts“ bekommt die rechte Seite nur die halbe Zeile; eine lange Summe wird dort schnell verkleinert. Besser als Kette ohne Relationszeichen auf oberster Ebene: `\begin{aligned} T_n(x) &= … \\ &\quad {}+{} … \end{aligned}`. Dann steht die linke Seite in der ersten Zeile und das Ganze hat die volle Breite.
+3. **Schleife in der Figur:** `for (k = 0; k <= n; k = k + 1) { … }` geht in einer eigenen Funktion; so rechnet ein Regler für den Grad das Taylor-Polynom aus (je Glied `glied = glied * (x - x0) / k`).
+4. **Kurve abschneiden:** Gibt die Funktion `0 / 0` zurück, zeichnet der Graph dort nicht. Damit bleibt ein Streifen oben für Texte frei, auch wenn ein Polynom steil davonläuft (`if (abs(summe) > 3.05) { return 0 / 0; }`).
+5. **Punkt auf einem Stück der Achse:** unsichtbare Strecke anlegen (`bahn = segment([0.3, 0], [4.2, 0]) << visible: false >>`) und den Punkt darauf gleiten lassen; so verlässt er den Bereich nicht, in dem die Funktion erklärt ist.
+6. **Fallunterscheidung:** `\begin{cases} … & \text{für } x \neq 0 \\ … \end{cases}` wird gezeichnet.
+7. **Übungsseite:** elf Aufgaben mit 22 Aufklappern; jede Gleichung zählt mit (29 Nummern), auch die in den Lösungen. Eine Aufgabe ohne eigene Gleichung (Stellung nur als Satz) geht auch.
+
 ## Getestet
 
 2026-11-29, 09:45, auf dem Pi (Stand `fd80fac`, von außen im Firefox ohne Fenster): „Skalarprodukt“ und „Bewegung“ bei 1300, 1000 und 760 Pixeln Fensterbreite ohne Maßstab an einer Zeile; bei 500 Pixeln je sieben Zeilen mit Maßstab (0,47 bis 0,97), nichts steht über.

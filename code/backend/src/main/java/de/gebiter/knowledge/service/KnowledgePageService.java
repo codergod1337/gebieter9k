@@ -52,6 +52,14 @@ import tools.jackson.databind.ObjectMapper;
  * {@code equationGuids}: die GUIDs der Gleichungen im Inhalt ({@link KnowledgeContentReader}), damit sich zu einer
  * Gleichung ihre Seite auflösen lässt.
  * <p>
+ * Die Reihenfolge der Seiten (Nutzer 2026-11-29: „per drag and drop das ordnen können und dann in den jeweiligen solr
+ * dokumenten speichern“): Jede Seite trägt in {@code listingPosition} ihren Platz unter ihren Geschwistern, ab 1.
+ * Geschwister sind die Seiten derselben Sprache im selben Kapitel und im selben Unterkapitel (ohne Unterkapitel: die
+ * Seiten direkt im Kapitel). Eine neue oder an einen anderen Ort verschobene Seite kommt hinter die letzte. Den Platz
+ * ändert man wie jedes andere Feld über {@link #changeKnowledgePage} (Nutzer 2026-11-29: „die nummer ändern … über den
+ * selben endpunkt wie den edit, denn das ist ja nichts anderes“): Die Seite rückt an den genannten Platz, ihre
+ * Geschwister rücken auf, und alle werden von 1 an durchgezählt. Dafür muss am Feld „vom Client“ stehen.
+ * <p>
  * Doku: {@code docu/solr-cores/KNOWLEDGE.md}.
  */
 @Service
@@ -106,7 +114,8 @@ public class KnowledgePageService {
 	}
 
 	/**
-	 * CREATE: Legt eine Seite an, am Ende ihres Kapitels. Übernommen werden die Felder mit „vom Client“. Das Backend
+	 * CREATE: Legt eine Seite an, hinter der letzten ihrer Geschwister (der Seiten desselben Kapitels und
+	 * Unterkapitels). Übernommen werden die Felder mit „vom Client“. Das Backend
 	 * vergibt {@code pageGuid} und {@code id}, trägt den angemeldeten Admin als Autor ein und setzt die Zeitpunkte. Ohne
 	 * Status ist die Seite ein Entwurf.
 	 *
@@ -128,8 +137,7 @@ public class KnowledgePageService {
 		UUID pageGuid = Helper.createUuidVersion7();
 		String pageGuidText = pageGuid.toString();
 		String id = pageGuidText + "_" + language;
-		long knowledgePageCountOfChapter = countKnowledgePagesOfChapter(checkedFieldValues);
-		long listingPosition = knowledgePageCountOfChapter + 1;
+		long listingPosition = findNextListingPositionAmongSiblings(checkedFieldValues);
 		UUID authorUsersGuid = currentUsersProvider.currentUsersGuid();
 		String authorUsersGuidText = authorUsersGuid.toString();
 		Date now = new Date();
@@ -238,12 +246,17 @@ public class KnowledgePageService {
 	/**
 	 * UPDATE: Ändert eine Seite. Nur die genannten Felder, soweit sie „vom Client“ tragen; ein leerer Wert nimmt das
 	 * Feld heraus. So lässt sich eine Seite veröffentlichen, weich löschen ({@code status}), umbenennen ({@code pageKey})
-	 * oder verschieben (Keys der Gliederung; in einem anderen Kapitel kommt sie ans Ende). {@code pageGuid} und Sprache
+	 * oder verschieben (Keys der Gliederung; in einem anderen Kapitel oder Unterkapitel kommt sie hinter die letzte
+	 * ihrer neuen Geschwister). Auch der Platz in der Reihenfolge ist so ein Feld ({@code listingPosition}): Die Seite
+	 * rückt an den genannten Platz, ihre Geschwister rücken auf, alle werden von 1 an durchgezählt; ein Platz hinter dem
+	 * letzten heißt „ans Ende“. Die Seite und ihre Geschwister gehen in EINER Anfrage zu Solr; bricht es ab, stellt
+	 * derselbe Aufruf die Reihenfolge her. {@code pageGuid} und Sprache
 	 * bleiben, sie bestimmen die id. Geprüft wird der Stand, der sich ergibt: Eine Seite ohne Titel oder mit einem
 	 * {@code pageKey}, den das Kapitel schon hat, entsteht auch durch Ändern nicht.
 	 *
 	 * @return die Seite, so wie der Admin sie lesen darf
-	 * @throws IllegalArgumentException wenn die id fehlt, ein Wert nicht passt oder es das Kapitel bzw. Unterkapitel nicht gibt
+	 * @throws IllegalArgumentException wenn die id fehlt, ein Wert nicht passt (auch: der Platz ist leer oder kleiner als
+	 *         1) oder es das Kapitel bzw. Unterkapitel nicht gibt
 	 * @throws EntityNotFoundException wenn es die Seite nicht gibt
 	 * @throws DuplicateKeyException wenn das Kapitel in dieser Sprache schon eine andere Seite mit dem {@code pageKey} hat
 	 */
@@ -290,19 +303,42 @@ public class KnowledgePageService {
 			Object checkedFieldValue = checkedFieldValues.get(changedFieldName);
 			newValuesByFieldName.put(changedFieldName, checkedFieldValue);
 		}
+		// steht die Seite danach an einem anderen Ort, kommt sie dort hinter die letzte ihrer neuen Geschwister
 		String rubricKeyFieldName = knowledgeSolrFieldNames.getRubricKey();
 		String chapterKeyFieldName = knowledgeSolrFieldNames.getChapterKey();
+		String subChapterKeyFieldName = knowledgeSolrFieldNames.getSubChapterKey();
 		String existingRubricKey = readText(existingSolrDocument, rubricKeyFieldName);
 		String existingChapterKey = readText(existingSolrDocument, chapterKeyFieldName);
+		String existingSubChapterKey = readText(existingSolrDocument, subChapterKeyFieldName);
 		String resultingRubricKey = readText(checkedFieldValues, rubricKeyFieldName);
 		String resultingChapterKey = readText(checkedFieldValues, chapterKeyFieldName);
+		String resultingSubChapterKey = readText(checkedFieldValues, subChapterKeyFieldName);
 		boolean sameRubric = Objects.equals(resultingRubricKey, existingRubricKey);
 		boolean sameChapter = Objects.equals(resultingChapterKey, existingChapterKey);
-		boolean chapterChanged = !sameRubric || !sameChapter;
-		if (chapterChanged) {
-			long knowledgePageCountOfChapter = countKnowledgePagesOfChapter(checkedFieldValues);
-			long listingPosition = knowledgePageCountOfChapter + 1;
-			String listingPositionFieldName = knowledgeSolrFieldNames.getListingPosition();
+		boolean sameSubChapter = Objects.equals(resultingSubChapterKey, existingSubChapterKey);
+		boolean placeChanged = !sameRubric || !sameChapter || !sameSubChapter;
+		// der Platz: Nennt der Client einen, rückt die Seite dorthin und ihre Geschwister rücken auf (auch an einem neuen
+		// Ort); sonst kommt sie an einem neuen Ort hinter die letzte
+		String listingPositionFieldName = knowledgeSolrFieldNames.getListingPosition();
+		boolean listingPositionRequested = changedFieldNames.contains(listingPositionFieldName);
+		Map<String, Map<String, Object>> newValuesByFieldNameById = new LinkedHashMap<>();
+		if (listingPositionRequested) {
+			long requestedListingPosition = readRequestedListingPosition(checkedFieldValues);
+			Map<String, Long> listingPositionsById = createListingPositionsWithPageAt(knowledgePageId, checkedFieldValues,
+					requestedListingPosition);
+			for (Map.Entry<String, Long> listingPositionEntry : listingPositionsById.entrySet()) {
+				String siblingOrOwnId = listingPositionEntry.getKey();
+				Long listingPosition = listingPositionEntry.getValue();
+				boolean ownPage = siblingOrOwnId.equals(knowledgePageId);
+				if (ownPage) {
+					newValuesByFieldName.put(listingPositionFieldName, listingPosition);
+				} else {
+					Map<String, Object> newValuesOfSibling = Map.of(listingPositionFieldName, listingPosition);
+					newValuesByFieldNameById.put(siblingOrOwnId, newValuesOfSibling);
+				}
+			}
+		} else if (placeChanged) {
+			long listingPosition = findNextListingPositionAmongSiblings(checkedFieldValues);
 			newValuesByFieldName.put(listingPositionFieldName, listingPosition);
 		}
 		String contentFieldName = knowledgeSolrFieldNames.getContent();
@@ -323,18 +359,22 @@ public class KnowledgePageService {
 		Date now = new Date();
 		String lastChangedAtFieldName = knowledgeSolrFieldNames.getLastChangedAt();
 		newValuesByFieldName.put(lastChangedAtFieldName, now);
+		// die Seite selbst zuletzt, davor die Geschwister, deren Platz sich mit ihr ändert: alle in einer Anfrage
 		String idFieldName = knowledgeSolrFieldNames.getId();
-		solrDocumentService.setSolrDocumentFieldValues(solrCoreKey, knowledgePageId, idFieldName, newValuesByFieldName);
+		newValuesByFieldNameById.put(knowledgePageId, newValuesByFieldName);
+		solrDocumentService.setFieldValuesOfSolrDocuments(solrCoreKey, idFieldName, newValuesByFieldNameById);
 
 		SolrDocument changedSolrDocument = doGetSolrDocument(knowledgePageId);
 		return toClientDocument(changedSolrDocument, readableFieldNames);
 	}
 
-	/** Die Felder, die nur das Backend setzt, gleich was in der Feldtabelle bei „vom Client“ steht. */
+	/**
+	 * Die Felder, die nur das Backend setzt, gleich was in der Feldtabelle bei „vom Client“ steht. Der Platz
+	 * ({@code listingPosition}) gehört nicht dazu: Beim Anlegen vergibt ihn zwar das Backend, ändern darf ihn der Client.
+	 */
 	private Set<String> getBackendOwnedFieldNames() {
 		String idFieldName = knowledgeSolrFieldNames.getId();
 		String pageGuidFieldName = knowledgeSolrFieldNames.getPageGuid();
-		String listingPositionFieldName = knowledgeSolrFieldNames.getListingPosition();
 		String contentFormatVersionFieldName = knowledgeSolrFieldNames.getContentFormatVersion();
 		String authorUsersGuidFieldName = knowledgeSolrFieldNames.getAuthorUsersGuid();
 		String createdAtFieldName = knowledgeSolrFieldNames.getCreatedAt();
@@ -343,7 +383,6 @@ public class KnowledgePageService {
 		Set<String> backendOwnedFieldNames = new LinkedHashSet<>();
 		backendOwnedFieldNames.add(idFieldName);
 		backendOwnedFieldNames.add(pageGuidFieldName);
-		backendOwnedFieldNames.add(listingPositionFieldName);
 		backendOwnedFieldNames.add(contentFormatVersionFieldName);
 		backendOwnedFieldNames.add(authorUsersGuidFieldName);
 		backendOwnedFieldNames.add(createdAtFieldName);
@@ -567,19 +606,139 @@ public class KnowledgePageService {
 		}
 	}
 
-	/** Wie viele Seiten das Kapitel in dieser Sprache schon hat, gleich in welchem Status: Daraus wird der nächste Platz. */
-	private long countKnowledgePagesOfChapter(Map<String, Object> checkedFieldValues) {
+	/**
+	 * Der Platz, den der Client für eine Seite nennt: eine ganze Zahl ab 1.
+	 *
+	 * @throws IllegalArgumentException wenn der Wert fehlt (ein Platz lässt sich nicht herausnehmen) oder kleiner als 1 ist
+	 */
+	private long readRequestedListingPosition(Map<String, Object> checkedFieldValues) {
+		String listingPositionFieldName = knowledgeSolrFieldNames.getListingPosition();
+		Object requestedValue = checkedFieldValues.get(listingPositionFieldName);
+		if (!(requestedValue instanceof Number requestedNumber)) {
+			throw new IllegalArgumentException(listingPositionFieldName + " fehlt: Der Platz einer Seite lässt sich "
+					+ "ändern, aber nicht herausnehmen.");
+		}
+		long requestedListingPosition = requestedNumber.longValue();
+		if (requestedListingPosition < 1) {
+			throw new IllegalArgumentException(listingPositionFieldName + " muss mindestens 1 sein.");
+		}
+		return requestedListingPosition;
+	}
+
+	/**
+	 * Die Plätze, die sich ergeben, wenn eine Seite an ihrem Ort auf einen bestimmten Platz rückt: ihre Geschwister in
+	 * ihrer Reihenfolge, die Seite an der gewünschten Stelle dazwischen, alle von 1 an durchgezählt. Ein Platz hinter
+	 * dem letzten heißt „ans Ende“. Weil immer alle durchgezählt werden, sind Lücken und doppelte Plätze danach weg.
+	 *
+	 * @param checkedFieldValues der geprüfte Stand der Seite mit Sprache und den Keys der Gliederung: ihr Ort NACH der Änderung
+	 * @return je id der neue Platz: für die Seite selbst und für alle ihre Geschwister an diesem Ort, von oben nach unten
+	 */
+	private Map<String, Long> createListingPositionsWithPageAt(String knowledgePageId,
+			Map<String, Object> checkedFieldValues, long requestedListingPosition) {
+		String idFieldName = knowledgeSolrFieldNames.getId();
+		String languageFieldName = knowledgeSolrFieldNames.getLanguage();
 		String rubricKeyFieldName = knowledgeSolrFieldNames.getRubricKey();
 		String chapterKeyFieldName = knowledgeSolrFieldNames.getChapterKey();
-		String languageFieldName = knowledgeSolrFieldNames.getLanguage();
+		String subChapterKeyFieldName = knowledgeSolrFieldNames.getSubChapterKey();
+		String language = readText(checkedFieldValues, languageFieldName);
 		String rubricKey = readText(checkedFieldValues, rubricKeyFieldName);
 		String chapterKey = readText(checkedFieldValues, chapterKeyFieldName);
+		String subChapterKey = readText(checkedFieldValues, subChapterKeyFieldName);
+		SolrDocumentList siblings = querySiblingSolrDocuments(language, rubricKey, chapterKey, subChapterKey, idFieldName);
+
+		// die anderen Seiten des Orts in ihrer Reihenfolge; die Seite selbst (steht sie schon hier) kommt neu hinein
+		List<String> knowledgePageIdsInOrder = new ArrayList<>();
+		for (SolrDocument sibling : siblings) {
+			String siblingId = readText(sibling, idFieldName);
+			boolean ownPage = knowledgePageId.equals(siblingId);
+			if (!ownPage) {
+				knowledgePageIdsInOrder.add(siblingId);
+			}
+		}
+		long lastListingPosition = knowledgePageIdsInOrder.size() + 1;
+		long targetListingPosition = requestedListingPosition;
+		if (targetListingPosition > lastListingPosition) {
+			targetListingPosition = lastListingPosition;
+		}
+		int targetIndex = (int) (targetListingPosition - 1);
+		knowledgePageIdsInOrder.add(targetIndex, knowledgePageId);
+
+		Map<String, Long> listingPositionsById = new LinkedHashMap<>();
+		long listingPosition = 0;
+		for (String knowledgePageIdInOrder : knowledgePageIdsInOrder) {
+			listingPosition = listingPosition + 1;
+			listingPositionsById.put(knowledgePageIdInOrder, listingPosition);
+		}
+		return listingPositionsById;
+	}
+
+	/**
+	 * Der Platz hinter der letzten Seite an dem Ort, an dem die Seite steht bzw. stehen soll: der höchste Platz ihrer
+	 * Geschwister + 1, ohne Geschwister 1. Gezählt wird nicht: Wo eine Seite weggezogen ist, fehlt ein Platz, und mit
+	 * „Anzahl + 1“ gäbe es den letzten dann doppelt.
+	 *
+	 * @param checkedFieldValues der geprüfte Stand der Seite mit Sprache und den Keys der Gliederung
+	 */
+	private long findNextListingPositionAmongSiblings(Map<String, Object> checkedFieldValues) {
+		String languageFieldName = knowledgeSolrFieldNames.getLanguage();
+		String rubricKeyFieldName = knowledgeSolrFieldNames.getRubricKey();
+		String chapterKeyFieldName = knowledgeSolrFieldNames.getChapterKey();
+		String subChapterKeyFieldName = knowledgeSolrFieldNames.getSubChapterKey();
+		String listingPositionFieldName = knowledgeSolrFieldNames.getListingPosition();
 		String language = readText(checkedFieldValues, languageFieldName);
+		String rubricKey = readText(checkedFieldValues, rubricKeyFieldName);
+		String chapterKey = readText(checkedFieldValues, chapterKeyFieldName);
+		String subChapterKey = readText(checkedFieldValues, subChapterKeyFieldName);
+		SolrDocumentList siblings = querySiblingSolrDocuments(language, rubricKey, chapterKey, subChapterKey,
+				listingPositionFieldName);
+		long highestListingPosition = 0;
+		for (SolrDocument sibling : siblings) {
+			Object rawListingPosition = sibling.getFirstValue(listingPositionFieldName);
+			if (rawListingPosition instanceof Number listingPositionNumber) {
+				long siblingListingPosition = listingPositionNumber.longValue();
+				if (siblingListingPosition > highestListingPosition) {
+					highestListingPosition = siblingListingPosition;
+				}
+			}
+		}
+		return highestListingPosition + 1;
+	}
+
+	/**
+	 * Geschwister: alle Seiten einer Sprache im selben Kapitel und im selben Unterkapitel, in jedem Status (auch weich
+	 * gelöschte: Sie behalten ihren Platz), nach ihrem Platz sortiert.
+	 *
+	 * @param subChapterKey {@code null} für die Seiten, die direkt im Kapitel stehen
+	 * @param fieldList die Felder, die Solr liefern soll, durch Komma getrennt
+	 */
+	private SolrDocumentList querySiblingSolrDocuments(String language, String rubricKey, String chapterKey,
+			String subChapterKey, String fieldList) {
+		String idFieldName = knowledgeSolrFieldNames.getId();
+		String languageFieldName = knowledgeSolrFieldNames.getLanguage();
+		String rubricKeyFieldName = knowledgeSolrFieldNames.getRubricKey();
+		String chapterKeyFieldName = knowledgeSolrFieldNames.getChapterKey();
+		String subChapterKeyFieldName = knowledgeSolrFieldNames.getSubChapterKey();
+		String listingPositionFieldName = knowledgeSolrFieldNames.getListingPosition();
+		String languageFilterQuery = createTermFilterQuery(languageFieldName, language);
 		String rubricFilterQuery = createTermFilterQuery(rubricKeyFieldName, rubricKey);
 		String chapterFilterQuery = createTermFilterQuery(chapterKeyFieldName, chapterKey);
-		String languageFilterQuery = createTermFilterQuery(languageFieldName, language);
-		List<String> filterQueries = List.of(rubricFilterQuery, chapterFilterQuery, languageFilterQuery);
-		return solrDocumentService.countSolrDocuments(solrCoreKey, filterQueries);
+		// Ohne Unterkapitel: Das Minus ist Solrs Schreibweise für „nicht“, [* TO *] heißt „hat irgendeinen Wert“
+		String subChapterFilterQuery = "-" + subChapterKeyFieldName + ":[* TO *]";
+		if (subChapterKey != null) {
+			subChapterFilterQuery = createTermFilterQuery(subChapterKeyFieldName, subChapterKey);
+		}
+		// " asc" ist Solrs Schreibweise für aufsteigend; die id dahinter macht die Reihenfolge eindeutig
+		String listingOrderSort = listingPositionFieldName + " asc," + idFieldName + " asc";
+
+		ModifiableSolrParams queryParams = solrDocumentService.createFilterOnlyQueryParams();
+		queryParams.add(CommonParams.FQ, languageFilterQuery);
+		queryParams.add(CommonParams.FQ, rubricFilterQuery);
+		queryParams.add(CommonParams.FQ, chapterFilterQuery);
+		queryParams.add(CommonParams.FQ, subChapterFilterQuery);
+		queryParams.set(CommonParams.FL, fieldList);
+		queryParams.set(CommonParams.SORT, listingOrderSort);
+		queryParams.set(CommonParams.ROWS, resolveMaxRows);
+		return solrDocumentService.querySolrDocuments(solrCoreKey, queryParams);
 	}
 
 	private List<Map<String, Object>> doResolveKnowledgePages(KnowledgePageResolveRequest resolveRequest,

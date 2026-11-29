@@ -120,6 +120,12 @@ von fraktalgrenzen“).
   je Aufgabe die Stellung, ein Aufklapper „Ansatz“ (Idee und die Vereinfachung, die Zeit spart) und ein Aufklapper
   „Lösung“ (Kette in EINER Gleichung, Begründung rechts daneben), am Ende „Was sonst noch vorkommt“. Kein neues
   Element nötig. Aufgaben schreibe ich selbst im Stil von Klausuren.
+- **Taylor (Nutzer, 2026-11-29: „taylorreihe ist wichtig und taylor polynomentwicklung“):** geschrieben am selben Tag
+  auf seine Ansage „ja leg los“, in Analysis 1 → `DIFFERENTIALRECHNUNG`: „Taylor-Polynom“ (Idee, Formel, Restglied
+  nach Lagrange mit Fehlerschranke, Näherungen für kleine x), „Taylorreihe“ (sechs Reihen, Konvergenzradius mit Rand,
+  Gegenbeispiel e^(−1/x²), Rechnen mit Reihen, Euler-Formel) und „Übungen: Taylor“ (elf Aufgaben, Format wie
+  „Übungen: Vollständige Induktion“). Die Seiten davor in der Gliederung (Ableitung, Ableitungsregeln, Mittelwertsatz)
+  fehlen noch; die Taylor-Seiten nennen sie nur beim Namen.
 - **Lineare Algebra 1 (Nutzer, 2026-11-29):** auf seine Frage „ok nun linalg 1 oder analysis 2?“ von mir empfohlen, von
   ihm bestätigt. Kapitel `LINEARE_ALGEBRA_EINS` mit acht Unterkapiteln (`ALGEBRAISCHE_GRUNDBEGRIFFE`,
   `LINEARE_GLEICHUNGSSYSTEME`, `MATRIZEN`, `VEKTORRAEUME`, `LINEARE_ABBILDUNGEN`, `DETERMINANTEN`, `EIGENWERTE`,
@@ -132,7 +138,10 @@ von fraktalgrenzen“).
   (beide `VEKTORRAEUME`), „Basiswechsel bei linearen Abbildungen“ (`LINEARE_ABBILDUNGEN`), „Determinanten entwickeln“
   (`DETERMINANTEN`), „Invariante Unterräume und Haupträume“, „Jordan-Normalform“, „Wofür die Jordan-Normalform gut
   ist“ (alle `EIGENWERTE`). Damit sind seine drei Schwerpunkte geschrieben; offen sind die Übungsseiten dazu und die
-  übrigen Seiten der Gliederung.
+  übrigen Seiten der Gliederung. Am selben Tag auf „weiter“ dazu vier Übungsseiten, je Unterkapitel eine und dort an
+  letzter Stelle: „Übungen: Basis und Koordinaten“ (12 Aufgaben), „Übungen: Basiswechsel bei Abbildungen“ (9),
+  „Übungen: Determinanten“ (10), „Übungen: Jordan-Normalform“ (11). Offen: eine Übungsseite zu Eigenwerten,
+  Eigenvektoren und Diagonalisieren.
 - **Vorgemerkt (Nutzer, 2026-11-29), nicht geschrieben:** Jacobi-Matrix („war glaube ich auch ganz wichtig“; gehört zu
   Analysis 2, schließt an „Koordinatentransformation“ an). Kugelflächenfunktionen und Orbitale („für einen dgl ansatz
   nehmen wir doch die kugelflächenfunktion und lösen damit die schrödinger gleichung und bekommen so die coolen
@@ -285,7 +294,7 @@ und alle dürfen lesen“).
 | `chapterKey` | STRING | Admin | `GRUNDLAGEN` | Kapitel in der Rubrik. |
 | `subChapterKey` | STRING, darf fehlen | Admin | `KOORDINATEN` | Unterkapitel im Kapitel. |
 | `pageKey` | STRING | Admin | `KOORDINATENTRANSFORMATION` | Die Seite in ihrer Adresse: `/wissen/mathe/grundlagen/koordinatentransformation`. Eindeutig je Kapitel und Sprache. |
-| `listingPosition` | LONG | Admin | `3` | Reihenfolge der Seiten in ihrem Kapitel bzw. Unterkapitel. |
+| `listingPosition` | LONG | Admin | `3` | Platz der Seite unter den Seiten desselben Kapitels und Unterkapitels, ab 1; ändert sich per Ziehen (Reiter „Gliederung“). |
 | `title` | TEXT_EDGE, Ngram-Zwilling, hohes Suchgewicht | Admin | `Koordinatentransformation` | Überschrift, wird beim Tippen gefunden. |
 | `summary` | TEXT_SUCHE, mittleres Suchgewicht | Admin | `Kartesische Koordinaten und Polarkoordinaten ineinander umrechnen.` | Ein Satz für die Übersicht des Kapitels und für Treffer der Suche. |
 | `content` | STRING, gespeichert, NICHT indexiert | Admin | `{"blocks":[…]}` | Die ganze Seite als ein langer String. Wird nie durchsucht. |
@@ -321,7 +330,13 @@ Später, eigener Gang (Nutzer): die aus `content` aufbereiteten Schlagwörter f�
    Editor einer Seite (Felder per Klick, der Inhalt als JSON-Text mit Vorschau daneben). Anlass (Nutzer): „ausserdem
    hast du noch keinen editor für die einzelne wissensdatenbank seite, ich muss ja sehen was du da … gebaut hast“.
    Am selben Tag dazu: Text mit fett, kursiv, Links, Listen und Formeln im Satz, Minus in Formeln, die Skizze als
-   Elementliste, „neue Seite“ geführt im Reiter „Seiten“. Noch offen: eine Seite verschieben, Reihenfolge der Seiten.
+   Elementliste, „neue Seite“ geführt im Reiter „Seiten“. Noch offen: eine Seite verschieben. Die Reihenfolge der
+   Seiten ist am 2026-11-29 gebaut (Nutzer: „wir sollten die kapitel wie auch die untrekapitel nummerieren! sprich
+   per drag and drop das ordnen können und dann in den jeweiligen solr dokumenten speichern“): im Reiter „Gliederung“
+   eine vierte Box „Seiten“ mit Griff zum Ziehen, in allen vier Tabellen die Spalte „Nr.“; der Platz einer Seite steht
+   in ihrem Solr-Dokument und wird über das normale Ändern der Seite gesetzt (Nutzer: „über den selben endpunkt wie den
+   edit, denn das ist ja nichts anderes“), der von Kapiteln und Unterkapiteln steht weiter in Postgres. Offen (Frage an den Nutzer): ob die
+   Nummern auch beim Lesen stehen sollen.
 4. Die Suche über die Seiten (Titel, Zusammenfassung, Schlagwörter; später aufbereitete Schlagwörter aus dem Inhalt).
 5. Danach: die Bewegung (ein Punkt im Achsenkreuz, Slider, Umschalter kartesisch/polar), weitere Kapitel,
    Stern-Gerlach, Statistik.

@@ -25,6 +25,169 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-11-29 15:17 – Wissensdatenbank: Reihenfolge ordnen (Kapitel, Unterkapitel, Seiten) per Ziehen
+
+- Ansage: „ja wir sollten die kapitel wie auch die untrekapitel nummerieren! sprich per drag and drop das ordnen
+  können und dann in den jeweiligen solr dokumenten speichern“ (Antwort auf meine Frage, ob ich das Umsortieren der
+  Seiten als Nächstes bauen soll).
+- Heißt (mein Verständnis, erst am Code prüfen): Ja zum Umsortieren der Seiten. Dazu sollen auch Kapitel und
+  Unterkapitel ihre Nummer (ihren Platz) per Ziehen bekommen; der Platz wird gespeichert, bei Seiten in ihrem
+  Solr-Dokument.
+- Plan: (1) lesen, was es gibt (Doku zum Kern `KNOWLEDGE`, `KnowledgeSection`, Backend und Oberfläche der Verwaltung);
+  (2) danach hier festhalten, was fehlt, und bauen: Backend zuerst, dann Oberfläche, dann Doku; (3) lokal prüfen
+  (Typprüfung, Bau, Tests); (4) der Nutzer committet und pusht, danach baue ich auf dem Pi.
+- Bestand gelesen (15:21), am Code belegt:
+  - Rubriken, Kapitel und Unterkapitel lassen sich im Wissensmanager, Reiter „Gliederung“, SCHON per Ziehen ordnen
+    (Griff links in jeder der drei Tabellen, `PUT /api/admin/knowledge-section/listing-position`). Ihr Platz steht
+    in Postgres (`knowledge_section.listing_position`), nicht in Solr: Die Gliederung liegt nach der Vorgabe vom
+    2026-11-27 in Postgres („das mapping der ganzen keys zum anzeigetext in postgres“), die Seiten tragen nur die Keys.
+  - Seiten: Der Platz steht im Solr-Dokument (`listingPosition`), wird beim Anlegen vergeben (Zahl der Seiten des
+    Kapitels + 1) und lässt sich nicht ändern. Im Reiter „Seiten“ stehen alle Seiten in EINER Tabelle.
+  - Eine Nummer ist nirgends zu sehen, weder im Wissensmanager noch beim Lesen.
+- Was ich baue (in dieser Reihenfolge):
+  1. Backend: `PUT /api/admin/knowledge-page/listing-position` mit allen Geschwistern (Seiten derselben Sprache,
+     desselben Kapitels und Unterkapitels) von oben nach unten; sie bekommen die Plätze 1 bis n in ihren
+     Solr-Dokumenten (eine Anfrage, ein Commit). Eine neue oder verschobene Seite kommt hinter den höchsten Platz
+     ihrer Geschwister (statt Zahl der Seiten des Kapitels + 1; das wäre mit Plätzen je Unterkapitel falsch).
+  2. Oberfläche: im Reiter „Gliederung“ eine vierte Box „Seiten“ unter den Unterkapiteln (Seiten des gewählten
+     Unterkapitels bzw. die Seiten direkt im gewählten Kapitel), mit Griff zum Ziehen wie die drei Boxen darüber;
+     dazu in allen vier Tabellen vorn die Spalte „Nr.“ (der Platz). Abweichung von meiner Ansage „im Reiter Seiten“:
+     Dort stehen alle Seiten aller Kapitel in einer Liste, ziehen lässt sich aber nur unter Geschwistern; die Gliederung
+     hat die Auswahl Rubrik → Kapitel → Unterkapitel schon.
+  3. Doku: `docu/solr-cores/KNOWLEDGE.md`, `docu/entities/KnowledgeSection.md`, Konzept.
+  4. Nach dem Bau auf dem Pi: die vorhandenen Seiten einmal über den neuen Endpunkt in ihrer heutigen Reihenfolge
+     durchnummerieren (heute zählen ihre Plätze je Kapitel, nicht je Unterkapitel).
+- Offen für den Nutzer (nach dem Bau fragen): ob die Nummern auch beim Lesen stehen sollen („4 Lineare Algebra 1“,
+  „4.7 Eigenwerte“).
+- Backend gebaut und übersetzt (15:23, `./mvnw -o compile` ohne Fehler): DTO `KnowledgePageListingOrder`,
+  `KnowledgePageService.changeKnowledgePageListingPositions` (prüft: Liste nennt genau die Geschwister; setzt 1 bis n
+  mit `setFieldValuesOfSolrDocuments`), `findNextListingPositionAmongSiblings` und `querySiblingSolrDocuments` statt
+  `countKnowledgePagesOfChapter`, im Ändern zählt jetzt auch ein anderes Unterkapitel als anderer Ort; Controller
+  `PUT /api/admin/knowledge-page/listing-position`.
+- Oberfläche gebaut (Typprüfung und `npm run build` ohne Fehler): `useKnowledgePage.changeKnowledgePageListingPositions`,
+  neue `KnowledgeSectionPageBox`, `KnowledgeSectionTab` lädt die Seiten der Sprache und führt `subChapter` in der
+  Adresse, `KnowledgeSectionLevelBox` mit Spalte „Nr.“ und Knopf „Darin“ auch am Unterkapitel („8 Seiten“, „1 Seite“).
+- Im Firefox ohne Fenster gegen ein nachgestelltes Backend gesehen (Kopie der Gliederung und der 32 Seiten vom Pi):
+  vier Boxen mit Nummern; die letzte der acht Seiten in „Eigenwerte“ per Tastatur am Griff zwei Plätze nach oben
+  gezogen: eine Anfrage mit allen acht ids, danach Plätze 1 bis 8, Toast „Reihenfolge gespeichert“; Kapitel ohne
+  gewähltes Unterkapitel zeigt „Seiten direkt in Grundlagen“. Beim ersten Versuch blieb die Seite weiß: Das lag am
+  nachgestellten Backend (die Online-Anzeige im Kopf braucht `/api/users-online/count`), nicht am neuen Code.
+- Doku nachgezogen: `docu/solr-cores/KNOWLEDGE.md` (Feld, Regel „Reihenfolge“, Endpunkt, Verwendung, Getestet),
+  `docu/entities/KnowledgeSection.md`, `docu/konzept-wissensdatenbank.md`.
+- Stand 15:33: alles mit `git add` vorgemerkt, NICHT committet. NICHT geprüft: das echte Backend gegen Solr, Ziehen mit
+  der Maus, Handy, Chrome.
+- 15:36 Ansage des Nutzers mitten in der Arbeit: „die nummer ändern machst du hoffentlich über den selben endpunkt wie
+  den edit, denn das ist ja nichts anderes“
+- Heißt: KEIN eigener Endpunkt für die Reihenfolge der Seiten. Der Platz ist ein Feld der Seite und wird über
+  `PUT /api/admin/knowledge-page` geändert (`{"id": "…", "fieldValuesByFieldName": {"listingPosition": 3}}`); die
+  Geschwister rücken im Backend auf. So hatte ich es NICHT gebaut (eigener Endpunkt mit der Liste aller Geschwister).
+- Umbau, Plan: (1) Backend: `PUT …/listing-position`, DTO `KnowledgePageListingOrder` und
+  `changeKnowledgePageListingPositions` wieder entfernen; `listingPosition` ist beim Ändern kein Feld mehr, das nur
+  das Backend setzt; nennt der Client es, rückt die Seite an diesen Platz und alle Geschwister werden von 1 an
+  durchgezählt (eine Anfrage an Solr). (2) Oberfläche: Nach dem Loslassen wird die EINE gezogene Seite mit ihrem neuen
+  Platz über `changeKnowledgePage` gespeichert. (3) Doku anpassen. (4) Auf dem Pi muss am Feld `listingPosition` im
+  SolrManager „vom Client“ an sein (heute aus), sonst fällt der Wert still weg.
+- Umbau fertig (15:38): Backend übersetzt; `PUT …/listing-position`, DTO und `changeKnowledgePageListingPositions` sind
+  wieder weg. `changeKnowledgePage` nimmt `listingPosition` an (`readRequestedListingPosition`,
+  `createListingPositionsWithPageAt`): Die Seite rückt an den Platz, alle Seiten des Orts werden von 1 an durchgezählt,
+  eine Anfrage an Solr. Oberfläche: `saveKnowledgePageOrder` sucht die gezogene Seite (`components/findMovedItem.ts`,
+  global, an sechs Fällen geprüft) und ändert sie über `changeKnowledgePage`. Im Firefox gegen das nachgestellte
+  Backend: EIN `PUT /api/admin/knowledge-page` mit `listingPosition` 6, danach Plätze 1 bis 8 in neuer Reihenfolge.
+  Doku angepasst (`KNOWLEDGE.md`, Konzept).
+- Stand: alles mit `git add` vorgemerkt, NICHT committet. NICHT geprüft: das echte Backend gegen Solr, Ziehen mit der
+  Maus, Handy, Chrome.
+- **Nächster Schritt: Der Nutzer committet und pusht. Danach auf dem Pi: (a) Backend und Frontend bauen und starten;
+  (b) im SolrManager am Feld `listingPosition` des Kerns `KNOWLEDGE` „vom Client“ anschalten (heute aus; ohne das
+  ändert das Ziehen nichts); (c) einmal je Ort die erste Seite auf Platz 1 setzen, damit alle vorhandenen Seiten von 1
+  an durchgezählt sind (heute z. B. in „Eigenwerte“ 1, 2, 3, 4, 9, 10, 11, 15); (d) eine Seite hin und zurück ziehen
+  und die Plätze im Kern nachlesen.**
+
+## 2026-11-29 14:59 – Lineare Algebra 1: Übungsseiten zu Basis, Basiswechsel, Determinanten, Jordan-Normalform
+
+- Ansage: „weiter“ (auf meinen Vorschlag von 14:58: „Als Nächstes würde ich die Übungsseiten zu den Seiten der
+  Linearen Algebra von heute schreiben (Basiswechsel, Determinanten entwickeln, Jordan-Normalform bestimmen).“)
+- Heißt: Übungsseiten im Format von „Übungen: Taylor“ (Aufgabe, Aufklapper „Ansatz“ mit der Vereinfachung, Aufklapper
+  „Lösung“), Aufgaben selbst geschrieben, jede Lösung nachgerechnet.
+- Plan: je Unterkapitel eine Übungsseite (so am 2026-11-29 09:47 festgehalten); der Basiswechsel liegt in zwei
+  Unterkapiteln, deshalb vier Seiten statt drei. Seite für Seite schreiben, ohne Pi prüfen (Leser, Formeln, Messen bei
+  1300/1000/760, Zahlen nachrechnen), anlegen, von außen ansehen, hier eintragen:
+  1. `UEBUNGEN_BASIS_UND_KOORDINATEN` „Übungen: Basis und Koordinaten“ (`VEKTORRAEUME`): Basis prüfen (auch mit
+     Parameter), Koordinaten bestimmen, Koordinaten umrechnen (alt nach neu, zwischen zwei Basen), Polynome,
+     Basis und Dimension eines Unterraums.
+  2. `UEBUNGEN_BASISWECHSEL_BEI_ABBILDUNGEN` „Übungen: Basiswechsel bei Abbildungen“ (`LINEARE_ABBILDUNGEN`): Matrix
+     in neuer Basis, Abbildung aus der Geometrie (Spiegelung, Projektion), ähnlich oder nicht.
+  3. `UEBUNGEN_DETERMINANTEN` „Übungen: Determinanten“ (`DETERMINANTEN`): entwickeln, erst Nullen erzeugen, vier
+     Zeilen, Parameter, Rechenregeln.
+  4. `UEBUNGEN_JORDAN_NORMALFORM` „Übungen: Jordan-Normalform“ (`EIGENWERTE`): Normalform aus den Vielfachheiten,
+     mit Basis, alle möglichen Normalformen, ähnlich oder nicht, Potenz, Minimalpolynom.
+- Seite 1 fertig: „Übungen: Basis und Koordinaten“, zwölf Aufgaben in fünf Typen, 30 Gleichungen, jede Lösung
+  nachgerechnet, in der Vorschau bei 1300, 1000 und 760 Pixeln mit allen 24 Aufklappern offen keine Zeile
+  verkleinert. 15:02 auf dem Pi angelegt (abgemeldet 204): `01a2279d-ace4-7956-bf0c-5e665b4ab88f_de`
+  `UEBUNGEN_BASIS_UND_KOORDINATEN` (`VEKTORRAEUME`); 15:03 von außen gesehen, lädt.
+- Seite 2 fertig: „Übungen: Basiswechsel bei Abbildungen“, neun Aufgaben in vier Typen, 24 Gleichungen, jede Lösung
+  nachgerechnet, in der Vorschau bei 1300, 1000 und 760 Pixeln mit allen 18 Aufklappern offen keine Zeile verkleinert.
+  Auf dem Pi angelegt und von außen gesehen (15:06), `UEBUNGEN_BASISWECHSEL_BEI_ABBILDUNGEN` (`LINEARE_ABBILDUNGEN`);
+  die id steht in `docu/setup.md`.
+- Seite 3 fertig: „Übungen: Determinanten“, zehn Aufgaben in sechs Typen, 18 Gleichungen, jede Determinante
+  nachgerechnet, in der Vorschau bei 1300, 1000 und 760 Pixeln mit allen 20 Aufklappern offen keine Zeile verkleinert.
+  Auf dem Pi angelegt und von außen gesehen (15:09), `UEBUNGEN_DETERMINANTEN` (`DETERMINANTEN`); die id steht in
+  `docu/setup.md`.
+- Seite 4 fertig: „Übungen: Jordan-Normalform“, elf Aufgaben in sieben Typen, 33 Gleichungen, jede Lösung
+  nachgerechnet (Ränge, A·S = S·J, Potenzformel für k = 1, 2, 3, 6, Lösung der Differentialgleichung), in der
+  Vorschau bei 1300, 1000 und 760 Pixeln mit allen 22 Aufklappern offen keine Zeile verkleinert. 15:13 auf dem Pi
+  angelegt (abgemeldet 204) und von außen gesehen, `UEBUNGEN_JORDAN_NORMALFORM` (`EIGENWERTE`).
+- **Fertig 15:14.** Vier Übungsseiten mit zusammen 42 Aufgaben stehen auf dem Pi (ids in `docu/setup.md`); jede steht
+  in ihrem Unterkapitel an letzter Stelle (die Liste ordnet nach dem Platz, und der wird beim Anlegen vergeben). Nicht
+  geprüft: Aufklapper auf dem Pi von Hand öffnen, Handy, Chrome. Offen in Lineare Algebra 1: eine Übungsseite zu
+  Eigenwerten, Eigenvektoren und Diagonalisieren, dazu die übrigen Seiten der Gliederung. Nächster Schritt: wartet
+  auf die Ansage des Nutzers.
+- Dem Nutzer dazu gesagt (ein Punkt, Antwort offen): Die Reihenfolge der Seiten lässt sich nicht ändern (bekannt,
+  steht in `docu/solr-cores/KNOWLEDGE.md` unter „noch nicht gebaut“). Folge: Jede Theorieseite, die später in einem
+  dieser Unterkapitel dazukommt, steht hinter der Übungsseite, zum Beispiel „Ableitung“ hinter „Übungen: Taylor“.
+  Mein Ansatz: als nächstes Stück Code „Reihenfolge der Seiten ändern“ bauen, wie es für die Gliederung schon geht
+  (Liste der ids in der gewünschten Reihenfolge, im Reiter „Seiten“ per Ziehen).
+
+## 2026-11-29 14:45 – Analysis 1: Taylor-Polynom, Taylorreihe, Übungen: Taylor (drei Seiten)
+
+- Ansage: „ja leg los“ (auf meinen Vorschlag von 14:43: Taylor mit drei Seiten als Nächstes).
+- Heißt: drei Seiten in Mathe → Analysis 1 → `DIFFERENTIALRECHNUNG`, in dieser Reihenfolge.
+- Plan, Seite für Seite (schreiben, ohne Pi prüfen: Leser, Formeln, Figuren, Messen bei 1300/1000/760, Zahlen
+  nachrechnen; dann anlegen, von außen ansehen, hier eintragen):
+  1. `TAYLOR_POLYNOM` „Taylor-Polynom“: Idee (Polynom, das in Wert und Ableitungen übereinstimmt), Formel und woher
+     die Fakultäten kommen, Beispiele eˣ und Wurzel (√1,1), Restglied nach Lagrange mit Fehlerschranke, die
+     üblichen Näherungen für kleine x, Vorgehen und typische Fehler. Figuren: sin x mit Regler für den Grad und
+     ziehbarem Entwicklungspunkt; Wurzel mit Fehler und Schranke an einer ziehbaren Stelle.
+  2. `TAYLORREIHE` „Taylorreihe“: vom Polynom zur Reihe, die Reihen zum Auswendigwissen, Konvergenzradius (mit Rand),
+     Reihe konvergiert, aber nicht gegen die Funktion (e^(−1/x²)), Rechnen mit Reihen statt Ableiten (einsetzen,
+     multiplizieren, gliedweise integrieren, Ableitungen aus Koeffizienten ablesen), Euler-Formel. Figuren:
+     ln(1 + x) mit Regler für den Grad (innen besser, außen schlechter); e^(−1/x²).
+  3. `UEBUNGEN_TAYLOR` „Übungen: Taylor“: Format wie „Übungen: Vollständige Induktion“ (Aufgabe, Aufklapper „Ansatz“,
+     Aufklapper „Lösung“); Typen: Polynom aufstellen, Näherungswert und Fehler, Grenzwerte, Reihe durch Einsetzen
+     und Konvergenzradius. Aufgaben selbst geschrieben.
+- Seite 1 „Taylor-Polynom“ geschrieben und ohne Pi geprüft (14:51): 19 Gleichungen, 2 Figuren (sin x mit Regler für
+  den Grad 0 bis 9 und ziehbarem Entwicklungspunkt; Wurzel mit T₂ um 1, ziehbare Stelle, Fehler und Schranke als
+  Zahlen). Zahlen nachgerechnet (T₄(1) = 65/24, √1,1 ≈ 1,04875, Fehler 0,0000588 unter der Schranke 0,0000625,
+  Schranke hält an fünf weiteren Stellen). In der Vorschau bei 1300, 1000 und 760 Pixeln keine Zeile verkleinert
+  (zwei Summen umgebrochen). Gefunden und behoben: `\'` in einem Text ist in der Formel ein Akzent, kein
+  Ableitungsstrich (stattdessen `^{\prime}`). Noch NICHT auf dem Pi (alle drei Seiten zusammen).
+- Seite 2 „Taylorreihe“ geschrieben und ohne Pi geprüft (14:55): 22 Gleichungen, 2 Figuren (ln(1 + x) mit Regler für den
+  Grad 1 bis 15 und grünem Streifen der Konvergenz; e^(−1/x²) mit seiner Taylorreihe null). Reihen an Zahlen
+  nachgerechnet (Einsetzen, Produkt, Arkustangens, ln 2, π/4, vierte Ableitung 12). In der Vorschau bei 1300, 1000
+  und 760 Pixeln keine Zeile verkleinert. Noch NICHT auf dem Pi.
+- Seite 3 „Übungen: Taylor“ geschrieben und ohne Pi geprüft: 29 Gleichungen, elf Aufgaben in fünf Typen (Polynom
+  aufstellen: ln x um 1, tan x um 0; Näherungswert und Fehler: cos 0,2, Grad für e auf 10⁻³; Grenzwerte:
+  (sin x − x)/x³, (ln(1 + x) − x)/(1 − cos x), (x − sin x cos x)/x³; Reihe und Konvergenzradius: 1/(2 − x),
+  x² e^(−x) mit fünfter Ableitung, Σ k xᵏ/3ᵏ mit Rand; Ungleichung eˣ ≥ 1 + x), je mit Aufklapper „Ansatz“ und
+  „Lösung“, am Ende „Was sonst noch vorkommt“. Jede Lösung an Zahlen nachgerechnet. In der Vorschau bei 1300, 1000
+  und 760 Pixeln mit allen 22 Aufklappern offen keine Zeile verkleinert.
+- 14:57 auf dem Pi angelegt (eine Anmeldung, abgemeldet 204), veröffentlicht, alle im Unterkapitel
+  `DIFFERENTIALRECHNUNG`: `01a22798-6638-7ae9-aa55-d3e4c9e23cf6_de` `TAYLOR_POLYNOM`,
+  `01a22798-6f05-71c4-a671-929c13e41cfe_de` `TAYLORREIHE`, `01a22798-7763-70e6-8871-878494c9ab6c_de`
+  `UEBUNGEN_TAYLOR`. Von außen im Firefox gesehen (14:57): alle drei laden, vier Figuren gezeichnet, kein
+  Formelfehler.
+- **Fertig 14:58.** Nicht geprüft: Figuren mit der Maus bedienen (Regler, Punkte ziehen), Aufklapper auf dem Pi von Hand
+  öffnen, Handy, Chrome. Nächster Schritt: wartet auf die Ansage des Nutzers.
+
 ## 2026-11-29 14:11 – Lineare Algebra 1: Basis und Basiswechsel, Determinanten entwickeln, Jordan-Normalform (sieben Seiten)
 
 - Vorher (14:06, neue Sitzung): Der Nutzer fragte „so wo waren wir stehen geblieben, mit was machen wir weiter“; ich
@@ -100,6 +263,12 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
   ziehen, Regler), Handy, Chrome. Nächster Schritt: wartet auf die Ansage des Nutzers (vorgemerkt: Übungen zu den
   Sternthemen, Rest von Lineare Algebra 1 und Analysis 1, Taylor, Jacobi-Matrix, Kugelflächenfunktionen, das Stück
   zu den Dateien).
+- 14:42 hat der Nutzer die Doku committet und gepusht (`236a642`, nur `docu/`, kein Bau auf dem Pi nötig).
+- 14:43 Frage des Nutzers: „wie machen wir weiter“. Mein Vorschlag (noch KEINE Ansage, nichts angefangen): Taylor,
+  sein ältester offener Wunsch mit „wichtig“ („taylorreihe ist wichtig und taylor polynomentwicklung“), wie am
+  2026-11-29 09:47 festgehalten als zwei Seiten mit Übungen in Analysis 1 → `DIFFERENTIALRECHNUNG`: „Taylor-Polynom“,
+  „Taylorreihe“, „Übungen: Taylor“. Als Richtung danach genannt: Übungen zu den Seiten von heute, Jacobi-Matrix
+  (Analysis 2), der Weg zu den Orbitalen (Physik), das Stück zu den Dateien (Code).
 
 ## 2026-11-29 11:06 – Lineare Algebra 1, zweite Runde: Eigenräume und Vielfachheiten, Diagonalisierbarkeit
 

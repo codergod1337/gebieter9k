@@ -20,8 +20,10 @@ export type KnowledgeSectionLevelTexts = {
   footerCount: MultilingualText
   /** Für den Toast nach dem Umsortieren. */
   listLabel: MultilingualText
-  /** Der Knopf in der Zeile, der die Punkte darunter zeigt (`{count}`); bei den Unterkapiteln unbenutzt. */
+  /** Der Knopf in der Zeile, der zeigt, was darunter hängt (`{count}`): Kapitel, Unterkapitel oder Seiten. */
   childrenButton: MultilingualText
+  /** Derselbe Knopf, wenn genau eines darunter hängt. */
+  childrenButtonOne: MultilingualText
   childrenHeader: MultilingualText
   childrenHeaderHint: MultilingualText
 }
@@ -30,10 +32,13 @@ export type KnowledgeSectionLevelTexts = {
 export const KNOWLEDGE_SECTION_TEXTS = {
   /** Beschriftung des Reiters im Subheader. */
   tabLabel: { de: 'Gliederung' },
-  /** Über den drei Boxen: wozu der Reiter da ist. */
+  /** Über den vier Boxen: wozu der Reiter da ist. */
   intro: {
-    de: 'Die Gliederung der Wissensdatenbank: Rubriken, darin Kapitel, darin Unterkapitel. Hier steht zu jedem Key sein Anzeigename und sein Platz; die Seiten selbst tragen nur die Keys. Ein Klick auf einen Namen ändert ihn, am Griff links ändert sich die Reihenfolge, der Knopf „Darin“ zeigt darunter, was in einer Rubrik oder einem Kapitel steckt.',
+    de: 'Die Gliederung der Wissensdatenbank: Rubriken, darin Kapitel, darin Unterkapitel, darin die Seiten. Hier steht zu jedem Key sein Anzeigename und sein Platz. Ein Klick auf einen Namen ändert ihn. Die Reihenfolge ändert sich am Griff links: Zeile an ihre Stelle ziehen, die Spalte „Nr.“ zeigt den Platz. Der Knopf „Darin“ zeigt darunter, was in einer Zeile steckt.',
   },
+  /** Spaltenkopf des Platzes und seine Erklärung, in allen vier Tabellen gleich. */
+  numberHeader: { de: 'Nr.' },
+  numberHeaderHint: { de: 'Der Platz in der Reihenfolge, ab 1. Zieh die Zeile am Griff an eine andere Stelle: Dann ändern sich die Nummern, und die neue Reihenfolge wird gespeichert.' },
   /** Spaltenkopf des Keys und seine Erklärung, auf jeder Ebene gleich. */
   keyHeader: { de: 'Key' },
   keyHeaderHint: { de: 'Der Name in der Adresse und in den Seiten. Ein Klick ändert ihn.' },
@@ -65,6 +70,7 @@ export const KNOWLEDGE_RUBRIC_TEXTS: KnowledgeSectionLevelTexts = {
   footerCount: { de: '{count} Rubriken' },
   listLabel: { de: 'Rubriken' },
   childrenButton: { de: '{count} Kapitel' },
+  childrenButtonOne: { de: '1 Kapitel' },
   childrenHeader: { de: 'Darin' },
   childrenHeaderHint: { de: 'Zeigt darunter die Kapitel dieser Rubrik.' },
 }
@@ -85,11 +91,12 @@ export const KNOWLEDGE_CHAPTER_TEXTS: KnowledgeSectionLevelTexts = {
   footerCount: { de: '{count} Kapitel' },
   listLabel: { de: 'Kapitel' },
   childrenButton: { de: '{count} Unterkapitel' },
+  childrenButtonOne: { de: '1 Unterkapitel' },
   childrenHeader: { de: 'Darin' },
   childrenHeaderHint: { de: 'Zeigt darunter die Unterkapitel dieses Kapitels.' },
 }
 
-/** Die Unterkapitel eines Kapitels, die unterste Ebene der Gliederung. */
+/** Die Unterkapitel eines Kapitels, die unterste Ebene der Gliederung; darunter hängen nur noch Seiten. */
 export const KNOWLEDGE_SUB_CHAPTER_TEXTS: KnowledgeSectionLevelTexts = {
   boxTitle: { de: 'Unterkapitel in {parent}' },
   boxTitleWithoutParent: { de: 'Unterkapitel' },
@@ -104,7 +111,27 @@ export const KNOWLEDGE_SUB_CHAPTER_TEXTS: KnowledgeSectionLevelTexts = {
   displayNameHeaderHint: { de: 'Der Name, unter dem das Unterkapitel überall steht. Ein Klick ändert ihn.' },
   footerCount: { de: '{count} Unterkapitel' },
   listLabel: { de: 'Unterkapitel' },
-  childrenButton: { de: '' },
-  childrenHeader: { de: '' },
-  childrenHeaderHint: { de: '' },
+  childrenButton: { de: '{count} Seiten' },
+  childrenButtonOne: { de: '1 Seite' },
+  childrenHeader: { de: 'Darin' },
+  childrenHeaderHint: { de: 'Zeigt darunter die Seiten dieses Unterkapitels.' },
 }
+
+/**
+ * Die Box „Seiten“ unter den drei Ebenen: die Seiten des gewählten Unterkapitels oder, ohne gewähltes Unterkapitel,
+ * die Seiten direkt im gewählten Kapitel. Platzhalter in geschweiften Klammern.
+ */
+export const KNOWLEDGE_SECTION_PAGE_TEXTS = {
+  /** Titel der Box: mit dem Namen des Unterkapitels, des Kapitels (`{parent}`) oder solange kein Kapitel gewählt ist. */
+  boxTitleInSubChapter: { de: 'Seiten in {parent}' },
+  boxTitleInChapter: { de: 'Seiten direkt in {parent}' },
+  boxTitleWithoutParent: { de: 'Seiten' },
+  /** Statt der Tabelle, solange kein Kapitel gewählt ist. */
+  parentMissing: {
+    de: 'Wähle oben ein Kapitel über seinen Knopf „Darin“: Dann stehen hier die Seiten, die direkt im Kapitel stehen. Der Knopf „Darin“ eines Unterkapitels zeigt dessen Seiten.',
+  },
+  emptyInSubChapter: { de: 'Dieses Unterkapitel hat noch keine Seite. Seiten legt man im Reiter „Seiten“ an.' },
+  emptyInChapter: { de: 'Direkt in diesem Kapitel steht keine Seite. Die Seiten eines Unterkapitels zeigt sein Knopf „Darin“.' },
+  /** Für den Toast nach dem Umsortieren. */
+  listLabel: { de: 'Seiten' },
+} satisfies Record<string, MultilingualText>

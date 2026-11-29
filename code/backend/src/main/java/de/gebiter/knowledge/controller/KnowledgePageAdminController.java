@@ -21,7 +21,7 @@ import de.gebiter.knowledge.service.KnowledgePageService;
 
 /**
  * Pflege der Seiten der Wissensdatenbank, nur ADMIN (Pfad {@code /api/admin/**}): anlegen, lesen in jedem Status,
- * auflösen, ändern. Er nutzt nur den {@link KnowledgePageService}. Eine Seite ist eine Feld-Map mit den Namen der
+ * auflösen, ändern (auch den Platz in der Reihenfolge). Er nutzt nur den {@link KnowledgePageService}. Eine Seite ist eine Feld-Map mit den Namen der
  * Felder im Solr-Kern; welche Felder gesetzt und gelesen werden dürfen, steht in der Feldtabelle des Kerns
  * (SolrManager). Ein DELETE gibt es nicht: Eine Seite wird über ihren Status weich gelöscht ({@code DELETED}). Besucher
  * lesen über den {@link KnowledgePageShareController}.
@@ -43,7 +43,8 @@ public class KnowledgePageAdminController {
 	}
 
 	/**
-	 * CREATE: Legt eine Seite am Ende ihres Kapitels an. Body z. B.
+	 * CREATE: Legt eine Seite hinter der letzten ihrer Geschwister an (Seiten desselben Kapitels und Unterkapitels).
+	 * Body z. B.
 	 * {@code {"fieldValuesByFieldName": {"language": "de", "rubricKey": "MATHE", "chapterKey": "GRUNDLAGEN",
 	 * "pageKey": "KOORDINATENTRANSFORMATION", "title": "Koordinatentransformation", "summary": "…",
 	 * "content": "{\"blocks\":[]}", "tags": ["polarkoordinaten"], "status": "PUBLISHED"}}}. Das Kapitel muss es geben; der
@@ -81,7 +82,8 @@ public class KnowledgePageAdminController {
 	/**
 	 * UPDATE: Ändert eine Seite. Body: {@code {"id": "…", "fieldValuesByFieldName": {"status": "PUBLISHED"}}}. Nur die
 	 * genannten Felder; ein leerer Wert nimmt das Feld heraus. So lässt sich eine Seite veröffentlichen, weich löschen
-	 * ({@code "status": "DELETED"}), umbenennen ({@code pageKey}) oder in ein anderes Kapitel verschieben.
+	 * ({@code "status": "DELETED"}), umbenennen ({@code pageKey}), in ein anderes Kapitel verschieben oder in der
+	 * Reihenfolge an einen anderen Platz setzen ({@code {"listingPosition": 3}}; ihre Geschwister rücken auf).
 	 */
 	@PutMapping
 	public ResponseEntity<Map<String, Object>> changeKnowledgePage(
