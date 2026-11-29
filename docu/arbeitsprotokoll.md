@@ -25,6 +25,62 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-11-29 16:13 – „ich kann immer noch keine Seiten bzw. Kapitel verschieben“: nachsehen statt annehmen
+
+- Ansage: „ist gepusht, ich kann aber immer noch keine seiten bzw kapitel in der wissensdantenbank  erschieben“
+- Was ich weiß: Am echten Pi ließen sich um 15:58 im Wissensmanager, Reiter „Gliederung“, eine Seite und ein
+  Unterkapitel mit der Maus verschieben (Firefox ohne Fenster, unter seinem Konto). Was ich NICHT weiß: wo und wie er
+  es versucht (im Wissensmanager oder in der Wissensdatenbank unter `/wissen`, dort gibt es kein Ziehen), und ob sein
+  Browser den neuen Stand geladen hat.
+- Plan: (a) im Zugriffsprotokoll des nginx auf dem Pi nachsehen, welche Aufrufe sein Browser seit 16:01 gemacht hat
+  (Verwaltung oder Lese-Ansicht, welcher Stand des Frontends, Antworten auf `PUT`); (b) das gepushte Frontend bauen;
+  (c) danach am echten Pi noch einmal mit der Maus ziehen (Kapitel, Unterkapitel, Seite); (d) berichten, was belegt ist.
+- (a) Zugriffsprotokoll des nginx (16:13, Kopie danach gelöscht): Sein Firefox hat seit 16:03 nur `/wissen/mathe`
+  geladen (16:03, 16:04, 16:10), eine Seite geöffnet (16:11) und `POST /api/share/knowledge-page/resolve` aufgerufen.
+  KEIN Aufruf von `/api/admin/knowledge-page/resolve` (den macht nur der Wissensmanager) und kein einziges `PUT`. Er
+  hat es also in der Wissensdatenbank selbst versucht; dort ist nichts ziehbar. Geladen war das Frontend von 15:46.
+- (b) Pi, 16:14: vorher Last 0,16, 12 GiB RAM verfügbar, Platte 13 %, 44,6 °C. Abgekoppeltes Skript: Images als
+  `:vorher` (Backend `dfb8ed27cc39`, Frontend `b2715ad171d5`), `git pull --ff-only` von `fb0d15c` auf `a228a04`
+  („solrmapping13“), nur `frontend` gebaut (8 s) und gestartet 16:14:31, neues Image `894fffe6f50e`; Backend
+  unverändert. Danach 47,4 °C, `/tmp` leer, Verbindung zu.
+- (c) 16:15 am echten Pi im Firefox ohne Fenster: ohne Anmeldung `/wissen/mathe` mit „1.1 Vektoren“ bis „4.7
+  Eigenwerte“, „1.0.1 Figuren (Testseite)“, „4.7.6 Jordan-Normalform“. Angemeldet im Reiter „Gliederung“ mit der
+  Maus: Seite, Unterkapitel und Kapitel je einen Platz nach unten gezogen, alle drei gespeichert. Die gezogene Seite
+  „Basis“ trägt das neue „Geändert“ (die Korrektur greift). Das Zurückziehen griff bei Seite und Unterkapitel NICHT:
+  Mein Skript wartete fest 3 Sekunden, der Griff war da noch gesperrt (es wird gespeichert und neu geladen).
+- 16:17 zweiter Lauf, der wartet, bis der Griff wieder frei ist: Seite hin (Griff frei nach 0,9 s) und zurück
+  (3,1 s), Unterkapitel hin (1,9 s) und zurück (8,9 s), jeweils gespeichert, Reihenfolge am Ende wie vorher. Davor
+  die vertauschte Reihenfolge aus dem ersten Lauf über die Schnittstelle wiederhergestellt (Seite 200, Unterkapitel
+  200).
+- ABGEBROCHEN 16:18: Beim Aufräumen fiel die Namensauflösung aus (Internet weg). Das Skript konnte sich nicht mehr
+  abmelden; die Cookies sind mit dem Prozess weg. Es ist also EINE Sitzung unter dem Konto des Nutzers offen
+  geblieben, die ich nicht mehr schließen kann; sie endet, wenn ihr Token abläuft. Dem Nutzer sagen.
+- Ansagen des Nutzers währenddessen: „die nummern zeigt es nun an aber drag and drop geht noch nciht“ und „so wieder
+  internet mach weiter“.
+- Heißt: Die Nummern sieht er in der Wissensdatenbank (`/wissen`), und dort will er ziehen. Belegt durch (a). Also
+  jetzt bauen: Ziehen direkt in der Lese-Ansicht, nur für den Admin (Kapitel, Unterkapitel, Seiten), mit denselben
+  globalen Bausteinen (Griff, Vorschau).
+- 16:40 (Internet wieder da) von außen nachgelesen: Seiten in „Vektorräume“ 1 Basis, 2 Koordinaten und Basiswechsel,
+  3 Übungen; Unterkapitel 1 bis 8 und Kapitel 1 bis 4 in der alten Reihenfolge. Nichts steht vertauscht.
+- Gebaut (Typprüfung und `npm run build` ohne Fehler), nur Frontend:
+  - `Knowledge.tsx`: gibt `mayReorder` (Admin) und `reloadKnowledgeBase` mit.
+  - `KnowledgePageEntry.tsx` (neu): Eintrag einer Seite, für den Admin mit Griff; für alle anderen unverändert.
+  - `KnowledgePageList.tsx` (neu): Seiten eines Orts im Sortier-Bereich; speichert über `changeKnowledgePage` den
+    Platz der Seite, an deren Stelle gezogen wurde.
+  - `KnowledgeSubChapterSection.tsx` (neu): Unterkapitel mit Griff vor der Überschrift.
+  - `KnowledgeChapterBox.tsx`: Unterkapitel im Sortier-Bereich; schickt alle Unterkapitel des Kapitels.
+  - `KnowledgeChapterList.tsx` (neu): Kapitel einer Rubrik im Sortier-Bereich, Griff vor dem Titel.
+  - global: `ContentBox` mit `titlePrefix` (Stelle vor dem Titel). Stile: Aufbau in `base.css`, Hervorhebung des
+    gezogenen Stücks im Theme.
+- Im Firefox ohne Fenster gegen das nachgestellte Backend: als Admin 42 Griffe; Seite, Unterkapitel und Kapitel mit
+  der Maus gezogen und richtig gespeichert (siehe `docu/solr-cores/KNOWLEDGE.md`, „Getestet“); Bilder mitten im Ziehen
+  gesehen; als Besucher 0 Griffe, Ansicht sonst gleich.
+- Doku nachgezogen (`KNOWLEDGE.md`, `KnowledgeSection.md`, Konzept).
+- Stand 16:45: alles mit `git add` vorgemerkt, NICHT committet. NICHT geprüft: auf dem Pi, Handy, Chrome.
+- **Nächster Schritt: Der Nutzer committet und pusht. Danach auf dem Pi nur das Frontend bauen und starten; angemeldet
+  unter `/wissen/mathe` eine Seite mit der Maus hin und zurück ziehen (warten, bis der Griff wieder frei ist), ohne
+  Anmeldung prüfen, dass keine Griffe da sind. Dabei auf das Abmelden achten: erst abmelden, dann alles andere.**
+
 ## 2026-11-29 16:04 – Nummern vor den Überschriften beim Lesen; Kleinigkeiten zur Reihenfolge
 
 - Ansage: „ja die nummer nsollen vor den überschriften stehen. wenn du meinst dass das so übersichtlicher ist, änder

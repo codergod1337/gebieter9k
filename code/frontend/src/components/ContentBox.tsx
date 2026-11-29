@@ -3,6 +3,8 @@ import Card from 'react-bootstrap/Card'
 
 type ContentBoxProps = {
   title: string
+  /** Links vor dem Titel, z. B. der Griff, an dem sich die ganze Box verschieben lässt. */
+  titlePrefix?: ReactNode
   /** Rechts im Kopf, z. B. der Knopf „neuer User“. */
   actions?: ReactNode
   /** Der Fuß ist immer da, nur sein Inhalt ist freiwillig: z. B. Anzahl, Ladeanzeige oder Fehler. */
@@ -15,11 +17,14 @@ type ContentBoxProps = {
  * der Fuß (`contentbox-footer`). In ihr stehen auch Tabellen. Eine Bootstrap-Card mit eigenen Klassen statt
  * Bootstrap-Utilities: Abstände stehen in `base.css`, Farben, Rahmen und Rundung gestaltet das Theme.
  */
-export function ContentBox({ title, actions, footer, children }: ContentBoxProps) {
+export function ContentBox({ title, titlePrefix, actions, footer, children }: ContentBoxProps) {
   return (
     <Card className="contentbox">
       <Card.Header className="contentbox-header">
-        <span className="contentbox-title">{title}</span>
+        <span className="contentbox-title">
+          {titlePrefix}
+          {title}
+        </span>
         {actions}
       </Card.Header>
       <Card.Body className="contentbox-main">{children}</Card.Body>

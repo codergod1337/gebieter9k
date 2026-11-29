@@ -2,14 +2,15 @@ import { useParams } from 'react-router'
 import { LoadStatus } from '../components/LoadStatus.tsx'
 import { getTextInCurrentLanguage } from '../language/getTextInCurrentLanguage.ts'
 import { useKnowledgeContext } from './Knowledge.tsx'
-import { KnowledgeChapterBox } from './KnowledgeChapterBox.tsx'
+import { KnowledgeChapterList } from './KnowledgeChapterList.tsx'
 import { findKnowledgeRubric } from './knowledgePaths.ts'
 import { KNOWLEDGE_TEXTS } from './knowledgeTexts.ts'
 import { getKnowledgeChapters } from './section/knowledgeSectionTree.ts'
 
 /**
- * Die Übersicht einer Rubrik unter `/wissen/<Rubrik>`, z. B. `/wissen/mathe`: je Kapitel eine ContentBox mit seinen Seiten.
- * Die Rubrik geht als Origin mit, wenn man eine Seite öffnet („Zurück zu Mathe“ im Header).
+ * Die Übersicht einer Rubrik unter `/wissen/<Rubrik>`, z. B. `/wissen/mathe`: je Kapitel eine ContentBox mit seinen Seiten
+ * ({@link KnowledgeChapterList}; der Admin ordnet dort die Kapitel per Drag and Drop). Die Rubrik geht als Origin mit,
+ * wenn man eine Seite öffnet („Zurück zu Mathe“ im Header).
  */
 export function KnowledgeRubricPage() {
   const { rubricPathSegment } = useParams()
@@ -27,16 +28,5 @@ export function KnowledgeRubricPage() {
   if (knowledgeChapters.length === 0) {
     return <p className="text-body-secondary">{getTextInCurrentLanguage(KNOWLEDGE_TEXTS.noChapter)}</p>
   }
-  return (
-    <>
-      {knowledgeChapters.map((knowledgeChapter) => (
-        <KnowledgeChapterBox
-          key={knowledgeChapter.id}
-          knowledgeBase={knowledgeBase}
-          knowledgeChapter={knowledgeChapter}
-          originLabel={rubricTitle}
-        />
-      ))}
-    </>
-  )
+  return <KnowledgeChapterList knowledgeBase={knowledgeBase} knowledgeChapters={knowledgeChapters} originLabel={rubricTitle} />
 }

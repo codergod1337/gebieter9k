@@ -19,6 +19,10 @@ export const KNOWLEDGE_TEXTS = {
   /** Fuß eines Kapitels: wie viele Seiten es hat. */
   pageCountOne: { de: '1 Seite' },
   pageCountMany: { de: '{pageCount} Seiten' },
+  /** Nur für den Admin, nach dem Verschieben am Griff: was geordnet wurde, für den Toast „Reihenfolge gespeichert“. */
+  orderLabelChapters: { de: 'Kapitel' },
+  orderLabelSubChapters: { de: 'Unterkapitel' },
+  orderLabelPages: { de: 'Seiten' },
   /** Nur für den Admin, oben auf jeder Seite: führt in den Editor der Seite im Wissensmanager. */
   editPage: { de: 'Seite bearbeiten' },
   /** Der Inhalt einer Seite ließ sich nicht lesen; dahinter steht die Stelle im Inhalt. */

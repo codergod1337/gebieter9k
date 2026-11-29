@@ -1,6 +1,8 @@
 import { useCallback } from 'react'
 import { Outlet, useOutletContext } from 'react-router'
 import { useLoadedData } from '../api/useLoadedData.ts'
+import { adminAccessRoleKey } from '../auth/access/adminAccessRoleKey.ts'
+import { useCurrentSession } from '../auth/login/useCurrentSession.ts'
 import { Subheader, type SubheaderTab } from '../components/Subheader.tsx'
 import { DEFAULT_LANGUAGE } from '../language/activeLanguages.ts'
 import { getTextInCurrentLanguage } from '../language/getTextInCurrentLanguage.ts'
@@ -18,6 +20,13 @@ export type KnowledgeContext = {
   knowledgeBase: KnowledgeBase | null
   /** Fehler beim Laden, `null` wenn keiner. */
   errorMessage: string | null
+  /**
+   * Ob der Leser die Reihenfolge ändern darf (nur der Admin): Dann haben Kapitel, Unterkapitel und Seiten in den
+   * Übersichten einen Griff zum Verschieben.
+   */
+  mayReorder: boolean
+  /** Lädt Gliederung und Seiten neu, z. B. nachdem die Reihenfolge geändert wurde. */
+  reloadKnowledgeBase: () => Promise<void>
 }
 
 /** Für die Seiten der Wissensdatenbank: was das Modul geladen hat. */
@@ -34,10 +43,15 @@ export function useKnowledgeContext(): KnowledgeContext {
  * Alles kommt vom Backend, ohne Token: die Gliederung aus Postgres (`/api/share/knowledge-section`) und die Seiten aus
  * dem Solr-Kern `KNOWLEDGE` (`/api/share/knowledge-page/…`), je Seite ein Dokument. Das Modul lädt einmal die
  * Gliederung, die Namen der Felder und die Liste der veröffentlichten Seiten ohne Inhalt.
+ *
+ * Der Admin ordnet die Wissensdatenbank gleich hier (Nutzer 2026-11-29: „ich kann aber immer noch keine seiten bzw
+ * kapitel in der wissensdantenbank erschieben“): In den Übersichten haben Kapitel, Unterkapitel und Seiten für ihn einen
+ * Griff zum Verschieben. Besucher und andere User sehen keinen.
  */
 export function Knowledge() {
   const knowledgeSectionHook = useKnowledgeSection()
   const knowledgePageHook = useKnowledgePage()
+  const currentSession = useCurrentSession()
   const resolvePublishedKnowledgePages = knowledgePageHook.resolvePublishedKnowledgePages
   const resolveAllPublishedKnowledgePages = useCallback(() => {
     return resolvePublishedKnowledgePages({ language: DEFAULT_LANGUAGE.code })
@@ -48,6 +62,13 @@ export function Knowledge() {
   const knowledgeSections = loadedKnowledgeSections.data
   const fieldNames = loadedFieldNames.data
   const knowledgePages = loadedKnowledgePages.data
+  const reloadKnowledgeSections = loadedKnowledgeSections.reload
+  const reloadKnowledgePages = loadedKnowledgePages.reload
+  const reloadKnowledgeBase = useCallback(async () => {
+    await reloadKnowledgeSections()
+    await reloadKnowledgePages()
+  }, [reloadKnowledgeSections, reloadKnowledgePages])
+  const mayReorder = currentSession.hasAccessRole(adminAccessRoleKey)
 
   let knowledgeBase: KnowledgeBase | null = null
   if (knowledgeSections !== null && fieldNames !== null && knowledgePages !== null) {
@@ -74,7 +95,7 @@ export function Knowledge() {
       {getTextInCurrentLanguage(KNOWLEDGE_TEXTS.moduleTitle)}
     </>
   )
-  const knowledgeContext: KnowledgeContext = { knowledgeBase, errorMessage }
+  const knowledgeContext: KnowledgeContext = { knowledgeBase, errorMessage, mayReorder, reloadKnowledgeBase }
   return (
     <>
       <Subheader status={subheaderStatus} tabs={tabs} />

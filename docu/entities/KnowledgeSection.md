@@ -92,6 +92,8 @@ Anlegen einer Rubrik: `{"rubricKey": "MATHE", "displayName": {"de": "Mathe"}}`; 
 
 ## Getestet
 
+2026-11-29, Ordnen in der Lese-Ansicht: Der Admin verschiebt Kapitel ([`KnowledgeChapterList.tsx`](../../code/frontend/src/knowledge/KnowledgeChapterList.tsx), `saveKnowledgeChapterOrder`) und Unterkapitel ([`KnowledgeChapterBox.tsx`](../../code/frontend/src/knowledge/KnowledgeChapterBox.tsx), `saveKnowledgeSubChapterOrder`) auch direkt unter `/wissen` am Griff; beide schicken `PUT /api/admin/knowledge-section/listing-position` mit ALLEN Geschwistern. Gegen ein nachgestelltes Backend mit der Maus gezogen, Einzelheiten in [`KNOWLEDGE.md`](../solr-cores/KNOWLEDGE.md).
+
 2026-11-29, Nummern beim Lesen: Der Platz der Kapitel und Unterkapitel ist ihre Nummer vor der Überschrift („4 Lineare Algebra 1“, „4.7 Eigenwerte“), Regel in [`knowledgeNumbers.ts`](../../code/frontend/src/knowledge/knowledgeNumbers.ts); gesehen im Firefox gegen ein nachgestelltes Backend, Einzelheiten in [`KNOWLEDGE.md`](../solr-cores/KNOWLEDGE.md).
 
 2026-11-29, Spalte „Nr.“ und Knopf „Darin“ am Unterkapitel: im Firefox ohne Fenster gegen ein nachgestelltes Backend gesehen (Rubriken 1 und 2, Kapitel 1 bis 4, Unterkapitel 1 bis 8 mit „0 Seiten“ bis „8 Seiten“); Einzelheiten in [`KNOWLEDGE.md`](../solr-cores/KNOWLEDGE.md).

@@ -2484,6 +2484,21 @@ body {
   color: var(--ink-muted);
 }
 
+/* Ordnen für den Admin: der Eintrag einer Seite bleibt ein ruhiger Link ohne Unterstrich */
+.knowledge-page-entry-link,
+.knowledge-page-entry-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* das gezogene Stück (Kapitel, Unterkapitel, Seite): neongelber Hauch, Bordeaux-Kante, so sieht man, wo es landet */
+.knowledge-sortable-dragging,
+.list-group-item.knowledge-sortable-dragging {
+  border-radius: var(--bs-border-radius);
+  background-color: var(--neon-100);
+  box-shadow: 0 0 0 2px var(--bordeaux-600);
+}
+
 /* Figur: ihr Feld als helle Fläche mit zartem Rahmen; ein Fehler im Text der Figur in der Fehlerfarbe */
 .figure-board {
   border: 1px solid var(--line);

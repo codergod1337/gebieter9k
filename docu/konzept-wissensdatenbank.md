@@ -338,7 +338,8 @@ Später, eigener Gang (Nutzer): die aus `content` aufbereiteten Schlagwörter f�
    edit, denn das ist ja nichts anderes“), der von Kapiteln und Unterkapiteln steht weiter in Postgres. Am selben Tag dazu (Nutzer:
    „ja die nummer nsollen vor den überschriften stehen“): Beim Lesen steht vor jeder Überschrift ihre Nummer, z. B.
    „4 Lineare Algebra 1“, „4.7 Eigenwerte“, „4.7.6 Jordan-Normalform“; der Reiter „Seiten“ ist nach der Gliederung
-   geordnet.
+   geordnet. Und (Nutzer: „ich kann aber immer noch keine seiten bzw kapitel in der wissensdantenbank erschieben“):
+   Der Admin ordnet Kapitel, Unterkapitel und Seiten auch direkt in der Wissensdatenbank unter `/wissen`, am Griff.
 4. Die Suche über die Seiten (Titel, Zusammenfassung, Schlagwörter; später aufbereitete Schlagwörter aus dem Inhalt).
 5. Danach: die Bewegung (ein Punkt im Achsenkreuz, Slider, Umschalter kartesisch/polar), weitere Kapitel,
    Stern-Gerlach, Statistik.

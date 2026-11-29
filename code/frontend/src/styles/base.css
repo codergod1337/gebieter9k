@@ -4538,6 +4538,24 @@
     font-weight: 600;
   }
 
+  /* Ordnen für den Admin: der Griff steht links, vor dem Titel eines Kapitels, vor einem Unterkapitel, vor einer Seite */
+  .contentbox-title .drag-handle,
+  .knowledge-sub-chapter-heading .drag-handle {
+    margin-right: 0.35rem;
+  }
+
+  .knowledge-page-entry-sortable {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .knowledge-page-entry-link {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   /*
    * ===== Wissensmanager, Editor einer Seite (knowledgemanager/page): oben die Felder, darunter der Inhalt als JSON-Text
    * neben seiner Vorschau; auf schmalen Schirmen untereinander. =====
