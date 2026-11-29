@@ -68,9 +68,10 @@
     align-items: baseline;
   }
 
+  /* die Notiz schrumpft mit ihrer Gleichung, wenn die Zeile sonst nicht in ihre Breite passte */
   .equation-animation-note .formula-block,
   .equation-animation-bar {
-    font-size: calc(var(--formula-font-size) * 0.9);
+    font-size: calc(var(--formula-font-size) * 0.9 * var(--blockcontent-equation-scale, 1));
   }
 
   .equation-animation-bar {

@@ -9,7 +9,7 @@
 | 3 | `sftpPath` | STRING |  | ja |  |  | ja |  |  |  | -1 | (nur Backend) | SFTP-Pfad | Pfad der Bytes auf dem SFTP, relativ zur Wurzel. Nur fürs Backend. |
 | 4 | `authorUsersGuid` | STRING | ja | ja |  | ja | ja |  |  |  | -1 | USER | Autor | GUID des Users, der die Datei hochgeladen hat: der Autor, nicht der Besitzer. Zu ändern erlaubt ihm die Datei seine Schreibrolle an der FileClass. |
 | 5 | `fileClassKey` | STRING | ja | ja |  | ja | ja |  |  | ja | -1 | USER | FileClass | Key der FileClass. Aus ihr kommen die Rollenlisten; ein Wechsel läuft über einen eigenen Vorgang. |
-| 6 | `readerAccessRoleKeys` | STRING | ja | ja | ja | ja |  |  |  |  | -1 | USER | Leserollen | Rollen, die die Datei lesen dürfen, aus der FileClass. Enthält jede Schreibrolle. Pflichtfilter jeder Abfrage. |
+| 6 | `readerAccessRoleKeys` | STRING | ja | ja | ja | ja |  |  |  |  | -1 | USER | Leserollen | Rollen, die die Datei lesen dürfen, aus der FileClass. Enthält jede Schreibrolle. Pflichtfilter jeder Abfrage. Darf an der FileClass jeder lesen, auch ohne Anmeldung, steht hier zusätzlich der feste Wert `ANY` (seit 2026-11-29). |
 | 7 | `writerAccessRoleKeys` | STRING | ja | ja | ja | ja |  |  |  |  | -1 | USER | Schreibrollen | Rollen, die die Datei ändern dürfen, aus der FileClass. |
 | 8 | `analysisStatus` | STRING | ja | ja |  | ja |  |  |  |  | -1 | USER | Auswertung | Stand der Auswertung nach dem Upload: PENDING wartet (Tika, Texterkennung, EXIF, Vorschau), DONE fertig, FAILED gescheitert. |
 | 9 | `status` | STRING | ja | ja |  | ja | ja |  |  |  | -1 | USER | Status | ACTIVE (aktiv), DEACTIVATED (deaktiviert: in der Suche, Felder gesperrt), ARCHIVED (archiviert: für normale User nur lesbar) oder DELETED (Soft-Delete, nur Admin über Admin-Endpunkte). |
@@ -80,6 +80,8 @@ Das erste Dokument des Exports, lange Werte gekürzt:
 
 Alle Endpunkte, deren Pfad oder Signatur zum Kern gehört (Muster `file-document|\bFile(?:Document|Upload)\w*`).
 
+Ohne Anmeldung (seit 2026-11-29) gibt es genau die beiden Endpunkte unter `/api/share/file-document`: Sie liefern nur Dateien, an deren FileClass „jeder, auch ohne Anmeldung“ liest (`readerAccessRoleKeys` enthält `ANY`) UND die für alle sichtbar sind (`visibility` = `ANY`); vom Dokument nur die Felder mit „Wer liest“ = `ANY`. Alles andere ist dort 404. Regel: `docu/konzept-lesezugriff.md`, Abschnitt 4; `docu/entities/FileClassAccessRole.md`.
+
 | Methode | Pfad | Controller |
 |---|---|---|
 | DELETE | `/api/admin/file-document` | [`FileDocumentAdminController.deleteFileDocument`](../../code/backend/src/main/java/de/gebiter/file/controller/FileDocumentAdminController.java) |
@@ -98,6 +100,8 @@ Alle Endpunkte, deren Pfad oder Signatur zum Kern gehört (Muster `file-document
 | PUT | `/api/file-document/editors` | [`FileDocumentController.changeFileDocumentEditors`](../../code/backend/src/main/java/de/gebiter/file/controller/FileDocumentController.java) |
 | PUT | `/api/file-document/visibility` | [`FileDocumentController.changeOwnFileDocumentVisibility`](../../code/backend/src/main/java/de/gebiter/file/controller/FileDocumentController.java) |
 | DELETE | `/api/file-document` | [`FileDocumentController.deleteOwnFileDocument`](../../code/backend/src/main/java/de/gebiter/file/controller/FileDocumentController.java) |
+| GET | `/api/share/file-document/{id}` | [`FileDocumentShareController.getFileDocument`](../../code/backend/src/main/java/de/gebiter/file/controller/FileDocumentShareController.java) |
+| GET | `/api/share/file-document/download/{id}` | [`FileDocumentShareController.downloadFileDocument`](../../code/backend/src/main/java/de/gebiter/file/controller/FileDocumentShareController.java) |
 | POST | `/api/file-manager/file-document/upload` | [`FileDocumentFileManagerController.uploadFile`](../../code/backend/src/main/java/de/gebiter/file/controller/FileDocumentFileManagerController.java) |
 | PUT | `/api/file-manager/file-document` | [`FileDocumentFileManagerController.changeFileDocument`](../../code/backend/src/main/java/de/gebiter/file/controller/FileDocumentFileManagerController.java) |
 | PUT | `/api/file-manager/file-document/visibility` | [`FileDocumentFileManagerController.changeFileDocumentVisibility`](../../code/backend/src/main/java/de/gebiter/file/controller/FileDocumentFileManagerController.java) |

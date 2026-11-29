@@ -26,6 +26,10 @@ export const FILE_CLASS_ACCESS_TEXTS = {
   brushReadEditUploadHint: {
     de: 'Pinsel: lesen, bearbeiten und hochladen. Bearbeiten wird noch nicht ausgewertet: Bis die Regel steht, bearbeitet der Autor seine eigene Datei.',
   },
+  /** Hinweis am Kopf der Spalte „Alle, auch ohne Anmeldung“ der Matrix. */
+  anyoneColumnHint: {
+    de: 'Lesen ohne Anmeldung: Dateien dieser FileClass, die für alle sichtbar sind, kann jeder Besucher lesen und herunterladen, auch ohne Konto. Bearbeiten und Hochladen gibt es ohne Anmeldung nicht, jeder Pinsel setzt hier nur „L“. Gilt für Dateien, die danach hochgeladen werden.',
+  },
   /** Für Screenreader: was eine Zelle gerade erlaubt. */
   cellNone: { de: 'kein Zugriff' },
   cellRead: { de: 'lesen' },

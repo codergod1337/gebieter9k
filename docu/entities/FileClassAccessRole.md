@@ -13,7 +13,20 @@ Welche `de.gebiter.access.model.AccessRole` an den Dateien einer `FileClass` was
 - Im Solr-Dokument bleiben die Schreibrollen (`writerAccessRoleKeys`) vorerst die Rechte mit „Hochladen“: Damit ändert und löscht der Autor seine eigene Datei wie bisher.
 - Matrix „FileClass-AR“: je Schalter ein Buchstabe, L lesen, B bearbeiten, H hochladen; Pinsel ·, L, LH, LB, LBH.
 
-Beispiel: An `MEME` steht bei `USER` „LH“: Jeder User liest Memes und lädt welche hoch. An `DOKUMENT` steht bei `USER` „L“: lesen ja, hochladen nein.
+## Lesen ohne Anmeldung (Nutzer 2026-11-29)
+
+„ich würde unsere python scripte die wir erstellen und hochladen nicht an eine anmeldung knüpfen. sprich die fileclass sollte auch anonym lesen dürfen“.
+
+- In `accessRoleKey` darf statt eines Rechts der feste Wert `ANY` stehen (`gebiter.solr.reader-any-key`, derselbe wie bei „Wer liest“ eines Solr-Feldes; im Frontend [`READER_ANY`](../../code/frontend/src/auth/access/readerAny.ts)). Er ist kein Recht und heißt „jeder, auch ohne Anmeldung“.
+- Für `ANY` gibt es nur Lesen: `editGranted` oder `uploadGranted` weist der Service ab (400, „Ohne Anmeldung geht nur lesen …“).
+- Jedes Dokument, das DANACH in dieser FileClass hochgeladen wird, trägt `ANY` in `readerAccessRoleKeys`. Vorhandene Dokumente behalten ihre Rechte vom Upload (wie bei jeder Änderung an den Rechten einer FileClass).
+- Ein Besucher ohne Anmeldung bekommt eine Datei nur, wenn BEIDES gilt: `readerAccessRoleKeys` enthält `ANY` und `visibility` ist `ANY` (für alle sichtbar). Endpunkte: `GET /api/share/file-document/{id}` und `GET /api/share/file-document/download/{id}` ([`FileDocumentShareController`](../../code/backend/src/main/java/de/gebiter/file/controller/FileDocumentShareController.java)). Die Regel steht an der einen Lesegrenze im `FileDocumentResolveService` (`docu/konzept-lesezugriff.md`, Abschnitt 4).
+- Für angemeldete User zählt `ANY` wie ein Recht, das jeder hat: Was ein Besucher lesen darf, darf ein User erst recht (wenn die Sichtbarkeit es zulässt).
+- Matrix „FileClass-AR“: die erste Spalte „Alle, auch ohne Anmeldung“; dort setzt jeder Pinsel nur „L“.
+
+Beispiel: An `PROGRAMM` steht bei `ANY` „L“ und bei `ADMIN` „LH“. Der Admin lädt `pendel.py` hoch, die Datei ist für alle sichtbar: Jeder Besucher lädt sie über `/api/share/file-document/download/<id>` herunter. Ein Urlaubsfoto der FileClass `FOTO_URLAUB` (dort liest nur `USER`) bekommt ein Besucher nie, auch wenn es für alle sichtbar ist.
+
+Beispiel zu den drei Schaltern: An `MEME` steht bei `USER` „LH“: Jeder User liest Memes und lädt welche hoch. An `DOKUMENT` steht bei `USER` „L“: lesen ja, hochladen nein.
 
 Umstellung der Pi-DB am 2026-11-11: `READER` wurde zu lesen, `WRITER` zu lesen + hochladen, bearbeiten überall aus; die Spalte `access_level` ist gelöscht.
 
@@ -42,7 +55,7 @@ Aus den Feldern mit Getter; die Werte sind erfunden. Geheimes (Passwort, Schlüs
 |---|---|---|---|---|
 | `id` | `Long` | Primärschlüssel, automatisch | ja |  |
 | `fileClassKey` | `String` | Pflicht, max. 100 Zeichen, unveränderlich | ja | Key der FileClass. |
-| `accessRoleKey` | `String` | Pflicht, max. 100 Zeichen, unveränderlich | ja | Key des Rechts (AccessRole), das an der FileClass etwas darf. |
+| `accessRoleKey` | `String` | Pflicht, max. 100 Zeichen, unveränderlich | ja | Key des Rechts (AccessRole), das an der FileClass etwas darf; oder der feste Wert `ANY` („jeder, auch ohne Anmeldung“, nur mit Lesen). |
 | `readGranted` | `boolean` | Pflicht | ja | Lesen: suchen, auflösen, ansehen, herunterladen. Bearbeiten und Hochladen schließen Lesen ein. |
 | `editGranted` | `boolean` | Pflicht | ja | Bearbeiten: die Metadaten von Dateien dieser FileClass ändern. Wird noch nicht ausgewertet. |
 | `uploadGranted` | `boolean` | Pflicht | ja | Hochladen: Dateien dieser FileClass hochladen, über einen Upload-Weg, an dem sie angeboten wird. |

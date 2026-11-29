@@ -90,6 +90,16 @@ was dabei gefehlt hat, steht in `blockcontent.md`.
 
 Global dazugekommen: `components/PlayButton` (der Abspiel-Knopf).
 
+**Grundlagen (2026-11-29, von Claude geschrieben, vom Nutzer als Auswahl bestätigt: „ja das finde ich gut“):** drei
+Kapitel „Grundlagen“ (Mathe, Physik, später vielleicht Chemie; Nutzer: „ich will ein mathe - grundlagen, physik
+grundlagen, evtl noch chemie“). Auf dem Pi angelegt: in Mathe → Grundlagen die Unterkapitel „Vektoren“ (`VEKTOREN`) und
+„Koordinaten“ (`KOORDINATEN`, darin jetzt „Koordinatentransformation“), in Physik das Kapitel „Grundlagen“
+(`GRUNDLAGEN`). Seiten: „Vektoren und Komponenten“ (`VEKTOREN_UND_KOMPONENTEN`), „Skalarprodukt“ (`SKALARPRODUKT`),
+„Kreuzprodukt“ (`KREUZPRODUKT`), in Physik „Bewegung: Ort, Geschwindigkeit, Beschleunigung“ (`BEWEGUNG`). Vorlagen von
+Universitäten nur als Anregung für die Auswahl der Themen, nichts übernommen (Nutzer: „bitte nie einfach dinge
+kopieren“). Die weitere Liste der Themen steht im Arbeitsprotokoll vom 2026-11-29 08:13; je Runde zwei bis drei Seiten,
+dazwischen sieht der Nutzer sie an. Was dabei am Format auffiel, steht in [`blockcontent.md`](blockcontent.md).
+
 **Ein neues Kapitel oder eine neue Seite:** Rubrik, Kapitel und Unterkapitel legt der Admin im Wissensmanager an (Reiter
 „Gliederung“), eine Seite im Reiter „Seiten“ („neue Seite“), ihren Inhalt im Editor der Seite. Reiter, Übersichten und
 Adressen entstehen daraus von selbst.
@@ -259,6 +269,14 @@ Später, eigener Gang (Nutzer): die aus `content` aufbereiteten Schlagwörter f�
 4. Die Suche über die Seiten (Titel, Zusammenfassung, Schlagwörter; später aufbereitete Schlagwörter aus dem Inhalt).
 5. Danach: die Bewegung (ein Punkt im Achsenkreuz, Slider, Umschalter kartesisch/polar), weitere Kapitel,
    Stern-Gerlach, Statistik.
+6. Dateien aus dem Kern `FILE` an einer Seite verlinken (Nutzer, 2026-11-29: „zu einigen dingen später würde ich auch
+   gerne python jupyter notebooks oder ganze programme anbieten, die dann eine simulation zu der geschichte machen.
+   sprich wir müssen bei unseren wissensseiten das verlinken von unseren files im file solr kern ermöglichen“). Nicht
+   gebaut. Richtung von Claude: ein Element „Datei“ im Inhalt, das auf die Datei zeigt; ein mehrwertiges Feld mit den
+   Dateien im Dokument der Seite, vom Backend gefüllt wie `equationGuids`; ausgeführt wird in der App nichts
+   (Entscheidung vom 2026-11-21 zu Notebooks bleibt). Erstes Stück gebaut am 2026-11-29 (Lesen ohne Anmeldung), siehe Punkt 7 unter „Offene Fragen“.
+7. Räumliche Skizzen für Molekülstrukturen und Orbitale (Nutzer, 2026-11-29: „zwingend nötig“): Stand und Grenze in
+   [`blockcontent.md`](blockcontent.md), „Figuren“ und „Offen“ Punkt 5.
 
 ## 5. Offene Fragen
 
@@ -273,5 +291,12 @@ Später, eigener Gang (Nutzer): die aus `content` aufbereiteten Schlagwörter f�
    aussieht (noch nicht gebaut).
 6. **Sicherung:** offen. Der Inhalt einer Seite liegt NUR in Solr. Den Export eines Kerns gibt es per Knopf
    (Solr-Manager), das Einspielen ist nicht gebaut. Bis dahin ist der Export das einzige Backup der Seiten.
+7. **Dateien an Seiten:** entschieden am 2026-11-29 (Nutzer: „ich würde unsere python scripte die wir erstellen und
+   hochladen nicht an eine anmeldung knüpfen. sprich die fileclass sollte auch anonym lesen dürfen“). Gebaut am selben
+   Tag: An den Rechten einer FileClass kann „Alle, auch ohne Anmeldung“ lesen; eine Datei so einer FileClass, die für
+   alle sichtbar ist, bekommt jeder Besucher über `/api/share/file-document/…` (`entities/FileClassAccessRole.md`,
+   `konzept-lesezugriff.md` Abschnitt 4). Noch NICHT gebaut: die FileClass für Programme anlegen, der Upload-Weg aus
+   dem Editor einer Seite (setzt die Sichtbarkeit „alle“), das Element „Datei“ im Inhalt, das Feld mit den Dateien im
+   Dokument der Seite.
 7. **Einstieg:** erledigt am 2026-11-27 (Kachel auf Startseite und Login-Seite, Abschnitt 3).
 8. **Was steuert der Slider** in der späteren Bewegungsansicht: die Zeit entlang einer Bahn oder direkt die Koordinaten?

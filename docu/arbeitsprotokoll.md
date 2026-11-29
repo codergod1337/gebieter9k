@@ -25,6 +25,210 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-11-29 09:17 – Gleichungen so bauen, dass nie verkleinert werden muss; gzip ist kein Thema
+
+- Ansage: „nein aber du versuchst nach möglichkeit gleichungen so zu strukturieren, dass wir niemals die schrift
+  runterskalieren müssen!!! also nach möglichkeit mit teilen und zeilenumbrüchen arbeiten, wenn es die übersicht
+  irgendwie zulässt, und zu deiner nervigen frage 2 was willst du […] mit gzip im nginx? hakts bei dir? warum
+  brauchen wir das, was hast du wieder für eine […] struktur, dass das überhaupt nötig ist????“
+- Heißt: (1) Keine Untergrenze für das Verkleinern. (2) Regel für mich beim Schreiben: Gleichungen teilen oder über
+  mehrere Zeilen setzen, damit das Verkleinern gar nicht erst greift, soweit die Übersicht es zulässt; das Verkleinern
+  bleibt nur das Netz darunter. (3) gzip: Frage beantworten (nichts braucht es, es wäre nur eine kürzere Übertragung),
+  nicht bauen, nicht wieder fragen.
+- Plan: Regel speichern. Dann auf allen sieben Seiten messen, welche Zeilen verkleinert würden (neues Frontend lokal,
+  Daten lesend vom Pi, Fenster 1300, 1000 und 760 Pixel), diese Gleichungen umbauen (mehrzeilig oder geteilt), ohne Pi
+  prüfen, auf dem Pi ändern (nur Inhalt), von außen ansehen. Die Notiz an „Skalarprodukt“ (7) kommt dabei zurück.
+- Gemessen (09:19, alle sieben Seiten, Inhalt vom Pi): bei 1300 Pixeln würde 1 Zeile verkleinert (Kreuzprodukt 10),
+  bei 1000 vier (Skalarprodukt 7; Kreuzprodukt 10, 11, 14), bei 760 zwölf (dazu Skalarprodukt 6, 8; Kreuzprodukt 9;
+  Bewegung 6, 7; Vierervektoren 23, 24, 25). Koordinatentransformation, Figuren-Testseite und Vektoren: keine.
+- Umgebaut (09:25, Skripte im Scratchpad, „Vierervektoren“ am Inhalt vom Pi): Produkt zweier Klammern in zwei
+  Zeilen (Malpunkt bzw. Kreuz vor der zweiten), ausmultiplizierte Summen mit EINEM Produkt je Zeile, in „Bewegung“ die
+  Strecke Δx ohne Doppelbruch ausgerechnet und erst danach durch Δt geteilt (jetzt 16 Gleichungen), in
+  „Vierervektoren“ (23) bis (25) zweizeilig. Wo auch dann Notiz und Knopf nicht mehr passten (Kreuzprodukt 10, 11),
+  steht die Begründung als Satz im Rechenweg; an Skalarprodukt (7) steht die Notiz „e_x · e_y = 0“ wieder.
+  Neu gemessen mit dem umgebauten Inhalt: bei 1300, 1000 und 760 Pixeln wird auf keiner Seite eine Zeile verkleinert.
+- Auf dem Pi geändert (09:25, eine Anmeldung unter dem Konto des Nutzers, abgemeldet 204; nur Inhalt, kein Bau):
+  „Skalarprodukt“ (18 Gleichungen), „Kreuzprodukt“ (22), „Bewegung“ (jetzt 16), „Vierervektoren“ (27).
+- Gesehen: „Skalarprodukt“, „Kreuzprodukt“, „Bewegung“ von außen im Firefox; Animationen abgespielt an Skalarprodukt
+  (6) (neun Teile fliegen) und (7) (zwei gestrichen, Notiz steht), Bewegung (7) (zwei gestrichen). „Vierervektoren“
+  von außen zweimal gescheitert (Leitung: Zeitüberschreitung, einmal Name nicht auflösbar), deshalb mit dem lokal
+  ausgelieferten Frontend und dem gespeicherten Inhalt vom Pi angesehen: (23) bis (25) stehen zweizeilig.
+- Regeln: neu `equations-never-scaled`; `decided-leave-as-is` um gzip ergänzt (nicht wieder fragen). Doku:
+  `blockcontent.md` (Regel beim Schreiben mit Beispielen, „Getestet“), `setup.md` (privat).
+- Dem Nutzer zu gzip geantwortet: nichts braucht es, keine Folge unserer Struktur, Thema erledigt.
+- **Fertig 09:36.** Offen bleibt nur: Code vom 08:55 (Schrift verkleinern, FileClass ohne Anmeldung) wartet auf den
+  Push des Nutzers, danach baue ich auf dem Pi. Nächstes Stück zu den Dateien steht im Eintrag 08:55.
+
+## 2026-11-29 08:55 – Gleichung, die nicht in die Zeile passt: Schrift verkleinern; FileClass anonym lesbar
+
+- Ansage: „ja das sollte nicht sein, können wir in sochen fällen wenn eine gleichung nicht in eine zeile passt die
+  schrift runterskalieren bis es dann reinpasst? etwas nicht lesen zu können ist bei einer rechnung oder allgemein einer
+  gleichung NICHT akzeptabel / zur frage 2. ich würde unsere python scripte die wir erstellen und hochladen nicht an
+  eine anmeldung knüpfen. sprich die fileclass sollte auch anonym lesen dürfen“
+- Heißt: (A) Auftrag: Passt eine Gleichung samt Notiz und Abspiel-Knopf nicht in ihre Zeile, wird ihre Schrift so
+  weit verkleinert, bis sie passt (statt meines Vorschlags, die Notiz umzubrechen). (B) Entscheidung zu den Dateien an
+  Wissensseiten: kein Zwang zur Anmeldung; die FileClass dieser Dateien soll auch ohne Anmeldung lesbar sein. Die Frage
+  zu `gzip` ist nicht beantwortet.
+- Plan: (A) zuerst, ein Stück für sich: Zeile der Gleichung misst sich und setzt ihren Maßstab (Paket `blockcontent`,
+  Maße in `base.css`), Flug der Animation mit derselben Schriftgröße, Typprüfung, Bau, im Firefox ansehen
+  (Skalarprodukt Zeile 7 mit Notiz), Doku. (B) danach: nachlesen, wie FileClass-Rechte, Lesefilter und Abruf einer
+  Datei heute gebaut sind, dann das nächste baubare Stück („FileClass: lesen ohne Anmeldung“) bauen bzw. EIN Problem
+  dazu nennen, falls eines im Weg steht.
+- (A) gebaut und lokal geprüft (09:02): neu `blockcontent/elements/equationFitScale.ts` (Messen und Rechnen) und
+  `useEquationFitScale.ts` (Hook mit ResizeObserver); geändert `EquationElementView.tsx` (Teile der Zeile tragen
+  `data-equation-part`, Maßstab als CSS-Variable `--blockcontent-equation-scale` an der Zeile), `FormulaView.tsx`
+  (`FORMULA_SELECTOR`), `base.css` (Schriftgröße mal Maßstab), `animation.css` (Notiz schrumpft mit). Typprüfung und
+  Bau ohne Fehler. Im Firefox (neues Frontend lokal, Daten lesend vom Pi) bei 1600/1300/1000/760/500 Pixeln: nichts
+  steht über; Zeile (7) von „Skalarprodukt“ mit Notiz: Maßstab 0,91/0,87/0,62/0,41/0,19. Doku: `blockcontent.md`.
+  Zweifel für den Nutzer: auf schmalen Schirmen wird eine lange Gleichung winzig (0,19 bei 500 Pixeln).
+- Nicht committet, nicht auf dem Pi. Nach Push und Bau: die Notiz „e_x · e_y = 0“ wieder an Zeile (7) von
+  „Skalarprodukt“ setzen (steht dort seit 08:41 als Satz, weil sie über die Nummer lief).
+- (B) nachgelesen (09:02 bis 09:08): Rechte einer FileClass = `FileClassAccessRole` (lesen, bearbeiten, hochladen je
+  AR); beim Upload wandern die Leserechte als `readerAccessRoleKeys` ins Dokument; die eine Lesegrenze steht im
+  `FileDocumentResolveService`; das Konzept sah „ohne Anmeldung: `visibility:ANY` und eine FileClass, die das erlaubt“
+  schon vor; für Solr-Felder gibt es seit 2026-11-27 den festen Wert `ANY` bei „Wer liest“. Kein Problem im Weg.
+- (B) gebaut (09:13), Stück „FileClass: lesen ohne Anmeldung“:
+  - Backend: `FileClassAccessRoleService` (an der Stelle eines Rechts darf `ANY` stehen, nur mit Lesen, sonst 400),
+    `FileDocumentResolveService` (Lesegrenze kennt Besucher: `readerAccessRoleKeys:ANY` UND `visibility:ANY`; für
+    Angemeldete zählt `ANY` zu ihren Rollen), neu `FileDocumentShareController` (`GET /api/share/file-document/{id}`,
+    `GET /api/share/file-document/download/{id}`), Kommentar in `application.yaml`. Keine neue Tabelle, keine neue
+    Spalte, kein neues Solr-Feld. Kompiliert (`mvnw clean compile`, auch die Tests).
+  - Frontend: neu `auth/access/readerAny.ts` (`READER_ANY`, vorher `SOLR_FIELD_READER_ANY` in `solr/SolrField.ts`,
+    jetzt für beide Stellen), Matrix „FileClass-AR“ mit der ersten Spalte „Alle, auch ohne Anmeldung“ (jeder Pinsel
+    setzt dort nur „L“, Hoverlay am Kopf), Anzeige im Tab „FileClass“ und auf der Seite einer Datei,
+    `getReadableFileClassKeys`. Typprüfung und Bau ohne Fehler.
+  - Doku: `entities/FileClassAccessRole.md`, `konzept-lesezugriff.md` (Abschnitt 4), `solr-cores/FILE.md` (Feld 6,
+    zwei Endpunkte), `konzept-wissensdatenbank.md` (Frage 7, Richtung 6).
+  - NICHT geprüft: nichts davon lief gegen ein echtes Backend (hier gibt es keins); die Matrix habe ich im Browser nicht
+    gesehen (hinter der Anmeldung). Geprüft ist: es kompiliert, und der Code-Weg ohne Anmeldung führt nur über den
+    neuen Controller (alle Aufrufer der geänderten Methoden durchgesehen).
+- Aufgefallen, NICHT angefasst: (1) Die YAML sagt „ein Recht mit dem Key `ANY` darf es nicht geben“, der
+  `AccessRoleService` prüft das aber nicht. (2) Ändert man die Rechte einer FileClass, behalten vorhandene Dokumente
+  ihre `readerAccessRoleKeys` vom Upload (steht so auch im Kommentar der Matrix); „ohne Anmeldung“ wirkt also nur für
+  Dateien, die danach hochgeladen werden.
+- Nicht committet, nicht auf dem Pi. Nach Push: Pi bauen; dann von außen prüfen: eine normale Datei ist unter
+  `/api/share/file-document/<id>` 404; die Matrix zeigt die neue Spalte.
+- Nächstes Stück zu den Dateien (nicht begonnen): FileClass für Programme mit `ANY` „L“, Upload-Weg aus dem Editor
+  einer Wissensseite (eigenes Ziel, eigener Endpunkt, Sichtbarkeit „alle“, nginx-Liste der Upload-Pfade), dann das
+  Element „Datei“ im Inhalt und das Feld mit den Dateien im Dokument der Seite.
+- **Fertig 09:13: beide Stücke gebaut, warten auf den Push des Nutzers.**
+
+## 2026-11-29 08:18 – Vier Seiten schreiben (Vektoren, Skalarprodukt, Kreuzprodukt, Bewegung); Dateien aus dem Kern FILE verlinken
+
+- Ansage: „ja das finde ich gut. zu einigen dingen später würde ich auch gerne python jupyter notebooks oder ganze
+  programme anbieten, die dann eine simulation zu der geschichte machen. sprich wir müssen bei unseren wissensseiten
+  das verlinken von unseren files im file solr kern ermöglichen“
+- Heißt: Der Vorschlag vom 08:13 gilt (drei Kapitel „Grundlagen“, Unterkapitel in Mathe), anfangen mit den vier
+  Seiten. Neu als Vorgabe: Wissensseiten sollen Dateien aus dem Kern FILE verlinken können (Notebooks, Programme zum
+  Herunterladen; meine Deutung: nicht in der App ausgeführt, die Entscheidung vom 2026-11-21 bleibt).
+- Plan: (1) nachlesen, wie Dateien, Rechte und Referenzen funktionieren, dem Nutzer EIN Problem dazu nennen (Seiten sind
+  ohne Anmeldung lesbar, Dateien nicht) mit Ansatz und Frage; (2) die Seiten einzeln: schreiben (Skript im
+  Scratchpad), lokal prüfen, auf dem Pi unter seinem Konto anlegen, hier eintragen. Reihenfolge: Vektoren und
+  Komponenten, Skalarprodukt, Kreuzprodukt (vorher 3D in der Figur ausprobieren), Bewegung (Physik → Grundlagen).
+  Dazu die Gliederung: Unterkapitel `VEKTOREN` und `KOORDINATEN` in Mathe → Grundlagen, Kapitel `GRUNDLAGEN` in Physik.
+  Kein Code, kein Push nötig: Seiten sind Inhalt.
+- Schritt 1 fertig: Frage zu den Dateien an den Nutzer gegeben („Sollen Besucher ohne Anmeldung verlinkte Dateien
+  herunterladen dürfen, oder nur Angemeldete?“), Antwort steht aus; gebaut wird dazu erst nach der Antwort.
+- Dazwischen (Nutzer, während der Arbeit): „nur als info für dich, wir müssen auch 3d skizzen darstellen können. das
+  ist für molekülphysik strukturen und orbitale zwingend nötig“. Ausprobiert (08:26, Firefox ohne Fenster, die Figur
+  wie in der App): räumlich geht mit der vorhandenen Bibliothek ohne Änderung am Code, geschrieben als
+  `view = view3d(…)`, dann `point3d(view, x, y, z)`, `line3d(view, A, B)`, `sphere3d(view, M, r)`,
+  `parametricsurface3d(view, fx, fy, fz, [u…], [v…])`. Gezeichnet: Vektoren mit Regler, Wasser-Molekül aus Kugeln und
+  Bindungen, p-Orbital als zwei Gitterflächen. Nicht geht in der Sprache der Figur: `view.create(…)`, `.Z()`.
+  Grenze: Flächen nur als Gitter (keine gefüllte, schattierte Oberfläche), keine Molekül-Dateien. Ob das für
+  Molekülphysik reicht oder eine zweite Art Figur dazukommt, ist offen (nichts gebaut, steht in `blockcontent.md`).
+- Werkzeuge im Scratchpad neu (der alte Stand war weg): `tools/seiten_helfer.py`, je Seite ein Skript, Prüfung des
+  Inhalts mit dem echten Leser (`pruefe_inhalt.mjs`) und der Figuren im Firefox (`pruefe_figuren.sh`).
+- Seite 1 „Vektoren und Komponenten“ geschrieben und ohne Pi geprüft (08:28): 7 Gleichungen, 3 Figuren, 1 Animation,
+  kein Formelfehler, alle Figuren zeichnen.
+- Auf dem Pi unter dem Konto des Nutzers (angemeldet, abgemeldet 204), fertig 08:31: Gliederung id 25
+  `MATHE/GRUNDLAGEN/VEKTOREN` „Vektoren“, id 26 `MATHE/GRUNDLAGEN/KOORDINATEN` „Koordinaten“, id 27
+  `PHYSIK/GRUNDLAGEN` „Grundlagen“; „Koordinatentransformation“ steht jetzt im Unterkapitel `KOORDINATEN` (Adresse
+  bleibt, das Unterkapitel steht nicht darin); Seite `01a22635-ace9-71e5-b9d3-55d9a6d6899e_de` „Vektoren und
+  Komponenten“ (`VEKTOREN_UND_KOMPONENTEN`, veröffentlicht, 7 `equationGuids`). Von außen im Firefox gesehen:
+  `/wissen/mathe/grundlagen/vektoren-und-komponenten` mit 7 Gleichungen, 3 gezeichneten Figuren, Verweisen, Knopf der
+  Animation; Kapitelübersicht mit „Vektoren“ und „Koordinaten“. Nicht gesehen: Figuren mit der Maus ziehen, Animation
+  abspielen.
+- Eigener Fehler an Seite 1 gefunden und behoben (08:35): Wurzelziehen und Kürzen standen in EINEM Schritt; jetzt
+  Ausgang, Rechenweg (Wurzel auf beiden Seiten), Ergebnis, wie auf „Koordinatentransformation“. Seite hat 8 Gleichungen.
+- Seite 2 `01a2263b-183e-7197-a88c-086d70a3dbe0_de` „Skalarprodukt“ (`SKALARPRODUKT`, Unterkapitel `VEKTOREN`,
+  veröffentlicht, 18 Gleichungen, 5 Animationen, 1 Figur) angelegt 08:35, von außen gesehen. Animation zum
+  Ausmultiplizieren abgespielt (9 fliegende Teile). Dabei gefunden: (a) ein Teil, der an ZWEI Stellen landet, braucht
+  zwei ids übereinander (`\htmlData{id=axA}{\htmlData{id=axB}{…}}`), weil der Editor je id nur EIN Verhalten kennt;
+  (b) in einer langen Zeile schieben sich Notiz und Abspielknopf über die Gleichungsnummer (Zeile mit vier Produkten);
+  im Inhalt gelöst: Begründung als Satz im Rechenweg statt als Notiz. Zahlen in Figuren mit Dezimalkomma (Helfer `zahl`).
+- Seite 3 „Kreuzprodukt“ geschrieben und ohne Pi geprüft (08:41): 22 Gleichungen, 4 Animationen, 2 Figuren (eine
+  räumlich mit Regler und Parallelogramm, eine in der Ebene), kein Formelfehler. Die Rechnung im Raum steht als
+  mehrzeilige Gleichung (`aligned` in EINER Gleichung), ob das gut aussieht, zeigt erst der Pi.
+- Seite 3 `01a22640-3fc9-7823-a367-ccf187df866d_de` „Kreuzprodukt“ (`KREUZPRODUKT`, Unterkapitel `VEKTOREN`,
+  veröffentlicht, 22 Gleichungen, 4 Animationen, 2 Figuren) angelegt 08:41, von außen gesehen. Mehrzeilige Gleichungen
+  im Rechenweg stehen richtig (Vorzeichen in eigener Spalte, nachgebessert 08:45). „Skalarprodukt“ geändert (Satz statt
+  Notiz in der langen Zeile).
+- Seite 4 `01a22644-7f7a-74ed-8451-45403a75f5fc_de` „Bewegung: Ort, Geschwindigkeit, Beschleunigung“ (`BEWEGUNG`,
+  Physik → Grundlagen, ohne Unterkapitel, veröffentlicht, 15 Gleichungen, 2 Animationen, 4 Figuren) angelegt 08:45, von
+  außen gesehen (`/wissen/physik/grundlagen/bewegung`). „Vektoren und Komponenten“ dabei noch einmal geändert (Regler
+  mit Dezimalkomma).
+- Jede Anmeldung unter dem Konto des Nutzers wieder abgemeldet (viermal 204). Kein Code geändert, kein Bau, kein Push
+  nötig.
+- Nachgezogen (08:49): `docu/blockcontent.md` (Vorgabe 3D, „Räumlich“ und „Text in Figuren“ unter „Figuren“, „Offen“
+  Punkt 5, neuer Abschnitt „Was an den vier Grundlagen-Seiten aufgefallen ist“), `docu/konzept-wissensdatenbank.md`
+  (Grundlagen-Seiten, Richtung 6 und 7, offene Frage 7), `docu/setup.md` (privat), Regel `knowledge-base-module`.
+- **Fertig 08:49.** Nicht gesehen: Figuren mit der Maus ziehen und drehen, Handy, Chrome, die Seiten im Editor
+  des Wissensmanagers. Die Skripte der Seiten liegen nur im Scratchpad (kann verschwinden); maßgeblich ist der Inhalt
+  im Kern.
+- Offen beim Nutzer: (1) Dateien an Seiten: ohne Anmeldung herunterladbar oder nur für Angemeldete? (2) `gzip` auf
+  dem Pi einschalten? (3) lange Zeile: Notiz und Abspiel-Knopf laufen über die Gleichungsnummer, Vorschlag: bei
+  Platzmangel unter die Gleichung umbrechen (nur `base.css`). In Physik steht „Grundlagen“ hinter „Spezielle
+  Relativitätstheorie“ (Reihenfolge im Wissensmanager am Griff änderbar).
+- Nächste Runde (nach dem Ansehen durch den Nutzer): aus der Liste vom 08:13, Vorschlag „Basis und Basiswechsel“,
+  „Zylinder- und Kugelkoordinaten“, „Newtons Gesetze“.
+
+## 2026-11-29 08:13 – Vorschlag: welche Seiten in Mathe → Grundlagen
+
+- Ansage: „so was hälst du davon weitere wissensdantenbank einträge zu machen, wir haben ja schon ein kleines beispiel
+  zur koordinaten transformation. wenn du zu diesen themen dann von universitäten ähnliche dinge findest nimm das auch
+  als inspiration, aber bitte nie einfach dinge kopieren. mach doch mal einen vorschlag was wir alles zu grundlagen
+  machen könnten. also zu welchen themen wir eine seite kredenzen ;)“
+- Gelesen: Protokoll (Stand Pi `4eab8e0`, nichts Angefangenes offen), Konzept Abschnitt 1. Im Netz nur die
+  Inhaltsverzeichnisse von Vorkursen und „Rechenmethoden“ angesehen (Münster, Frankfurt, Bielefeld, Mainz, Göttingen,
+  TU Dresden, LMU), nur für die Auswahl der Themen; nichts übernommen.
+- Vorschlag (an den Nutzer gegeben 08:13), 16 Seiten in vier Unterkapiteln, je Seite eine Figur zum Anfassen und eine
+  Herleitung: **Vektoren** (Vektoren und Komponenten; Skalarprodukt; Kreuzprodukt; Basis und Basiswechsel; Was ist
+  eine Metrik), **Koordinaten** (Koordinatentransformation [gibt es]; Zylinder- und Kugelkoordinaten; Drehungen),
+  **Funktionen** (Sinus/Kosinus am Einheitskreis; Exponentialfunktion und Logarithmus; komplexe Zahlen und Eulersche
+  Formel), **Ableiten und Integrieren** (Ableitung; Integral mit Substitution und partieller Integration; Taylor;
+  partielle Ableitung und Gradient; erste Differentialgleichungen). Anfangen würde ich mit Vektoren → Skalarprodukt →
+  Kreuzprodukt. Zweifel: Kreuzprodukt und Kugelkoordinaten brauchen räumliche Bilder, 3D in der Figur ist nicht
+  ausprobiert.
+- Zwischenansage: „und obacht ich will ein mathe - grundlagen, physik grundlagen, evtl noch chemie“. Vorschlag
+  deshalb für alle drei: **Physik → Grundlagen** (Größen und Einheiten; Messen und Unsicherheit; Bewegung: Ort,
+  Geschwindigkeit, Beschleunigung; Newtons Gesetze; Arbeit und Energie; Impuls und Stöße; Drehbewegung; Schwingungen;
+  Wellen und Überlagerung; Felder und Potential; Bezugssysteme) und **Chemie → Grundlagen** (Atombau und
+  Periodensystem; Stoffmenge und Mol; chemische Bindung; Reaktionsgleichungen; ideales Gas; Gleichgewicht; Säuren und
+  Basen; Redox; Energie bei Reaktionen; Reaktionsgeschwindigkeit). Physik und Chemie aus Allgemeinwissen, dafür nichts
+  im Netz angesehen.
+- **Stand 08:14: Vorschlag gegeben, warte auf seine Antwort (Frage 1). Nichts geschrieben, nichts angelegt.**
+
+## 2026-11-27 16:21 – Push auf den Pi bringen: Figur, GUIDs, Verweise, Feld equationGuids, drei Seiten
+
+- Ansage: „push ist durch.“
+- Plan (Reihenfolge aus dem Eintrag 16:06, Stück 5): (a) Stand prüfen, Pi `git pull`, backend und frontend bauen,
+  starten; (b) Feld `equationGuids` im Kern KNOWLEDGE über `POST /api/admin/solr-field` anlegen und prüfen, dass Solr
+  es kennt, BEVOR eine Seite geschrieben wird; (c) Demoseite neu schreiben, Rubrik `PHYSIK` und Kapitel
+  `SPEZIELLE_RELATIVITAETSTHEORIE` anlegen, „Figuren (Testseite)“ und „Vierervektoren“ anlegen; (d) prüfen:
+  `equationGuids` im Dokument, Auflösen über `equationGuid`, im Browser Seite, Verweise, `/wissen/gleichung/<guid>`;
+  (e) `setup.md`, Doku, Protokoll.
+- (a) fertig (16:23): lokal = `origin/main` = `4eab8e0` („solrmapping6“), 87 Dateien; Pi gebaut (Backend 23 s, Frontend
+  21 s), gestartet, Backend oben 16:23:01, 0 ERROR.
+- (b) fertig (16:24): Feld `equationGuids` angelegt (`solr_field` id 62), der Abgleich hat es in Solr angelegt.
+- (c) fertig (16:26): Demoseite neu (18 `equationGuids`), Rubrik `PHYSIK` (id 23) und Kapitel (id 24), Seiten
+  „Figuren (Testseite)“ und „Vierervektoren“ angelegt (27 `equationGuids`); abgemeldet 204.
+- (d) fertig (16:28): Auflösen über `equationGuid` ohne Anmeldung richtig (auch leer und 400); im Firefox von außen:
+  Seiten, Verweise, Anker, „(↗)“, `/wissen/gleichung/<guid>`, Figuren (kalt nach etwa 4 s).
+- (e) fertig (16:30): `setup.md`, `docu/blockcontent.md`, `KNOWLEDGE.md`; `/tmp` auf dem Pi leer, Verbindung zu.
+- **FERTIG 16:30. Der Nutzer sieht es sich an.** Offen als Frage an ihn: nginx liefert Skripte unkomprimiert (gzip).
+  Nicht committet: `docu/arbeitsprotokoll.md`, `docu/blockcontent.md`, `docu/solr-cores/KNOWLEDGE.md`.
+
 ## 2026-11-27 16:06 – Gleichungen referenzieren und verlinken; Gleichung bekommt intern eine GUID
 
 - Ansage: „gleichungen referenzieren BENÖTIGEN WIR! ich möchte die auch verlinken. sprich eine gleichung bewkommt eine

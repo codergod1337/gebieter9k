@@ -19,7 +19,7 @@ Wie beim Kern FILE geht eine Seite als **Feld-Map** zum Client (jedes Feld unter
 
 ## Felder
 
-Stand 2026-11-27 (`solr_field` ids 44–61, dazu die Referenz `wtf`; `equationGuids` kommt mit dem Bau vom 2026-11-27 dazu, angelegt über `POST /api/admin/solr-field`).
+Stand 2026-11-27 (`solr_field` ids 44–61 und 62 für `equationGuids`, dazu die Referenz `wtf`; `equationGuids` am 2026-11-27, 16:24, auf dem Pi angelegt über `POST /api/admin/solr-field`).
 
 | Pos. | Feld | Typ | indexiert | gespeichert | mehrwertig | docValues | Pflicht | Suggest | NGram | vom Client | Suchgewicht | lesen ab | Anzeigename | Beschreibung |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -151,3 +151,5 @@ Der Inhalt ist das allgemeine Format der Plattform für Inhalte aus Elementen (n
 2026-11-27, 13:12, auf dem Pi: `PUT /api/admin/knowledge-page` nur mit `content` → 200 (Inhalt ohne die Wörter „kürzen“, „Seiten tauschen“, „hebt sich auf“; Titel, Status, Platz und `createdAt` unverändert, `lastChangedAt` neu); kaputter Inhalt 400, leerer Titel 400, unbekannte id 404.
 
 2026-11-27, 15:00, Fassung 2 des Inhalts: Seite, Abspielen, Editor und Popup „Animationen“ im Firefox ohne Fenster gegen ein nachgestelltes Backend geprüft; Einzelheiten in [`docu/blockcontent.md`](../blockcontent.md), Abschnitt „Getestet“.
+
+2026-11-27, 16:26, auf dem Pi (Stand `4eab8e0`), über HTTP: das Feld `equationGuids` angelegt, der Abgleich meldet es als neu in Solr (23 Felder, kein Fehler); beim Schreiben trägt das Backend die GUIDs ein (Demoseite 18, „Figuren (Testseite)“ 2, „Vierervektoren“ 27); ohne Anmeldung: `POST /api/share/knowledge-page/resolve` mit `equationGuid` liefert die richtige Seite (drei Gleichungen aus drei Seiten), eine unbekannte GUID eine leere Liste, ein Wert, der keine GUID ist, 400.

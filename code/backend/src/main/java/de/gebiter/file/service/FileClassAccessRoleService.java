@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import de.gebiter.access.service.AccessRoleService;
 import de.gebiter.file.model.FileClassAccessRole;
 import de.gebiter.file.repository.FileClassAccessRoleRepository;
+import de.gebiter.solr.SolrConfig;
 import de.gebiter.util.Helper;
 import jakarta.persistence.EntityNotFoundException;
 
@@ -26,6 +27,13 @@ import jakarta.persistence.EntityNotFoundException;
  * <p>
  * Anlegen, Ändern und Löschen darf nur der Admin, lesen darf jeder: Das Frontend bietet beim Upload nur die FileClasses an,
  * die der User hochladen darf.
+ * <p>
+ * Lesen ohne Anmeldung (Nutzer 2026-11-29: „die fileclass sollte auch anonym lesen dürfen“): An der Stelle eines Rechts
+ * darf der feste Wert {@code gebiter.solr.reader-any-key} ({@code ANY}) stehen, derselbe wie bei „Wer liest“ eines
+ * Solr-Feldes. Er ist kein Recht und heißt „jeder, auch ohne Anmeldung“. Für ihn gibt es nur Lesen; bearbeiten und
+ * hochladen geht nie ohne Anmeldung. Beispiel: An {@code PROGRAMM} steht bei {@code ANY} „lesen“: Jedes neue Dokument
+ * dieser FileClass trägt {@code ANY} in {@code readerAccessRoleKeys}, und ist es für alle sichtbar
+ * ({@code visibility} = {@code ANY}), bekommt es auch ein Besucher ohne Konto.
  */
 @Service
 public class FileClassAccessRoleService {
@@ -36,19 +44,23 @@ public class FileClassAccessRoleService {
 
 	private final AccessRoleService accessRoleService;
 
+	private final SolrConfig solrConfig;
+
 	public FileClassAccessRoleService(FileClassAccessRoleRepository fileClassAccessRoleRepository,
-			FileClassService fileClassService, AccessRoleService accessRoleService) {
+			FileClassService fileClassService, AccessRoleService accessRoleService, SolrConfig solrConfig) {
 		this.fileClassAccessRoleRepository = fileClassAccessRoleRepository;
 		this.fileClassService = fileClassService;
 		this.accessRoleService = accessRoleService;
+		this.solrConfig = solrConfig;
 	}
 
 	/**
 	 * CREATE: Gibt dem Recht {@code accessRoleKey} an der FileClass {@code fileClassKey} Zugriff: lesen, bearbeiten,
-	 * hochladen, je ein eigener Schalter. Bearbeiten und Hochladen schließen Lesen ein.
+	 * hochladen, je ein eigener Schalter. Bearbeiten und Hochladen schließen Lesen ein. Statt eines Rechts darf der feste
+	 * Wert „jeder, auch ohne Anmeldung“ stehen ({@code gebiter.solr.reader-any-key}), dann nur mit Lesen.
 	 *
-	 * @throws IllegalArgumentException wenn ein Key ungültig ist, kein Schalter an ist oder es FileClass bzw. Recht nicht
-	 *         gibt
+	 * @throws IllegalArgumentException wenn ein Key ungültig ist, kein Schalter an ist, es FileClass bzw. Recht nicht
+	 *         gibt oder „jeder, auch ohne Anmeldung“ mehr als lesen soll
 	 * @throws DuplicateKeyException wenn das Recht an der FileClass schon einen Eintrag hat (dann ändern, nicht anlegen)
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
@@ -63,9 +75,14 @@ public class FileClassAccessRoleService {
 		if (!fileClassExists) {
 			throw new IllegalArgumentException("Die FileClass " + fileClassKey + " gibt es nicht.");
 		}
-		boolean accessRoleExists = accessRoleService.existsAccessRole(accessRoleKey);
-		if (!accessRoleExists) {
-			throw new IllegalArgumentException("Das Recht " + accessRoleKey + " gibt es nicht.");
+		boolean grantedToAnyone = isReaderAnyKey(accessRoleKey);
+		if (grantedToAnyone) {
+			requireOnlyReadGranted(editGranted, uploadGranted);
+		} else {
+			boolean accessRoleExists = accessRoleService.existsAccessRole(accessRoleKey);
+			if (!accessRoleExists) {
+				throw new IllegalArgumentException("Das Recht " + accessRoleKey + " gibt es nicht.");
+			}
 		}
 		Optional<FileClassAccessRole> existingFileClassAccessRole = fileClassAccessRoleRepository
 				.findByFileClassKeyAndAccessRoleKey(fileClassKey, accessRoleKey);
@@ -98,7 +115,8 @@ public class FileClassAccessRoleService {
 
 	/**
 	 * READ: Die Keys der Rechte, die an der FileClass lesen dürfen. Bearbeiten und Hochladen schließen Lesen ein, diese
-	 * Rechte sind also dabei. Das wird {@code readerAccessRoleKeys} jedes neuen Dokuments.
+	 * Rechte sind also dabei. Das wird {@code readerAccessRoleKeys} jedes neuen Dokuments. Darf an der FileClass jeder
+	 * lesen, auch ohne Anmeldung, steht der feste Wert dafür ({@code gebiter.solr.reader-any-key}) mit in der Liste.
 	 */
 	@Transactional(readOnly = true)
 	public List<String> getReaderAccessRoleKeysByFileClassKey(String fileClassKey) {
@@ -139,7 +157,8 @@ public class FileClassAccessRoleService {
 	 * Lesen ein. Soll das Recht an der FileClass nichts mehr dürfen, wird der Eintrag gelöscht, nicht geändert.
 	 *
 	 * @param changedFileClassAccessRole der Request Body, maßgeblich ist {@code id}
-	 * @throws IllegalArgumentException wenn {@code id} fehlt oder kein Schalter an ist
+	 * @throws IllegalArgumentException wenn {@code id} fehlt, kein Schalter an ist oder „jeder, auch ohne Anmeldung“ mehr
+	 *         als lesen soll
 	 * @throws EntityNotFoundException wenn es den Eintrag nicht gibt
 	 */
 	@PreAuthorize("hasRole('ADMIN')")
@@ -154,6 +173,11 @@ public class FileClassAccessRoleService {
 		boolean readGrantedOrIncluded = changedReadGranted || changedEditGranted || changedUploadGranted;
 
 		FileClassAccessRole existingFileClassAccessRole = doGetFileClassAccessRole(id);
+		String existingAccessRoleKey = existingFileClassAccessRole.getAccessRoleKey();
+		boolean grantedToAnyone = isReaderAnyKey(existingAccessRoleKey);
+		if (grantedToAnyone) {
+			requireOnlyReadGranted(changedEditGranted, changedUploadGranted);
+		}
 		existingFileClassAccessRole.setReadGranted(readGrantedOrIncluded);
 		existingFileClassAccessRole.setEditGranted(changedEditGranted);
 		existingFileClassAccessRole.setUploadGranted(changedUploadGranted);
@@ -179,6 +203,21 @@ public class FileClassAccessRoleService {
 		if (!anythingGranted) {
 			throw new IllegalArgumentException("Mindestens eines muss erlaubt sein: lesen, bearbeiten oder hochladen. "
 					+ "Soll das Recht an der FileClass nichts mehr dürfen, den Eintrag löschen.");
+		}
+	}
+
+	/** Ist das der feste Wert „jeder, auch ohne Anmeldung“ ({@code gebiter.solr.reader-any-key}) statt eines Rechts? */
+	private boolean isReaderAnyKey(String accessRoleKey) {
+		String readerAnyKey = solrConfig.readerAnyKey();
+		return readerAnyKey.equals(accessRoleKey);
+	}
+
+	/** Ohne Anmeldung gibt es nur Lesen: Wer bearbeitet oder hochlädt, ist immer ein angemeldeter User. */
+	private void requireOnlyReadGranted(boolean editGranted, boolean uploadGranted) {
+		boolean moreThanReadGranted = editGranted || uploadGranted;
+		if (moreThanReadGranted) {
+			throw new IllegalArgumentException(
+					"Ohne Anmeldung geht nur lesen: Bearbeiten und Hochladen braucht immer ein Recht.");
 		}
 	}
 

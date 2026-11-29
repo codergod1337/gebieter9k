@@ -2,6 +2,7 @@ import { type ReactNode, useState } from 'react'
 import Spinner from 'react-bootstrap/Spinner'
 import { Link } from 'react-router'
 import { AccessRoleBadge } from '../../auth/access/AccessRoleBadge.tsx'
+import { READER_ANY } from '../../auth/access/readerAny.ts'
 import { ConfirmDeletePopup } from '../../components/ConfirmDeletePopup.tsx'
 import { ContentBox } from '../../components/ContentBox.tsx'
 import { CopyButton } from '../../components/CopyButton.tsx'
@@ -312,7 +313,9 @@ export function FileDocumentDetailPage() {
         <span className="file-detail-access-legend-roles">
           {accessRoleKeys.length === 0 && <span>niemand außer dem Admin</span>}
           {accessRoleKeys.map((accessRoleKey) => {
-            const accessRole = (masterDataHook.accessRoles ?? []).find((candidate) => candidate.key === accessRoleKey)
+            // „Alle, auch ohne Anmeldung“ ist kein Recht aus den Stammdaten, kann an einer Datei aber lesen
+            const accessRolesAndAnyone = [READER_ANY, ...(masterDataHook.accessRoles ?? [])]
+            const accessRole = accessRolesAndAnyone.find((candidate) => candidate.key === accessRoleKey)
             if (accessRole === undefined) {
               return <code key={accessRoleKey}>{accessRoleKey}</code>
             }

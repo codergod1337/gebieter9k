@@ -4398,8 +4398,13 @@
     --keyboard-zindex: 2000;
   }
 
+  /*
+   * In der Zeile einer Gleichung, die sonst nicht in ihre Breite passte, steht ein Maßstab kleiner als 1
+   * (--blockcontent-equation-scale, gesetzt von der Zeile selbst, siehe „Eine Gleichung in ihrer Zeile“); überall sonst
+   * gilt die volle Größe.
+   */
   .formula-block {
-    font-size: var(--formula-font-size);
+    font-size: calc(var(--formula-font-size) * var(--blockcontent-equation-scale, 1));
   }
 
   /* mitten im Satz: so groß, dass die Buchstaben der Formel zu denen des Texts passen, mit etwas Luft zu den Wörtern */
@@ -4833,6 +4838,10 @@
    * Eine Gleichung in ihrer Zeile: linke Seite, Relationszeichen, rechte Seite, ganz rechts die Nummer. Die beiden
    * Seiten bekommen gleich viel Platz, deshalb steht das Zeichen in jeder Zeile an derselben Stelle. Hinter der rechten
    * Seite steht, was ein anderes Paket anhängt (die Notiz einer Umformung mit ihrem Abspiel-Knopf).
+   *
+   * Passt das nicht nebeneinander in die Zeile, misst sie sich aus und setzt an sich selbst
+   * --blockcontent-equation-scale (kleiner als 1): Die Schrift der Formeln schrumpft, bis alles Platz hat; Knopf,
+   * Abstände und Nummer bleiben, wie sie sind.
    */
   .blockcontent-equation {
     display: grid;
@@ -4848,7 +4857,7 @@
   /* das Zeichen steht für sich und bekommt deshalb hier den Abstand, den es mitten in einer Formel hätte */
   .blockcontent-equation-relation {
     padding-inline: 0.28em;
-    font-size: var(--formula-font-size);
+    font-size: calc(var(--formula-font-size) * var(--blockcontent-equation-scale, 1));
   }
 
   .blockcontent-equation-relation .formula-block {

@@ -12,6 +12,12 @@ type FormulaViewProps = {
   cancelledFormulaIds?: string[]
 }
 
+/**
+ * So findet man im Dokument jede gesetzte Formel (die Klasse `formula`, die diese Anzeige vergibt), z. B. um
+ * auszumessen, was in einer Zeile mit der Schriftgröße schrumpft.
+ */
+export const FORMULA_SELECTOR = '.formula'
+
 /** Ohne gekürzte Teile: immer dieselbe leere Liste, damit sich das gesetzte Bild nicht ohne Grund neu berechnet. */
 const NO_CANCELLED_FORMULA_IDS: string[] = []
 

@@ -187,7 +187,10 @@ gebiter:
     # „Wer liest“ eines Feldes (SolrField.readerAccessRoleKey) ist sonst der Key eines Rechts. Dieser eine feste Wert
     # ist KEIN Recht: Er heißt „jeder, auch ohne Anmeldung“ (Nutzer 2026-11-27), z. B. für die Felder einer
     # Wissensseite. Ein Recht mit diesem Key darf es nicht geben. Das Frontend nennt denselben Wert
-    # (SOLR_FIELD_READER_ANY_KEY in solr/SolrField.ts).
+    # (READER_ANY_KEY in auth/access/readerAny.ts).
+    # Seit 2026-11-29 steht derselbe Wert auch an den Rechten einer FileClass (FileClassAccessRole.accessRoleKey, nur
+    # mit „lesen“): Dateien dieser FileClass tragen ihn in readerAccessRoleKeys, und sind sie für alle sichtbar
+    # (visibility ANY), bekommt sie auch ein Besucher ohne Anmeldung (/api/share/file-document).
     reader-any-key: ANY
     # Der SolrJ-Client je Kern (HttpJettySolrClient, wie in der Vorlage): Verbindungsaufbau, Antwort, Leerlauf.
     client:

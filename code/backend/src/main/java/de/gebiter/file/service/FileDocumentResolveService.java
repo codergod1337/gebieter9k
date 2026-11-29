@@ -27,6 +27,7 @@ import de.gebiter.file.dto.FileDocumentPage;
 import de.gebiter.file.dto.FileDocumentZipSource;
 import de.gebiter.file.dto.FileSolrFieldNameSet;
 import de.gebiter.security.CurrentUsersProvider;
+import de.gebiter.solr.SolrConfig;
 import de.gebiter.solr.service.SolrDocumentFieldService;
 import de.gebiter.solr.service.SolrDocumentService;
 import de.gebiter.status.model.Visibility;
@@ -45,6 +46,12 @@ import jakarta.persistence.EntityNotFoundException;
  * lesen darf. „Gibt es
  * nicht“ und „darfst du nicht“ sehen gleich aus. Ohne Leseprüfung laufen nur der Existenzcheck (ja oder nein), das Zählen
  * für die Grenze und die Fakten fürs Backend vor Ändern und Löschen; die prüfen ihre Rechte selbst.
+ * <p>
+ * Ein Besucher ohne Anmeldung (Nutzer 2026-11-29: „die fileclass sollte auch anonym lesen dürfen“) läuft durch dieselbe
+ * Lesegrenze: Er bekommt genau die Dateien, deren FileClass „jeder, auch ohne Anmeldung“ lesen darf
+ * ({@code readerAccessRoleKeys} enthält {@code gebiter.solr.reader-any-key}) UND die für alle sichtbar sind
+ * ({@code visibility} = {@code ANY}), und davon die Felder, deren „Wer liest“ auf „jeder“ steht. Erreichbar ist das nur
+ * über den {@code FileDocumentShareController}.
  */
 @Service
 public class FileDocumentResolveService {
@@ -61,16 +68,19 @@ public class FileDocumentResolveService {
 
 	private final FileSolrFieldNames fileSolrFieldNames;
 
+	private final SolrConfig solrConfig;
+
 	public FileDocumentResolveService(SolrDocumentService solrDocumentService,
 			SolrDocumentFieldService solrDocumentFieldService, CurrentUsersProvider currentUsersProvider,
 			FileDocumentAccessService fileDocumentAccessService, FileConfig fileConfig,
-			FileSolrFieldNames fileSolrFieldNames) {
+			FileSolrFieldNames fileSolrFieldNames, SolrConfig solrConfig) {
 		this.solrDocumentService = solrDocumentService;
 		this.solrDocumentFieldService = solrDocumentFieldService;
 		this.currentUsersProvider = currentUsersProvider;
 		this.fileDocumentAccessService = fileDocumentAccessService;
 		this.fileConfig = fileConfig;
 		this.fileSolrFieldNames = fileSolrFieldNames;
+		this.solrConfig = solrConfig;
 	}
 
 	/** READ: Die Werte des Auswertungs-Stands (Stammdaten des Frontends). */
@@ -131,8 +141,9 @@ public class FileDocumentResolveService {
 	}
 
 	/**
-	 * READ: Das Dokument mit dieser id, so wie der angemeldete User es lesen darf. {@code null}, wenn es das Dokument nicht
-	 * gibt, es nicht ACTIVE ist oder er es nicht lesen darf.
+	 * READ: Das Dokument mit dieser id, so wie der Leser dieser Anfrage es lesen darf (ein angemeldeter User nach seinen
+	 * Rechten, ein Besucher ohne Anmeldung nur, was jeder lesen darf). {@code null}, wenn es das Dokument nicht gibt, es
+	 * gelöscht ist oder er es nicht lesen darf.
 	 */
 	public Map<String, Object> resolveFileDocumentById(String id) {
 		String sha256Hex = Helper.requireSha256Hex(id);
@@ -399,15 +410,12 @@ public class FileDocumentResolveService {
 	}
 
 	/**
-	 * READ: Die Fakten fürs Ausliefern (Viewer, Download), nur wenn der User die Datei lesen darf und sie ACTIVE ist. Sonst
-	 * {@code null}: „gibt es nicht“ und „darfst du nicht“ sehen gleich aus.
+	 * READ: Die Fakten fürs Ausliefern (Viewer, Download), nur wenn der Leser dieser Anfrage die Datei lesen darf (ein
+	 * angemeldeter User nach seinen Rechten, ein Besucher ohne Anmeldung nur, was jeder lesen darf) und sie nicht gelöscht
+	 * ist. Sonst {@code null}: „gibt es nicht“ und „darfst du nicht“ sehen gleich aus.
 	 */
 	public FileDocumentBackendFacts resolveReadableFileDocumentBackendFacts(String id) {
 		String sha256Hex = Helper.requireSha256Hex(id);
-		List<String> currentUsersAccessRoleKeys = currentUsersProvider.currentUsersAccessRoleKeys();
-		if (currentUsersAccessRoleKeys.isEmpty()) {
-			return null;
-		}
 		String idFilterQuery = createIdFilterQuery(sha256Hex);
 		List<String> readFilterQueries = createReadFilterQueriesForCurrentUsers();
 		List<String> filterQueries = new ArrayList<>(readFilterQueries);
@@ -691,8 +699,8 @@ public class FileDocumentResolveService {
 	}
 
 	/**
-	 * Der Kern jedes Auflösens für einen User: die Bedingungen des Aufrufers plus die Lesegrenze, nur die Felder, die er
-	 * lesen darf. {@code referencedQueryParams} sind Parameter der Abfrage, auf die eine Bedingung mit {@code $name}
+	 * Der Kern jedes Auflösens für einen Leser (angemeldeter User oder Besucher ohne Anmeldung): die Bedingungen des
+	 * Aufrufers plus die Lesegrenze, nur die Felder, die er lesen darf. {@code referencedQueryParams} sind Parameter der Abfrage, auf die eine Bedingung mit {@code $name}
 	 * verweist (siehe {@link #createTagFilterQueryParams}); ohne solche eine leere Map.
 	 */
 	private FileDocumentPage doResolveReadableFileDocuments(List<String> conditionFilterQueries,
@@ -701,11 +709,11 @@ public class FileDocumentResolveService {
 		if (rows > 0) {
 			page = start / rows;
 		}
-		List<String> currentUsersAccessRoleKeys = currentUsersProvider.currentUsersAccessRoleKeys();
+		List<String> currentUsersAccessRoleKeys = getAccessRoleKeysOfCurrentUsers();
 		String solrCoreKey = fileConfig.solrCoreKey();
 		List<String> readableFieldNames = solrDocumentFieldService.getReadableSolrFieldNames(solrCoreKey,
 				currentUsersAccessRoleKeys);
-		if (currentUsersAccessRoleKeys.isEmpty() || readableFieldNames.isEmpty()) {
+		if (readableFieldNames.isEmpty()) {
 			return new FileDocumentPage(List.of(), 0, page, rows);
 		}
 		List<String> readFilterQueries = createReadFilterQueriesForCurrentUsers();
@@ -872,10 +880,29 @@ public class FileDocumentResolveService {
 	}
 
 	/**
-	 * Die Lesegrenze des angemeldeten Users, an genau dieser Stelle: Jeder Leseweg für einen User nutzt sie. ADMIN und
+	 * Die Rechte des Lesers dieser Anfrage: mit Anmeldung die aus seinem Token, ohne Anmeldung keine (ein Besucher
+	 * bekommt nur, was jeder lesen darf).
+	 */
+	private List<String> getAccessRoleKeysOfCurrentUsers() {
+		boolean authenticated = currentUsersProvider.isAuthenticated();
+		if (!authenticated) {
+			return List.of();
+		}
+		return currentUsersProvider.currentUsersAccessRoleKeys();
+	}
+
+	/**
+	 * Die Lesegrenze des Lesers dieser Anfrage, an genau dieser Stelle: Jeder Leseweg nutzt sie. ADMIN und
 	 * FILE_MANAGER sehen jede nicht gelöschte Datei, die Sichtbarkeit gilt für sie nicht. Alle anderen brauchen eine Leserolle der
 	 * FileClass (die Obergrenze) und dazu einen der Wege aus {@link #createVisibilityFilterQuery()}. Alles kommt aus Token,
 	 * Dokument und Hauptspeicher, ohne Postgres.
+	 * <p>
+	 * Als Leserolle zählt für jeden auch der feste Wert „jeder, auch ohne Anmeldung“
+	 * ({@code gebiter.solr.reader-any-key}): Was ein Besucher lesen darf, darf ein angemeldeter User erst recht. Ein
+	 * Besucher ohne Anmeldung hat nur diesen einen Wert und nur einen Weg: Die Datei ist für alle sichtbar
+	 * ({@code visibility} = {@code ANY}). Beispiel: Ein Skript der FileClass {@code PROGRAMM} (dort darf jeder lesen)
+	 * mit {@code visibility} {@code ANY} bekommt er; dasselbe Skript mit {@code visibility} {@code NONE} nicht, und ein
+	 * Urlaubsfoto mit {@code visibility} {@code ANY} auch nicht, solange an seiner FileClass nur {@code USER} liest.
 	 */
 	private List<String> createReadFilterQueriesForCurrentUsers() {
 		// Lesen dürfen User alles außer gelöscht (Nutzer 2026-11-09): aktiv, deaktiviert, archiviert
@@ -885,14 +912,30 @@ public class FileDocumentResolveService {
 		String statusFieldName = fileSolrFieldNames.status();
 		List<String> readableStatuses = List.of(activeStatus, deactivatedStatus, archivedStatus);
 		String activeStatusFilterQuery = createTermsFilterQuery(statusFieldName, readableStatuses);
-		boolean fileManagerOrAdmin = fileDocumentAccessService.isCurrentUsersFileManagerOrAdmin();
-		if (fileManagerOrAdmin) {
-			return List.of(activeStatusFilterQuery);
+		boolean authenticated = currentUsersProvider.isAuthenticated();
+		if (authenticated) {
+			boolean fileManagerOrAdmin = fileDocumentAccessService.isCurrentUsersFileManagerOrAdmin();
+			if (fileManagerOrAdmin) {
+				return List.of(activeStatusFilterQuery);
+			}
 		}
-		List<String> currentUsersAccessRoleKeys = currentUsersProvider.currentUsersAccessRoleKeys();
-		String readerFilterQuery = createReaderFilterQuery(currentUsersAccessRoleKeys);
-		String visibilityFilterQuery = createVisibilityFilterQuery();
+		List<String> currentUsersAccessRoleKeys = getAccessRoleKeysOfCurrentUsers();
+		String readerAnyKey = solrConfig.readerAnyKey();
+		List<String> readerKeys = new ArrayList<>(currentUsersAccessRoleKeys);
+		readerKeys.add(readerAnyKey);
+		String readerFilterQuery = createReaderFilterQuery(readerKeys);
+		String visibilityFilterQuery = createVisibleForAnyoneFilterQuery();
+		if (authenticated) {
+			visibilityFilterQuery = createVisibilityFilterQuery();
+		}
 		return List.of(activeStatusFilterQuery, readerFilterQuery, visibilityFilterQuery);
+	}
+
+	/** Filter „die Datei ist für alle sichtbar“ ({@code visibility} = {@code ANY}): der einzige Weg eines Besuchers ohne Anmeldung. */
+	private String createVisibleForAnyoneFilterQuery() {
+		String visibilityFieldName = fileSolrFieldNames.visibility();
+		String anyVisibilityName = Visibility.ANY.name();
+		return createTermFilterQuery(visibilityFieldName, anyVisibilityName);
 	}
 
 	/**
@@ -963,10 +1006,10 @@ public class FileDocumentResolveService {
 		return boolFilterQuery.toString();
 	}
 
-	/** Filter „readerAccessRoleKeys enthält eine Rolle des Users“. */
-	private String createReaderFilterQuery(List<String> currentUsersAccessRoleKeys) {
+	/** Filter „readerAccessRoleKeys enthält einen dieser Werte“ (die Rechte des Lesers und „jeder, auch ohne Anmeldung“). */
+	private String createReaderFilterQuery(List<String> readerKeys) {
 		String readerAccessRoleKeysFieldName = fileSolrFieldNames.readerAccessRoleKeys();
-		return createTermsFilterQuery(readerAccessRoleKeysFieldName, currentUsersAccessRoleKeys);
+		return createTermsFilterQuery(readerAccessRoleKeysFieldName, readerKeys);
 	}
 
 	/**

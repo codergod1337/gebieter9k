@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useLoadedData } from '../../api/useLoadedData.ts'
 import type { AccessRole } from '../../auth/access/AccessRole.ts'
 import { AccessRoleBadge } from '../../auth/access/AccessRoleBadge.tsx'
+import { READER_ANY, READER_ANY_KEY } from '../../auth/access/readerAny.ts'
+import { Hoverlay } from '../../components/Hoverlay.tsx'
 import { Matrix } from '../../components/Matrix.tsx'
 import { type MatrixBrush, MatrixBrushes } from '../../components/MatrixBrushes.tsx'
 import { type MatrixCellChange, type MatrixServerValue, useMatrixCellEdits } from '../../components/useMatrixCellEdits.ts'
@@ -95,6 +97,17 @@ function getCellValue(
   return getCellValueOfGrants(foundFileClassAccessRole)
 }
 
+/**
+ * Was der Pinsel in der Spalte dieses Rechts setzt. In der Spalte „Alle, auch ohne Anmeldung“ gibt es nur Lesen: Jeder
+ * Pinsel mit Zugriff setzt dort „L“.
+ */
+function getBrushValueForAccessRole(brush: FileClassAccessCellValue, accessRole: AccessRole): FileClassAccessCellValue {
+  if (accessRole.key === READER_ANY_KEY && brush !== 'NONE') {
+    return 'L'
+  }
+  return brush
+}
+
 /** z. B. „1 Zelle“ oder „12 Zellen“ */
 function getCountText(count: number, singular: string, plural: string): string {
   if (count === 1) {
@@ -111,6 +124,10 @@ function getCountText(count: number, singular: string, plural: string): string {
  * Schalter ändern oder entfernen), danach laden auch die Stammdaten neu.
  *
  * „Bearbeiten“ wird gespeichert, aber noch nicht ausgewertet: Bis die Regel steht, bearbeitet der Autor seine Datei.
+ *
+ * Die erste Spalte ist kein Recht, sondern „Alle, auch ohne Anmeldung“ ({@link READER_ANY}, Nutzer 2026-11-29: „die
+ * fileclass sollte auch anonym lesen dürfen“): Dort gibt es nur „L“. Dateien einer solchen FileClass, die für alle
+ * sichtbar sind, liest und lädt auch ein Besucher ohne Konto.
  *
  * Achtung: Hochgeladene Dateien tragen die Rechte ihrer FileClass vom Zeitpunkt des Uploads. Das Nachziehen bestehender
  * Dokumente kommt mit dem Upload.
@@ -223,15 +240,17 @@ export function FileClassAccessRoleMatrixTab() {
 
   function handleCellClick(fileClass: FileClass, accessRole: AccessRole) {
     const currentValue = matrixCellEdits.currentValue(fileClass.key, accessRole.key)
-    let newValue: FileClassAccessCellValue = brush
-    if (currentValue === brush) {
+    const brushValue = getBrushValueForAccessRole(brush, accessRole)
+    let newValue: FileClassAccessCellValue = brushValue
+    if (currentValue === brushValue) {
       newValue = 'NONE'
     }
     matrixCellEdits.changeCell(fileClass.key, accessRole.key, newValue)
   }
 
   function handleCellPaint(fileClass: FileClass, accessRole: AccessRole) {
-    matrixCellEdits.paintCell(fileClass.key, accessRole.key, brush)
+    const brushValue = getBrushValueForAccessRole(brush, accessRole)
+    matrixCellEdits.paintCell(fileClass.key, accessRole.key, brushValue)
   }
 
   /** Der Wert zum Zeichnen: noch nicht bestätigt, sonst der Stand des Backends. */
@@ -281,6 +300,24 @@ export function FileClassAccessRoleMatrixTab() {
   }
   const isLoading = serverFileClassAccessRoles === null || fileClasses === null || accessRoles === null
   const brushes = <MatrixBrushes brushes={BRUSHES} value={brush} onChange={setBrush} />
+  // vorn „Alle, auch ohne Anmeldung“, dahinter die Rechte aus den Stammdaten
+  let matrixColumns: AccessRole[] = []
+  if (accessRoles !== null) {
+    matrixColumns = [READER_ANY, ...accessRoles]
+  }
+
+  function renderColumnHeader(accessRole: AccessRole) {
+    if (accessRole.key === READER_ANY_KEY) {
+      return (
+        <Hoverlay text={getTextInCurrentLanguage(FILE_CLASS_ACCESS_TEXTS.anyoneColumnHint)}>
+          <span tabIndex={0}>
+            <AccessRoleBadge accessRole={accessRole} />
+          </span>
+        </Hoverlay>
+      )
+    }
+    return <AccessRoleBadge accessRole={accessRole} />
+  }
 
   return (
     <>
@@ -292,14 +329,14 @@ export function FileClassAccessRoleMatrixTab() {
       {!isLoading && fileClasses !== null && accessRoles !== null && (
         <Matrix
           rows={fileClasses}
-          columns={accessRoles}
+          columns={matrixColumns}
           rowKey={(fileClass) => fileClass.key}
           columnKey={(accessRole) => accessRole.key}
           rowsLabel="FileClass"
           columnsLabel="AccessRole"
           cornerContent={brushes}
           rowHeader={(fileClass) => getTextInCurrentLanguage(fileClass.displayName)}
-          columnHeader={(accessRole) => <AccessRoleBadge accessRole={accessRole} />}
+          columnHeader={renderColumnHeader}
           isMarked={isShownMarked}
           markText={getShownMarkText}
           cellClassName={getCellClassName}

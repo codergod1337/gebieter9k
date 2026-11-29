@@ -73,9 +73,18 @@ Download, Viewer. Werte gehen nur über den term- und terms-Parser hinein.
 |---|---|
 | ADMIN oder FILE_MANAGER | `status:ACTIVE` |
 | angemeldeter User | `status:ACTIVE AND readerAccessRoleKeys:(<meine Rollen>) AND ( authorUsersGuid:<ich> OR visibility:(AUTHENTICATED ANY) OR editorUsersGuids:<ich> OR readableForFriendsOfUsersGuid:(<meine Freunde>) OR galleryIds:(<meine Galerien und die, in die ich hochladen darf>) )` |
-| ohne Anmeldung | später, wenn es öffentliche Profile ohne Login gibt: `visibility:ANY` und eine FileClass, die das erlaubt |
+| ohne Anmeldung (gebaut 2026-11-29) | `status:(ACTIVE DEACTIVATED ARCHIVED) AND readerAccessRoleKeys:ANY AND visibility:ANY`: die FileClass erlaubt „jeder, auch ohne Anmeldung“ UND die Datei ist für alle sichtbar |
 
 - Die Leserollen der FileClass sind die Obergrenze, die Sichtbarkeit schränkt darunter ein.
+- **Ohne Anmeldung (Nutzer 2026-11-29: „die fileclass sollte auch anonym lesen dürfen“):** An den Rechten einer
+  FileClass kann der feste Wert `ANY` stehen (`gebiter.solr.reader-any-key`, nur mit Lesen,
+  `docu/entities/FileClassAccessRole.md`); neue Dokumente der FileClass tragen ihn in `readerAccessRoleKeys`. Der
+  Lesefilter nimmt `ANY` bei JEDEM Leser zu seinen Rollen dazu (`<meine Rollen>` oben heißt also „meine Rollen und
+  `ANY`“). Ein Besucher hat nur diesen einen Wert und nur den einen Weg `visibility:ANY`; Autor, Freunde, Galerien
+  gibt es für ihn nicht. Erreichbar über `GET /api/share/file-document/{id}` (Felder mit „Wer liest“ = `ANY`) und
+  `GET /api/share/file-document/download/{id}`. Beispiel: `pendel.py`, FileClass `PROGRAMM` (bei `ANY` „L“),
+  `visibility` `ANY` → jeder; dieselbe Datei mit `visibility` `NONE` → nur Autor, FILE_MANAGER, ADMIN; ein Foto mit
+  `visibility` `ANY`, an dessen FileClass nur `USER` liest → nur Angemeldete.
 - **Gemeinsame Galerie (2026-11-22):** Der letzte Weg `galleryIds:(…)` lässt den Besitzer jedes Bild seiner Galerien
   sehen, auch das eines anderen Uploaders, und einen Uploadberechtigten (`GalleryUploader`) die ganze Galerie, egal
   wie sie eingestellt ist. Beide Listen von Galerien liegen je angemeldetem User im Hauptspeicher, wie die

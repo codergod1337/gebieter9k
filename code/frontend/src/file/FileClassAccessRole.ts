@@ -1,7 +1,13 @@
+import { READER_ANY_KEY } from '../auth/access/readerAny.ts'
+
 /**
  * Ein Eintrag „Recht X darf an FileClass Y …“, so wie das Backend ihn als JSON liefert: drei eigene Schalter (Nutzer
  * 2026-11-11), lesen, bearbeiten, hochladen. Bearbeiten und Hochladen schließen Lesen ein, das stellt das Backend
  * sicher. Einen Eintrag gibt es nur, wenn mindestens ein Schalter an ist.
+ *
+ * Statt eines Rechts kann in `accessRoleKey` der feste Wert „jeder, auch ohne Anmeldung“ stehen ({@link READER_ANY_KEY},
+ * Nutzer 2026-11-29), dann nur mit `readGranted`: Dateien dieser FileClass, die für alle sichtbar sind, liest auch ein
+ * Besucher ohne Konto.
  * Doku: `docu/entities/FileClassAccessRole.md`
  */
 export type FileClassAccessRole = {
@@ -52,8 +58,8 @@ export function getUploadableFileClassKeys(
 
 /**
  * Die FileClasses, deren Dateien ein User mit diesen Rechten lesen darf: an denen eines seiner Rechte „Lesen“ hat
- * (Bearbeiten und Hochladen schließen es ein). Nur die bietet z. B. die Dateiliste an, in anderen fände er ohnehin
- * nichts.
+ * (Bearbeiten und Hochladen schließen es ein) oder an denen jeder liest, auch ohne Anmeldung. Nur die bietet z. B. die
+ * Dateiliste an, in anderen fände er ohnehin nichts.
  */
 export function getReadableFileClassKeys(
   fileClassAccessRoles: FileClassAccessRole[],
@@ -61,7 +67,8 @@ export function getReadableFileClassKeys(
 ): Set<string> {
   const readableFileClassKeys = new Set<string>()
   for (const fileClassAccessRole of fileClassAccessRoles) {
-    if (fileClassAccessRole.readGranted && hasAccessRole(fileClassAccessRole.accessRoleKey)) {
+    const readableForAnyone = fileClassAccessRole.accessRoleKey === READER_ANY_KEY
+    if (fileClassAccessRole.readGranted && (readableForAnyone || hasAccessRole(fileClassAccessRole.accessRoleKey))) {
       readableFileClassKeys.add(fileClassAccessRole.fileClassKey)
     }
   }

@@ -2,6 +2,7 @@ import Table from 'react-bootstrap/Table'
 import { useNavigate } from 'react-router'
 import type { AccessRole } from '../../auth/access/AccessRole.ts'
 import { AccessRoleBadge } from '../../auth/access/AccessRoleBadge.tsx'
+import { READER_ANY } from '../../auth/access/readerAny.ts'
 import { ContentBox } from '../../components/ContentBox.tsx'
 import { EditButton } from '../../components/EditButton.tsx'
 import { NewEntityButton } from '../../components/NewEntityButton.tsx'
@@ -65,7 +66,9 @@ export function FileClassTab() {
   }
 
   function renderAccessRoleBadges(fileClassKey: string, grant: FileClassGrant) {
-    const accessRolesWithGrant = getAccessRolesWithFileClassGrant(accessRoles, fileClassAccessRoles, fileClassKey, grant)
+    // vorn „Alle, auch ohne Anmeldung“ (kein Recht, kann an einer FileClass aber lesen), dahinter die Rechte
+    const accessRolesAndAnyone = [READER_ANY, ...accessRoles]
+    const accessRolesWithGrant = getAccessRolesWithFileClassGrant(accessRolesAndAnyone, fileClassAccessRoles, fileClassKey, grant)
     return (
       <span className="d-inline-flex flex-wrap gap-1">
         {accessRolesWithGrant.map((accessRole) => (

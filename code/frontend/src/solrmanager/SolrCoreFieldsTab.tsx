@@ -15,12 +15,12 @@ import { NewEntityButton } from '../components/NewEntityButton.tsx'
 import { Table, type TableColumn } from '../components/Table.tsx'
 import { useListingOrder } from '../components/useListingOrder.ts'
 import { getTextInCurrentLanguage } from '../language/getTextInCurrentLanguage.ts'
+import { READER_ANY } from '../auth/access/readerAny.ts'
 import { useMasterData } from '../masterdata/useMasterData.ts'
 import {
   isSolrFieldSwitchAllowed,
   type NewSolrField,
   SOLR_FIELD_NO_READER_TEXT,
-  SOLR_FIELD_READER_ANY,
   SOLR_FIELD_SWITCH_COLUMNS,
   type SolrField,
   type SolrFieldSwitchName,
@@ -142,12 +142,12 @@ export function SolrCoreFieldsTab() {
   }
 
   /**
-   * Was bei „Wer liest“ zur Wahl steht: zuerst „Alle, auch ohne Anmeldung“ ({@link SOLR_FIELD_READER_ANY}), dann die
+   * Was bei „Wer liest“ zur Wahl steht: zuerst „Alle, auch ohne Anmeldung“ ({@link READER_ANY}), dann die
    * Rechte aus den Stammdaten. Leer, solange die Stammdaten fehlen.
    */
   let readerChoices: AccessRole[] = []
   if (accessRoles !== null) {
-    readerChoices = [SOLR_FIELD_READER_ANY, ...accessRoles]
+    readerChoices = [READER_ANY, ...accessRoles]
   }
 
   /** Was bei „Wer liest“ gewählt ist: ein Recht oder „Alle, auch ohne Anmeldung“; `null` für niemand. */
