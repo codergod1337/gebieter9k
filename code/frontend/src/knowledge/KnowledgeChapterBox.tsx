@@ -6,6 +6,7 @@ import { getTextInCurrentLanguage } from '../language/getTextInCurrentLanguage.t
 import { getTextInCurrentLanguageWithValues } from '../language/getTextInCurrentLanguageWithValues.ts'
 import { useOrigin } from '../navigation/useOrigin.ts'
 import { getKnowledgePagesOfChapter, type KnowledgeBase } from './KnowledgeBase.ts'
+import { formatNumberedTitle, getKnowledgeChapterNumber, getNumberPartsDirectlyInChapter } from './knowledgeNumbers.ts'
 import { getKnowledgePagePath } from './knowledgePaths.ts'
 import { KNOWLEDGE_TEXTS } from './knowledgeTexts.ts'
 import { getKnowledgePageText, type KnowledgePageDocument } from './page/KnowledgePageDocument.ts'
@@ -23,7 +24,8 @@ type KnowledgeChapterBoxProps = {
 /**
  * Ein Kapitel der Wissensdatenbank als ContentBox: seine veröffentlichten Seiten als Liste, je Seite der Titel und ein
  * Satz, worum es geht. Zuerst die Seiten, die direkt im Kapitel stehen, dann je Unterkapitel seine Seiten unter seinem
- * Namen. Ein Klick öffnet die Seite.
+ * Namen. Ein Klick öffnet die Seite. Vor jeder Überschrift steht ihre Nummer („4 Lineare Algebra 1“, „4.7 Eigenwerte“,
+ * „4.7.6 Jordan-Normalform“); wie sie entsteht, steht in `knowledgeNumbers.ts`.
  */
 export function KnowledgeChapterBox({ knowledgeBase, knowledgeChapter, originLabel }: KnowledgeChapterBoxProps) {
   const originNavigation = useOrigin()
@@ -31,15 +33,25 @@ export function KnowledgeChapterBox({ knowledgeBase, knowledgeChapter, originLab
   const fieldNames = knowledgeBase.fieldNames
   const rubricKey = knowledgeChapter.rubricKey
   const chapterKey = knowledgeChapter.chapterKey ?? ''
-  const chapterTitle = getTextInCurrentLanguage(knowledgeChapter.displayName)
   const knowledgePagesOfChapter = getKnowledgePagesOfChapter(knowledgeBase, rubricKey, chapterKey)
   const knowledgeSubChapters = getKnowledgeSubChapters(knowledgeBase.knowledgeSections, rubricKey, chapterKey)
   const knownSubChapterKeys = knowledgeSubChapters.map((knowledgeSubChapter) => knowledgeSubChapter.subChapterKey)
+  const chapterNumber = getKnowledgeChapterNumber(knowledgeBase.knowledgeSections, knowledgeChapter)
+  const chapterDisplayNameText = getTextInCurrentLanguage(knowledgeChapter.displayName)
+  const chapterTitle = formatNumberedTitle([chapterNumber], chapterDisplayNameText)
 
-  function renderPageEntry(knowledgePage: KnowledgePageDocument): ReactNode {
+  /**
+   * Der Eintrag einer Seite in der Liste ihres Orts.
+   *
+   * @param placeNumberParts die Teile der Nummer ihres Orts, z. B. `[4, 7]` für das Unterkapitel 4.7
+   * @param pageIndex ihr Platz in der Liste ihres Orts, ab 0
+   */
+  function renderPageEntry(knowledgePage: KnowledgePageDocument, placeNumberParts: number[], pageIndex: number): ReactNode {
     const pageId = getKnowledgePageText(knowledgePage, fieldNames.id) ?? ''
     const pageKey = getKnowledgePageText(knowledgePage, fieldNames.pageKey) ?? ''
-    const pageTitle = getKnowledgePageText(knowledgePage, fieldNames.title)
+    const pageTitleText = getKnowledgePageText(knowledgePage, fieldNames.title) ?? ''
+    const pageNumberParts = [...placeNumberParts, pageIndex + 1]
+    const pageTitle = formatNumberedTitle(pageNumberParts, pageTitleText)
     const pageSummary = getKnowledgePageText(knowledgePage, fieldNames.summary)
     const pagePath = getKnowledgePagePath(rubricKey, chapterKey, pageKey)
     return (
@@ -57,13 +69,19 @@ export function KnowledgeChapterBox({ knowledgeBase, knowledgeChapter, originLab
   })
   const pageGroups: ReactNode[] = []
   if (pagesDirectlyInChapter.length > 0) {
+    const chapterHasSubChapters = knowledgeSubChapters.length > 0
+    const numberPartsDirectlyInChapter = getNumberPartsDirectlyInChapter(chapterNumber, chapterHasSubChapters)
     pageGroups.push(
       <ListGroup key="chapter" variant="flush">
-        {pagesDirectlyInChapter.map(renderPageEntry)}
+        {pagesDirectlyInChapter.map((knowledgePage, pageIndex) => {
+          return renderPageEntry(knowledgePage, numberPartsDirectlyInChapter, pageIndex)
+        })}
       </ListGroup>,
     )
   }
-  for (const knowledgeSubChapter of knowledgeSubChapters) {
+  for (const [subChapterIndex, knowledgeSubChapter] of knowledgeSubChapters.entries()) {
+    // die Nummer zählt ALLE Unterkapitel des Kapitels, auch die, die noch keine Seite haben und hier fehlen
+    const subChapterNumberParts = [chapterNumber, subChapterIndex + 1]
     const pagesOfSubChapter = knowledgePagesOfChapter.filter((knowledgePage) => {
       const subChapterKey = getKnowledgePageText(knowledgePage, fieldNames.subChapterKey)
       return subChapterKey === knowledgeSubChapter.subChapterKey
@@ -73,8 +91,14 @@ export function KnowledgeChapterBox({ knowledgeBase, knowledgeChapter, originLab
     }
     pageGroups.push(
       <section key={knowledgeSubChapter.id} className="knowledge-sub-chapter">
-        <h3 className="knowledge-sub-chapter-heading">{getTextInCurrentLanguage(knowledgeSubChapter.displayName)}</h3>
-        <ListGroup variant="flush">{pagesOfSubChapter.map(renderPageEntry)}</ListGroup>
+        <h3 className="knowledge-sub-chapter-heading">
+          {formatNumberedTitle(subChapterNumberParts, getTextInCurrentLanguage(knowledgeSubChapter.displayName))}
+        </h3>
+        <ListGroup variant="flush">
+          {pagesOfSubChapter.map((knowledgePage, pageIndex) => {
+            return renderPageEntry(knowledgePage, subChapterNumberParts, pageIndex)
+          })}
+        </ListGroup>
       </section>,
     )
   }

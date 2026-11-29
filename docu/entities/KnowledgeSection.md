@@ -92,6 +92,8 @@ Anlegen einer Rubrik: `{"rubricKey": "MATHE", "displayName": {"de": "Mathe"}}`; 
 
 ## Getestet
 
+2026-11-29, Nummern beim Lesen: Der Platz der Kapitel und Unterkapitel ist ihre Nummer vor der Überschrift („4 Lineare Algebra 1“, „4.7 Eigenwerte“), Regel in [`knowledgeNumbers.ts`](../../code/frontend/src/knowledge/knowledgeNumbers.ts); gesehen im Firefox gegen ein nachgestelltes Backend, Einzelheiten in [`KNOWLEDGE.md`](../solr-cores/KNOWLEDGE.md).
+
 2026-11-29, Spalte „Nr.“ und Knopf „Darin“ am Unterkapitel: im Firefox ohne Fenster gegen ein nachgestelltes Backend gesehen (Rubriken 1 und 2, Kapitel 1 bis 4, Unterkapitel 1 bis 8 mit „0 Seiten“ bis „8 Seiten“); Einzelheiten in [`KNOWLEDGE.md`](../solr-cores/KNOWLEDGE.md).
 
 2026-11-27, auf dem Pi über HTTP, angemeldet unter dem Konto des Nutzers: `POST /api/admin/knowledge-section` zweimal 201 (Rubrik `MATHE` „Mathe“ id 5, Kapitel `GRUNDLAGEN` „Grundlagen“ id 6), derselbe Rubrik-Key noch einmal 409; ohne Anmeldung gelesen: beide Zeilen da. Das sind die ersten echten Zeilen.

@@ -23,8 +23,11 @@ type TableProps<T> = {
   detailTitle: (row: T) => ReactNode
   /** Text, wenn es keine Zeilen gibt */
   emptyText: string
-  /** Macht die Zeilen per Drag and Drop verschiebbar (Griff ganz links). Bekommt die Zeilen in neuer Reihenfolge. */
-  onReorder?: (reorderedRows: T[]) => void
+  /**
+   * Macht die Zeilen per Drag and Drop verschiebbar (Griff ganz links). Bekommt die Zeilen in neuer Reihenfolge und den
+   * Key der gezogenen Zeile.
+   */
+  onReorder?: (reorderedRows: T[], movedRowKey: string) => void
   /** Sperrt den Griff, z. B. solange eine neue Reihenfolge gespeichert wird */
   reorderDisabled?: boolean
   /**

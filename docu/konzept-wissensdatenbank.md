@@ -335,8 +335,10 @@ Später, eigener Gang (Nutzer): die aus `content` aufbereiteten Schlagwörter f�
    per drag and drop das ordnen können und dann in den jeweiligen solr dokumenten speichern“): im Reiter „Gliederung“
    eine vierte Box „Seiten“ mit Griff zum Ziehen, in allen vier Tabellen die Spalte „Nr.“; der Platz einer Seite steht
    in ihrem Solr-Dokument und wird über das normale Ändern der Seite gesetzt (Nutzer: „über den selben endpunkt wie den
-   edit, denn das ist ja nichts anderes“), der von Kapiteln und Unterkapiteln steht weiter in Postgres. Offen (Frage an den Nutzer): ob die
-   Nummern auch beim Lesen stehen sollen.
+   edit, denn das ist ja nichts anderes“), der von Kapiteln und Unterkapiteln steht weiter in Postgres. Am selben Tag dazu (Nutzer:
+   „ja die nummer nsollen vor den überschriften stehen“): Beim Lesen steht vor jeder Überschrift ihre Nummer, z. B.
+   „4 Lineare Algebra 1“, „4.7 Eigenwerte“, „4.7.6 Jordan-Normalform“; der Reiter „Seiten“ ist nach der Gliederung
+   geordnet.
 4. Die Suche über die Seiten (Titel, Zusammenfassung, Schlagwörter; später aufbereitete Schlagwörter aus dem Inhalt).
 5. Danach: die Bewegung (ein Punkt im Achsenkreuz, Slider, Umschalter kartesisch/polar), weitere Kapitel,
    Stern-Gerlach, Statistik.

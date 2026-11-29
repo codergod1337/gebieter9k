@@ -25,6 +25,92 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-11-29 16:04 – Nummern vor den Überschriften beim Lesen; Kleinigkeiten zur Reihenfolge
+
+- Ansage: „ja die nummer nsollen vor den überschriften stehen. wenn du meinst dass das so übersichtlicher ist, änder
+  auch die anderen kleinigkeiten“
+- Heißt: (1) In der Wissensdatenbank stehen die Nummern vor den Überschriften: Kapitel „4 Lineare Algebra 1“,
+  Unterkapitel „4.7 Eigenwerte“, Seite „4.7.6 Jordan-Normalform“. (2) Die Kleinigkeit mit dem „Geändert“ beim Tausch
+  zweier Nachbarn beheben; weitere Kleinigkeiten nach meinem Urteil, wenn es dadurch übersichtlicher wird.
+- Plan:
+  1. Nummern beim Lesen. Regel: Kapitel zählen in ihrer Rubrik, Unterkapitel in ihrem Kapitel, Seiten in ihrem
+     Unterkapitel, jeweils in der Reihenfolge, in der sie dastehen (beim Lesen zählen nur veröffentlichte Seiten).
+     Kapitel ohne Unterkapitel: Seiten „3.1“, „3.2“. Stehen in einem Kapitel MIT Unterkapiteln Seiten direkt im
+     Kapitel, bekommen sie die 0 an der Stelle des Unterkapitels („1.0.1“), damit sie nicht mit „1.1 Vektoren“
+     zusammenfallen. Orte: Übersicht einer Rubrik und eines Kapitels (Titel der ContentBox, Überschrift des
+     Unterkapitels, Einträge der Seiten) und die Überschrift der geöffneten Seite.
+  2. „Geändert“: Der globale Sortier-Bereich gibt den Key der gezogenen Zeile mit; die Box „Seiten“ ändert genau
+     diese Seite. Das Erraten aus zwei Reihenfolgen (`findMovedItem`) fällt weg.
+  3. Meine Kleinigkeit dazu: Der Reiter „Seiten“ ordnet seine Liste nach der Gliederung (Rubrik, Kapitel,
+     Unterkapitel, Platz). Seit die Plätze je Unterkapitel zählen, stünden sonst alle ersten Seiten vorn, dann alle
+     zweiten.
+  4. Prüfen (Typprüfung, Bau, Firefox gegen das nachgestellte Backend), Doku, vormerken; nach dem Push des Nutzers
+     nur das Frontend auf dem Pi bauen und von außen ansehen.
+- Bestand gelesen: Überschriften gibt es in den Übersichten (Kapitel als Titel der ContentBox, Unterkapitel, Einträge
+  der Seiten). Die geöffnete Seite zeigt ihren eigenen Titel gar nicht (nur den Inhalt); dort kommt deshalb keine
+  Nummer hin.
+- Ansage des Nutzers mitten in der Arbeit (zwischen 16:04 und 16:10, die Uhrzeit habe ich nicht gemessen): „denk dran alles was wir mit drag and drop sortieren, bzw. in dem fall
+  umsortieren, soll einen handel bekommen und eine dropvorschau! das sollte sich aufgrund unserer SOLID regel auch von
+  alleine ergeben“. Belegt: Die Box „Seiten“ nutzt die zentrale Tabelle mit `onReorder` (globaler Sortier-Bereich,
+  `useSortableItem`); Griff links und Vorschau beim Ziehen (die anderen Zeilen rücken live beiseite, die gezogene ist
+  hervorgehoben) kommen daher, nichts davon ist eigens gebaut. Im Bild mitten im Ziehen gesehen.
+- Gebaut (Typprüfung und `npm run build` ohne Fehler):
+  1. Nummern: `knowledge/knowledgeNumbers.ts` (Regel), `KnowledgeChapterBox` setzt die Nummer vor Kapitel,
+     Unterkapitel und Seiten.
+  2. „Geändert“: `SortableArea.onReorder(reorderedItems, movedItemKey)`, durchgereicht von `Table`, `Matrix` und
+     `useListingOrder`; `KnowledgeSectionPageBox` ändert genau die gezogene Seite; `components/findMovedItem.ts`
+     gelöscht. Angepasst, weil sie `reorder` selbst aufrufen: `FileExtensionTab`.
+  3. Reiter „Seiten“: `sortKnowledgePagesByOutline.ts`, Liste nach der Gliederung geordnet.
+- Im Firefox ohne Fenster gegen das nachgestellte Backend (Kopie der 32 Seiten vom Pi, Stand nach dem Durchzählen):
+  `/wissen/mathe` mit „1 Grundlagen“, „1.0.1 Figuren (Testseite)“, „1.1 Vektoren“, „2.8.2 Taylor-Polynom“,
+  „3.1 Selbstähnlichkeit“, „4.7 Eigenwerte“, „4.7.6 Jordan-Normalform“; Nachbarn nach oben und nach unten getauscht:
+  gespeichert wird jeweils die gezogene Seite; Bild mitten im Ziehen; Reiter „Seiten“ in der Reihenfolge der
+  Gliederung. Backend unverändert.
+- Doku nachgezogen (`KNOWLEDGE.md`, `KnowledgeSection.md`, Konzept), Regel `drag-drop-handle-and-preview` angelegt.
+- Stand 16:10: alles mit `git add` vorgemerkt, NICHT committet. NICHT geprüft: auf dem Pi, Handy, Chrome.
+- **Nächster Schritt: Der Nutzer committet und pusht. Danach auf dem Pi nur das Frontend bauen und starten und von
+  außen ohne Anmeldung `/wissen/mathe` ansehen (Nummern).**
+
+## 2026-11-29 15:53 – Reihenfolge der Seiten: zweiter Bau, Ziehen am echten Pi prüfen
+
+- Ansage: „ist gepusht, ich kann noch nichts per drag and drop sortieren.“
+- Heißt: Der Stand, in dem der Service den Platz selbst annimmt, ist gepusht; auf dem Pi läuft noch der alte (dort
+  kommt der Platz nicht an, das erklärt die Seiten). Ob damit alles erklärt ist („nichts“ kann auch Kapitel und
+  Unterkapitel meinen oder das Ziehen mit der Maus), prüfe ich am echten Pi statt es anzunehmen.
+- Plan: (a) Stand im Git ansehen; (b) Pi: nur das Backend bauen und starten; (c) am echten Backend eine Seite auf
+  einen anderen Platz setzen, nachlesen, zurücksetzen; (d) im Firefox ohne Fenster am echten Pi angemeldet (unter dem
+  Konto des Nutzers) mit der MAUS ziehen: eine Seite und ein Unterkapitel, jeweils hin und zurück; (e) vorhandene
+  Seiten je Ort durchzählen; (f) eintragen.
+- (a) Gepusht ist `fb0d15c` („solrmapping12“, 15:53): die Änderung am Service und die Doku; `main` gleich `origin/main`.
+- (b) Pi, 15:54: vorher Last 0,00, 12 GiB RAM verfügbar, Platte 13 %, 45,2 °C, alle 5 Container liefen. Abgekoppeltes
+  Skript: Images als `:vorher` (Backend `f4735f4073df`, Frontend `b2715ad171d5`, der Stand `1c37ff5`), `git pull
+  --ff-only` auf `fb0d15c`, nur `backend` gebaut (24 s) und gestartet 15:54:36. Backend: „Started Gebiter9kApplication
+  in 17.312 seconds“ (15:54:53), 0 ERROR, 0 WARN, neues Image `dfb8ed27cc39`. Danach 49,6 °C, `/tmp` leer, Verbindung zu.
+- (c) 15:55 am echten Backend unter dem Konto des Nutzers (eine Anmeldung, abgemeldet 204), `PUT
+  /api/admin/knowledge-page` mit `listingPosition`: „Figuren (Testseite)“ von Platz 2 auf 1; in „Vektoren“ (Plätze
+  3, 4, 5) die letzte Seite auf Platz 1 → 1 Kreuzprodukt, 2 Vektoren und Komponenten, 3 Skalarprodukt; zurück auf
+  Platz 3 → Reihenfolge wie vorher, Plätze 1, 2, 3; Platz 99 → bleibt letzte. Abgelehnt mit 400: 0, −3, 2,5, „drei“,
+  leer; danach unverändert. Der Platz kommt also an, ohne dass am SolrManager etwas geändert wurde.
+- (e) Im selben Lauf alle Orte durchgezählt, deren Plätze nicht 1 bis n waren (erste Seite auf Platz 1):
+  Differentialrechnung 4–7 → 1–4, Determinanten 8, 14 → 1, 2, Eigenwerte 1, 2, 3, 4, 9, 10, 11, 15 → 1–8, Lineare
+  Abbildungen 7, 13 → 1, 2, Vektorräume 5, 6, 12 → 1–3. Endstand: alle zwölf Orte 1 bis n, Reihenfolge unverändert.
+  Nebenwirkung: Die jeweils geänderte Seite hat ein neues „Geändert“ (Verschieben ist ein Bearbeiten).
+- (d) 15:58 bis 16:00 am echten Pi im Firefox ohne Fenster, angemeldet unter dem Konto des Nutzers (Sitzung in den
+  Firefox übernommen, am Ende dort abgemeldet, 204), Reiter „Gliederung“ mit `?rubric=MATHE&chapter=
+  LINEARE_ALGEBRA_EINS&subChapter=VEKTORRAEUME`: vier Tabellen, 17 Griffe. Mit der MAUS am Griff gezogen: Seite
+  „Basis“ von Platz 1 auf 2 (Toast „Reihenfolge gespeichert“, Bild gesehen) und zurück; Unterkapitel „Algebraische
+  Grundbegriffe“ von 1 auf 2 und zurück. Von außen nachgelesen: Seiten 1 Basis, 2 Koordinaten und Basiswechsel,
+  3 Übungen; Unterkapitel 1 bis 4 wie vorher. Zwei Stolpersteine dabei, beide nicht am Code: Mein Prüfskript hatte
+  beim ersten Lauf nicht fertig gescrollt (Sitzung trotzdem abgemeldet), beim zweiten fiel kurz die Namensauflösung
+  aus (vor der Anmeldung, keine Sitzung offen).
+- Aufgefallen (nicht geändert): Tauschen zwei NACHBARN den Platz, lässt sich aus den beiden Reihenfolgen nicht
+  ablesen, welche der beiden gezogen wurde. Beim Zurückziehen von „Basis“ bekam deshalb „Koordinaten und Basiswechsel“
+  die Änderung (Platz 2) und damit das neue „Geändert“. Die Reihenfolge stimmt in jedem Fall. Abhilfe wäre, dass der
+  Sortier-Bereich den Key der gezogenen Zeile mitgibt.
+- **Fertig 16:01.** Die Seiten lassen sich auf dem Pi per Ziehen ordnen. NICHT geprüft: Handy, Chrome. Offen beim
+  Nutzer: Nummern auch beim Lesen zeigen (Frage gestellt); die Gliederung auf das normale Ändern umstellen (Frage vom
+  15:39 unbeantwortet). Doku mit `git add` vorgemerkt, nicht committet.
+
 ## 2026-11-29 15:44 – Reihenfolge der Seiten: Bau auf dem Pi; der Platz soll nicht am SolrManager hängen
 
 - Ansage: „ist gepusht! der solr manager sollte recht wenig mit der seitennummerierung also der positionierung zu tun

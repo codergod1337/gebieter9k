@@ -52,7 +52,7 @@ type MatrixProps<R, C> = {
    * Reihenfolge an. Die Zellen hängen an `rowKey` und `columnKey`, nie an der Stelle, deshalb bleibt jede Verknüpfung
    * richtig, egal wie die Zeilen stehen.
    */
-  onRowReorder?: (reorderedRows: R[]) => void
+  onRowReorder?: (reorderedRows: R[], movedRowKey: string) => void
   /** sperrt die Griffe, z. B. während die neue Reihenfolge gespeichert wird */
   isRowReorderDisabled?: boolean
 }

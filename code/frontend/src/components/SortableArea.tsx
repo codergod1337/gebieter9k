@@ -19,8 +19,11 @@ import type { ReactNode } from 'react'
 type SortableAreaProps<T> = {
   items: T[]
   itemKey: (item: T) => string
-  /** nach dem Loslassen: die Elemente in neuer Reihenfolge. Ohne Änderung kommt nichts. */
-  onReorder: (reorderedItems: T[]) => void
+  /**
+   * nach dem Loslassen: die Elemente in neuer Reihenfolge und der Key des EINEN Elements, das gezogen wurde (die
+   * anderen sind nur aufgerückt). Ohne Änderung kommt nichts.
+   */
+  onReorder: (reorderedItems: T[], movedItemKey: string) => void
   /** `list` (Standard): untereinander, z. B. Tabellenzeilen; `grid`: Kacheln im Raster, z. B. die Bilder einer Galerie. */
   layout?: 'list' | 'grid'
   children: ReactNode
@@ -56,7 +59,7 @@ export function SortableArea<T>({ items, itemKey, onReorder, layout = 'list', ch
       return
     }
     const reorderedItems = arrayMove(items, fromIndex, toIndex)
-    onReorder(reorderedItems)
+    onReorder(reorderedItems, activeKey)
   }
 
   return (

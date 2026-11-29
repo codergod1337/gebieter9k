@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 import { getFirstErrorDetail } from '../../api/getFirstErrorDetail.ts'
 import { ContentBox } from '../../components/ContentBox.tsx'
-import { findMovedItem } from '../../components/findMovedItem.ts'
 import { LoadStatus } from '../../components/LoadStatus.tsx'
 import { StatusMark } from '../../components/StatusMark.tsx'
 import { Table, type TableColumn } from '../../components/Table.tsx'
@@ -80,20 +79,20 @@ export function KnowledgeSectionPageBox({
   }
 
   /**
-   * Speichert die neue Reihenfolge: Gezogen wurde genau eine Seite; sie wird mit ihrem neuen Platz geändert, wie jedes
-   * andere Feld einer Seite. Die anderen Seiten rücken im Backend auf.
+   * Speichert die neue Reihenfolge: Die gezogene Seite wird mit ihrem neuen Platz geändert, wie jedes andere Feld
+   * einer Seite. Die anderen Seiten rücken im Backend auf. So trägt auch genau die gezogene Seite die Änderung
+   * („zuletzt geändert“), nicht eine Nachbarin.
    */
-  async function saveKnowledgePageOrder(knowledgePageIdsInOrder: string[]): Promise<boolean> {
-    if (knowledgePages === null || fieldNames === null) {
+  async function saveKnowledgePageOrder(knowledgePageIdsInOrder: string[], movedKnowledgePageId: string): Promise<boolean> {
+    if (fieldNames === null) {
       return false
     }
-    const knowledgePageIdsBefore = knowledgePages.map(getKnowledgePageId)
-    const movedKnowledgePage = findMovedItem(knowledgePageIdsBefore, knowledgePageIdsInOrder)
-    if (movedKnowledgePage === null) {
+    const movedIndex = knowledgePageIdsInOrder.indexOf(movedKnowledgePageId)
+    if (movedIndex < 0) {
       return false
     }
-    const changedFieldValues = { [fieldNames.listingPosition]: movedKnowledgePage.listingPosition }
-    const changedKnowledgePage = await changeKnowledgePage(movedKnowledgePage.key, changedFieldValues)
+    const changedFieldValues = { [fieldNames.listingPosition]: movedIndex + 1 }
+    const changedKnowledgePage = await changeKnowledgePage(movedKnowledgePageId, changedFieldValues)
     await onChanged()
     return changedKnowledgePage !== null
   }

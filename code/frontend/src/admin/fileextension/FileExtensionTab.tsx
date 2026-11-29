@@ -102,6 +102,7 @@ export function FileExtensionTab() {
   function handleFileExtensionBlockReorder(
     reorderedFileExtensionBlock: FileExtensionBlock,
     reorderedFileExtensions: FileExtension[],
+    movedFileExtensionKey: string,
   ) {
     if (fileExtensionBlocks === null) {
       return
@@ -116,7 +117,7 @@ export function FileExtensionTab() {
       }
       allFileExtensionsInOrder.push(...fileExtensionsOfBlock)
     }
-    void fileExtensionListingOrder.reorder(allFileExtensionsInOrder)
+    void fileExtensionListingOrder.reorder(allFileExtensionsInOrder, movedFileExtensionKey)
   }
 
   function getFileExtensionCountOfGroup(fileExtensionGroup: FileExtensionGroup): number {
@@ -283,8 +284,8 @@ export function FileExtensionTab() {
                     <SortableArea
                       items={fileExtensionBlock.fileExtensions}
                       itemKey={getFileExtensionKey}
-                      onReorder={(reorderedFileExtensions) =>
-                        handleFileExtensionBlockReorder(fileExtensionBlock, reorderedFileExtensions)
+                      onReorder={(reorderedFileExtensions, movedFileExtensionKey) =>
+                        handleFileExtensionBlockReorder(fileExtensionBlock, reorderedFileExtensions, movedFileExtensionKey)
                       }>
                       <tbody>
                         {fileExtensionBlock.fileExtensions.map((fileExtension) => (
