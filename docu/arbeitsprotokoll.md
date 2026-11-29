@@ -25,6 +25,40 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-11-29 15:44 – Reihenfolge der Seiten: Bau auf dem Pi; der Platz soll nicht am SolrManager hängen
+
+- Ansage: „ist gepusht! der solr manager sollte recht wenig mit der seitennummerierung also der positionierung zu tun
+  haben. das feld kann wie jedes andere JEDER lesen in seiner response. verstehe deine frage also nicht wirklich“
+- Belegt: gepusht ist `1c37ff5` (15:40), der Stand mit dem Umbau auf das normale Ändern; `main` gleich `origin/main`.
+- Heißt (mein Verständnis): (1) Bauen. (2) Dass das Ändern des Platzes an einem Schalter im SolrManager hängt („vom
+  Client“ am Feld `listingPosition`), will er nicht: Den Platz soll das Backend selbst annehmen. Im gepushten Stand
+  hängt es noch daran. (3) Meine Frage 1 (Nummern beim Lesen) hat er als Frage nach dem Leserecht verstanden; das Feld
+  ist für jeden lesbar, daran lag es nie. Die Frage war eine nach der Anzeige; neu und mit Beispiel stellen.
+- Plan: (a) sauber übersetzen (`clean compile`), (b) Pi: Stand ansehen, Images sichern, pullen, Backend und Frontend
+  bauen, starten, prüfen; (c) am echten Backend nachsehen, ob ein genannter Platz ankommt; (d) Service so ändern, dass
+  er den Platz selbst annimmt, gleich was am Feld bei „vom Client“ steht (dafür ist noch ein Push nötig, danach nur
+  das Backend neu bauen); (e) Doku und Regel anpassen.
+- (a) `./mvnw -o -DskipTests clean compile` ohne Fehler (15:44).
+- (b) Pi, 15:45 bis 15:46: vorher Last 0,01, 12 GiB RAM verfügbar, Platte 13 %, 42,5 °C, alle 5 Container liefen.
+  Abgekoppeltes Skript (`nohup`, `pipefail`): Images als `:vorher` gesichert (Backend `66fc4ae60f06`, Frontend
+  `e885adac25a7`, der Stand `1e5e205`), `git pull --ff-only` auf `1c37ff5`, `backend` gebaut (23 s), `frontend` gebaut
+  (8 s), beide gestartet 15:46:02. Backend: „Started Gebiter9kApplication in 17.456 seconds“ (15:46:20), 0 ERROR,
+  0 WARN. Neue Images: Backend `f4735f4073df`, Frontend `b2715ad171d5`. Danach 43,5 °C, `/tmp` auf dem Pi leer,
+  Verbindung zu. Von außen: `/` 200, `/wissen` 200, `/api/share/knowledge-section` 200, `/api/session` ohne Anmeldung 401.
+- (c) 15:47 am echten Backend unter dem Konto des Nutzers (eine Anmeldung, abgemeldet 204): `PUT
+  /api/admin/knowledge-page` mit `{"listingPosition": 1}` für „Figuren (Testseite)“ → 200, die Seite bleibt auf Platz
+  2, `lastChangedAt` unverändert. Belegt: Im gebauten Stand fällt der Platz still weg, weil das Feld in der
+  Feldtabelle nicht „vom Client“ trägt. Folge im Reiter „Gliederung“ auf dem Pi: Eine Seite ziehen meldet
+  „gespeichert“, ändert aber nichts.
+- (d) Service geändert (15:49, `clean compile` ohne Fehler): `changeKnowledgePage` liest einen genannten Platz direkt aus
+  dem JSON des Clients (`readRequestedListingPosition`: ganze Zahl ab 1), gleich was am Feld bei „vom Client“ steht;
+  über die allgemeine Übernahme der Felder wird der Platz nie gesetzt (er steht wieder bei den Feldern, die nur das
+  Backend setzt). Oberfläche unverändert.
+- (e) Doku (`docu/solr-cores/KNOWLEDGE.md`) und Regeln angepasst. Mit `git add` vorgemerkt, NICHT committet.
+- **Nächster Schritt: Der Nutzer committet und pusht noch einmal. Danach auf dem Pi nur das Backend bauen und starten,
+  dann am echten Backend: eine Seite auf einen anderen Platz setzen und nachlesen, zurücksetzen; die vorhandenen
+  Seiten je Ort einmal durchzählen (erste Seite auf Platz 1).**
+
 ## 2026-11-29 15:17 – Wissensdatenbank: Reihenfolge ordnen (Kapitel, Unterkapitel, Seiten) per Ziehen
 
 - Ansage: „ja wir sollten die kapitel wie auch die untrekapitel nummerieren! sprich per drag and drop das ordnen

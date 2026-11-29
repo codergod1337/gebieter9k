@@ -58,7 +58,10 @@ import tools.jackson.databind.ObjectMapper;
  * Seiten direkt im Kapitel). Eine neue oder an einen anderen Ort verschobene Seite kommt hinter die letzte. Den Platz
  * ändert man wie jedes andere Feld über {@link #changeKnowledgePage} (Nutzer 2026-11-29: „die nummer ändern … über den
  * selben endpunkt wie den edit, denn das ist ja nichts anderes“): Die Seite rückt an den genannten Platz, ihre
- * Geschwister rücken auf, und alle werden von 1 an durchgezählt. Dafür muss am Feld „vom Client“ stehen.
+ * Geschwister rücken auf, und alle werden von 1 an durchgezählt. Der Platz hängt dabei nicht an der Feldtabelle des
+ * SolrManagers (Nutzer 2026-11-29: „der solr manager sollte recht wenig mit der seitennummerierung also der
+ * positionierung zu tun haben“): Diesen einen Wert nimmt der Service selbst an, gleich was am Feld bei „vom Client“
+ * steht. Gelesen wird das Feld wie jedes andere nach „Wer liest“.
  * <p>
  * Doku: {@code docu/solr-cores/KNOWLEDGE.md}.
  */
@@ -284,8 +287,11 @@ public class KnowledgePageService {
 				changedFieldNames.add(rawFieldName);
 			}
 		}
+		// den Platz nimmt der Service selbst an, nicht über die Feldtabelle: Er gehört zur Ordnung der Seiten, nicht zum Kern
+		String listingPositionFieldName = knowledgeSolrFieldNames.getListingPosition();
+		boolean listingPositionRequested = rawClientFieldValues.containsKey(listingPositionFieldName);
 		List<String> readableFieldNames = getReadableFieldNamesForCurrentUsers();
-		if (changedFieldNames.isEmpty()) {
+		if (changedFieldNames.isEmpty() && !listingPositionRequested) {
 			return toClientDocument(existingSolrDocument, readableFieldNames);
 		}
 
@@ -319,11 +325,9 @@ public class KnowledgePageService {
 		boolean placeChanged = !sameRubric || !sameChapter || !sameSubChapter;
 		// der Platz: Nennt der Client einen, rückt die Seite dorthin und ihre Geschwister rücken auf (auch an einem neuen
 		// Ort); sonst kommt sie an einem neuen Ort hinter die letzte
-		String listingPositionFieldName = knowledgeSolrFieldNames.getListingPosition();
-		boolean listingPositionRequested = changedFieldNames.contains(listingPositionFieldName);
 		Map<String, Map<String, Object>> newValuesByFieldNameById = new LinkedHashMap<>();
 		if (listingPositionRequested) {
-			long requestedListingPosition = readRequestedListingPosition(checkedFieldValues);
+			long requestedListingPosition = readRequestedListingPosition(rawClientFieldValues);
 			Map<String, Long> listingPositionsById = createListingPositionsWithPageAt(knowledgePageId, checkedFieldValues,
 					requestedListingPosition);
 			for (Map.Entry<String, Long> listingPositionEntry : listingPositionsById.entrySet()) {
@@ -369,12 +373,14 @@ public class KnowledgePageService {
 	}
 
 	/**
-	 * Die Felder, die nur das Backend setzt, gleich was in der Feldtabelle bei „vom Client“ steht. Der Platz
-	 * ({@code listingPosition}) gehört nicht dazu: Beim Anlegen vergibt ihn zwar das Backend, ändern darf ihn der Client.
+	 * Die Felder, die über die allgemeine Übernahme der Werte des Clients nie gesetzt werden, gleich was in der
+	 * Feldtabelle bei „vom Client“ steht. Auch der Platz ({@code listingPosition}) steht hier: Nennt ihn der Client beim
+	 * Ändern, nimmt ihn {@link #changeKnowledgePage} selbst an und lässt die Geschwister aufrücken.
 	 */
 	private Set<String> getBackendOwnedFieldNames() {
 		String idFieldName = knowledgeSolrFieldNames.getId();
 		String pageGuidFieldName = knowledgeSolrFieldNames.getPageGuid();
+		String listingPositionFieldName = knowledgeSolrFieldNames.getListingPosition();
 		String contentFormatVersionFieldName = knowledgeSolrFieldNames.getContentFormatVersion();
 		String authorUsersGuidFieldName = knowledgeSolrFieldNames.getAuthorUsersGuid();
 		String createdAtFieldName = knowledgeSolrFieldNames.getCreatedAt();
@@ -383,6 +389,7 @@ public class KnowledgePageService {
 		Set<String> backendOwnedFieldNames = new LinkedHashSet<>();
 		backendOwnedFieldNames.add(idFieldName);
 		backendOwnedFieldNames.add(pageGuidFieldName);
+		backendOwnedFieldNames.add(listingPositionFieldName);
 		backendOwnedFieldNames.add(contentFormatVersionFieldName);
 		backendOwnedFieldNames.add(authorUsersGuidFieldName);
 		backendOwnedFieldNames.add(createdAtFieldName);
@@ -607,20 +614,25 @@ public class KnowledgePageService {
 	}
 
 	/**
-	 * Der Platz, den der Client für eine Seite nennt: eine ganze Zahl ab 1.
+	 * Der Platz, den der Client für eine Seite nennt: eine ganze Zahl ab 1, direkt aus seinem JSON (nicht über die
+	 * Feldtabelle des SolrManagers).
 	 *
-	 * @throws IllegalArgumentException wenn der Wert fehlt (ein Platz lässt sich nicht herausnehmen) oder kleiner als 1 ist
+	 * @param rawClientFieldValues das JSON des Clients, jedes Feld unter seinem Solr-Namen
+	 * @throws IllegalArgumentException wenn der Wert fehlt (ein Platz lässt sich nicht herausnehmen), keine ganze Zahl
+	 *         oder kleiner als 1 ist
 	 */
-	private long readRequestedListingPosition(Map<String, Object> checkedFieldValues) {
+	private long readRequestedListingPosition(Map<String, Object> rawClientFieldValues) {
 		String listingPositionFieldName = knowledgeSolrFieldNames.getListingPosition();
-		Object requestedValue = checkedFieldValues.get(listingPositionFieldName);
+		Object requestedValue = rawClientFieldValues.get(listingPositionFieldName);
 		if (!(requestedValue instanceof Number requestedNumber)) {
-			throw new IllegalArgumentException(listingPositionFieldName + " fehlt: Der Platz einer Seite lässt sich "
-					+ "ändern, aber nicht herausnehmen.");
+			throw new IllegalArgumentException(listingPositionFieldName + " muss eine ganze Zahl ab 1 sein: Der Platz "
+					+ "einer Seite lässt sich ändern, aber nicht herausnehmen.");
 		}
 		long requestedListingPosition = requestedNumber.longValue();
-		if (requestedListingPosition < 1) {
-			throw new IllegalArgumentException(listingPositionFieldName + " muss mindestens 1 sein.");
+		double requestedValueWithFraction = requestedNumber.doubleValue();
+		boolean wholeNumber = requestedValueWithFraction == requestedListingPosition;
+		if (!wholeNumber || requestedListingPosition < 1) {
+			throw new IllegalArgumentException(listingPositionFieldName + " muss eine ganze Zahl ab 1 sein.");
 		}
 		return requestedListingPosition;
 	}
