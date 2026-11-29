@@ -134,6 +134,24 @@ Geprüft als normaler User mit der Rolle USER, ohne ADMIN:
 
 Danach stehen alle 14 Dateien wieder auf NONE, keine trägt etwas im Freunde-Feld.
 
+## 6a. Geprüft am 2026-11-29 auf dem Pi (Stand `fd80fac`): ohne Anmeldung
+
+Noch hat keine FileClass „Alle, auch ohne Anmeldung“ (31 Einträge an FileClass-Rechten, keiner mit `ANY`). Deshalb
+muss ein Besucher für JEDE Datei 404 bekommen:
+
+| Fall | Ergebnis |
+|---|---|
+| Besucher, vier Dateien mit `visibility` `ANY` (FileClass ohne `ANY`) | Dokument 404, Download 404 |
+| Besucher, eine Datei mit `visibility` `AUTHENTICATED` | 404, 404 |
+| Besucher, vier Dateien mit `visibility` `NONE` | 404, 404 |
+| Besucher, id aus 64 Nullen (gibt es nicht) | 404, 404 |
+| Besucher, id, die kein SHA-256 ist | 400 |
+| Besucher, alter Weg `/api/file-document/<id>` | 401 |
+| Admin mit Anmeldung, dieselben Dateien | 200 |
+
+Nicht geprüft: der gute Fall (FileClass mit `ANY` und Datei mit `visibility` `ANY`), weil es so eine FileClass noch
+nicht gibt; der Filter für einen angemeldeten User ohne ADMIN und FILE_MANAGER.
+
 ## Status einer Datei und Feinheiten des Zugriffs (Nutzer 2026-11-09)
 
 **Status (Feld `status`, Werte in `gebiter.file.status-*`):**

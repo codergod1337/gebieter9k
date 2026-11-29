@@ -4,7 +4,7 @@ import type { KnowledgeSection } from './section/KnowledgeSection.ts'
 export const KNOWLEDGE_PATH = '/wissen'
 
 /**
- * Ein Key in der Adresse: klein geschrieben, der Unterstrich als Bindestrich, z. B. `ANALYSIS_1` → `analysis-1`. Ein Key
+ * Ein Key in der Adresse: klein geschrieben, der Unterstrich als Bindestrich, z. B. `ANALYSIS_EINS` → `analysis-eins`. Ein Key
  * hat nur Großbuchstaben, Ziffern und Unterstriche, die Abbildung ist also eindeutig.
  */
 export function getKnowledgePathSegment(key: string): string {

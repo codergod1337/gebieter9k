@@ -100,6 +100,35 @@ Universitäten nur als Anregung für die Auswahl der Themen, nichts übernommen 
 kopieren“). Die weitere Liste der Themen steht im Arbeitsprotokoll vom 2026-11-29 08:13; je Runde zwei bis drei Seiten,
 dazwischen sieht der Nutzer sie an. Was dabei am Format auffiel, steht in [`blockcontent.md`](blockcontent.md).
 
+**Analysis 1 (Nutzer, 2026-11-29):** „ich denke wir können mit mathe analisis 1 beginnen. und je unterüberüberschrift
+eine seite“; dazu: „generell will ich auch übungsaufgaben zu den themen die ich wichtig finde, bei denen sämtliche
+mögliche fragestellungen, ansätze und gängige vereinfachung bei uni prüfungen dran kommen könnten“. Die Themenliste
+(10 Unterkapitel, mit ★ für Übungen) steht im Arbeitsprotokoll vom 2026-11-29 09:47 und gilt (Nutzer: „ja das passt
+soweit“), mit seinen Ergänzungen: injektiv, surjektiv, bijektiv „ÜBERSICHTLICH mit skizzen“ (eigene Seite);
+„taylorreihe ist wichtig und taylor polynomentwicklung“ (zwei Seiten, mit Übungen); eine Seite zum Newton-Fraktal
+„in kombination mit informatik“ („wann was konvergiert und wann nicht. startwerte bei gewollter konvergenz weit weg
+von fraktalgrenzen“).
+
+- **Angelegt am 2026-11-29:** Kapitel `ANALYSIS_EINS` „Analysis 1“ (der Key `ANALYSIS_1` ist nach der Key-Regel
+  ungültig, er muss mit einem Großbuchstaben enden; Adresse `/wissen/mathe/analysis-eins`) mit den Unterkapiteln
+  `GRUNDBEGRIFFE`, `REELLE_ZAHLEN`, `KOMPLEXE_ZAHLEN`, `FOLGEN`, `REIHEN`, `STETIGKEIT`, `ELEMENTARE_FUNKTIONEN`,
+  `DIFFERENTIALRECHNUNG`, `INTEGRALRECHNUNG`, `FUNKTIONENFOLGEN`.
+- **Seiten bisher** (alle in `GRUNDBEGRIFFE`): „Injektiv, surjektiv, bijektiv“, „Vollständige Induktion“, „Übungen:
+  Vollständige Induktion“.
+- **Übungsseiten, so gebaut** (Muster: „Übungen: Vollständige Induktion“; ob das Format gilt, entscheidet der Nutzer
+  nach dem Ansehen): eigene Seite je Thema, oben das Vorgehen als nummerierte Liste, je Aufgabentyp eine ContentBox,
+  je Aufgabe die Stellung, ein Aufklapper „Ansatz“ (Idee und die Vereinfachung, die Zeit spart) und ein Aufklapper
+  „Lösung“ (Kette in EINER Gleichung, Begründung rechts daneben), am Ende „Was sonst noch vorkommt“. Kein neues
+  Element nötig. Aufgaben schreibe ich selbst im Stil von Klausuren.
+- **Newton-Fraktal, Richtung (nicht geschrieben):** am Ende von „Differentialrechnung“ zwei Seiten, „Newton-Verfahren“
+  (reell: Tangente, Iteration, wann es konvergiert, Wahl des Startwerts) und „Newton-Fraktal“ (dasselbe für z³ = 1 in
+  der komplexen Ebene: drei Nullstellen, Einzugsgebiete, fraktale Grenze). Heute geht in der Figur: Startwert ziehen
+  und den Weg der Iteration sehen, dazu ein grobes Raster der Einzugsgebiete. Das feine Bild zum Hineinzoomen braucht
+  ein Bild-Element oder das Python-Programm zum Herunterladen (nächstes Stück zu den Dateien); beides ist nicht gebaut.
+- Die weiteren Grundlagen-Seiten und das nächste Stück zu den Dateien warten dahinter. Sechs Themen der
+  Grundlagen-Liste (komplexe Zahlen, Exponentialfunktion und Logarithmus, Sinus und Kosinus, Ableitung, Integral,
+  Taylor) schreibe ich nur einmal, in Analysis 1 (dem Nutzer am 2026-11-29 gesagt, kein Einwand).
+
 **Ein neues Kapitel oder eine neue Seite:** Rubrik, Kapitel und Unterkapitel legt der Admin im Wissensmanager an (Reiter
 „Gliederung“), eine Seite im Reiter „Seiten“ („neue Seite“), ihren Inhalt im Editor der Seite. Reiter, Übersichten und
 Adressen entstehen daraus von selbst.

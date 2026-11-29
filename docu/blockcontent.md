@@ -204,7 +204,19 @@ Geschrieben von Claude, auf dem Pi unter dem Konto des Nutzers angelegt: „Vekt
 3. **Lange Zeile (behoben am 2026-11-29, siehe „Gleichung, die nicht in ihre Zeile passt“):** Reichte die rechte Seite einer Gleichung weit nach rechts (vier Produkte von Basisvektoren), schoben sich die Notiz der Animation und der Abspiel-Knopf über die Gleichungsnummer; der Knopf ragte über den Rand der ContentBox. Gesehen bei 1300 und bei 1500 Pixeln Fensterbreite.
 4. **Jede Umformung ein eigener Schritt** gilt auch für mich: Auf „Vektoren und Komponenten“ hatte ich Wurzelziehen und Kürzen zuerst in EINE Animation gelegt und es selbst wieder getrennt (Ausgang, Rechenweg, Ergebnis).
 
+## Was an den ersten Analysis-Seiten aufgefallen ist (2026-11-29)
+
+Drei Seiten in Mathe → Analysis 1 → Grundbegriffe („Injektiv, surjektiv, bijektiv“, „Vollständige Induktion“, „Übungen: Vollständige Induktion“), ohne Änderung am Code.
+
+1. **Übungsaufgaben gehen mit den vorhandenen Elementen:** je Aufgabe ein Absatz, die Gleichung der Stellung und zwei Aufklapper mit eigenem Titel („Ansatz“, „Lösung“). Was fehlt: Die Aufgaben zählt niemand (die Nummer steht im Text), und eine Aufgabe ist kein eigenes Ding, das man suchen oder von einer anderen Seite aus verlinken könnte (nur ihre Gleichungen).
+2. **Kette wie in einer Klausur:** EINE Gleichung mit `\begin{aligned} A &= B \\ &\geq C && {\small \text{(Voraussetzung)}} \end{aligned}`: links der Ausdruck, darunter je Zeile Zeichen und nächster Ausdruck, rechts daneben die Begründung. Die Gleichung hat dann kein Relationszeichen auf oberster Ebene und steht als Ganzes in der Mitte. Innerhalb EINER Gleichung gibt es keine Animation (die führt immer zur nächsten Gleichung); für Lösungen von Aufgaben ist das in Ordnung, für erklärende Rechnungen bleiben einzelne Gleichungen.
+3. **Aussage statt Gleichung:** Eine Definition wie `{f(x_1) = f(x_2)} \Rightarrow {x_1 = x_2}` in Gruppen setzen, sonst teilt die Zeile am ersten `=`; ein ganzer Satz als Formel (`{\text{Zu jedem } y \in B \ldots}`) in einer Gruppe steht als Ganzes in der Mitte.
+4. **Figur:** Das Zeichen `!=` kennt die Sprache der Figur nicht (Fehler beim Lesen); stattdessen mit `==` und `if` arbeiten. Ein ziehbarer Punkt rastet an festen Punkten ein mit `attractors: [B1, B2, B3], attractorDistance: 0.7, snatchDistance: 0.9`. Ein Punkt gleitet auf einer Achse mit `ya = axis(…); G = glider(0, 2.25, ya)`. Ein Punkt mit einer Koordinate, die keine Zahl ist (Wurzel aus einer negativen Zahl), wird nicht gezeichnet; so verschwinden Schnittpunkte von selbst. Mehrere kleine Bilder nebeneinander gehen nur in EINER Figur (vier Pfeilbilder in einem Raster); Elemente nebeneinander gibt es weiter nicht.
+5. **Key eines Kapitels:** `ANALYSIS_1` ist kein gültiger Key (er muss mit einem Großbuchstaben enden); das Kapitel heißt `ANALYSIS_EINS`.
+
 ## Getestet
+
+2026-11-29, 09:45, auf dem Pi (Stand `fd80fac`, von außen im Firefox ohne Fenster): „Skalarprodukt“ und „Bewegung“ bei 1300, 1000 und 760 Pixeln Fensterbreite ohne Maßstab an einer Zeile; bei 500 Pixeln je sieben Zeilen mit Maßstab (0,47 bis 0,97), nichts steht über.
 
 2026-11-29, 09:36, Gleichungen umgebaut statt verkleinert: Vorher wurden mit dem Inhalt vom Pi bei 1300 Pixeln Fensterbreite 1 Zeile, bei 1000 vier und bei 760 zwölf Zeilen verkleinert (auf „Skalarprodukt“, „Kreuzprodukt“, „Bewegung“, „Vierervektoren“). Nach dem Umbau (mehrzeilig, geteilt, zweimal Satz statt Notiz) steht bei 1300, 1000 und 760 Pixeln auf keiner der sieben Seiten ein Maßstab an einer Zeile. Auf dem Pi geändert und angesehen: „Skalarprodukt“ (Animationen an (6) und (7) abgespielt), „Kreuzprodukt“, „Bewegung“ (Animation an (7) abgespielt) von außen; „Vierervektoren“ mit dem lokal ausgelieferten Frontend und dem gespeicherten Inhalt vom Pi (die Leitung stockte). Nicht gemessen: schmaler als 760 Pixel, die rechte Spalte im Editor.
 

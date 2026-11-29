@@ -25,6 +25,133 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-11-29 09:57 – Analysis 1 anlegen, erste Runde schreiben; Seite zu Fraktalen
+
+- Ansage: „ja das passt soweit, bijektiv injektiv und das zeug machst du bitte auch mit rein! ÜBERSICHTLICH mit
+  skizzen. taylorreihe ist wichtig und taylor polynomentwicklung. fraktale würde ich eine steite widmen, denn aber in
+  kombination mit informatik. weil ich es beeindruckend fand, wenn wir sowas wie das newtnfraktal plotten in kombi mit
+  komplexen zahlen. wann was konvergiert und wann nicht. startwerte bei gewollter konvergenz weit weg von
+  fraktalgrenzen. oder meinst du das passt da nicht dazu?“
+- Heißt: (1) Die Gliederung vom 09:47 gilt. (2) Injektiv, surjektiv, bijektiv: eigene, übersichtliche Seite mit
+  Skizzen (ich nehme sie aus „Abbildungen“ heraus, Unterkapitel 1 hat damit 7 Seiten). (3) Taylor ist ihm wichtig:
+  Taylor-Polynom (Entwicklung) und Taylorreihe werden zwei Seiten, beide mit Übungen. (4) Neu: eine Seite zum
+  Newton-Fraktal, verbunden mit Informatik (Programm dazu). (5) Frage an mich, ob das dazu passt: beantworten.
+- Meine Antwort zu (5): passt, als Abschluss von „Differentialrechnung“: Seite „Newton-Verfahren“ (reell, wann es
+  konvergiert, Startwert) und Seite „Newton-Fraktal“ (dasselbe Verfahren für z³ = 1 in der komplexen Ebene,
+  Einzugsgebiete, Startwerte fern der Grenzen). Heute geht in der Figur: Startwert ziehen und den Weg der Iteration
+  sehen, dazu ein grobes Raster der Einzugsgebiete. Das feine Bild mit Hineinzoomen braucht entweder ein Bild-Element
+  oder das Python-Programm zum Herunterladen (das nächste Stück zu den Dateien); beides ist nicht gebaut.
+- Plan: (a) Kapitel `ANALYSIS_1` und zehn Unterkapitel auf dem Pi anlegen; (b) erste Runde, drei Seiten: „Injektiv,
+  surjektiv, bijektiv“ (sein ausdrücklicher Wunsch), „Vollständige Induktion“, „Übungen: Vollständige Induktion“ (Muster
+  für die Übungen); je Seite schreiben, ohne Pi prüfen (Leser, Formeln, Figuren, Messen bei 1300/1000/760), anlegen,
+  von außen ansehen, eintragen.
+- 09:59: erster Versuch am Pi gescheitert (Zeitüberschreitung schon beim ersten Schritt der Anmeldung, nichts angelegt).
+  Deshalb zuerst offline geschrieben. Neu im Scratchpad: `tools/vorschau.py` (Vorschau OHNE Pi: Frontend aus `dist`,
+  Gliederung und Seiten aus Dateien), damit sich neue Seiten vor dem Anlegen ansehen und ausmessen lassen.
+- Geschrieben und ohne Pi geprüft (Leser, jede Formel gesetzt, jede Figur gezeichnet, in der Vorschau bei 1300, 1000
+  und 760 Pixeln keine Zeile verkleinert, alle Rechnungen der Aufgaben mit Zahlen nachgerechnet):
+  - „Injektiv, surjektiv, bijektiv“: 11 Gleichungen, 4 Animationen, 3 Figuren (Übersicht mit vier Pfeilbildern;
+    Pfeilspitzen zum Ziehen mit Anzeige injektiv/surjektiv/bijektiv; waagrechte Gerade am Graphen von x²).
+  - „Vollständige Induktion“: 10 Gleichungen, 3 Animationen, 2 Figuren (Dominosteine mit Regler; zwei Treppen ergeben
+    ein Rechteck), Beispiele Summenformel und Bernoulli-Ungleichung, typische Fehler.
+  - „Übungen: Vollständige Induktion“: 6 Aufgaben (zwei Summenformeln, zwei Ungleichungen, Teilbarkeit, rekursive
+    Folge), je Aufgabe Aufklapper „Ansatz“ und „Lösung“; 19 Gleichungen, die Lösungen als Kette in EINER Gleichung mit
+    der Begründung rechts daneben. Aufgaben selbst geschrieben.
+- 10:16 auf dem Pi unter dem Konto des Nutzers (zwei Anmeldungen, je abgemeldet 204): Der Key `ANALYSIS_1` wurde
+  abgelehnt (400: ein Key muss mit einem Großbuchstaben enden), angelegt deshalb `ANALYSIS_EINS` „Analysis 1“
+  (`knowledge_section` id 28, Adresse `/wissen/mathe/analysis-eins`) mit den zehn Unterkapiteln (ids 29 bis 38:
+  `GRUNDBEGRIFFE`, `REELLE_ZAHLEN`, `KOMPLEXE_ZAHLEN`, `FOLGEN`, `REIHEN`, `STETIGKEIT`, `ELEMENTARE_FUNKTIONEN`,
+  `DIFFERENTIALRECHNUNG`, `INTEGRALRECHNUNG`, `FUNKTIONENFOLGEN`). Seiten (veröffentlicht, Unterkapitel
+  `GRUNDBEGRIFFE`): `01a22697-a8b5-7769-a7cf-fdcfe7da7899_de` `INJEKTIV_SURJEKTIV_BIJEKTIV`,
+  `01a22697-af7b-712e-8a08-ad9be8371502_de` `VOLLSTAENDIGE_INDUKTION`,
+  `01a22697-b6b6-744a-825f-28b9a3cc0a9e_de` `UEBUNGEN_VOLLSTAENDIGE_INDUKTION`.
+- Von außen im Firefox gesehen (10:19): alle drei Seiten laden, 3 + 2 Figuren gezeichnet, kein Formelfehler; die
+  Kapitelübersicht zeigt „Analysis 1 → Grundbegriffe“ mit den drei Seiten. Nicht gesehen: Figuren mit der Maus bedienen
+  (Pfeilspitzen ziehen, Regler der Dominosteine), Animationen abspielen, Handy, Chrome.
+- Nachgezogen: `konzept-wissensdatenbank.md`, `blockcontent.md`, `setup.md` (privat), Regeln; im Code nur ein Kommentar
+  (`knowledgePaths.ts`: das Beispiel `ANALYSIS_1` war kein gültiger Key).
+- **Fertig 10:19.** Nächste Runde (Vorschlag): „Abbildungen“, „Summen- und Produktzeichen“, „Binomialkoeffizienten
+  und binomischer Lehrsatz“.
+
+## 2026-11-29 09:47 – Vorschlag: Themen für Mathe → Analysis 1; Übungsaufgaben
+
+- Ansage: „ich denke wir können mit mathe analisis 1 beginnen. und je unterüberüberschrift eine seite. mach mir doch
+  mal einen themenvorschlag anhand von den gängigen analysis 1 themen. generell will ich auch übungsaufgaben zu den
+  themen die ich wichtig finde, bei denen sämtliche mögliche fragestellungen, ansätze und gängige vereinfachung bei uni
+  prüfungen dran kommen könnten“
+- Heißt: Auf meine Frage (Dateien oder nächste Seiten) kommt als Nächstes Inhalt, und zwar Analysis 1 statt der
+  nächsten Grundlagen-Seiten; das nächste Stück zu den Dateien wartet. Verlangt ist jetzt NUR ein Themenvorschlag,
+  noch keine Seite. Meine Deutung von „je unterüberüberschrift eine seite“: Kapitel „Analysis 1“, darunter
+  Unterkapitel, darunter je Unterüberschrift eine Seite (das ist genau Rubrik → Kapitel → Unterkapitel → Seite). Neu
+  als Vorgabe: Übungsaufgaben zu den Themen, die ER wichtig findet, mit allen prüfungsüblichen Fragestellungen,
+  Ansätzen und Vereinfachungen.
+- Vorschlag (an den Nutzer gegeben 09:50), aus dem üblichen Stoff einer Analysis-1-Vorlesung, nichts übernommen, im
+  Netz nichts nachgeschlagen: Kapitel `ANALYSIS_1` mit 10 Unterkapiteln und 55 Seiten (★ = dort schlage ich Übungen vor):
+  1. **Grundbegriffe:** Aussagen und Beweisarten; Mengen; Abbildungen; Vollständige Induktion ★; Summen- und
+     Produktzeichen; Binomialkoeffizienten und binomischer Lehrsatz ★
+  2. **Reelle Zahlen:** Körper- und Anordnungsaxiome; Betrag und Ungleichungen ★; Supremum und Infimum ★;
+     Vollständigkeit und archimedische Eigenschaft; Abzählbarkeit
+  3. **Komplexe Zahlen:** Rechnen mit komplexen Zahlen ★; Polarform und Eulersche Formel; Wurzeln und Gleichungen ★
+  4. **Folgen:** Konvergenz und Grenzwert ★; Rechenregeln und Einschließungssatz ★; Monotone und beschränkte Folgen ★;
+     Teilfolgen und Häufungspunkte; Cauchy-Folgen; Wichtige Grenzwerte und die Zahl e ★; Limes superior und inferior
+  5. **Reihen:** Konvergenz von Reihen ★; Vergleichskriterien ★; Quotienten- und Wurzelkriterium ★; Alternierende
+     Reihen und Leibniz ★; Absolute Konvergenz und Umordnung; Cauchy-Produkt; Potenzreihen und Konvergenzradius ★
+  6. **Stetigkeit:** Grenzwerte von Funktionen ★; Stetigkeit ★; Zwischenwertsatz ★; Maximum und Minimum;
+     Umkehrfunktionen; Gleichmäßige Stetigkeit ★
+  7. **Elementare Funktionen:** Exponentialfunktion und Logarithmus; Allgemeine Potenz; Sinus und Kosinus;
+     Arkusfunktionen; Hyperbelfunktionen
+  8. **Differentialrechnung:** Ableitung und Differenzierbarkeit ★; Ableitungsregeln ★; Mittelwertsatz ★; Monotonie
+     und Extrema ★; Konvexität und Wendepunkte; Regel von L'Hospital ★; Taylor-Formel und Taylorreihe ★
+  9. **Integralrechnung:** Riemann-Integral; Hauptsatz und Stammfunktionen ★; Partielle Integration ★; Substitution ★;
+     Partialbruchzerlegung ★; Uneigentliche Integrale ★
+  10. **Funktionenfolgen:** Punktweise und gleichmäßige Konvergenz ★; Grenzwerte vertauschen; Potenzreihen ableiten
+      und integrieren
+- Übungen, mein Vorschlag: je Unterkapitel eine eigene letzte Seite „Übungen: …“ (in der Prüfung kommen die Verfahren
+  gemischt), je Aufgabentyp eine ContentBox, je Aufgabe die Stellung, einblendbar „Ansatz“ und einblendbar „Lösung“
+  mit Schritten und Animationen. Geht mit den vorhandenen Elementen (Aufklapper mit eigenem Titel), kein neues Modell.
+  Aufgaben schreibe ich selbst im Stil von Klausuren, nichts übernommen.
+- Dem Nutzer gesagt: Sechs Themen meiner Grundlagen-Liste vom 08:13 (komplexe Zahlen, Exponentialfunktion und
+  Logarithmus, Sinus und Kosinus, Ableitung, Integral, Taylor) schreibe ich nur einmal, in Analysis 1. Erste Runde wäre
+  „Vollständige Induktion“, „Summen- und Produktzeichen“ und „Übungen: Vollständige Induktion“ als Muster.
+- Fragen an den Nutzer: (1) Gliederung so? (2) Stimmen die ★?
+- Antwort des Nutzers 09:57: Gliederung passt, siehe Eintrag 09:57.
+
+## 2026-11-29 09:38 – Pi bauen: `fd80fac` (Schrift verkleinern, FileClass ohne Anmeldung lesbar)
+
+- Ansage: „aktueller stand ist in git“
+- Heißt: Der Nutzer hat committet und gepusht (`fd80fac` „solrmapping7“, 25 Dateien, liegt auf GitHub; Arbeitsbaum
+  sauber). Nach der festen Regel baue ich den Pi jetzt, ohne zu fragen.
+- Plan: Verbindung zum Pi, Bauskript per `scp`, abgekoppelt starten (erst bauen, dann starten, alte Images als
+  `:vorher`), Log verfolgen; danach von außen prüfen (Seite lädt, neue Endpunkte ohne Anmeldung: normale Datei 404,
+  Matrix), `setup.md`, hier eintragen.
+- Vorher auf dem Pi (09:39): Last 0,01, 12 GiB RAM verfügbar, Platte 13 %, 44,4 °C, alle 5 Container liefen, Stand
+  `4eab8e0`, Klon sauber bis auf die drei alten `._`-Dateien.
+- Bau (abgekoppeltes Skript, `nohup`, `pipefail`): laufende Images als `:vorher` gesichert (Backend `0810c2134498`,
+  Frontend `19ece98b4c64`), `git pull --ff-only` auf `fd80fac`, `backend` gebaut (24 s), `frontend` gebaut (8 s),
+  erst danach beide gestartet (09:40:13). Backend: „Started Gebiter9kApplication in 17.445 seconds“, 0 ERROR,
+  0 WARN. Danach 53,2 °C. Skripte, Log und PID-Datei aus `/tmp` gelöscht, Verbindung zu.
+- Geprüft auf dem Pi über nginx: `/` 200, `/wissen` 200, `/api/session` ohne Anmeldung 401,
+  `/api/share/knowledge-section` 200; neu: `/api/share/file-document/<64 Nullen>` 404, `…/download/<64 Nullen>` 404,
+  `/api/share/file-document/keine-id` 400.
+- Von außen geprüft (09:42 bis 09:45):
+  - Dateien: unter dem Konto des Nutzers nur gelesen (31 Einträge an FileClass-Rechten, keiner mit `ANY`; 32 Dateien
+    für alle sichtbar, 1 für Angemeldete, 15 nur Autor), abgemeldet. Neun echte Dateien (vier für alle sichtbar, eine
+    für Angemeldete, vier nur Autor) OHNE Anmeldung: `/api/share/file-document/<id>` und `…/download/<id>` je 404;
+    der alte Weg `/api/file-document/<id>` ohne Anmeldung 401; mit Anmeldung (Admin) weiter 200.
+  - Verkleinern: ausgeliefert wird `index-Dct-PHJR.js`; „Skalarprodukt“ und „Bewegung“ bei 1300, 1000 und 760 Pixeln
+    ohne Maßstab an einer Zeile, bei 500 Pixeln je sieben Zeilen mit Maßstab (0,47 bis 0,97): Das Netz greift.
+  - Matrix „FileClass-AR“ im Firefox ohne Fenster unter dem Konto des Nutzers angesehen (nur gelesen; Sitzung per API,
+    Cookies in den Browser, danach im Browser und per API abgemeldet, je 204): erste Spalte „Alle, auch ohne
+    Anmeldung“, dahinter Admin, Moderator, Freigabe, User, File-Manager; 8 FileClasses, die neue Spalte überall leer.
+  - NICHT geprüft: der gute Fall (eine Datei, die ein Besucher bekommt), weil noch keine FileClass `ANY` hat; das
+    Setzen von „L“ in der neuen Spalte (hätte Daten geändert); der Lesefilter für einen angemeldeten User ohne ADMIN
+    (es gibt kein solches Konto, mit dem ich mich anmelden kann).
+  - Gesehen, nicht untersucht: In der Ecke der Matrix ist der erste Pinsel „·“ am linken Rand angeschnitten (Fenster
+    1500 Pixel breit); die Ecke habe ich nicht geändert.
+- `setup.md` (privat) und Regeln nachgezogen.
+- **Fertig 09:45.** Offen: Doku-Nachträge dieses Eintrags sind nicht committet (nur `docu/`). Nächstes Stück zu den
+  Dateien steht im Eintrag 08:55; was zuerst kommt (Dateien oder die nächste Runde Seiten), entscheidet der Nutzer.
+
 ## 2026-11-29 09:17 – Gleichungen so bauen, dass nie verkleinert werden muss; gzip ist kein Thema
 
 - Ansage: „nein aber du versuchst nach möglichkeit gleichungen so zu strukturieren, dass wir niemals die schrift
