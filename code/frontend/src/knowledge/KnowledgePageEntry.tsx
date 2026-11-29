@@ -1,6 +1,7 @@
 import ListGroup from 'react-bootstrap/ListGroup'
 import { Link } from 'react-router'
 import { useSortableItem } from '../components/useSortableItem.tsx'
+import { KnowledgePageKindMark } from './page/KnowledgePageKindMark.tsx'
 
 type KnowledgePageEntryProps = {
   /** Die id der Seite: ihr Key im Sortier-Bereich der Liste. */
@@ -10,6 +11,8 @@ type KnowledgePageEntryProps = {
   originState: unknown
   /** Der Titel samt Nummer, z. B. „4.7.6 Jordan-Normalform“. */
   title: string
+  /** Die Art der Seite (Theorie oder Übung): Ihr Symbol steht vor dem Titel. */
+  pageKind: string
   summary: string | null
   /** Ob der Leser die Reihenfolge ändern darf: Dann steht links ein Griff. */
   sortable: boolean
@@ -18,8 +21,8 @@ type KnowledgePageEntryProps = {
 }
 
 /**
- * Der Eintrag einer Seite in der Übersicht eines Kapitels: ihr Titel mit Nummer und ein Satz, worum es geht; ein Klick
- * öffnet die Seite. Für den Admin steht links der Griff zum Verschieben innerhalb der Liste (globaler Baustein
+ * Der Eintrag einer Seite in der Übersicht eines Kapitels: das Symbol ihrer Art (Theorie oder Übung), ihr Titel mit
+ * Nummer und ein Satz, worum es geht; ein Klick öffnet die Seite. Für den Admin steht links der Griff zum Verschieben innerhalb der Liste (globaler Baustein
  * {@link useSortableItem}); beim Ziehen rücken die anderen Einträge beiseite. Für alle anderen sieht der Eintrag aus
  * wie immer: die ganze Zeile ist der Link.
  */
@@ -28,6 +31,7 @@ export function KnowledgePageEntry({
   pagePath,
   originState,
   title,
+  pageKind,
   summary,
   sortable,
   sortingDisabled,
@@ -36,7 +40,10 @@ export function KnowledgePageEntry({
 
   const entryContent = (
     <>
-      <div className="knowledge-page-entry-title">{title}</div>
+      <div className="knowledge-page-entry-title">
+        <KnowledgePageKindMark pageKind={pageKind} />
+        {title}
+      </div>
       {summary !== null && <div className="knowledge-page-entry-summary">{summary}</div>}
     </>
   )

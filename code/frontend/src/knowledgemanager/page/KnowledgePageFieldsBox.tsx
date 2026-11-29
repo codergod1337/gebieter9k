@@ -20,6 +20,8 @@ import type { KnowledgeSection } from '../../knowledge/section/KnowledgeSection.
 import { getTextInCurrentLanguage } from '../../language/getTextInCurrentLanguage.ts'
 import { useOrigin } from '../../navigation/useOrigin.ts'
 import { describeKnowledgePagePlace } from './describeKnowledgePagePlace.ts'
+import { KnowledgePageKindMark } from '../../knowledge/page/KnowledgePageKindMark.tsx'
+import { getKnowledgePageKind, getKnowledgePageKindLook, KNOWLEDGE_PAGE_KINDS } from '../../knowledge/page/knowledgePageKinds.ts'
 import { getKnowledgePageStatusLook, KNOWLEDGE_PAGE_STATUS_PUBLISHED, KNOWLEDGE_PAGE_STATUSES } from './knowledgePageStatusLooks.ts'
 import { KNOWLEDGE_PAGE_TEXTS } from './knowledgePageTexts.ts'
 
@@ -41,7 +43,8 @@ type EditedField = 'TITLE' | 'SUMMARY' | 'PAGE_KEY' | 'TAGS'
 const TAG_SEPARATOR = ','
 
 /**
- * Der Kopf des Editors einer Wissensseite: Titel, Zusammenfassung, wo sie steht, ihre Adresse, Schlagwörter und Status.
+ * Der Kopf des Editors einer Wissensseite: Titel, Zusammenfassung, wo sie steht, ihre Adresse, Schlagwörter, Art
+ * (Theorie oder Übung, mit ihrem Symbol) und Status.
  * Jeder Wert lässt sich per Klick in einem kleinen Popup ändern und wird sofort gespeichert; der Status wechselt mit
  * einem Klick auf seinen Knopf. Ist die Seite veröffentlicht, führt „Seite ansehen“ zu ihr in der Wissensdatenbank.
  */
@@ -67,6 +70,7 @@ export function KnowledgePageFieldsBox({
   const tags = getKnowledgePageTexts(knowledgePage, fieldNames.tags)
   const place = describeKnowledgePagePlace(knowledgeSections, rubricKey, chapterKey, subChapterKey)
   const statusLook = getKnowledgePageStatusLook(status)
+  const pageKind = getKnowledgePageKind(knowledgePage, fieldNames)
   const published = status === KNOWLEDGE_PAGE_STATUS_PUBLISHED
   let pagePath = ''
   if (rubricKey !== null && chapterKey !== null) {
@@ -148,6 +152,29 @@ export function KnowledgePageFieldsBox({
               </Badge>
             ))}
           </EditableCellButton>
+        </div>
+        <div className="knowledge-editor-line">
+          <span className="knowledge-editor-line-label">{getTextInCurrentLanguage(KNOWLEDGE_PAGE_TEXTS.pageKindLabel)}</span>
+          <KnowledgePageKindMark pageKind={pageKind} />
+          <ButtonGroup size="sm">
+            {KNOWLEDGE_PAGE_KINDS.map((offeredPageKind) => {
+              const offeredPageKindLook = getKnowledgePageKindLook(offeredPageKind)
+              const isCurrentPageKind = offeredPageKind === pageKind
+              let variant = 'outline-secondary'
+              if (isCurrentPageKind) {
+                variant = 'secondary'
+              }
+              return (
+                <Button
+                  key={offeredPageKind}
+                  variant={variant}
+                  disabled={isSaving || isCurrentPageKind}
+                  onClick={() => void saveField(fieldNames.pageKind, offeredPageKind)}>
+                  {offeredPageKindLook.label}
+                </Button>
+              )
+            })}
+          </ButtonGroup>
         </div>
         <div className="knowledge-editor-line">
           <span className="knowledge-editor-line-label">{getTextInCurrentLanguage(KNOWLEDGE_PAGE_TEXTS.statusLabel)}</span>

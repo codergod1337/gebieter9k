@@ -294,6 +294,7 @@ und alle dürfen lesen“).
 | `chapterKey` | STRING | Admin | `GRUNDLAGEN` | Kapitel in der Rubrik. |
 | `subChapterKey` | STRING, darf fehlen | Admin | `KOORDINATEN` | Unterkapitel im Kapitel. |
 | `pageKey` | STRING | Admin | `KOORDINATENTRANSFORMATION` | Die Seite in ihrer Adresse: `/wissen/mathe/grundlagen/koordinatentransformation`. Eindeutig je Kapitel und Sprache. |
+| `pageKind` | STRING | Admin | `EXERCISE` | Art der Seite: `THEORY` (Vorgabe) oder `EXERCISE`; jede Art hat überall dasselbe Symbol vor dem Titel (seit 2026-11-29). |
 | `listingPosition` | LONG | Admin | `3` | Platz der Seite unter den Seiten desselben Kapitels und Unterkapitels, ab 1; ändert sich per Ziehen (Reiter „Gliederung“). |
 | `title` | TEXT_EDGE, Ngram-Zwilling, hohes Suchgewicht | Admin | `Koordinatentransformation` | Überschrift, wird beim Tippen gefunden. |
 | `summary` | TEXT_SUCHE, mittleres Suchgewicht | Admin | `Kartesische Koordinaten und Polarkoordinaten ineinander umrechnen.` | Ein Satz für die Übersicht des Kapitels und für Treffer der Suche. |

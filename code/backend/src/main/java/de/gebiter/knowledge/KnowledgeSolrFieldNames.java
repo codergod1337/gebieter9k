@@ -43,6 +43,8 @@ public class KnowledgeSolrFieldNames {
 
 	private final String status;
 
+	private final String pageKind;
+
 	private final String relatedPageGuids;
 
 	private final String authorUsersGuid;
@@ -68,6 +70,7 @@ public class KnowledgeSolrFieldNames {
 			@Value("${gebiter.knowledge.field.content-format-version}") String contentFormatVersion,
 			@Value("${gebiter.knowledge.field.tags}") String tags,
 			@Value("${gebiter.knowledge.field.status}") String status,
+			@Value("${gebiter.knowledge.field.page-kind}") String pageKind,
 			@Value("${gebiter.knowledge.field.related-page-guids}") String relatedPageGuids,
 			@Value("${gebiter.knowledge.field.author-users-guid}") String authorUsersGuid,
 			@Value("${gebiter.knowledge.field.created-at}") String createdAt,
@@ -87,6 +90,7 @@ public class KnowledgeSolrFieldNames {
 		this.contentFormatVersion = contentFormatVersion;
 		this.tags = tags;
 		this.status = status;
+		this.pageKind = pageKind;
 		this.relatedPageGuids = relatedPageGuids;
 		this.authorUsersGuid = authorUsersGuid;
 		this.createdAt = createdAt;
@@ -98,7 +102,7 @@ public class KnowledgeSolrFieldNames {
 	public KnowledgeSolrFieldNameSet toKnowledgeSolrFieldNameSet() {
 		return new KnowledgeSolrFieldNameSet(id, pageGuid, language, rubricKey, chapterKey, subChapterKey, pageKey,
 				listingPosition, title, summary, content, contentFormatVersion, tags, status, relatedPageGuids,
-				authorUsersGuid, createdAt, lastChangedAt, equationGuids);
+				authorUsersGuid, createdAt, lastChangedAt, equationGuids, pageKind);
 	}
 
 	public String getId() {
@@ -155,6 +159,10 @@ public class KnowledgeSolrFieldNames {
 
 	public String getStatus() {
 		return status;
+	}
+
+	public String getPageKind() {
+		return pageKind;
 	}
 
 	public String getRelatedPageGuids() {

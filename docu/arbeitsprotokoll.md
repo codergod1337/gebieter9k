@@ -25,6 +25,96 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-11-29 16:56 – Übungsseite Eigenwerte; Übungsseiten mit eigenem Symbol kennzeichnen
+
+- Ansage: „ja mach weiter, noch ein nachtrag die übungsseiten bitte einheitlich mit einem eigenen symbol
+  kennzeichnen, dass man sofort sieht ob es sich um eine theorie seite oder übungsseite handelt“
+- Heißt: (1) Die vorgeschlagene Übungsseite „Übungen: Eigenwerte und Diagonalisieren“ schreiben und hinter
+  „Diagonalisierbarkeit“ setzen. (2) Neu: Jede Seite zeigt, ob sie Theorie oder Übung ist; Übungsseiten tragen überall
+  dasselbe Symbol.
+- Plan:
+  1. Inhalt: Seite `UEBUNGEN_EIGENWERTE_UND_DIAGONALISIEREN` (Lineare Algebra 1 → `EIGENWERTE`), elf Aufgaben, ohne Pi
+     prüfen (Leser, Formeln, Messen, nachrechnen), anlegen, über das Ändern auf Platz 5 setzen, von außen ansehen.
+  2. Symbol: NICHT aus Titel („Übungen: …“) oder Schlagwort ableiten (Regel: Modell nie aus dem Inhalt ableiten),
+     sondern die Art der Seite als eigenes Feld des Dokuments führen. Erst lesen, wie Status und Felder heute laufen,
+     dann den Bau hier festhalten.
+- Schritt 1 fertig: „Übungen: Eigenwerte und Diagonalisieren“, elf Aufgaben in sechs Typen (berechnen bei zwei und
+  drei Zeilen, ohne Rechnung, Eigenraum und Vielfachheiten, diagonalisierbar oder nicht auch mit Parameter,
+  Diagonalisieren mit Probe und A^k, komplexe Eigenwerte der Drehung), 25 Gleichungen. Jede Lösung nachgerechnet
+  (Eigenvektoren, Polynom an vier Stellen, A·S = S·D, A^k für k = 1, 2, 4, 7, A⁴ = (422 203; 406 219)). In der Vorschau
+  bei 1300, 1000 und 760 Pixeln mit allen 22 Aufklappern offen keine Zeile verkleinert.
+- 16:58 auf dem Pi angelegt (abgemeldet 204): `01a22807-9cde-772b-a471-5561d50e857a_de`
+  `UEBUNGEN_EIGENWERTE_UND_DIAGONALISIEREN` (`EIGENWERTE`), zunächst Platz 9. 16:59 über `PUT
+  /api/admin/knowledge-page` mit `listingPosition` 5 hinter „Diagonalisierbarkeit“ gesetzt (abgemeldet 204); im Kern
+  nachgelesen: 5 Übungen: Eigenwerte, 6 Invariante Unterräume, 7 Jordan-Normalform, 8 Wofür …, 9 Übungen:
+  Jordan-Normalform. Von außen gesehen (17:00): die Seite lädt.
+- Dabei gelernt: Zwei Anmeldungen im selben 30-Sekunden-Fenster gehen nicht (der Einmalcode gilt nur einmal, die
+  zweite bekam 401). Kein blinder zweiter Versuch: nächstes Fenster abgewartet, dann einmal angemeldet. Das
+  Anmelde-Werkzeug merkt sich jetzt den benutzten Zeitschritt und wartet von selbst.
+- Schritt 2, Bestand gelesen: Der Status einer Seite ist ein Feld mit Enum im Backend (`KnowledgePageStatus`), im
+  Frontend je Wert ein Aussehen (`knowledgePageStatusLooks.ts`), im Editor eine Zeile mit Knöpfen. Felder eines Kerns
+  legt man im SolrManager an (`POST /api/admin/solr-field`); wie sie heißen, kommt aus der YAML.
+- Gebaut nach demselben Muster (`clean compile`, Typprüfung und `npm run build` ohne Fehler):
+  - Backend: Enum `KnowledgePageKind` (`THEORY`, `EXERCISE`), YAML `gebiter.knowledge.field.page-kind: pageKind`,
+    Feldname in `KnowledgeSolrFieldNames` und im DTO fürs Frontend, Prüfung in `createCheckedFieldValues` (ohne
+    Angabe Theorie, unbekannter Wert 400).
+  - Frontend: `knowledge/page/knowledgePageKinds.ts` (Arten, Symbol je Art) und `KnowledgePageKindMark.tsx`; Symbol
+    vor dem Titel in der Lese-Übersicht, im Reiter „Seiten“ und in der Box „Seiten“ der Gliederung; im Editor die
+    Zeile „Art“ mit zwei Knöpfen; beim Anlegen einer Seite die Wahl der Art (Vorgabe Theorie). Stile in `base.css`
+    (Abstand) und im Theme (Theorie gedämpft, Übung in Bordeaux).
+  - Symbole: Buch (`bi-book`) für Theorie, Klemmbrett mit Haken (`bi-clipboard-check`) für Übung. Der Stift blieb
+    außen vor, er steht schon für „bearbeiten“.
+- Entscheidung dabei: Auch Theorieseiten tragen ein Symbol. So stehen alle Titel gleich eingerückt, und man sieht bei
+  jeder Seite sofort die Art. Eine weitere Art (z. B. Formelsammlung) wäre ein Wert im Enum und ein Eintrag im Frontend.
+- Im Firefox ohne Fenster gegen das nachgestellte Backend gesehen (Einzelheiten in `docu/solr-cores/KNOWLEDGE.md`,
+  „Getestet“): Lese-Ansicht, beide Listen im Wissensmanager, Umschalten im Editor.
+- KEIN Kontextstart gemacht (neuer `@Value`): Er liefe über die Leitung gegen die Datenbank des Pi, und das Internet
+  fällt heute immer wieder aus. Schlüssel in der YAML und im `@Value` von Hand abgeglichen; auf dem Pi sichere ich das
+  alte Image und sehe mir den Start im Log an.
+- Stand 17:05: alles mit `git add` vorgemerkt, NICHT committet.
+- **Nächster Schritt: Der Nutzer committet und pusht. Danach auf dem Pi in DIESER Reihenfolge: (1) im SolrManager das
+  Feld `pageKind` im Kern `KNOWLEDGE` anlegen (STRING, indexiert, gespeichert, docValues, „vom Client“ ja, lesen ab
+  `ANY`; Vorlage: das Feld `pageKey`), BEVOR das neue Backend läuft (es schreibt die Art beim Anlegen immer mit);
+  (2) Backend und Frontend bauen und starten, Log ansehen; (3) die sieben Übungsseiten auf `EXERCISE` stellen (sechs
+  von vorher und die neue); (4) von außen ansehen; (5) Feldtabelle in `docu/solr-cores/KNOWLEDGE.md` nachtragen.**
+
+## 2026-11-29 16:47 – Ordnen in der Lese-Ansicht: Bau auf dem Pi und Prüfung dort
+
+- Ansage: „aktueller stand ist gepusht, soll ich jetzt eigentlich schon unterkapitel per drag and drop verschieben
+  können?“
+- Antwort, die sich daraus ergibt: unter `/wissen` erst, wenn das gepushte Frontend auf dem Pi gebaut ist; das mache
+  ich jetzt. Im Wissensmanager ging es schon.
+- Plan: (a) Stand im Git ansehen; (b) Pi: nur das Frontend bauen und starten; (c) am echten Pi unter `/wissen/mathe`:
+  ohne Anmeldung keine Griffe, angemeldet ein Unterkapitel und eine Seite mit der Maus hin und zurück (warten, bis der
+  Griff frei ist), Reihenfolge am Ende wie vorher (sonst über die Schnittstelle herstellen), Abmelden mit Wiederholung;
+  (d) eintragen.
+- (a) Gepusht ist `dac5ad3` („solrmapping14“, 16:46): das Ordnen in der Lese-Ansicht samt Doku; `main` gleich
+  `origin/main`.
+- (b) Pi, 16:48: vorher Last 0,00, 12 GiB RAM verfügbar, Platte 13 %, 44,6 °C. Abgekoppeltes Skript: Images als
+  `:vorher` (Backend `dfb8ed27cc39`, Frontend `894fffe6f50e`), `git pull --ff-only` von `a228a04` auf `dac5ad3`, nur
+  `frontend` gebaut (8 s) und gestartet 16:48:26, neues Image `9bd290b415f2`; Backend unverändert. Danach 46,9 °C,
+  `/tmp` leer, Verbindung zu.
+- (c) 16:49 am echten Pi im Firefox ohne Fenster unter `/wissen/mathe`: ohne Anmeldung 30 Seiten, 0 Griffe;
+  angemeldet unter dem Konto des Nutzers 42 Griffe. Mit der MAUS am Griff: Unterkapitel „Vektorräume“ hinter „Lineare
+  Abbildungen“ („4.4 Lineare Abbildungen“, „4.5 Vektorräume“; Bild mitten im Ziehen gesehen: Griff links, gezogenes
+  Stück hervorgehoben) und zurück, Griff jeweils nach 1,4 s wieder frei. Seite „Basis“ hinter „Koordinaten und
+  Basiswechsel“ gezogen und gespeichert (im Kern nachgelesen: 1 Koordinaten und Basiswechsel, 2 Basis). Das
+  Zurückziehen der Seite hat mein Prüfskript NICHT ausgeführt (es griff nach dem Text „ Basis“ die falsche Zeile,
+  „… und Basiswechsel“); die Seite habe ich deshalb über die Schnittstelle auf Platz 1 zurückgesetzt (200).
+  Abgemeldet 204.
+- Von außen nachgelesen: Seiten 1 Basis, 2 Koordinaten und Basiswechsel, 3 Übungen; Unterkapitel 1 bis 8 und Kapitel
+  1 bis 4 wie vorher.
+- **Fertig 16:50.** Der Admin kann unter `/wissen` Kapitel, Unterkapitel und Seiten per Ziehen ordnen. NICHT geprüft: ein
+  Kapitel am echten Pi in der Lese-Ansicht ziehen (nur gegen das nachgestellte Backend), Handy, Chrome. Offen beim
+  Nutzer: die Gliederung auf das normale Ändern umstellen (Frage vom 15:39 unbeantwortet). Doku mit `git add`
+  vorgemerkt, nicht committet.
+- 16:53 Rückmeldung des Nutzers: „sauber nun gehts, wie machen wir weiter“. Das Ordnen in der Lese-Ansicht funktioniert
+  also bei ihm. Mein Vorschlag (noch KEINE Ansage, nichts angefangen): als Nächstes die Übungsseite „Übungen:
+  Eigenwerte und Diagonalisieren“ (Lineare Algebra 1 → Eigenwerte), nach dem Anlegen hinter „Diagonalisierbarkeit“
+  auf Platz 5 gesetzt. Als Richtung danach genannt: Jacobi-Matrix (Analysis 2), der Weg zu den Orbitalen (Physik), die
+  leeren Unterkapitel 4.1 bis 4.3 und 4.8, als Code die Überschrift mit Nummer auf der geöffneten Seite samt
+  „vorige/nächste Seite“ und das Stück zu den Dateien.
+
 ## 2026-11-29 16:13 – „ich kann immer noch keine Seiten bzw. Kapitel verschieben“: nachsehen statt annehmen
 
 - Ansage: „ist gepusht, ich kann aber immer noch keine seiten bzw kapitel in der wissensdantenbank  erschieben“

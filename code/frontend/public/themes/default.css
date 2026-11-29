@@ -2484,6 +2484,15 @@ body {
   color: var(--ink-muted);
 }
 
+/* die Art einer Seite: Theorie gedämpft, Übung in kräftigem Bordeaux, damit sie in einer Liste sofort auffällt */
+.knowledge-page-kind-theory {
+  color: var(--ink-muted);
+}
+
+.knowledge-page-kind-exercise {
+  color: var(--bordeaux-600);
+}
+
 /* Ordnen für den Admin: der Eintrag einer Seite bleibt ein ruhiger Link ohne Unterstrich */
 .knowledge-page-entry-link,
 .knowledge-page-entry-link:hover {

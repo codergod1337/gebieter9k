@@ -478,6 +478,8 @@ gebiter:
       content-format-version: contentFormatVersion
       tags: tags
       status: status
+      # Die Art der Seite (KnowledgePageKind: THEORY, EXERCISE); ohne Wert gilt eine Seite als Theorie.
+      page-kind: pageKind
       related-page-guids: relatedPageGuids
       author-users-guid: authorUsersGuid
       created-at: createdAt

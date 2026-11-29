@@ -4,6 +4,7 @@ import { EditValuePopup } from '../../components/EditValuePopup.tsx'
 import type { KnowledgePageDocument, KnowledgeSolrFieldNameSet } from '../../knowledge/page/KnowledgePageDocument.ts'
 import type { KnowledgeSection } from '../../knowledge/section/KnowledgeSection.ts'
 import { getKnowledgeChapters, getKnowledgeRubrics, getKnowledgeSubChapters } from '../../knowledge/section/knowledgeSectionTree.ts'
+import { getKnowledgePageKindLook, KNOWLEDGE_PAGE_KIND_THEORY, KNOWLEDGE_PAGE_KINDS } from '../../knowledge/page/knowledgePageKinds.ts'
 import { DEFAULT_LANGUAGE } from '../../language/activeLanguages.ts'
 import { getTextInCurrentLanguage } from '../../language/getTextInCurrentLanguage.ts'
 import { KNOWLEDGE_PAGE_TEXTS } from './knowledgePageTexts.ts'
@@ -47,8 +48,8 @@ function suggestPageKey(title: string): string {
 /**
  * Eine neue Wissensseite anlegen, geführt (Nutzer: Anlegen immer über einen eigenen Knopf und Schritte): erst die
  * Rubrik, dann erscheint die Wahl des Kapitels, dann, wenn das Kapitel Unterkapitel hat, die des Unterkapitels, und
- * erst danach Titel und Key. Der Key wird aus dem Titel vorgeschlagen, bis man ihn selbst ändert. Die Seite entsteht
- * als Entwurf ohne Inhalt; danach öffnet sich ihr Editor.
+ * erst danach Titel, Key und die Art der Seite (Theorie oder Übung; Vorgabe Theorie). Der Key wird aus dem Titel
+ * vorgeschlagen, bis man ihn selbst ändert. Die Seite entsteht als Entwurf ohne Inhalt; danach öffnet sich ihr Editor.
  */
 export function NewKnowledgePagePopup({
   knowledgeSections,
@@ -63,6 +64,7 @@ export function NewKnowledgePagePopup({
   const [subChapterKey, setSubChapterKey] = useState('')
   const [title, setTitle] = useState('')
   const [enteredPageKey, setEnteredPageKey] = useState<string | null>(null)
+  const [pageKind, setPageKind] = useState(KNOWLEDGE_PAGE_KIND_THEORY)
 
   const rubrics = getKnowledgeRubrics(knowledgeSections)
   const chapters = rubricKey === '' ? [] : getKnowledgeChapters(knowledgeSections, rubricKey)
@@ -96,6 +98,7 @@ export function NewKnowledgePagePopup({
       [fieldNames.pageKey]: pageKey,
       [fieldNames.title]: title.trim(),
       [fieldNames.content]: EMPTY_CONTENT_TEXT,
+      [fieldNames.pageKind]: pageKind,
     }
     if (subChapterKey !== '') {
       fieldValuesByFieldName[fieldNames.subChapterKey] = subChapterKey
@@ -155,10 +158,32 @@ export function NewKnowledgePagePopup({
             <Form.Label>{getTextInCurrentLanguage(KNOWLEDGE_PAGE_TEXTS.editTitleInputLabel)}</Form.Label>
             <Form.Control value={title} disabled={isSaving} onChange={(event) => setTitle(event.target.value)} />
           </Form.Group>
-          <Form.Group controlId="newKnowledgePageKey">
+          <Form.Group className="mb-3" controlId="newKnowledgePageKey">
             <Form.Label>{getTextInCurrentLanguage(KNOWLEDGE_PAGE_TEXTS.editPageKeyInputLabel)}</Form.Label>
             <Form.Control value={pageKey} disabled={isSaving} onChange={handlePageKeyChange} />
             <Form.Text>{getTextInCurrentLanguage(KNOWLEDGE_PAGE_TEXTS.newPageKeyHint)}</Form.Text>
+          </Form.Group>
+          <Form.Group controlId="newKnowledgePageKind">
+            <Form.Label>{getTextInCurrentLanguage(KNOWLEDGE_PAGE_TEXTS.pageKindLabel)}</Form.Label>
+            <div>
+              {KNOWLEDGE_PAGE_KINDS.map((offeredPageKind) => {
+                const offeredPageKindLook = getKnowledgePageKindLook(offeredPageKind)
+                return (
+                  <Form.Check
+                    key={offeredPageKind}
+                    inline
+                    type="radio"
+                    name="newKnowledgePageKind"
+                    id={'newKnowledgePageKind-' + offeredPageKind}
+                    label={offeredPageKindLook.label}
+                    checked={pageKind === offeredPageKind}
+                    disabled={isSaving}
+                    onChange={() => setPageKind(offeredPageKind)}
+                  />
+                )
+              })}
+            </div>
+            <Form.Text>{getTextInCurrentLanguage(KNOWLEDGE_PAGE_TEXTS.newPageKindHint)}</Form.Text>
           </Form.Group>
         </>
       )}

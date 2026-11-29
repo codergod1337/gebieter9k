@@ -27,6 +27,8 @@ export type KnowledgeSolrFieldNameSet = {
   lastChangedAt: string
   /** Mehrwertig: die GUIDs der Gleichungen im Inhalt der Seite; setzt das Backend. */
   equationGuids: string
+  /** Die Art der Seite (`THEORY`, `EXERCISE`); ohne Wert gilt sie als Theorie (`knowledgePageKinds.ts`). */
+  pageKind: string
 }
 
 /** Exakte Sollwerte zum Auflösen von Seiten; ein Wert, der fehlt, filtert nicht. */

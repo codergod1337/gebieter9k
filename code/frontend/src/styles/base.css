@@ -4538,6 +4538,12 @@
     font-weight: 600;
   }
 
+  /* das Symbol der Art einer Seite (Theorie, Übung) steht vor ihrem Titel, überall mit demselben Abstand */
+  .knowledge-page-kind-mark {
+    display: inline-block;
+    margin-right: 0.4rem;
+  }
+
   /* Ordnen für den Admin: der Griff steht links, vor dem Titel eines Kapitels, vor einem Unterkapitel, vor einer Seite */
   .contentbox-title .drag-handle,
   .knowledge-sub-chapter-heading .drag-handle {

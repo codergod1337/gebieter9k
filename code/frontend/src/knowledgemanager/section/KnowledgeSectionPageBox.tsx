@@ -10,6 +10,8 @@ import {
   type KnowledgePageDocument,
   type KnowledgeSolrFieldNameSet,
 } from '../../knowledge/page/KnowledgePageDocument.ts'
+import { KnowledgePageKindMark } from '../../knowledge/page/KnowledgePageKindMark.tsx'
+import { getKnowledgePageKind } from '../../knowledge/page/knowledgePageKinds.ts'
 import { useKnowledgePage } from '../../knowledge/page/useKnowledgePage.ts'
 import type { KnowledgeSection } from '../../knowledge/section/KnowledgeSection.ts'
 import { getTextInCurrentLanguage } from '../../language/getTextInCurrentLanguage.ts'
@@ -129,12 +131,19 @@ export function KnowledgeSectionPageBox({
   }
 
   function renderTitleCell(knowledgePage: KnowledgePageDocument) {
+    if (fieldNames === null) {
+      return null
+    }
     const knowledgePageId = getKnowledgePageId(knowledgePage)
     const editorPath = getKnowledgePageEditorPath(knowledgePageId)
+    const pageKind = getKnowledgePageKind(knowledgePage, fieldNames)
     return (
-      <Link to={editorPath} state={originState}>
-        {getTitle(knowledgePage)}
-      </Link>
+      <>
+        <KnowledgePageKindMark pageKind={pageKind} />
+        <Link to={editorPath} state={originState}>
+          {getTitle(knowledgePage)}
+        </Link>
+      </>
     )
   }
 

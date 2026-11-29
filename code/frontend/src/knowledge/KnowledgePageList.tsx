@@ -10,6 +10,7 @@ import { KnowledgePageEntry } from './KnowledgePageEntry.tsx'
 import { getKnowledgePagePath } from './knowledgePaths.ts'
 import { KNOWLEDGE_TEXTS } from './knowledgeTexts.ts'
 import { getKnowledgePageText, type KnowledgePageDocument } from './page/KnowledgePageDocument.ts'
+import { getKnowledgePageKind } from './page/knowledgePageKinds.ts'
 import { useKnowledgePage } from './page/useKnowledgePage.ts'
 
 type KnowledgePageListProps = {
@@ -87,6 +88,7 @@ export function KnowledgePageList({
           const pageNumberParts = [...placeNumberParts, pageIndex + 1]
           const pageTitle = formatNumberedTitle(pageNumberParts, pageTitleText)
           const pageSummary = getKnowledgePageText(knowledgePage, fieldNames.summary)
+          const pageKind = getKnowledgePageKind(knowledgePage, fieldNames)
           const pagePath = getKnowledgePagePath(rubricKey, chapterKey, pageKey)
           return (
             <KnowledgePageEntry
@@ -95,6 +97,7 @@ export function KnowledgePageList({
               pagePath={pagePath}
               originState={originState}
               title={pageTitle}
+              pageKind={pageKind}
               summary={pageSummary}
               sortable={mayReorder}
               sortingDisabled={listingOrder.isSaving}

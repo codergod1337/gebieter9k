@@ -10,6 +10,8 @@ import { StatusMark } from '../../components/StatusMark.tsx'
 import { Table } from '../../components/Table.tsx'
 import type { TableColumn } from '../../components/TableColumn.ts'
 import { getKnowledgePageText, type KnowledgePageDocument } from '../../knowledge/page/KnowledgePageDocument.ts'
+import { KnowledgePageKindMark } from '../../knowledge/page/KnowledgePageKindMark.tsx'
+import { getKnowledgePageKind } from '../../knowledge/page/knowledgePageKinds.ts'
 import { useKnowledgePage } from '../../knowledge/page/useKnowledgePage.ts'
 import { getTextInCurrentLanguage } from '../../language/getTextInCurrentLanguage.ts'
 import { getTextInCurrentLanguageWithValues } from '../../language/getTextInCurrentLanguageWithValues.ts'
@@ -96,10 +98,14 @@ export function KnowledgePageTab() {
       headerHint: getTextInCurrentLanguage(KNOWLEDGE_PAGE_TEXTS.columnTitleHint),
       cell: (knowledgePage) => {
         const editorPath = getKnowledgePageEditorPath(getId(knowledgePage))
+        const pageKind = getKnowledgePageKind(knowledgePage, fieldNames)
         return (
-          <Link to={editorPath} state={originState}>
-            {getTitle(knowledgePage)}
-          </Link>
+          <>
+            <KnowledgePageKindMark pageKind={pageKind} />
+            <Link to={editorPath} state={originState}>
+              {getTitle(knowledgePage)}
+            </Link>
+          </>
         )
       },
     },

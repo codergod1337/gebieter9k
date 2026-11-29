@@ -25,6 +25,7 @@ import de.gebiter.knowledge.KnowledgeContentReader;
 import de.gebiter.knowledge.KnowledgeSolrFieldNames;
 import de.gebiter.knowledge.dto.KnowledgePageResolveRequest;
 import de.gebiter.knowledge.dto.KnowledgeSolrFieldNameSet;
+import de.gebiter.knowledge.model.KnowledgePageKind;
 import de.gebiter.knowledge.model.KnowledgePageStatus;
 import de.gebiter.security.CurrentUsersProvider;
 import de.gebiter.solr.service.SolrDocumentFieldService;
@@ -48,7 +49,8 @@ import tools.jackson.databind.ObjectMapper;
  * <p>
  * Dieser Service kennt nur die Felder, an denen Regeln hängen: Platz in der Gliederung
  * ({@link KnowledgeSectionService}), {@code pageKey} (eindeutig je Kapitel und Sprache), Titel, Inhalt (ein JSON-Objekt,
- * das nie durchsucht wird), Status, Schlagwörter, Verweise und was das Backend selbst setzt. Dazu gehört
+ * das nie durchsucht wird), Status, Art der Seite ({@link KnowledgePageKind}: Theorie oder Übung; ohne Angabe Theorie),
+ * Schlagwörter, Verweise und was das Backend selbst setzt. Dazu gehört
  * {@code equationGuids}: die GUIDs der Gleichungen im Inhalt ({@link KnowledgeContentReader}), damit sich zu einer
  * Gleichung ihre Seite auflösen lässt.
  * <p>
@@ -408,6 +410,7 @@ public class KnowledgePageService {
 		String titleFieldName = knowledgeSolrFieldNames.getTitle();
 		String contentFieldName = knowledgeSolrFieldNames.getContent();
 		String statusFieldName = knowledgeSolrFieldNames.getStatus();
+		String pageKindFieldName = knowledgeSolrFieldNames.getPageKind();
 		String tagsFieldName = knowledgeSolrFieldNames.getTags();
 		String relatedPageGuidsFieldName = knowledgeSolrFieldNames.getRelatedPageGuids();
 		String language = readText(solrDocument, languageFieldName);
@@ -418,6 +421,7 @@ public class KnowledgePageService {
 		String title = readText(solrDocument, titleFieldName);
 		String content = readText(solrDocument, contentFieldName);
 		String statusName = readText(solrDocument, statusFieldName);
+		String pageKindName = readText(solrDocument, pageKindFieldName);
 		List<String> tags = readTexts(solrDocument, tagsFieldName);
 		List<String> relatedPageGuids = readTexts(solrDocument, relatedPageGuidsFieldName);
 
@@ -430,6 +434,7 @@ public class KnowledgePageService {
 		fieldValuesWithRules.put(titleFieldName, title);
 		fieldValuesWithRules.put(contentFieldName, content);
 		fieldValuesWithRules.put(statusFieldName, statusName);
+		fieldValuesWithRules.put(pageKindFieldName, pageKindName);
 		fieldValuesWithRules.put(tagsFieldName, tags);
 		fieldValuesWithRules.put(relatedPageGuidsFieldName, relatedPageGuids);
 		return fieldValuesWithRules;
@@ -437,7 +442,8 @@ public class KnowledgePageService {
 
 	/**
 	 * Prüft den Stand einer Seite an den Feldern, an denen Regeln hängen, und liefert ihn bereinigt zurück (Schlagwörter
-	 * ohne Raute und ohne Doppelte, ohne Status ein Entwurf). Alle anderen Felder gehen unverändert durch.
+	 * ohne Raute und ohne Doppelte, ohne Status ein Entwurf, ohne Art eine Theorieseite). Alle anderen Felder gehen
+	 * unverändert durch.
 	 *
 	 * @param fieldValues der Stand der Seite, jedes Feld unter seinem Solr-Namen; ein Feld ohne Wert fehlt oder ist {@code null}
 	 */
@@ -450,6 +456,7 @@ public class KnowledgePageService {
 		String titleFieldName = knowledgeSolrFieldNames.getTitle();
 		String contentFieldName = knowledgeSolrFieldNames.getContent();
 		String statusFieldName = knowledgeSolrFieldNames.getStatus();
+		String pageKindFieldName = knowledgeSolrFieldNames.getPageKind();
 		String tagsFieldName = knowledgeSolrFieldNames.getTags();
 		String relatedPageGuidsFieldName = knowledgeSolrFieldNames.getRelatedPageGuids();
 
@@ -485,6 +492,12 @@ public class KnowledgePageService {
 			status = parseKnowledgePageStatus(statusName);
 		}
 		String checkedStatusName = status.name();
+		String pageKindName = readText(fieldValues, pageKindFieldName);
+		KnowledgePageKind pageKind = KnowledgePageKind.THEORY;
+		if (pageKindName != null) {
+			pageKind = parseKnowledgePageKind(pageKindName);
+		}
+		String checkedPageKindName = pageKind.name();
 		List<String> givenTags = readTexts(fieldValues, tagsFieldName);
 		List<String> tags = createNormalizedTags(givenTags);
 		List<String> givenRelatedPageGuids = readTexts(fieldValues, relatedPageGuidsFieldName);
@@ -492,6 +505,7 @@ public class KnowledgePageService {
 
 		Map<String, Object> checkedFieldValues = new LinkedHashMap<>(fieldValues);
 		checkedFieldValues.put(statusFieldName, checkedStatusName);
+		checkedFieldValues.put(pageKindFieldName, checkedPageKindName);
 		// eine leere Liste heißt wie ein fehlender Wert: Das Feld hat nichts
 		Object tagsValue = null;
 		if (!tags.isEmpty()) {
@@ -514,6 +528,16 @@ public class KnowledgePageService {
 			}
 		}
 		throw new IllegalArgumentException("Den Status " + statusName + " gibt es nicht.");
+	}
+
+	private static KnowledgePageKind parseKnowledgePageKind(String pageKindName) {
+		for (KnowledgePageKind knowledgePageKind : KnowledgePageKind.values()) {
+			String knownPageKindName = knowledgePageKind.name();
+			if (knownPageKindName.equals(pageKindName)) {
+				return knowledgePageKind;
+			}
+		}
+		throw new IllegalArgumentException("Die Art " + pageKindName + " einer Seite gibt es nicht.");
 	}
 
 	/** Der Inhalt muss da sein, darf nicht zu lang sein und muss ein JSON-Objekt sein; mehr prüft das Backend nicht. */

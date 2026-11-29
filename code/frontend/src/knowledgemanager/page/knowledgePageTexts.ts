@@ -46,6 +46,9 @@ export const KNOWLEDGE_PAGE_TEXTS = {
   addressLabel: { de: 'Adresse' },
   tagsLabel: { de: 'Schlagwörter' },
   statusLabel: { de: 'Status' },
+  /** Die Art der Seite (Theorie oder Übung): im Editor und beim Anlegen. */
+  pageKindLabel: { de: 'Art' },
+  newPageKindHint: { de: 'Theorie erklärt ein Thema, Übung enthält Aufgaben. Das Symbol dazu steht überall vor dem Titel der Seite.' },
   editTitleLabel: { de: 'Titel ändern' },
   editTitlePopupTitle: { de: 'Titel der Seite' },
   editTitleInputLabel: { de: 'Titel' },
