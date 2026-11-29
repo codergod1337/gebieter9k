@@ -25,6 +25,82 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-11-29 14:11 – Lineare Algebra 1: Basis und Basiswechsel, Determinanten entwickeln, Jordan-Normalform (sieben Seiten)
+
+- Vorher (14:06, neue Sitzung): Der Nutzer fragte „so wo waren wir stehen geblieben, mit was machen wir weiter“; ich
+  habe den Stand genannt (fertig 11:12, nichts Angefangenes) und die drei nächsten Punkte: (1) „Basis“, „Koordinaten
+  und Basiswechsel“, „Basiswechsel bei linearen Abbildungen“; (2) „Determinanten entwickeln“; (3) Haupträume und
+  Jordan-Normalform samt wofür sie gut ist. Dabei den Regel-Index `MEMORY.md` gekürzt (war über der Grenze, die Zeile
+  zur Wissensdatenbank wurde beim Laden abgeschnitten; ihre Einzelheiten stehen jetzt in der Regel selbst).
+- Ansage: „mach punkte 1-3 gründlich sauber und mit schönen erklärungen skizzen und rechenbeispielen“
+- Heißt: alle drei Punkte jetzt, sieben Seiten, jede mit Erklärung, Skizzen (Figuren) und durchgerechneten Beispielen.
+- Plan, Seite für Seite (schreiben, ohne Pi prüfen: Leser, Formeln, Figuren, Messen bei 1300/1000/760, Zahlen
+  nachrechnen; dann anlegen, von außen ansehen, hier eintragen):
+  1. `BASIS` „Basis“ (Unterkapitel `VEKTORRAEUME`)
+  2. `KOORDINATEN_UND_BASISWECHSEL` „Koordinaten und Basiswechsel“ (`VEKTORRAEUME`)
+  3. `BASISWECHSEL_BEI_LINEAREN_ABBILDUNGEN` „Basiswechsel bei linearen Abbildungen“ (`LINEARE_ABBILDUNGEN`)
+  4. `DETERMINANTEN_ENTWICKELN` „Determinanten entwickeln“ (`DETERMINANTEN`)
+  5. `INVARIANTE_UNTERRAEUME_UND_HAUPTRAEUME` „Invariante Unterräume und Haupträume“ (`EIGENWERTE`)
+  6. `JORDAN_NORMALFORM` „Jordan-Normalform“ (`EIGENWERTE`)
+  7. `WOFUER_DIE_JORDAN_NORMALFORM_GUT_IST` „Wofür die Jordan-Normalform gut ist“ (`EIGENWERTE`)
+- Der Scratchpad ist leer (neue Sitzung): Werkzeuge zuerst neu schreiben (Anmeldung, Helfer für Seiten, Prüfung von
+  Inhalt und Figuren, Vorschau ohne Pi, Pflege auf dem Pi).
+- Werkzeuge neu angelegt (14:13): Anmeldung, Helfer für Seiten, Prüfung von Inhalt und Figuren, Vorschau ohne Pi mit
+  Messen und Bildern in Stücken, Pflege auf dem Pi, Ansehen von außen.
+- Seiten 1 bis 4 geschrieben und ohne Pi geprüft (Leser, Formeln, Figuren, Zahlen nachgerechnet; in der Vorschau bei
+  1300, 1000 und 760 Pixeln keine Zeile verkleinert, dafür vier lange Gleichungen als Kette gesetzt):
+  - „Basis“: 12 Gleichungen, 2 Figuren (Gitter einer Basis mit drei ziehbaren Punkten und Zerlegung; drei Vektoren in
+    der Ebene, Regler zeigt viele Darstellungen desselben Vektors). Inhalt: die zwei Bedingungen (erzeugend,
+    unabhängig), Begründung „unabhängig heißt eindeutig“, Rechenbeispiel mit Determinante und Gegenbeispiel,
+    Koordinaten ausrechnen, Dimension, Basen von Polynomen (Taylor als Basiswechsel).
+  - „Koordinaten und Basiswechsel“: 13 Gleichungen, 2 Figuren (zwei Gitter übereinander mit ziehbarem Vektor; Skizze
+    „welche Matrix in welche Richtung“). Inhalt: neu nach alt durch Einsetzen (v = S c), alt nach neu über
+    Gleichungssystem oder Inverse, Merksätze und Probe zur Richtung, warum Koordinaten gegenläufig sind
+    (kontravariant), zwei beliebige Basen, Beispiel mit drei Komponenten.
+  - „Basiswechsel bei linearen Abbildungen“: 12 Gleichungen, 2 Figuren (Skizze der zwei Wege mit A, B, S, S⁻¹;
+    Spiegelung mit ziehbarem Vektor). Inhalt: B = S⁻¹ A S, Spiegelung an einer schrägen Geraden (Matrix in passender
+    Basis hinschreiben, zurückrechnen, Probe), gegebene Matrix in neuer Basis spaltenweise (ergibt die
+    Diagonalisierung), was gleich bleibt (Determinante, Spur, Rang, Eigenwerte), verschiedene Basen vorn und hinten.
+  - „Determinanten entwickeln“: 10 Gleichungen, 1 Figur (Matrix mit gestrichener Zeile und Spalte, Regler geht die
+    erste Zeile durch). Inhalt: Regel mit Schachbrett der Vorzeichen, Beispiel mit drei Zeilen nach Zeile und nach
+    Spalte, vier Zeilen mit Nullen, erst Nullen erzeugen, Fälle ohne Rechnung, Sarrus mit Warnung, Parameter.
+- 14:22 auf dem Pi angelegt (eine Anmeldung, abgemeldet 204), veröffentlicht:
+  `01a22778-297a-708e-8a3e-c32030788080_de` `BASIS`, `01a22778-3683-75ea-9613-fc13ccacc7ac_de`
+  `KOORDINATEN_UND_BASISWECHSEL` (beide `VEKTORRAEUME`), `01a22778-413b-759d-8ddd-3b74176a5ee9_de`
+  `BASISWECHSEL_BEI_LINEAREN_ABBILDUNGEN` (`LINEARE_ABBILDUNGEN`), `01a22778-4aa6-73bf-bf90-98a0d80a7233_de`
+  `DETERMINANTEN_ENTWICKELN` (`DETERMINANTEN`). Von außen im Firefox gesehen (14:23): alle vier laden, sieben Figuren
+  gezeichnet, kein Formelfehler.
+- Seiten 5 bis 7 geschrieben und ohne Pi geprüft (Leser, Formeln, Figuren, alle Matrizen nachgerechnet; in der
+  Vorschau bei 1300, 1000 und 760 Pixeln keine Zeile verkleinert, dafür sechs Zeilen mit Matrixprodukten als Kette
+  über zwei Zeilen gesetzt):
+  - „Invariante Unterräume und Haupträume“: 15 Gleichungen, 2 Figuren (Gerade mit ziehbarem Punkt und ihr Bild unter
+    B = (2 1; 0 2): nur die x-Achse bleibt; Skizze der Kette e₂ → e₁ → 0). Inhalt: invarianter Unterraum und wozu
+    (Blockform), Hauptvektor und Stufe, Kette, Hauptraum als Kern einer Potenz (Dimension = algebraische Vielfachheit,
+    Begründung der Invarianz im Aufklapper), Rechenbeispiel mit drei Zeilen (χ = (2 − λ)³, Rang 1, N² = 0, Kette).
+  - „Jordan-Normalform“: 18 Gleichungen, 2 Figuren (Matrix mit sechs Zeilen und drei farbigen Blöcken; Kette
+    v₃ → v₂ → v₁ → 0). Inhalt: Satz und Jordan-Blöcke, was ein Block tut (Spalten lesen), Zahl und Größe der Blöcke
+    aus a, g und den Kernen der Potenzen samt der kleinen Fälle, Rechenbeispiel mit zwei Zeilen (M = (4 1; −1 2)) und
+    mit drei Zeilen (die Matrix von Seite 5), je mit Basis und Probe A·S = S·J, Vorgehen in sechs Schritten, zwei
+    typische Fehler.
+  - „Wofür die Jordan-Normalform gut ist“: 28 Gleichungen, 2 Figuren (Einträge von J^k über k mit Regler für den
+    Eigenwert; aperiodischer Grenzfall mit Reglern für Startwert und Startgeschwindigkeit). Inhalt: Steckbrief
+    (ähnlich genau bei gleichen Blöcken, Gegenbeispiel), Potenzen über J = λE + N, Rechenbeispiel M^k mit Probe und
+    Abkürzung bei nur einem Eigenwert, Verhalten auf lange Sicht, e^(Jt) und woher der Faktor t kommt, Beispiel
+    ẍ + 2ẋ + x = 0, eine Formel für beides (über der Diagonale steht die Ableitung), Cayley-Hamilton, Grenze beim
+    Rechnen mit gerundeten Zahlen.
+- Dabei gefunden und behoben: Ein Verweis bringt seine Klammern mit; „(“ + Verweis + „)“ ergab „((↗))“. An sechs
+  Stellen die eigenen Klammern entfernt, auch auf den schon angelegten Seiten „Basis“ und „Basiswechsel bei linearen
+  Abbildungen“.
+- 14:38 auf dem Pi (eine Anmeldung, abgemeldet 204), veröffentlicht, alle im Unterkapitel `EIGENWERTE`:
+  `01a22787-28c4-7ca6-afaa-f66d87474d56_de` `INVARIANTE_UNTERRAEUME_UND_HAUPTRAEUME`,
+  `01a22787-335d-7af1-93e7-1a73c07c1274_de` `JORDAN_NORMALFORM`, `01a22787-3c2b-7ef4-ae79-be9936ea88d8_de`
+  `WOFUER_DIE_JORDAN_NORMALFORM_GUT_IST`; `BASIS` und `BASISWECHSEL_BEI_LINEAREN_ABBILDUNGEN` geändert (200).
+  Von außen im Firefox gesehen (14:39): alle drei laden, je zwei Figuren gezeichnet, kein Formelfehler.
+- **Fertig 14:40.** Alle sieben Seiten des Auftrags stehen. Nicht geprüft: Figuren mit der Maus bedienen (Punkt
+  ziehen, Regler), Handy, Chrome. Nächster Schritt: wartet auf die Ansage des Nutzers (vorgemerkt: Übungen zu den
+  Sternthemen, Rest von Lineare Algebra 1 und Analysis 1, Taylor, Jacobi-Matrix, Kugelflächenfunktionen, das Stück
+  zu den Dateien).
+
 ## 2026-11-29 11:06 – Lineare Algebra 1, zweite Runde: Eigenräume und Vielfachheiten, Diagonalisierbarkeit
 
 - Ansage: „ja mach weiter“
@@ -34,7 +110,24 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
   Figur mit Ebene und Gerade) und „Diagonalisierbarkeit“ (Eigenbasis, A = S D S⁻¹, Potenzen, Kriterien, Rezept). Je
   Seite schreiben, ohne Pi prüfen (Leser, Formeln, Figuren, Messen bei 1300/1000/760, Zahlen nachrechnen), anlegen,
   von außen ansehen, eintragen.
-- **Angefangen 11:06: Seite „Eigenräume und Vielfachheiten“.**
+- Geschrieben und ohne Pi geprüft (Leser, Formeln, Figuren, Zahlen nachgerechnet; in der Vorschau bei 1300, 1000 und
+  760 Pixeln keine Zeile verkleinert, dafür auf „Diagonalisierbarkeit“ eine lange Zeile zur Kette umgebaut und eine
+  Notiz durch einen Satz ersetzt):
+  - „Eigenräume und Vielfachheiten“: 13 Gleichungen, 2 Figuren (räumlich: Ebene und Gerade als Eigenräume, drehbar;
+    eben: Scherung, bei der nur eine Richtung bleibt). Inhalt: algebraische und geometrische Vielfachheit, g = n − Rang,
+    1 ≤ g ≤ a, Vorgehen, Beispiel mit drei Zeilen OHNE Determinante (Rang von A − E, dritter Eigenwert aus der Spur),
+    Beispiel mit zu wenigen Eigenvektoren, Begründung für g ≤ a über eine Blockmatrix, „Was man sofort sieht“.
+  - „Diagonalisierbarkeit“: 10 Gleichungen, 1 Animation, 1 Figur (Vektor ziehen: Zerlegung in die Eigenrichtungen,
+    A streckt nur die Anteile). Inhalt: A S = S D spaltenweise, A = S D S⁻¹, Beispiel mit Probe ohne Inverse, Potenzen
+    (S⁻¹ S hebt sich auf), Kriterium über die Vielfachheiten, Fälle, die man sofort erkennt, zwei Gegenbeispiele,
+    Vorgehen, Ausblick auf die Jordan-Normalform.
+- 11:10 auf dem Pi angelegt (eine Anmeldung, abgemeldet 204), Unterkapitel `EIGENWERTE`, veröffentlicht:
+  `01a226c8-f87e-7d73-a37b-bc91e3606610_de` `EIGENRAEUME_UND_VIELFACHHEITEN`,
+  `01a226c8-ffd3-7f4e-8730-7bdeda346450_de` `DIAGONALISIERBARKEIT`. Von außen im Firefox gesehen (11:12): beide Seiten
+  laden, drei Figuren gezeichnet, kein Formelfehler. Nicht gesehen: Figuren mit der Maus bedienen (auch das Drehen
+  der räumlichen Figur), die Animation, Handy, Chrome.
+- **Fertig 11:12.** Nächste Runde: „Basis“, „Koordinaten und Basiswechsel“, „Basiswechsel bei linearen Abbildungen“
+  (Unterkapitel `VEKTORRAEUME` und `LINEARE_ABBILDUNGEN`).
 
 ## 2026-11-29 10:54 – Lineare Algebra 1 anlegen, zuerst Eigenwerte; Wunsch Kugelflächenfunktionen
 

@@ -225,6 +225,17 @@ Vier Seiten aus dem Vortrag des Nutzers („Selbstähnlichkeit“, „Koch-Kurve
 5. **Texte:** Mehrere Leerzeichen hintereinander fallen in einem Text der Figur zu einem zusammen (Werte mit ` | ` trennen). Achsen mit ganzen Zahlen beschriften (`ticks: << insertTicks: false, ticksDistance: 1, minorTicks: 1 >>`), sonst stehen Dezimalpunkte an den Strichen.
 6. **Tabellen fehlen weiter** (die Zähltabelle der Kästchen aus dem Vortrag steht als Liste bzw. gar nicht da).
 
+## Was an den Seiten zur Linearen Algebra aufgefallen ist (2026-11-29)
+
+Sieben Seiten in Mathe → Lineare Algebra 1 („Basis“, „Koordinaten und Basiswechsel“, „Basiswechsel bei linearen Abbildungen“, „Determinanten entwickeln“, „Invariante Unterräume und Haupträume“, „Jordan-Normalform“, „Wofür die Jordan-Normalform gut ist“), ohne Änderung am Code.
+
+1. **Matrixprodukte sind breit:** `A S = (Matrix)(Matrix) = (Matrix)` mit drei Zeilen passt bei 760 Pixeln nicht in eine Zeile (Maßstab 0,69). Als Kette über zwei Zeilen setzen: oben das Produkt, darunter das Ergebnis. Zehn Zeilen auf den sieben Seiten sind so gesetzt.
+2. **Verweis nie selbst einklammern:** Der Verweis zeigt schon „(3)“ bzw. „(↗)“; „(“ + Verweis + „)“ ergibt „((3))“. Im Satz also „… auf der Seite „Diagonalisierbarkeit“ [[equation:…]]: …“.
+3. **Hochgestelltes in einem Text der Figur:** `e^{−t}` wird hochgestellt, bei `e^(−t)` nur die Klammer. Griechische Buchstaben und tiefgestellte Ziffern als Unicode (`λ`, `v₁`).
+4. **Skizzen ohne Achsen:** Kästchen als gefüllte Vielecke, Pfeile und Texte mit festen Zahlen (Matrix mit farbigen Blöcken, Kette v₃ → v₂ → v₁ → 0, „welche Matrix in welche Richtung“). Das Raster einer Matrix sind einzelne Texte je Eintrag (36 Texte bei sechs Zeilen), Nullen in Grau.
+5. **Folge über einen Regler:** je Glied ein Punkt mit einer Funktion als y-Wert (`point(7, function () { return lam.Value()^7; })`), dazu der Graph gestrichelt; 42 Punkte laufen flüssig. Achsen dürfen verschieden gestreckt sein (die Figur hält kein Seitenverhältnis der Einheiten).
+6. **Tabellen fehlen weiter** (die Fälle „welche Blöcke bei welchem a und g“ stehen als Liste da).
+
 ## Getestet
 
 2026-11-29, 09:45, auf dem Pi (Stand `fd80fac`, von außen im Firefox ohne Fenster): „Skalarprodukt“ und „Bewegung“ bei 1300, 1000 und 760 Pixeln Fensterbreite ohne Maßstab an einer Zeile; bei 500 Pixeln je sieben Zeilen mit Maßstab (0,47 bis 0,97), nichts steht über.

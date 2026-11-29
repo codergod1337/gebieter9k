@@ -126,7 +126,13 @@ von fraktalgrenzen“).
   `SKALARPRODUKT_UND_ORTHOGONALITAET`); die Seitenliste steht im Arbeitsprotokoll vom 2026-11-29 10:49 und 10:54.
   Besonders gründlich will er (wörtlich im Protokoll): Eigenwertgleichung, Eigenwerte, Eigenvektoren, Unterräume,
   Jordan-Normalform („warum die so wertvoll ist“); Basis und Basistransformation „ganz ausführlich“; „das
-  determinanten entwickeln“. Geschrieben: „Eigenwerte und Eigenvektoren“, „Charakteristisches Polynom“.
+  determinanten entwickeln“. Geschrieben: „Eigenwerte und Eigenvektoren“, „Charakteristisches Polynom“, „Eigenräume
+  und Vielfachheiten“, „Diagonalisierbarkeit“; am 2026-11-29 nachmittags auf seine Ansage („mach punkte 1-3 gründlich
+  sauber und mit schönen erklärungen skizzen und rechenbeispielen“) dazu: „Basis“, „Koordinaten und Basiswechsel“
+  (beide `VEKTORRAEUME`), „Basiswechsel bei linearen Abbildungen“ (`LINEARE_ABBILDUNGEN`), „Determinanten entwickeln“
+  (`DETERMINANTEN`), „Invariante Unterräume und Haupträume“, „Jordan-Normalform“, „Wofür die Jordan-Normalform gut
+  ist“ (alle `EIGENWERTE`). Damit sind seine drei Schwerpunkte geschrieben; offen sind die Übungsseiten dazu und die
+  übrigen Seiten der Gliederung.
 - **Vorgemerkt (Nutzer, 2026-11-29), nicht geschrieben:** Jacobi-Matrix („war glaube ich auch ganz wichtig“; gehört zu
   Analysis 2, schließt an „Koordinatentransformation“ an). Kugelflächenfunktionen und Orbitale („für einen dgl ansatz
   nehmen wir doch die kugelflächenfunktion und lösen damit die schrödinger gleichung und bekommen so die coolen
