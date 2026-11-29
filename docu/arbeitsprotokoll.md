@@ -25,6 +25,163 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-11-29 11:06 – Lineare Algebra 1, zweite Runde: Eigenräume und Vielfachheiten, Diagonalisierbarkeit
+
+- Ansage: „ja mach weiter“
+- Heißt: Die Reihenfolge der Runden aus dem Eintrag 10:54 gilt; jetzt Runde 1 daraus.
+- Plan: zwei Seiten im Unterkapitel `EIGENWERTE`: „Eigenräume und Vielfachheiten“ (algebraische und geometrische
+  Vielfachheit, Eigenraum als Lösungsmenge, ein Beispiel mit genug und eines mit zu wenig Eigenvektoren, räumliche
+  Figur mit Ebene und Gerade) und „Diagonalisierbarkeit“ (Eigenbasis, A = S D S⁻¹, Potenzen, Kriterien, Rezept). Je
+  Seite schreiben, ohne Pi prüfen (Leser, Formeln, Figuren, Messen bei 1300/1000/760, Zahlen nachrechnen), anlegen,
+  von außen ansehen, eintragen.
+- **Angefangen 11:06: Seite „Eigenräume und Vielfachheiten“.**
+
+## 2026-11-29 10:54 – Lineare Algebra 1 anlegen, zuerst Eigenwerte; Wunsch Kugelflächenfunktionen
+
+- Ansage: „ja extrem gut aufbearbeitet will ich eigenwertgleichung eigenwerte eigenvektoren unterräume und JNF warum
+  die so wertvoll ist ;) und was ich auch noch gerne hätte ist irgenwo die kugelflächenfunktion, denn für einen dgl
+  ansatz nehmen wir doch die kugelflächenfunktion und lösen damit die schrödinger gleichung und bekommen so die coolen
+  orbitale, koffekt?“
+- Heißt: (1) Lineare Algebra 1 mit der Gliederung vom 10:49 gilt. (2) Besonders gründlich will er das Unterkapitel
+  Eigenwerte: Eigenwertgleichung, Eigenwerte, Eigenvektoren, die Unterräume dazu (Eigenräume, Haupträume) und die
+  Jordan-Normalform samt dem, wofür sie gut ist. Die JNF stand nicht in meiner Liste: kommt dazu. (3) Neuer Wunsch:
+  Kugelflächenfunktionen, irgendwo; dazu seine Frage, ob sein Bild stimmt (Ansatz → Schrödinger-Gleichung → Orbitale).
+  Auf meine zweite Frage (erst Analysis 1 weiter oder gleich Lineare Algebra) hat er nicht eigens geantwortet; ich
+  lese das „ja“ und die Betonung so, dass es jetzt mit den Eigenwerten losgeht.
+- Meine Antwort zu (3): im Kern ja. Genauer: Der Ansatz ist das Produkt ψ = R(r) · Y(θ, φ) (Trennung der
+  Veränderlichen in Kugelkoordinaten). Die Kugelflächenfunktionen sind nicht der Ansatz, sondern kommen als Lösung des
+  Winkelanteils heraus (Eigenfunktionen des Drehimpulsquadrats, Eigenwert l(l+1)ħ²), für JEDES kugelsymmetrische
+  Potential dieselben; der Radialteil hängt vom Potential ab und liefert beim Wasserstoff die Energien. Orbital =
+  Radialteil mal Kugelflächenfunktion; die Formen kommen vom Winkelanteil. Es ist dieselbe Eigenwertgleichung wie in
+  der linearen Algebra, nur mit einem Operator statt einer Matrix.
+- Unterkapitel „Eigenwerte“ neu, 8 Seiten: Eigenwerte und Eigenvektoren ★; Charakteristisches Polynom ★; Eigenräume
+  und Vielfachheiten ★; Diagonalisierbarkeit ★; Invariante Unterräume und Haupträume; Jordan-Normalform ★; Wofür die
+  Jordan-Normalform gut ist (Potenzen, Exponentialfunktion einer Matrix, Systeme von Differentialgleichungen);
+  Anwendungen. Das Kapitel hat damit 42 Seiten.
+- Kugelflächenfunktionen, Richtung (nicht geschrieben): Physik → neues Kapitel „Quantenmechanik“ mit
+  „Schrödinger-Gleichung als Eigenwertgleichung“, „Trennung in Kugelkoordinaten“, „Kugelflächenfunktionen“,
+  „Wasserstoffatom: Radialteil und Orbitale“. Vorher nötig: „Zylinder- und Kugelkoordinaten“ (Mathe → Grundlagen).
+  Orbitale als räumliche Gitterfläche gehen in der Figur (am 08:26 ausprobiert).
+- Plan: (a) Kapitel `LINEARE_ALGEBRA_EINS` und acht Unterkapitel auf dem Pi anlegen. (b) Erste Runde, zwei Seiten,
+  gründlich: „Eigenwerte und Eigenvektoren“ (Gleichung, Bild zum Anfassen, Rechenweg, Eigenraum als Unterraum) und
+  „Charakteristisches Polynom“ (2×2 und 3×3, Proben über Spur und Determinante, Sonderfälle, komplexe Eigenwerte).
+  Schreiben, ohne Pi prüfen (Leser, Formeln, Figuren, Messen, Zahlen nachrechnen), anlegen, ansehen. Nächste Runde:
+  „Eigenräume und Vielfachheiten“, „Diagonalisierbarkeit“; danach die beiden Seiten zur Jordan-Normalform.
+- Dazwischen (Nutzer, während der Arbeit, 10:55): „und auch die basistransformation will ich ganz ausführlich haben,
+  also auf basis eingehen“ und „jakobimatrix war glaube ich auch ganz wichtig und das determinanten entwickeln“.
+  Heißt für die Gliederung: „Basis“ wird eine eigene, ausführliche Seite (getrennt von „Dimension“); der Basiswechsel
+  wird zwei Seiten („Koordinaten und Basiswechsel“ für Vektoren, „Basiswechsel bei linearen Abbildungen“); „Determinanten
+  entwickeln (Laplace)“ wird eine eigene Seite mit Übungen neben „Determinanten mit dem Gauß-Verfahren“. Das Kapitel
+  hat damit 45 Seiten. Die Jacobi-Matrix gehört nicht in die Lineare Algebra 1, sondern zu Analysis 2 (Ableiten bei
+  mehreren Veränderlichen; Funktionaldeterminante beim Wechsel der Koordinaten, schließt an „Koordinatentransformation“
+  an): als wichtiges Thema dort vorgemerkt. Reihenfolge der Runden: Eigenwerte (jetzt), dann Basis und Basiswechsel,
+  dann Determinanten entwickeln, dann die Jordan-Normalform (braucht Diagonalisierbarkeit davor).
+- (a) 10:55 auf dem Pi unter dem Konto des Nutzers (abgemeldet 204): Kapitel `LINEARE_ALGEBRA_EINS` „Lineare Algebra 1“
+  (`knowledge_section` id 40, Adresse `/wissen/mathe/lineare-algebra-eins`), Unterkapitel ids 41 bis 48:
+  `ALGEBRAISCHE_GRUNDBEGRIFFE`, `LINEARE_GLEICHUNGSSYSTEME`, `MATRIZEN`, `VEKTORRAEUME`, `LINEARE_ABBILDUNGEN`,
+  `DETERMINANTEN`, `EIGENWERTE`, `SKALARPRODUKT_UND_ORTHOGONALITAET`.
+- (b) Geschrieben und ohne Pi geprüft (Leser, Formeln, Figuren, in der Vorschau bei 1300, 1000 und 760 Pixeln keine
+  Zeile verkleinert, Beispiele mit Zahlen nachgerechnet):
+  - „Eigenwerte und Eigenvektoren“: 24 Gleichungen, 2 Animationen, 2 Figuren (Vektor im Kreis ziehen und sehen, wann
+    A·v auf derselben Linie liegt; 24 Vektoren per Regler in ihre Bilder überführen, Eigenräume als Geraden). Inhalt:
+    die Frage hinter der Gleichung, wofür man Eigenwerte braucht (bis zur Schrödinger-Gleichung), Umstellen zu
+    (A − λE)v = 0 und det(A − λE) = 0, ein Beispiel in drei Schritten mit Probe, Eigenraum als Unterraum (mit
+    Begründung), lineare Unabhängigkeit bei verschiedenen Eigenwerten (mit Begründung), Drehung ohne reelle
+    Eigenwerte, „Was man sofort sehen kann“.
+  - „Charakteristisches Polynom“: 13 Gleichungen, 1 Figur (Parabel mit Reglern für Spur und Determinante). Inhalt:
+    Formel für zwei Zeilen über Spur und Determinante, die beiden Proben (Summe und Produkt der Eigenwerte), ein
+    Beispiel mit drei Zeilen (nach der Zeile mit Nullen entwickeln, Faktoren stehen lassen), Sonderfälle,
+    mehrfache Nullstellen (Vorgriff auf die Jordan-Normalform), komplexe Eigenwerte der Drehung.
+- 11:00 auf dem Pi angelegt (abgemeldet 204), Unterkapitel `EIGENWERTE`, veröffentlicht:
+  `01a226c0-2578-7c1e-bb00-722a97559708_de` `EIGENWERTE_UND_EIGENVEKTOREN`,
+  `01a226c0-2c63-76d3-9519-170b038923fa_de` `CHARAKTERISTISCHES_POLYNOM`. Von außen im Firefox gesehen (11:02): beide
+  Seiten laden, drei Figuren gezeichnet, kein Formelfehler; die Kapitelübersicht. Nicht gesehen: Figuren mit der Maus
+  bedienen, Animationen, Handy, Chrome.
+- **Fertig 11:02.** Nächste Runden in dieser Reihenfolge: (1) „Eigenräume und Vielfachheiten“, „Diagonalisierbarkeit“;
+  (2) „Basis“, „Koordinaten und Basiswechsel“, „Basiswechsel bei linearen Abbildungen“; (3) „Determinanten entwickeln
+  (Laplace)“; (4) „Invariante Unterräume und Haupträume“, „Jordan-Normalform“, „Wofür die Jordan-Normalform gut ist“.
+  Vorgemerkt außerhalb des Kapitels: Jacobi-Matrix (Analysis 2), Kugelflächenfunktionen und Orbitale (Physik).
+
+## 2026-11-29 10:49 – Frage: als Nächstes Lineare Algebra 1 oder Analysis 2?
+
+- Ansage: „ok nun linalg 1 oder analysis 2?“
+- Heißt: Er will meine Einschätzung, welches Kapitel als Nächstes drankommt. Kein Auftrag zum Schreiben.
+- Meine Antwort (10:49): Lineare Algebra 1. Gründe: Analysis 2 (mehrere Veränderliche: Jacobi- und Hesse-Matrix,
+  Definitheit, Extrema) setzt Matrizen, Determinanten und Eigenwerte voraus; die vorhandenen Seiten (Vektoren,
+  Skalarprodukt, Kreuzprodukt, Metrik als Matrix, affine Abbildungen beim Barnsley-Farn) führen direkt dorthin;
+  Analysis 2 baut auf Analysis 1 auf, und davon stehen erst 4 von rund 58 Seiten. Dazu gesagt: Mit einem weiteren
+  Kapitel wird die Lücke in Analysis 1 nicht kleiner.
+- Themenvorschlag Lineare Algebra 1 mitgegeben (nichts angelegt), Kapitel `LINEARE_ALGEBRA_EINS`, 8 Unterkapitel,
+  38 Seiten (★ = Übungen):
+  1. **Algebraische Grundbegriffe:** Gruppen; Ringe und Körper; Rechnen in endlichen Körpern
+  2. **Lineare Gleichungssysteme:** Gauß-Verfahren ★; Zeilenstufenform und Rang ★; Lösungsmenge und Lösbarkeit ★;
+     Gleichungssysteme mit Parameter ★
+  3. **Matrizen:** Rechnen mit Matrizen ★; Matrixprodukt; Inverse Matrix ★; Transponierte und besondere Matrizen;
+     Elementarmatrizen
+  4. **Vektorräume:** Vektorraum und Unterraum ★; Linearkombination und Erzeugnis; Lineare Unabhängigkeit ★; Basis und
+     Dimension ★; Summe und Durchschnitt von Unterräumen
+  5. **Lineare Abbildungen:** Lineare Abbildung; Kern und Bild ★; Dimensionssatz ★; Darstellungsmatrix ★;
+     Basiswechsel ★; Isomorphie
+  6. **Determinanten:** Determinante und ihre Eigenschaften; Berechnen (Gauß, Laplace, Sarrus) ★; Determinante,
+     Invertierbarkeit und Volumen; Cramersche Regel
+  7. **Eigenwerte:** Eigenwerte und Eigenvektoren ★; Charakteristisches Polynom ★; Diagonalisierbarkeit ★;
+     Anwendungen (Matrixpotenzen, Rekursionen)
+  8. **Skalarprodukt und Orthogonalität:** Skalarprodukt und Norm; Orthogonalität und Gram-Schmidt ★; Orthogonale
+     Projektion ★; Orthogonale und unitäre Matrizen; Symmetrische Matrizen und Hauptachsentransformation ★;
+     Definitheit ★
+- Fragen an den Nutzer: (1) Lineare Algebra 1 mit dieser Gliederung? (2) Erst Analysis 1 weiterschreiben oder gleich
+  mit Lineare Algebra 1 anfangen?
+- Antwort des Nutzers: siehe Eintrag darüber.
+
+## 2026-11-29 10:21 – Theorie zu Fraktalen aus dem Repo des Nutzers in die Wissensdatenbank; Pi auf `1e5e205`
+
+- Ansage: „https://github.com/codergod1337/JupyterNotebooks/tree/main/Fraktale da haben wir mal was zu fraktale
+  gemacht, die theorie dazu will ich auch drin haben! und die code teile, also die plots machen wir dann in einem
+  weiteren schritt in einer überarbeiteten version als jupyter oder pythonprojekt download. git ist gepusht“
+- Heißt: (1) Sein eigenes Repo ansehen (Verzeichnis `Fraktale`); die THEORIE daraus soll in die Wissensdatenbank.
+  (2) Code und Plots kommen NICHT jetzt: später, überarbeitet, als Jupyter- oder Python-Projekt zum Herunterladen
+  (das ist das offene Stück zu den Dateien). (3) Er hat gepusht (`1e5e205` „solrmapping8“: ein Kommentar in
+  `knowledgePaths.ts` und Doku): nach der festen Regel den Pi nachziehen.
+- Plan: (a) Pi: `git pull`, Frontend bauen und starten (abgekoppelt). (b) Repo flach in ein eigenes leeres
+  Verzeichnis im Scratchpad klonen, nur lesen, nichts daraus ausführen; aufschreiben, was an Theorie drinsteht.
+  (c) Daraus die Seite(n) zu Fraktalen schreiben, ohne Pi prüfen, anlegen, ansehen.
+- (a) Pi, 10:23 (abgekoppeltes Skript, nur Frontend): vorher Last 0,00, 12 GiB RAM verfügbar, 44,4 °C; Frontend-Image als
+  `:vorher` (`91e904b42144`), `git pull --ff-only` auf `1e5e205`, `frontend` gebaut (6 s, Image `e885adac25a7`),
+  `up -d --wait frontend`: der Container lief weiter (geändert war nur ein Kommentar, der Inhalt des Images ist
+  gleich). Über nginx: `/` 200, `/wissen/mathe/analysis-eins` 200, `/api/session` 401. `/tmp` leer, Verbindung zu.
+- (b) Repo flach nach `scratchpad/fremd/` geklont, nur gelesen (zwei Notebooks als Daten, nichts ausgeführt), danach
+  gelöscht. `Fraktale/vortrag.ipynb` (54 Zellen): Beispielbilder (Barnsley-Farn mit seinen vier affinen Abbildungen,
+  Sierpinski-Dreieck, Mandelbrot-Menge, Burning Ship), Selbstähnlichkeit (F als Vereinigung seiner Bilder,
+  Kontraktionen, exakt/statistisch/quasi), Koch-Kurve (Ähnlichkeitsdimension, Box-Dimension mit Vorgehen, unendliche
+  Länge), Newton-Verfahren (Vorschrift, quadratische und lineare Konvergenz, Scheitern, Prüfung im Nachhinein),
+  komplexe Nullstellen (Einheitswurzeln über die Polarform, Hauptsatz der Algebra), Newton-Fraktal (jeder Randpunkt
+  grenzt an alle Einzugsgebiete), Quellen. `fractals.ipynb`: dasselbe auf Englisch, ausführlicher zur Koch-Kurve.
+- (c) Daraus vier Seiten geschrieben, ohne Pi geprüft (Leser, Formeln, Figuren, in der Vorschau bei 1300, 1000 und
+  760 Pixeln keine Zeile verkleinert; auf „Newton-Verfahren“ dafür eine Gleichung umgestellt), Zahlen nachgerechnet:
+  - „Selbstähnlichkeit“ (14 Gleichungen, 2 Figuren: Sierpinski-Dreieck mit Regler für die Schritte; Bahn der Folge
+    z² + c mit ziehbarem c),
+  - „Koch-Kurve und fraktale Dimension“ (12 Gleichungen, 3 Animationen, 2 Figuren: Koch-Kurve mit Regler; Gerade im
+    Log-Log-Diagramm),
+  - „Newton-Verfahren“ (9 Gleichungen, 3 Animationen, 2 Figuren: Tangentenschritte mit ziehbarem Startwert für
+    x² − 2 und für den Kreislauf bei x³ − 2x + 2),
+  - „Newton-Fraktal“ (9 Gleichungen, 2 Figuren: Einheitswurzeln mit Regler; Einzugsgebiete von z³ = 1 als grobes
+    Raster aus 706 Rechtecken, darüber der ziehbare Startwert mit zwölf Schritten).
+  Von mir dazu, nicht aus dem Vortrag: Fläche der Koch-Schneeflocke (8/5 des Dreiecks, geometrische Reihe), die
+  Herleitung der Newton-Vorschrift aus der Tangente, das Beispiel √2 mit Zahlen, der Kreislauf 0 ↔ 1, die Erklärung
+  des wilden Rands über den Punkt 0 und seine Urbilder, der Beweis, dass reelle Startwerte x₀ > 0 gegen 1 laufen.
+  Weggelassen: die Zähltabelle der Kästchen (1, 3, 14, 68; hängt vom Gitter ab) und die Bilder (kommen mit den
+  Programmen).
+- Auf dem Pi unter dem Konto des Nutzers, 10:38 (eine Anmeldung, abgemeldet 204): Kapitel `FRAKTALE` „Fraktale“
+  (`knowledge_section` id 39, Adresse `/wissen/mathe/fraktale`); Seiten veröffentlicht:
+  `01a226ab-5ccf-719f-b859-2d3f9b04eeab_de` `SELBSTAEHNLICHKEIT`, `01a226ab-6616-711a-8985-98aa5204b3b1_de`
+  `KOCH_KURVE_UND_DIMENSION`, `01a226ab-75fe-7e1f-b1ee-8a1d50ad2098_de` `NEWTON_FRAKTAL` (alle im Kapitel
+  `FRAKTALE`), `01a226ab-6e31-757f-b7e8-a33dfdb964a1_de` `NEWTON_VERFAHREN` (Analysis 1 → Differentialrechnung).
+- Von außen im Firefox gesehen (10:41): alle vier Seiten laden, alle acht Figuren gezeichnet, kein Formelfehler; die
+  Übersicht `/wissen/mathe/fraktale`. Nicht gesehen: Figuren mit der Maus bedienen, Animationen, Handy, Chrome.
+- Offen aus dieser Ansage: Code und Plots der Notebooks, überarbeitet, als Jupyter- oder Python-Projekt zum
+  Herunterladen (braucht das nächste Stück zu den Dateien: FileClass für Programme, Upload, Element „Datei“).
+- **Fertig 10:41.**
+
 ## 2026-11-29 09:57 – Analysis 1 anlegen, erste Runde schreiben; Seite zu Fraktalen
 
 - Ansage: „ja das passt soweit, bijektiv injektiv und das zeug machst du bitte auch mit rein! ÜBERSICHTLICH mit

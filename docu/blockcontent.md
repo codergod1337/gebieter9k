@@ -214,6 +214,17 @@ Drei Seiten in Mathe → Analysis 1 → Grundbegriffe („Injektiv, surjektiv, b
 4. **Figur:** Das Zeichen `!=` kennt die Sprache der Figur nicht (Fehler beim Lesen); stattdessen mit `==` und `if` arbeiten. Ein ziehbarer Punkt rastet an festen Punkten ein mit `attractors: [B1, B2, B3], attractorDistance: 0.7, snatchDistance: 0.9`. Ein Punkt gleitet auf einer Achse mit `ya = axis(…); G = glider(0, 2.25, ya)`. Ein Punkt mit einer Koordinate, die keine Zahl ist (Wurzel aus einer negativen Zahl), wird nicht gezeichnet; so verschwinden Schnittpunkte von selbst. Mehrere kleine Bilder nebeneinander gehen nur in EINER Figur (vier Pfeilbilder in einem Raster); Elemente nebeneinander gibt es weiter nicht.
 5. **Key eines Kapitels:** `ANALYSIS_1` ist kein gültiger Key (er muss mit einem Großbuchstaben enden); das Kapitel heißt `ANALYSIS_EINS`.
 
+## Was an den Fraktal-Seiten aufgefallen ist (2026-11-29)
+
+Vier Seiten aus dem Vortrag des Nutzers („Selbstähnlichkeit“, „Koch-Kurve und fraktale Dimension“, „Newton-Verfahren“, „Newton-Fraktal“), ohne Änderung am Code.
+
+1. **Viele Teile als EINE Kurve:** `curve([x…], [y…])` mit festen Zahlen; ein `NaN` in beiden Listen trennt die Teilstücke, mit `fillColor` wird jedes für sich gefüllt. So sind 243 Dreiecke (Sierpinski) oder 706 Rechtecke (Einzugsgebiete) ein einziges Element statt Hunderter.
+2. **Sichtbar je nach Regler:** `visible: function () { return tiefe.Value() == 3; }` an einer Kurve; je Schritt eine Kurve, der Regler zeigt die passende.
+3. **Rasterbild in der Figur:** Das Newton-Fraktal steht als grobes Raster drin (100 mal 100 Felder, je Zeile zusammenhängende Felder einer Farbe als ein Rechteck). Das kostet 53 000 Zeichen Figurentext; die Seite hat damit 64 000 Zeichen. Feiner geht es so nicht sinnvoll: Für echte Bilder (und zum Hineinzoomen) fehlt ein Bild-Element.
+4. **Folge von Punkten:** Jeder Punkt berechnet sich aus dem vorigen (`P1 = point(function () { return nx(P0.X(), P0.Y()); }, …)`), zwölf bis vierzehn Glieder gehen flüssig; komplexe Rechnung als Funktionen von Real- und Imaginärteil.
+5. **Texte:** Mehrere Leerzeichen hintereinander fallen in einem Text der Figur zu einem zusammen (Werte mit ` | ` trennen). Achsen mit ganzen Zahlen beschriften (`ticks: << insertTicks: false, ticksDistance: 1, minorTicks: 1 >>`), sonst stehen Dezimalpunkte an den Strichen.
+6. **Tabellen fehlen weiter** (die Zähltabelle der Kästchen aus dem Vortrag steht als Liste bzw. gar nicht da).
+
 ## Getestet
 
 2026-11-29, 09:45, auf dem Pi (Stand `fd80fac`, von außen im Firefox ohne Fenster): „Skalarprodukt“ und „Bewegung“ bei 1300, 1000 und 760 Pixeln Fensterbreite ohne Maßstab an einer Zeile; bei 500 Pixeln je sieben Zeilen mit Maßstab (0,47 bis 0,97), nichts steht über.

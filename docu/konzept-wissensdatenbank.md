@@ -120,7 +120,28 @@ von fraktalgrenzen“).
   je Aufgabe die Stellung, ein Aufklapper „Ansatz“ (Idee und die Vereinfachung, die Zeit spart) und ein Aufklapper
   „Lösung“ (Kette in EINER Gleichung, Begründung rechts daneben), am Ende „Was sonst noch vorkommt“. Kein neues
   Element nötig. Aufgaben schreibe ich selbst im Stil von Klausuren.
-- **Newton-Fraktal, Richtung (nicht geschrieben):** am Ende von „Differentialrechnung“ zwei Seiten, „Newton-Verfahren“
+- **Lineare Algebra 1 (Nutzer, 2026-11-29):** auf seine Frage „ok nun linalg 1 oder analysis 2?“ von mir empfohlen, von
+  ihm bestätigt. Kapitel `LINEARE_ALGEBRA_EINS` mit acht Unterkapiteln (`ALGEBRAISCHE_GRUNDBEGRIFFE`,
+  `LINEARE_GLEICHUNGSSYSTEME`, `MATRIZEN`, `VEKTORRAEUME`, `LINEARE_ABBILDUNGEN`, `DETERMINANTEN`, `EIGENWERTE`,
+  `SKALARPRODUKT_UND_ORTHOGONALITAET`); die Seitenliste steht im Arbeitsprotokoll vom 2026-11-29 10:49 und 10:54.
+  Besonders gründlich will er (wörtlich im Protokoll): Eigenwertgleichung, Eigenwerte, Eigenvektoren, Unterräume,
+  Jordan-Normalform („warum die so wertvoll ist“); Basis und Basistransformation „ganz ausführlich“; „das
+  determinanten entwickeln“. Geschrieben: „Eigenwerte und Eigenvektoren“, „Charakteristisches Polynom“.
+- **Vorgemerkt (Nutzer, 2026-11-29), nicht geschrieben:** Jacobi-Matrix („war glaube ich auch ganz wichtig“; gehört zu
+  Analysis 2, schließt an „Koordinatentransformation“ an). Kugelflächenfunktionen und Orbitale („für einen dgl ansatz
+  nehmen wir doch die kugelflächenfunktion und lösen damit die schrödinger gleichung und bekommen so die coolen
+  orbitale“): Physik → Kapitel „Quantenmechanik“ mit „Schrödinger-Gleichung als Eigenwertgleichung“, „Trennung in
+  Kugelkoordinaten“, „Kugelflächenfunktionen“, „Wasserstoffatom: Radialteil und Orbitale“; davor „Zylinder- und
+  Kugelkoordinaten“; Orbitale als räumliche Figur.
+- **Fraktale (Nutzer, 2026-11-29):** „https://github.com/codergod1337/JupyterNotebooks/tree/main/Fraktale da haben wir
+  mal was zu fraktale gemacht, die theorie dazu will ich auch drin haben! und die code teile, also die plots machen wir
+  dann in einem weiteren schritt in einer überarbeiteten version als jupyter oder pythonprojekt download“. Geschrieben
+  am selben Tag aus seinem Vortrag (`vortrag.ipynb`): eigenes Kapitel `FRAKTALE` „Fraktale“ in Mathe mit
+  „Selbstähnlichkeit“, „Koch-Kurve und fraktale Dimension“, „Newton-Fraktal“; dazu „Newton-Verfahren“ in Analysis 1 →
+  Differentialrechnung. Seine Quellen stehen je Seite in einer ContentBox „Quellen“. OFFEN: Code und Plots als
+  Jupyter- oder Python-Projekt zum Herunterladen (braucht das Stück zu den Dateien), die feinen Bilder (Barnsley-Farn,
+  Mandelbrot-Menge, Burning Ship, Newton-Fraktal zum Hineinzoomen).
+- **Newton-Fraktal, überholte Richtung vom Vormittag:** am Ende von „Differentialrechnung“ zwei Seiten, „Newton-Verfahren“
   (reell: Tangente, Iteration, wann es konvergiert, Wahl des Startwerts) und „Newton-Fraktal“ (dasselbe für z³ = 1 in
   der komplexen Ebene: drei Nullstellen, Einzugsgebiete, fraktale Grenze). Heute geht in der Figur: Startwert ziehen
   und den Weg der Iteration sehen, dazu ein grobes Raster der Einzugsgebiete. Das feine Bild zum Hineinzoomen braucht
