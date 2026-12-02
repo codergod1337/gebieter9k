@@ -4,6 +4,18 @@ import type { MultilingualText } from '../language/MultilingualText.ts'
 export const KNOWLEDGE_TEXTS = {
   /** Name des Moduls im Subheader. */
   moduleTitle: { de: 'Wissensdatenbank' },
+  /** Die Hauptseite `/wissen`: das Suchfeld (Platzhalter und Name für Screenreader). */
+  searchPlaceholder: { de: 'In allen Seiten suchen, z. B. Brewster-Winkel' },
+  searchLabel: { de: 'Wissensdatenbank durchsuchen' },
+  /** Über den Treffern: wie viele Seiten treffen. */
+  searchHitCountOne: { de: '1 Seite gefunden' },
+  searchHitCountMany: { de: '{hitCount} Seiten gefunden' },
+  /** Mehr Treffer, als die Liste zeigt. */
+  searchHitCountShown: { de: 'die besten {shownCount} stehen hier' },
+  /** Kein Treffer. */
+  noSearchHit: { de: 'Keine Seite enthält alle Suchwörter.' },
+  /** Name des Origins, wenn man aus den Treffern eine Seite öffnet („Zurück zu Suche“). */
+  searchOriginLabel: { de: 'Suche' },
   /** Solange es keine Rubrik gibt. */
   noRubric: { de: 'Die Wissensdatenbank hat noch keine Inhalte.' },
   /** Adresse einer Rubrik, die es nicht gibt. */

@@ -17,6 +17,21 @@ Für jeden Kern gleich ([`SolrDocumentFieldService`](../../code/backend/src/main
 
 Einen neuen Kern legt man an über `gebiter.solr.core-keys` (YAML), `SOLR_CORES` in der `.env` auf dem Pi (die Startkette des Solr-Containers legt den Ordner an, vorhandene Kerne bleiben unberührt) und seine Felder im Solr-Manager.
 
+## Freitextsuche (für jeden Kern gleich)
+
+Seit 2026-12-02 ([`SolrSearchService`](../../code/backend/src/main/java/de/gebiter/solr/service/SolrSearchService.java),
+zuerst für die Wissensdatenbank; die Dateisuche soll denselben Weg nehmen, `docu/konzept-file-kern.md` Abschnitt 14):
+
+- Durchsucht werden die indexierten Felder mit **Suchgewicht** ab 0, jedes mit seinem Gewicht als Faktor (edismax `qf`,
+  `SolrDocumentFieldService.getSearchFieldWeights`); ein Ngram-Zwilling zählt mit demselben Gewicht. −1 heißt nicht
+  durchsucht. Gesucht wird über das Feld, nicht über sein Leserecht: Was ein Leser sehen darf, regeln die Filter des
+  Kern-Services.
+- `gebiter.solr.search.*`: höchstens 200 Zeichen Suchtext und 50 Treffer, `tie` 0,1, `mm` 100 % (alle Wörter),
+  Highlighting „unified“ mit Ausschnitten von 180 Zeichen, die Fundstelle zwischen U+0002 und U+0003 (das Frontend färbt
+  sie ein: `solr/solrSearchHighlight.ts`, `components/HighlightSnippet.tsx`).
+- Ein Kern-Service baut die Abfrage mit `createSearchQueryParams(kern, suchtext, felderFürAusschnitte)`, ergänzt `fq`
+  und `fl` und lässt sie mit `searchSolrDocuments` laufen (zurück `SolrSearchPage`: Dokumente und Ausschnitte je id).
+
 ## Abgleich des Schemas
 
 Solr baut sein Schema aus `solr_field`. Der Abgleich läuft beim Start des Backends; der Admin kann ihn auch von

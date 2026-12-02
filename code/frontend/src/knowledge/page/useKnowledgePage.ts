@@ -1,7 +1,13 @@
 import { useCallback } from 'react'
 import type { ApiHookState } from '../../api/ApiHookState.ts'
 import { useApiRequest } from '../../api/useApiRequest.ts'
-import type { KnowledgePageDocument, KnowledgePageResolveRequest, KnowledgeSolrFieldNameSet } from './KnowledgePageDocument.ts'
+import type {
+  KnowledgePageDocument,
+  KnowledgePageResolveRequest,
+  KnowledgePageSearchRequest,
+  KnowledgePageSearchResult,
+  KnowledgeSolrFieldNameSet,
+} from './KnowledgePageDocument.ts'
 
 /**
  * Was {@link useKnowledgePage} anbietet: den einheitlichen {@link ApiHookState} und je Endpunkt von
@@ -13,6 +19,7 @@ export type KnowledgePageHook = ApiHookState & {
   getKnowledgeSolrFieldNameSet: () => Promise<KnowledgeSolrFieldNameSet | null>
   getPublishedKnowledgePage: (knowledgePageId: string) => Promise<KnowledgePageDocument | null>
   resolvePublishedKnowledgePages: (resolveRequest: KnowledgePageResolveRequest) => Promise<KnowledgePageDocument[] | null>
+  searchPublishedKnowledgePages: (searchRequest: KnowledgePageSearchRequest) => Promise<KnowledgePageSearchResult | null>
   getKnowledgePage: (knowledgePageId: string) => Promise<KnowledgePageDocument | null>
   resolveKnowledgePages: (resolveRequest: KnowledgePageResolveRequest) => Promise<KnowledgePageDocument[] | null>
   changeKnowledgePage: (knowledgePageId: string, fieldValuesByFieldName: KnowledgePageDocument) => Promise<KnowledgePageDocument | null>
@@ -41,6 +48,18 @@ export function useKnowledgePage(): KnowledgePageHook {
       method: 'POST',
       path: '/api/share/knowledge-page/resolve',
       body: resolveRequest,
+    })
+  }, [sendForData])
+
+  /**
+   * READ: Sucht in den veröffentlichten Seiten (Titel, Schlagwörter, Zusammenfassung, Text der Seite), beste zuerst, je
+   * Treffer mit Ausschnitten um die Fundstelle.
+   */
+  const searchPublishedKnowledgePages = useCallback((searchRequest: KnowledgePageSearchRequest) => {
+    return sendForData<KnowledgePageSearchResult>({
+      method: 'POST',
+      path: '/api/share/knowledge-page/search',
+      body: searchRequest,
     })
   }, [sendForData])
 
@@ -88,6 +107,7 @@ export function useKnowledgePage(): KnowledgePageHook {
     getKnowledgeSolrFieldNameSet,
     getPublishedKnowledgePage,
     resolvePublishedKnowledgePages,
+    searchPublishedKnowledgePages,
     getKnowledgePage,
     resolveKnowledgePages,
     changeKnowledgePage,

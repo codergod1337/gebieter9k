@@ -56,6 +56,12 @@ public class KnowledgeSolrFieldNames {
 	/** Mehrwertig: die GUIDs der Gleichungen im Inhalt der Seite; setzt das Backend aus dem Inhalt. */
 	private final String equationGuids;
 
+	/**
+	 * Der Text der Seite für die Suche, ohne Formeln und Auszeichnungen; setzt das Backend aus dem Inhalt
+	 * ({@code KnowledgeContentReader#readSearchText}). Kein Leser bekommt ihn, die Suche liefert nur Ausschnitte daraus.
+	 */
+	private final String searchText;
+
 	public KnowledgeSolrFieldNames(@Value("${gebiter.knowledge.field.id}") String id,
 			@Value("${gebiter.knowledge.field.page-guid}") String pageGuid,
 			@Value("${gebiter.knowledge.field.language}") String language,
@@ -75,7 +81,8 @@ public class KnowledgeSolrFieldNames {
 			@Value("${gebiter.knowledge.field.author-users-guid}") String authorUsersGuid,
 			@Value("${gebiter.knowledge.field.created-at}") String createdAt,
 			@Value("${gebiter.knowledge.field.last-changed-at}") String lastChangedAt,
-			@Value("${gebiter.knowledge.field.equation-guids}") String equationGuids) {
+			@Value("${gebiter.knowledge.field.equation-guids}") String equationGuids,
+			@Value("${gebiter.knowledge.field.search-text}") String searchText) {
 		this.id = id;
 		this.pageGuid = pageGuid;
 		this.language = language;
@@ -96,13 +103,14 @@ public class KnowledgeSolrFieldNames {
 		this.createdAt = createdAt;
 		this.lastChangedAt = lastChangedAt;
 		this.equationGuids = equationGuids;
+		this.searchText = searchText;
 	}
 
 	/** Die Namen der Felder für das Frontend. */
 	public KnowledgeSolrFieldNameSet toKnowledgeSolrFieldNameSet() {
 		return new KnowledgeSolrFieldNameSet(id, pageGuid, language, rubricKey, chapterKey, subChapterKey, pageKey,
 				listingPosition, title, summary, content, contentFormatVersion, tags, status, relatedPageGuids,
-				authorUsersGuid, createdAt, lastChangedAt, equationGuids, pageKind);
+				authorUsersGuid, createdAt, lastChangedAt, equationGuids, pageKind, searchText);
 	}
 
 	public String getId() {
@@ -183,5 +191,9 @@ public class KnowledgeSolrFieldNames {
 
 	public String getEquationGuids() {
 		return equationGuids;
+	}
+
+	public String getSearchText() {
+		return searchText;
 	}
 }

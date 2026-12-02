@@ -146,12 +146,86 @@ von fraktalgrenzen“).
   `MEHRDIMENSIONALE_DIFFERENTIALRECHNUNG` und zwei Seiten: „Partielle Ableitungen“ (Fläche mit Schnittkurven als
   räumliche Figur, Gradient mit Höhenlinien, Satz von Schwarz, Warnung) und „Jacobi-Matrix“ (sein Wunsch „war glaube
   ich auch ganz wichtig“: Definition, beste lineare Näherung, Polarkoordinaten mit der Determinante r, Kettenregel,
-  Umkehrung). Die übrige Gliederung von Analysis 2 ist nicht angelegt; offen ist eine Übungsseite dazu.
+  Umkehrung). Dazu am selben Tag auf „mach weiter“ die Übungsseite „Übungen: Partielle Ableitungen und Jacobi-Matrix“
+  (16 Aufgaben in sieben Typen, an dritter Stelle). Die übrige Gliederung von Analysis 2 ist nicht angelegt.
+  **Analysis 2 ist damit NICHT fertig** (Nutzer am 2026-11-29: „warst du eigentlich ernsthaft schon fertig mit
+  analysis 2“): Es gibt nur dieses eine Unterkapitel, während Analysis 1 zehn hat. Vorschlag für die übrige
+  Gliederung dem Nutzer am 2026-11-29 vorgelegt (Topologie des ℝⁿ und Stetigkeit; Differentialrechnung weiter mit
+  totaler Ableitung, Taylor, Extrema, Lagrange, impliziten Funktionen; Kurven und Kurvenintegrale; Mehrfachintegrale;
+  Vektoranalysis; gewöhnliche Differentialgleichungen). Antwort am selben Tag: „mach erstmal so“. Angelegt 19:51
+  mit den Unterkapiteln in dieser Reihenfolge: 1 Topologie und Stetigkeit, 2 Mehrdimensionale
+  Differentialrechnung, 3 Kurven und Kurvenintegrale, 4 Mehrfachintegrale, 5 Vektoranalysis, 6 Gewöhnliche
+  Differentialgleichungen. Gefüllt wird von vorn; „erstmal“ heißt: Die Gliederung darf sich noch ändern.
+  Erste Seite im Unterkapitel 1 am selben Tag: „Norm und Metrik“ (Regeln einer Norm, Summen-, euklidische und
+  Maximumsnorm mit Einheitskreisen, Gleichwertigkeit, Regeln einer Metrik, diskrete Metrik und Abstand von
+  Funktionen, ε-Kugel). Dazu auf „weiter“ am selben Tag „Offene und abgeschlossene Mengen“ (innere Punkte und
+  Randpunkte über die ε-Kugel, Beweis „die offene Kugel ist offen“, Komplement, Folgenkriterium, fünf
+  Rechenbeispiele) und „Folgen und Kompaktheit“ (Konvergenz je Komponente, Cauchy-Folgen, Bolzano und Weierstraß,
+  Heine und Borel mit Begründung), „Stetigkeit in mehreren Veränderlichen“ (ε und δ, Folgen, zwei Gegenbeispiele,
+  Abschätzen, Urbilder offener Mengen, Satz vom Maximum und Minimum mit Beweis) und „Übungen: Topologie und
+  Stetigkeit“ (20 Aufgaben). **Unterkapitel 1 ist damit vollständig** (2026-11-29, 20:18). Als Nächstes
+  Unterkapitel 2 weiter. Dort stehen seit 2026-11-29, 20:29 in dieser Reihenfolge: „Partielle Ableitungen“, „Totale
+  Ableitung und Tangentialebene“ (neu: Definition mit dem Rest, Kette der Begriffe, Tangentialebene, totales
+  Differential, Gegenbeispiel √|xy|), „Jacobi-Matrix“, „Taylor in mehreren Veränderlichen“ (neu: quadratische
+  Näherung über Taylor entlang einer Geraden, Hesse-Matrix, zwei Rechenbeispiele, Fehler dritter Ordnung), Übungen.
+  Dazu am selben Tag, 20:39: „Hesse-Matrix und Extrema“ (kritische Punkte, Definitheit, Kriterium mit der
+  Determinante samt Herleitung, Eigenwerte, drei Rechenbeispiele, Rand) und „Extrema mit Nebenbedingungen“
+  (Höhenlinie berührt die Kurve, Bedingungen von Lagrange, vier Rechenbeispiele, Bedeutung von λ) auf den Plätzen 5
+  und 6; 20:47 „Implizite Funktionen und Umkehrsatz“ (Kreis, Satz mit Herleitung der Formel, drei Rechenbeispiele
+  samt kartesischem Blatt, Flächen, Umkehrsatz) auf Platz 7; 20:50 „Übungen: Näherung, Extrema und implizite
+  Funktionen“ (15 Aufgaben) auf Platz 9. **Unterkapitel 2 ist damit vollständig** (sieben Theorie-Seiten, zwei
+  Übungsseiten). Unterkapitel 3 „Kurven und Kurvenintegrale“ seit 20:58 mit zwei Seiten: „Kurven und Bogenlänge“
+  (Parametrisierung, Tangentenvektor und Tempo, Bogenlänge über Streckenzüge und als Integral, vier Rechenbeispiele)
+  und „Kurvenintegrale“ (Integral einer Funktion und eines Vektorfelds längs einer Kurve, Arbeit, Beispiele mit und
+  ohne Abhängigkeit vom Weg), dazu seit 21:10 „Gradientenfelder und Potential“ (Hauptsatz für Kurvenintegrale mit
+  Beweis, Integrabilitätsbedingung und das Gegenbeispiel mit Loch, Potential ausrechnen, konservative Kräfte) und
+  „Übungen: Kurven und Kurvenintegrale“ (14 Aufgaben). **Unterkapitel 3 ist damit vollständig.** Unterkapitel 4
+  „Mehrfachintegrale“ seit 21:21 mit zwei Seiten: „Doppelintegrale und der Satz von Fubini“ (Säulensummen,
+  nacheinander integrieren, Bereiche zwischen zwei Graphen, Reihenfolge vertauschen, Schwerpunkt) und
+  „Transformationsformel und Polarkoordinaten“ (Funktionaldeterminante als Faktor, r dr dφ, Rechenbeispiele bis zum
+  Gauß-Integral, Ellipse), dazu seit 21:34 „Dreifachintegrale“ (Fubini im Raum, Zylinder- und Kugelkoordinaten,
+  acht Rechenbeispiele zu Volumen, Masse, Schwerpunkt, Trägheitsmoment, Normierung des Grundzustands von
+  Wasserstoff) und „Übungen: Mehrfachintegrale“ (14 Aufgaben). **Unterkapitel 4 ist damit vollständig**; Analysis 2
+  hat 22 Seiten in vier vollständigen Unterkapiteln. Als Nächstes Unterkapitel 5 „Vektoranalysis“
+  (Oberflächenintegrale, Divergenz und Rotation, Sätze von Gauß und Stokes), danach 6 „Gewöhnliche
+  Differentialgleichungen“. Unterkapitel 5 seit 21:47 mit zwei Seiten: „Oberflächenintegrale und Fluss“
+  (parametrisierte Flächen, Normalenvektor als Kreuzprodukt, Flächeninhalt, Fluss mit vier Rechenbeispielen bis
+  zur Punktquelle) und „Divergenz und Rotation“ (Quellstärke und Wirbelstärke, vier Felder zum Ausprobieren, die
+  Regeln rot grad = 0, div rot = 0, div grad = Δ, Maxwell-Gleichungen für ruhende Ladungen und stationäre Ströme).
+  Seit 22:12 ist Unterkapitel 5 mit fünf Seiten vollständig: dazu „Satz von Gauß“ (Quader nachgerechnet, Zellen
+  zum Auseinanderziehen, Volumen aus der Oberfläche, Punktquelle als Grenzfall, Gaußsches Gesetz mit geladener
+  Kugel), „Satz von Stokes“ (Green in der Ebene, Flächeninhalt aus dem Rand, Kappe über festem Rand, wann
+  Rotation null für ein Potential reicht, Durchflutungs- und Induktionsgesetz, die drei Integralsätze
+  nebeneinander) und „Übungen: Vektoranalysis“ (19 Aufgaben).
+  Seit 22:41 ist auch Unterkapitel 6 „Gewöhnliche Differentialgleichungen“ mit sechs Seiten vollständig:
+  „Differentialgleichung und Richtungsfeld“ (Begriffe, Richtungsfeld zum Verschieben, Euler-Verfahren, Existenz
+  und Eindeutigkeit), „Trennung der Variablen“ (Wachstum, Zerfall, Lösung mit endlicher Reichweite, logistisches
+  Wachstum), „Lineare Differentialgleichungen erster Ordnung“ (Variation der Konstanten, Fall mit Reibung),
+  „Lineare Differentialgleichungen zweiter Ordnung“ (charakteristische Gleichung, gedämpfte Schwingung,
+  Resonanzkurve), „Systeme linearer Differentialgleichungen“ (Eigenvektoren, Entkoppeln, Bahnen in der Ebene,
+  Stabilität; schließt an die Seiten zu Diagonalisierbarkeit und Jordan-Normalform an) und „Übungen:
+  Differentialgleichungen“ (20 Aufgaben). **Analysis 2 ist damit vollständig: sechs Unterkapitel, 33 Seiten.**
 - **Vorgemerkt (Nutzer, 2026-11-29), nicht geschrieben:** Kugelflächenfunktionen und Orbitale („für einen dgl ansatz
   nehmen wir doch die kugelflächenfunktion und lösen damit die schrödinger gleichung und bekommen so die coolen
   orbitale“): Physik → Kapitel „Quantenmechanik“ mit „Schrödinger-Gleichung als Eigenwertgleichung“, „Trennung in
-  Kugelkoordinaten“, „Kugelflächenfunktionen“, „Wasserstoffatom: Radialteil und Orbitale“; davor „Zylinder- und
-  Kugelkoordinaten“; Orbitale als räumliche Figur.
+  Kugelkoordinaten“, „Kugelflächenfunktionen“, „Wasserstoffatom: Radialteil und Orbitale“; Orbitale als räumliche
+  Figur. Der erste Schritt dahin ist geschrieben (2026-11-29, auf „weiter“): „Zylinder- und Kugelkoordinaten“ in
+  Mathe → Grundlagen → Koordinaten (Umrechnen, Volumenelemente, Einheitsvektoren mit den Längen 1, r, r sin θ;
+  Schreibweise der Physik: θ von der z-Achse, φ in der x-y-Ebene, Abstand von der Achse ρ). Diese Schreibweise gilt
+  für alle folgenden Seiten. Der zweite Schritt (2026-11-29, auf „ja mach“): Kapitel `QUANTENMECHANIK` in Physik
+  (ohne Unterkapitel, wie die anderen Kapitel der Rubrik) mit „Schrödinger-Gleichung als Eigenwertgleichung“
+  (Wellenfunktion, Operatoren, Hamilton-Operator, stationäre Gleichung, unendlich hoher Potentialtopf, Verbindung
+  zu Eigenwerten). Der dritte Schritt (2026-11-29, auf „mach“): „Schrödinger-Gleichung in Kugelkoordinaten“
+  (Laplace-Operator aus den Längen 1, r, r sin θ; Produktansatz R(r)·Y(θ, φ); Winkelgleichung als
+  Eigenwertgleichung mit ℓ(ℓ+1); Radialgleichung mit Zentrifugalterm; Φ = e^{imφ} mit ganzzahligem m; Masse dort μ).
+  Der vierte Schritt (2026-11-29, auf „ja mach diese punkte!“): „Kugelflächenfunktionen“ (θ-Gleichung → Legendre-
+  Gleichung, Rekursion und Abbruch nur für ganzes ℓ, |m| ≤ ℓ, die Funktionen bis ℓ = 2 mit Normierung, Bedeutung als
+  Eigenfunktionen des Drehimpulses, Formen als drehbare Figuren: |Y|² und die reellen Kombinationen p und d in zwei
+  Farben). Der fünfte Schritt (2026-11-29, auf „mach erstmal so“): „Wasserstoffatom: Radialgleichung und Orbitale“
+  (u = r·R und effektives Potential, Bohr-Radius und Rydberg-Energie, Ansatz und Koeffizientenvergleich,
+  Energien −E_R/n², Radialfunktionen, Aufenthaltswahrscheinlichkeit, Orbitale; drei Figuren). **Damit ist die
+  Reihe bis zu den Orbitalen geschrieben.** Offen als Richtung: Übungsseiten zur Quantenmechanik, Spin, Atome mit
+  mehreren Elektronen.
 - **Fraktale (Nutzer, 2026-11-29):** „https://github.com/codergod1337/JupyterNotebooks/tree/main/Fraktale da haben wir
   mal was zu fraktale gemacht, die theorie dazu will ich auch drin haben! und die code teile, also die plots machen wir
   dann in einem weiteren schritt in einer überarbeiteten version als jupyter oder pythonprojekt download“. Geschrieben
@@ -356,6 +430,480 @@ Später, eigener Gang (Nutzer): die aus `content` aufbereiteten Schlagwörter f�
    (Entscheidung vom 2026-11-21 zu Notebooks bleibt). Erstes Stück gebaut am 2026-11-29 (Lesen ohne Anmeldung), siehe Punkt 7 unter „Offene Fragen“.
 7. Räumliche Skizzen für Molekülstrukturen und Orbitale (Nutzer, 2026-11-29: „zwingend nötig“): Stand und Grenze in
    [`blockcontent.md`](blockcontent.md), „Figuren“ und „Offen“ Punkt 5.
+
+## 4a. Themenliste des Nutzers (2026-11-29, 22:32): „Dinge, die wir nicht vergessen dürfen“
+
+Wörtlich: „statistik erwartungswert normalverteilung andere verteilungen, residuensatz, taylorentwicklungen,
+zeemaneffekt, beugung, mechanik allgemein kirchhoff maschengleichung, schwingkreise spulen,kondensator wellen
+emfelder herz dipol, gesamte festkörperphysik, emodul biegung, das modul werkstoffkunde, torsion biegesteifigkeit,
+lienienintegral, feldtheorie lorenztrafo sämtliche dilatationen mit vielen üaufgaben. es kann sein dass wir schon
+was davon haben“. Kein Auftrag, alles sofort zu schreiben; die Reihenfolge legt der Nutzer fest. Die Liste bleibt
+stehen, bis jedes Thema Seiten hat. Abgleich mit dem Bestand vom 2026-11-29, 22:41 (71 Seiten):
+
+| Thema | Stand | Wohin (Vorschlag) |
+|---|---|---|
+| Taylorentwicklungen | **vorhanden**: „Taylor-Polynom“, „Taylorreihe“, „Übungen: Taylor“ (Analysis 1), „Taylor in mehreren Veränderlichen“ (Analysis 2) | – |
+| Linienintegral | **vorhanden**: „Kurvenintegrale“, „Gradientenfelder und Potential“, Übungsseite (Analysis 2), dazu „Satz von Stokes“ | – |
+| Lorentz-Transformation, sämtliche Dilatationen, viele Übungsaufgaben, Feldtheorie | **vorhanden**: Kapitel „Spezielle Relativitätstheorie“ (zehn Seiten, drei Übungsseiten, seit 2026-11-29) und „Feldtheorie: der Feldstärketensor“ (Physik → Elektrodynamik, seit 2026-11-30) | – |
+| Mechanik allgemein | **vorhanden** seit 2026-11-30: Kapitel „Mechanik“ in Physik mit acht Seiten (siehe Stand unten); „Bewegung: Ort, Geschwindigkeit, Beschleunigung“ bleibt in Physik → Grundlagen und ist verlinkt | – |
+| Schwingkreise, Spulen, Kondensator | **vorhanden** seit 2026-11-30: „Kondensator“, „Induktion und Spule“, „Ein- und Ausschaltvorgänge“, „Schwingkreis“, „Wechselstrom“ (Physik → Elektrizitätslehre); die Mathematik dazu bleibt in Analysis 2 und ist verlinkt | – |
+| Kirchhoff, Maschengleichung | **vorhanden** seit 2026-11-30: „Kirchhoffsche Regeln und Netzwerke“ (Knoten- und Maschenregel, durchgerechnetes Netzwerk mit zwei Maschen) | – |
+| Wellen, elektromagnetische Felder, Hertzscher Dipol | **vorhanden** seit 2026-11-30: Kapitel „Elektrodynamik“ mit „Die Maxwell-Gleichungen“, „Elektromagnetische Wellen“, „Energie und Impuls des Feldes“, „Potentiale und Eichung“, „Der Hertzsche Dipol“; Wellen allgemein (Überlagerung, stehende Wellen, Beugung) kommen in „Wellen und Optik“ | – |
+| Beugung | **vorhanden** seit 2026-11-30: „Beugung“ (Einzelspalt, Gitter, Auflösungsvermögen, Bragg) im Kapitel „Wellen und Optik“, dazu „Interferenz“ und vier weitere Seiten | – |
+| Zeeman-Effekt | **vorhanden** seit 2026-11-30: „Zeeman-Effekt“ im Kapitel „Quantenmechanik“, davor „Drehimpuls und magnetisches Moment“, „Spin und Stern-Gerlach-Versuch“, „Feinstruktur“ | – |
+| Gesamte Festkörperphysik | **vorhanden** seit 2026-11-30: Kapitel „Festkörperphysik“ in Physik mit elf Seiten (siehe Stand unten) | – |
+| Werkstoffkunde (das Modul), E-Modul, Biegung, Torsion, Biegesteifigkeit | **vorhanden** seit 2026-11-30: Kapitel „Werkstoffkunde“ in Physik mit dreizehn Seiten (siehe Stand unten); ob es eine eigene Rubrik werden soll, ist als Frage an den Nutzer offen | – |
+| Statistik: Erwartungswert, Normalverteilung, andere Verteilungen | **vorhanden** seit 2026-11-30: Kapitel „Statistik“ in Mathe (sieben Seiten) | – |
+| Residuensatz | **vorhanden** seit 2026-11-30: „Residuensatz“ und „Reelle Integrale mit dem Residuensatz“ im Kapitel „Funktionentheorie“; komplexe Zahlen in Analysis 1 | – |
+
+**Auftrag vom 2026-11-29, 22:45 (wörtlich): „mach direkt alle und ergänze die themen noch mit related themen wenn es
+welche gibt“.** Reihenfolge (von Claude gewählt, Voraussetzungen zuerst; „Ergänzt“ = verwandte Themen, die nicht in
+der Liste standen). Nur das Kapitel, das gerade dran ist, wird genau geplant; der Stand je Kapitel wird hier
+nachgetragen:
+
+1. **Spezielle Relativitätstheorie** (Kapitel gibt es, eine Seite): Postulate und Gleichzeitigkeit, Zeitdilatation
+   und Längenkontraktion, Lorentz-Transformation, Addition von Geschwindigkeiten, viele Übungsaufgaben. Ergänzt:
+   Doppler-Effekt, Energie und Impuls (E = mc²), Minkowski-Diagramm.
+2. **Komplexe Zahlen und Funktionentheorie** (Mathe, neu): Residuensatz. Ergänzt: komplexe Zahlen und Euler-Formel
+   (fehlen als Grundlage, auch für Schwingkreise und Quantenmechanik), holomorphe Funktionen, Cauchy-Integralsatz
+   und Integralformel, Laurentreihen, reelle Integrale mit dem Residuensatz.
+3. **Statistik** (Mathe, neu): Erwartungswert, Normalverteilung, andere Verteilungen. Ergänzt: Zufallsgrößen und
+   Varianz, Binomial- und Poisson-Verteilung, zentraler Grenzwertsatz, Fehlerfortpflanzung bei Messungen.
+4. **Mechanik** (Physik, neu; die Seite „Bewegung“ zieht dorthin oder bleibt in Grundlagen): Newtonsche Gesetze,
+   Arbeit und Energie, Impuls und Stöße, Drehbewegung mit Trägheitsmoment, Schwingungen. Ergänzt: Gravitation und
+   Kepler-Gesetze.
+5. **Elektrizitätslehre** (Physik, neu): Kondensator, Spule, Kirchhoff mit Maschengleichung, Schwingkreise.
+   Ergänzt: Feld, Potential und Spannung, Ohmsches Gesetz, Ein- und Ausschalten (RC, RL), Wechselstrom mit
+   komplexen Widerständen.
+6. **Elektrodynamik** (Physik, neu): elektromagnetische Felder, Wellen, Hertzscher Dipol, Feldtheorie. Ergänzt:
+   vollständige Maxwell-Gleichungen mit Verschiebungsstrom, Wellengleichung, Energie und Poynting-Vektor,
+   Potentiale, Feldstärketensor (schließt an die Relativitätstheorie an).
+7. **Wellen und Optik** (Physik, neu): Beugung. Ergänzt: Überlagerung und stehende Wellen, Interferenz am
+   Doppelspalt, Gitter, Auflösungsvermögen.
+8. **Quantenmechanik** (Kapitel gibt es): Zeeman-Effekt. Ergänzt: Drehimpuls und magnetisches Moment, Spin und
+   Stern-Gerlach-Versuch, Feinstruktur.
+9. **Festkörperphysik** (Physik, neu, „gesamte“): Kristallgitter, reziprokes Gitter und Bragg-Bedingung,
+   Gitterschwingungen, spezifische Wärme, freies Elektronengas, Bändermodell, Halbleiter. Ergänzt: Supraleitung,
+   Magnetismus im Festkörper.
+10. **Werkstoffkunde** (neu; als Kapitel in Physik, solange der Nutzer keine eigene Rubrik will): E-Modul und
+    Hookesches Gesetz, Zugversuch, Biegung mit Biegesteifigkeit, Torsion. Ergänzt: Querkontraktion und Schubmodul,
+    Flächenträgheitsmoment, Knickung, Aufbau der Metalle, Zustandsdiagramme.
+
+Stand:
+- **Kapitel 1 (Spezielle Relativitätstheorie) steht seit 2026-11-29, 23:26:** zehn Seiten (Postulate und
+  Gleichzeitigkeit; Zeitdilatation und Längenkontraktion; Übungen dazu, 19 Aufgaben; Lorentz-Transformation mit
+  Minkowski-Diagramm; Addition von Geschwindigkeiten mit Rapidität; Übungen dazu, 17 Aufgaben; Doppler-Effekt;
+  Vierervektoren (vorhanden); Energie und Masse; Übungen dazu, 16 Aufgaben). Die Feldtheorie
+  (Feldstärketensor) steht seit 2026-11-30 im Kapitel Elektrodynamik.
+- **Kapitel 2 (Komplexe Zahlen und Funktionentheorie) steht seit 2026-11-30:** Analysis 1 → Komplexe Zahlen mit
+  „Komplexe Zahlen“, „Polarform und Euler-Formel“, „Übungen: Komplexe Zahlen“ (21 Aufgaben); neues Kapitel
+  „Funktionentheorie“ mit „Holomorphe Funktionen“, „Komplexe Kurvenintegrale und der Satz von Cauchy“,
+  „Laurentreihen und Singularitäten“, „Residuensatz“, „Reelle Integrale mit dem Residuensatz“, „Übungen:
+  Funktionentheorie“ (20 Aufgaben).
+- **Kapitel 3 (Statistik) steht seit 2026-11-30, 10:05:** neues Kapitel „Statistik“ in Mathe mit
+  „Wahrscheinlichkeit und Zufallsgrößen“, „Erwartungswert und Varianz“, „Binomial- und Poisson-Verteilung“,
+  „Normalverteilung“ (mit zentralem Grenzwertsatz), „Weitere Verteilungen“ (Gleich-, Exponential-, Chi-Quadrat-,
+  Student-, Lorentz-Verteilung), „Messunsicherheit und Fehlerfortpflanzung“, „Übungen: Statistik“ (22 Aufgaben).
+- **Kapitel 4 (Mechanik) steht seit 2026-11-30, 10:57:** neues Kapitel „Mechanik“ in Physik (Platz 4, ohne
+  Unterkapitel) mit „Wurf und Kreisbewegung“, „Die Newtonschen Gesetze“, „Arbeit, Energie und Leistung“, „Impuls
+  und Stöße“ (mit Raketengleichung), „Drehbewegung“ (mit Kreisel), „Schwingungen“ (mit Schwebung und gekoppelten
+  Pendeln), „Gravitation und Kepler-Gesetze“ (mit Gezeiten), „Übungen: Mechanik“ (28 Aufgaben). Die Seite „Bewegung“
+  ist in Physik → Grundlagen geblieben und wird verlinkt. Nichts doppelt: Die Lösung der Schwingungsgleichung, die
+  drei Fälle der Dämpfung und die Resonanzkurve stehen weiter nur auf „Lineare Differentialgleichungen zweiter
+  Ordnung“; die Mechanik-Seite „Schwingungen“ bringt die Physik dazu und verlinkt.
+- **Kapitel 5 (Elektrizitätslehre) steht seit 2026-11-30, 11:50:** neues Kapitel „Elektrizitätslehre“ in Physik (Platz 5,
+  ohne Unterkapitel) mit „Ladung, elektrisches Feld und Potential“, „Kondensator“, „Strom, Widerstand und Leistung“,
+  „Kirchhoffsche Regeln und Netzwerke“, „Magnetfeld und Lorentzkraft“, „Induktion und Spule“, „Ein- und
+  Ausschaltvorgänge“, „Schwingkreis“, „Wechselstrom“ (mit Filtern, Transformator, Drehstrom), „Übungen:
+  Elektrizitätslehre“ (32 Aufgaben). Nichts doppelt: Gaußsches Gesetz, Durchflutungs- und Induktionsgesetz als
+  Feldgleichungen, die Lösungen der Differentialgleichungen erster und zweiter Ordnung, Güte und komplexe Zeiger stehen
+  weiter nur auf ihren Seiten und sind verlinkt (70 Links im Kapitel).
+- **Kapitel 6 (Elektrodynamik) steht seit 2026-11-30, 12:39:** neues Kapitel „Elektrodynamik“ in Physik (Platz 6, ohne
+  Unterkapitel) mit „Die Maxwell-Gleichungen“ (mit Verschiebungsstrom und Kontinuitätsgleichung), „Elektromagnetische
+  Wellen“, „Energie und Impuls des Feldes“ (Poynting-Vektor, Strahlungsdruck), „Potentiale und Eichung“, „Der
+  Hertzsche Dipol“, „Feldtheorie: der Feldstärketensor“ (damit ist auch der offene Punkt „Feldtheorie“ aus Kapitel 1
+  erledigt), „Übungen: Elektrodynamik“ (20 Aufgaben). Nichts doppelt: Integralsätze, die Gleichungen für ruhende
+  Ladungen, Vierervektoren und Lorentz-Transformation stehen weiter nur auf ihren Seiten und sind verlinkt (55 Links
+  im Kapitel).
+- **Kapitel 7 (Wellen und Optik) steht seit 2026-11-30, 13:13:** neues Kapitel „Wellen und Optik“ in Physik (Platz 7, ohne
+  Unterkapitel) mit „Wellen: Grundbegriffe“ (Seil, Schall, Dezibel, Huygens), „Überlagerung und stehende Wellen“ (mit
+  Gruppengeschwindigkeit), „Reflexion und Brechung“ (mit Totalreflexion, Brewster-Winkel, Regenbogen), „Linsen und
+  optische Abbildung“ (mit Auge, Lupe, Mikroskop, Fernrohr), „Interferenz“ (Doppelspalt, dünne Schichten,
+  Interferometer), „Beugung“, „Übungen: Wellen und Optik“ (24 Aufgaben). Nichts doppelt: ebene Welle, Polarisation,
+  Schwebung, Abstandsgesetz, Zeiger und die Doppler-Formeln stehen weiter nur auf ihren Seiten und sind verlinkt
+  (42 Links im Kapitel).
+- **Kapitel 8 (Quantenmechanik, Ergänzungen) steht seit 2026-11-30, 13:45:** im vorhandenen Kapitel „Quantenmechanik“ auf
+  den Plätzen 5 bis 9: „Drehimpuls und magnetisches Moment“ (Vektormodell, Bohrsches Magneton, Larmor-Präzession),
+  „Spin und Stern-Gerlach-Versuch“ (mit Pauli-Matrizen und Pauli-Prinzip), „Feinstruktur“ (vor den Zeeman-Effekt
+  gezogen, weil dort der Gesamtdrehimpuls eingeführt wird), „Zeeman-Effekt“ (normal, anomal mit Landé-Faktor,
+  Paschen-Back), „Übungen: Drehimpuls, Spin und Zeeman-Effekt“ (17 Aufgaben). Die Eigenwerte von L² und L_z und die
+  Energien des Wasserstoffs stehen weiter nur auf den vorhandenen Seiten und sind verlinkt.
+- **Kapitel 9 (Festkörperphysik) steht seit 2026-11-30, 15:02:** neues Kapitel „Festkörperphysik“ in Physik (Platz 8)
+  mit elf Seiten: „Kristallstruktur“, „Reziprokes Gitter und Beugung an Kristallen“, „Bindung in Festkörpern“,
+  „Gitterschwingungen und Phononen“, „Wärmekapazität fester Körper“, „Freies Elektronengas“, „Bändermodell“,
+  „Halbleiter“, „Magnetismus der Festkörper“, „Supraleitung“, „Übungen: Festkörperphysik“ (37 Aufgaben). Jede
+  Theorieseite hat mindestens eine Figur mit Regler (dreizehn Figuren im Kapitel). Bragg-Bedingung, Pauli-Prinzip,
+  Bohrsches Magneton, Landé-Faktor, Hall-Effekt, Driftgeschwindigkeit, Induktionsgesetz, gekoppelte Schwingungen
+  und Gruppengeschwindigkeit stehen weiter nur auf ihren Seiten und sind verlinkt (126 Links auf den dreizehn
+  berührten Seiten). Auf „Strom, Widerstand und Leistung“ und „Magnetfeld und Lorentzkraft“ zeigen die Sätze über
+  Halbleiter, Supraleitung und Dauermagnete jetzt auf die neuen Seiten.
+- **Kapitel 10 (Werkstoffkunde) steht seit 2026-11-30, 16:11:** neues Kapitel „Werkstoffkunde“ in Physik (Platz 9)
+  mit dreizehn Seiten: „Spannung, Dehnung und Hookesches Gesetz“ (E-Modul, Querkontraktion, Wärmespannung),
+  „Zugversuch und Werkstoffkennwerte“, „Schub und Torsion“ (Schubmodul, Torsionssteifigkeit, Hohlwelle),
+  „Biegung: Spannungen im Balken“ (Flächenträgheitsmoment, Widerstandsmoment), „Biegelinie und Biegesteifigkeit“,
+  „Knickung“, „Aufbau und Gefüge der Metalle“, „Legierungen und Zustandsdiagramme“, „Eisen und Stahl“,
+  „Werkstoffprüfung: Härte, Zähigkeit, Ermüdung“, „Kunststoffe, Keramik und Verbundwerkstoffe“, „Korrosion“,
+  „Übungen: Werkstoffkunde“ (46 Aufgaben). Jede Theorieseite hat mindestens eine Figur mit Regler (fünfzehn
+  Figuren im Kapitel). Federkraft, Drehmoment und Trägheitsmoment, Drehpendel, Polarkoordinaten, die
+  Schwingungsgleichung, Gitter und Leerstellen, die Feder zwischen Atomen und die Curie-Temperatur stehen weiter
+  nur auf ihren Seiten und sind verlinkt (133 Links auf den sechzehn berührten Seiten).
+- **Damit hat jedes Thema der Liste des Nutzers vom 2026-11-29 Seiten.** Seine Antworten auf die beiden letzten
+  Fragen (2026-11-30, 16:35): Kapitel in Physik so ordnen, wie es in der Literatur üblich ist (umgeordnet 16:39:
+  Grundlagen, Mechanik, Elektrizitätslehre, Elektrodynamik, Wellen und Optik, SRT, Quantenmechanik,
+  Festkörperphysik, Werkstoffkunde; neue Kapitel kommen an ihren Platz: Thermodynamik nach Mechanik, ART nach SRT,
+  Molekülphysik nach Quantenmechanik); Werkstoffkunde bleibt ein Kapitel in Physik („nur ein, wenn auch ein sehr
+  umfangreiches Modul“).
+
+## 4b. Themen des Nutzers vom 2026-11-30, 16:35
+
+Wörtlich: „in mathe will ich noch super ausführlich die fourier zerlegung und entwicklung haben, als theorie und mit
+einigen aufgaben die das jeweils nochmal konkret verdeutlichen. […] in der festkörper und oder molekülphysik sollten
+wir auch auf jeden fall die plasmonenkopplung behandeln und ich meine die valenzbänder […] und thermodynamik nicht
+vergessen das kreisprozess gerechne. bei werkstoffkunde auch das eisen kohlenstoff zeug behandeln. […] mach auch noch
+ein kapitel allgemeine relativitätstheorie, wenn wir schon ein SRT haben“. Dazu die Regel: bei genannten Themen
+prüfen, ob es sie schon gibt, und verwandte Themen mit aufgreifen.
+
+| Thema | Stand | Wohin |
+|---|---|---|
+| Fourier-Zerlegung und -Entwicklung, ausführlich, mit Aufgaben | **vorhanden** seit 2026-11-30, 17:46: Kapitel „Fourier-Analysis“ in Mathe (elf Seiten, siehe unten) | – |
+| Plasmonenkopplung, Valenzbänder | **vorhanden** seit 2026-11-30, 19:15: „Plasmonen“, „Plasmonenkopplung“, „Bänder aus Atomorbitalen“ in Festkörperphysik; verwandt das neue Kapitel „Molekülphysik“ (siehe unten) | – |
+| Thermodynamik, Kreisprozesse rechnen | **vorhanden** seit 2026-11-30, 20:13: Kapitel „Thermodynamik“ in Physik (zwölf Seiten, siehe unten) | – |
+| Eisen-Kohlenstoff | **vorhanden** seit 2026-11-30, 20:43: „Das Eisen-Kohlenstoff-Diagramm“ und „Wärmebehandlung des Stahls“ in Werkstoffkunde, „Eisen und Stahl“ als Übersicht (siehe unten) | – |
+| Allgemeine Relativitätstheorie | **vorhanden** seit 2026-11-30, 21:45: Kapitel „Allgemeine Relativitätstheorie“ in Physik (zehn Seiten, siehe unten) | – |
+
+- **Kapitel „Fourier-Analysis“ steht seit 2026-11-30, 17:46** (Mathe, Platz 7, vor Statistik): „Periodische
+  Funktionen und Orthogonalität“, „Fourier-Reihen“, „Komplexe Fourier-Reihe“, „Konvergenz von Fourier-Reihen“,
+  „Übungen: Fourier-Reihen“ (19 Aufgaben), „Fourier-Transformation“, „Faltung und Delta-Distribution“,
+  „Fourier-Methoden für Differentialgleichungen“, „Diskrete Fourier-Transformation und Abtasttheorem“,
+  „Laplace-Transformation“ (verwandt), „Übungen: Fourier-Transformation“ (18 Aufgaben). Jede Theorieseite hat
+  am Ende „Aufgaben zu dieser Seite“ (drei bis sechs, zusammen 52) und mindestens eine Figur mit Regler. Verlinkt
+  statt neu geschrieben: Skalarprodukt, Basis, Euler-Formel und Einheitswurzeln, Taylorreihe, Fourier-Integrale
+  mit dem Residuensatz, Normalverteilung, Schwingungsgleichung und Resonanz, Wellengleichung, Saite, Einzelspalt,
+  Wechselstrom, Ein- und Ausschaltvorgänge.
+- **Kapitel „Molekülphysik“ steht seit 2026-11-30, 18:40** (Physik, Platz 8, nach Quantenmechanik): „Born-Oppenheimer-
+  Näherung und das Wasserstoff-Molekülion“ (mit dem Variationsprinzip, das fehlte), „Molekülorbitale und chemische
+  Bindung“ (mit Heitler-London und Austausch), „Hybridisierung und konjugierte Moleküle“ (Hückel-Methode, Kette und
+  Ring), „Rotation und Schwingung von Molekülen“ (mit dem quantenmechanischen Oszillator, der fehlte, und
+  Franck-Condon), „Übungen: Molekülphysik“ (20 Aufgaben). Die Theorieseiten haben zusammen 26 eigene Aufgaben.
+- **Festkörperphysik ergänzt bis 19:10:** „Plasmonen“ (Platz 7, mit der dielektrischen Funktion, die fehlte),
+  „Plasmonenkopplung“ (Platz 8), „Bänder aus Atomorbitalen“ (Platz 10: Valenz- und Leitungsband aus sp³-Bindungen,
+  schwere und leichte Löcher, direkte und indirekte Lücke); „Übungen: Festkörperphysik“ um Typ 7 (sieben Aufgaben)
+  erweitert. Die Molekülorbitale, der Hückel-Ring und die Plasmonenkopplung sind dieselbe Rechnung (zwei gekoppelte
+  Zustände) und verweisen aufeinander. 19:15 achtzehn Links auf elf Seiten, davon sieben Sätze von Hand auf älteren
+  Seiten (Phononen → Oszillator, Bindung → Molekülorbitale und Hybride, Bändermodell und Halbleiter → Bänder aus
+  Atomorbitalen, Magnetismus → Austausch beim H₂, Elektronengas → Plasmonen).
+- **Kapitel „Thermodynamik“ steht seit 2026-11-30, 20:09** (Physik, Platz 3, nach Mechanik): „Temperatur, Wärme und
+  ideales Gas“, „Kinetische Gastheorie“ (mit Maxwell-Verteilung, Boltzmann-Faktor, Gleichverteilungssatz),
+  „Erster Hauptsatz und Zustandsänderungen“, „Kreisprozesse und Carnot-Prozess“ (mit Kältemaschine und
+  Wärmepumpe), „Zweiter Hauptsatz und Entropie“, „Technische Kreisprozesse“ (Otto, Diesel, Joule, Stirling, Dampf),
+  „Übungen: Kreisprozesse“ (20 Rechenaufgaben), „Reale Gase und Phasenübergänge“, „Thermodynamische Potentiale“,
+  „Wärmetransport“, „Wärmestrahlung“ (verwandt, fehlte ganz), „Übungen: Thermodynamik“ (20 Aufgaben). Dazu je
+  Theorieseite sechs „Aufgaben zu dieser Seite“; zu Kreisprozessen und Zustandsänderungen sind es zusammen 38.
+  Verlinkt statt neu: Wärmedehnung (Werkstoffkunde), Wärmeleitungsgleichung (Fourier-Analysis), Wärmekapazität
+  fester Körper, Rotation und Schwingung von Molekülen, Satz von Schwarz, Zustandsdiagramme. 20:13 vierzehn Links
+  auf elf Seiten, davon vier Sätze von Hand auf älteren Seiten.
+- **Eisen-Kohlenstoff vollständig seit 2026-11-30, 20:43** (Werkstoffkunde): neu „Das Eisen-Kohlenstoff-Diagramm“
+  (Platz 10: ganzes Diagramm mit δ-Gebiet, Peritektikum, Eutektikum und Ledeburit, Eutektoid und Perlit, Linien
+  A1, A3, Acm; Figur mit Phasen und Hebelgesetz für jeden Punkt; Gefügeschaubild; Abkühlen von Stählen und
+  Gusseisen; stabiles System und Gusseisensorten) und „Wärmebehandlung des Stahls“ (Platz 11: ZTU-Schaubild mit
+  Abkühlkurven, Bainit, Martensit-Start, Restaustenit, Härtbarkeit und Stirnabschreckversuch, Anlassstufen,
+  Vergüten, alle Glühverfahren mit Temperaturbereichen, Randschichthärten). „Eisen und Stahl“ ist jetzt die
+  Übersicht (reines Eisen und Kohlenstoff, neu: vom Erz zum Stahl, Legierungselemente; Stahlsorten); was doppelt
+  wäre, steht nur noch auf den neuen Seiten. „Übungen: Werkstoffkunde“ um Typ 8 (fünf Aufgaben) erweitert.
+- **Kapitel „Allgemeine Relativitätstheorie“ steht seit 2026-11-30, 21:40** (Physik, Platz 8, nach der SRT):
+  „Äquivalenzprinzip und gekrümmte Raumzeit“ (Uhren im Schwerefeld, GPS), „Metrik und Abstand in der Raumzeit“,
+  „Geodäten und Christoffel-Symbole“ (größte Eigenzeit am Hochwurf, Newton als Grenzfall), „Krümmung: Riemann- und
+  Ricci-Tensor“ (Parallelverschiebung, Gezeiten), „Die Einstein-Gleichungen“ (mit dem Energie-Impuls-Tensor, der
+  fehlte), „Die Schwarzschild-Lösung und Schwarze Löcher“, „Tests der Allgemeinen Relativitätstheorie“,
+  „Gravitationswellen“, „Kosmologie: die Friedmann-Gleichungen“ (verwandt), „Übungen: Allgemeine
+  Relativitätstheorie“ (21 Aufgaben). Jede Theorieseite hat sechs „Aufgaben zu dieser Seite“ und mindestens eine
+  Figur, fast alle mit Regler (dreizehn Figuren). Verabredungen wie auf „Vierervektoren“: Signatur (+,−,−,−),
+  x⁰ = ct; Riemann- und Ricci-Tensor wie bei Landau-Lifschitz, damit G = +8πG/c⁴ T. Verlinkt statt neu:
+  Vierervektoren und Metrik der SRT, Zeitdilatation, Doppler-Effekt, Gravitation und Kepler-Gesetze,
+  Bogenlänge, Kugelkoordinaten, Norm und Metrik, Wellengleichung, Michelson-Interferometer, Hertzscher Dipol,
+  Potentiale und Eichung, Wärmestrahlung. 21:45 siebenundzwanzig Links auf zwölf Seiten, davon sechs Sätze von
+  Hand auf älteren Seiten. Die Lagrange-Mechanik kam danach als eigener Block dazu (Abschnitt 4c).
+- **Damit hat jedes Thema der Liste vom 2026-11-30, 16:35 Seiten.**
+
+**Regel des Nutzers vom 2026-11-30 (wörtlich): „ein kapitel bitte nur einmal, wir referenzieren uns sonst auf die seite
+wenn wir das benötigen. also immer al klickbarer link auf die jeweilige seite“.** Jedes Thema steht einmal; andere Seiten
+verweisen mit einem Link. Umgesetzt am 2026-11-30, 09:28: 276 Nennungen auf 78 Seiten sind jetzt Links
+(`[„Titel“](/wissen/…)`), neue Seiten bekommen sie beim Erzeugen von selbst. Für die kommenden Kapitel heißt das zum
+Beispiel: Die Schwingungsgleichung wird in Mechanik und Elektrizitätslehre nicht noch einmal gelöst, sondern die Seite
+„Lineare Differentialgleichungen zweiter Ordnung“ verlinkt; komplexe Zeiger im Wechselstromkreis verweisen auf
+„Polarform und Euler-Formel“.
+
+## 4c. Lagrange-Mechanik (Auftrag des Nutzers vom 2026-11-30, 21:53)
+
+Wörtlich, als Antwort auf meine Frage nach der fehlenden Lagrange-Mechanik: „ja bitte extra ausführlich lagrange
+mechanik mit genügend beispielaufgaben“.
+
+- **Steht seit 2026-11-30, 22:40** in Physik → Mechanik nach „Übungen: Mechanik“ (Plätze 9 bis 18):
+  „Zwangsbedingungen und generalisierte Koordinaten“, „Das Prinzip von d’Alembert und die Lagrange-Gleichungen“,
+  „Lagrange-Gleichungen: Beispiele Schritt für Schritt“ (neun durchgerechnete Systeme), „Variationsrechnung und
+  Hamiltonsches Prinzip“ (mit Brachistochrone und Kettenlinie), „Zwangskräfte und Lagrange-Multiplikatoren“,
+  „Erhaltungsgrößen und das Noether-Theorem“, „Zentralkräfte und Zweikörperproblem“, „Kleine Schwingungen und
+  Normalmoden“, „Hamilton-Mechanik“ (verwandt: Phasenraum, Poisson-Klammern, Liouville), „Übungen: Lagrange- und
+  Hamilton-Mechanik“ (27 Aufgaben). Jede Theorieseite hat sechs „Aufgaben zu dieser Seite“ und mindestens eine
+  Figur mit Regler (zehn Figuren); zusammen 81 Aufgaben.
+- Verlinkt statt neu: Newtons Gesetze und Fallmaschine, Energie, Schwingungen (gekoppelte Pendel, ω₀ aus V″),
+  Kepler-Gesetze, Drehbewegung (Rollen), Lagrange-Multiplikatoren in Mathe, Hesse-Matrix, Eigenwerte, Systeme
+  linearer Differentialgleichungen, Bogenlänge, Satz von Schwarz, Potentiale und Eichung, Lorentzkraft,
+  Thermodynamische Potentiale (Legendre), Schrödinger-Gleichung, Phononen, Molekülschwingungen, ART (Geodäten,
+  Schwarzschild). 22:45 zwanzig Links auf zwölf Seiten, davon sieben Sätze von Hand auf älteren Seiten.
+- **Lücke, aufgefallen 22:16:** In Analysis 1 fehlte die Integralrechnung ganz; seit 23:20 gebaut (Abschnitt 4d).
+
+## 4d. Integralrechnung (Auftrag des Nutzers vom 2026-11-30, 22:47)
+
+Wörtlich, als Antwort auf meine Frage, ob ich die fehlende Integralrechnung ergänzen soll: „ja mach“.
+
+- **Steht seit 2026-11-30, 23:20** im Unterkapitel `MATHE/ANALYSIS_EINS/INTEGRALRECHNUNG` (id 37, war leer):
+  „Das bestimmte Integral und Riemann-Summen“, „Stammfunktion und Hauptsatz“, „Partielle Integration“, „Integration
+  durch Substitution“, „Partialbruchzerlegung“, „Uneigentliche Integrale“, „Anwendungen der Integralrechnung“,
+  „Numerische Integration“ (verwandt), „Übungen: Integralrechnung“ (25 Aufgaben). Jede Theorieseite hat sechs
+  „Aufgaben zu dieser Seite“ und eine Figur mit Regler; zusammen 73 Aufgaben.
+- Verlinkt statt neu: Gaußsches Integral (Transformationsformel), Bogenlänge, Trägheitsmoment, Arbeit,
+  Gammafunktion und Wallis stehen nur einmal. 18 Links auf 15 Seiten, davon elf Sätze von Hand auf älteren Seiten,
+  die Integrale schon benutzten (Laplace, Trennung der Variablen, Transformationsformel, Bogenlänge,
+  Gradientenfelder, Wahrscheinlichkeit, Normalverteilung, Residuen-Integrale, Fourier-Reihen, lineare DGL).
+- **Weiter leer in Analysis 1** (nur genannt, nicht gebaut): Reelle Zahlen, Folgen, Reihen, Stetigkeit, Elementare
+  Funktionen, Funktionenfolgen; Differentialrechnung hat nur Newton-Verfahren und Taylor (es fehlen Ableitung,
+  Ableitungsregeln, Mittelwertsatz, Extrema, l’Hospital). Die neuen Seiten benutzen Zwischenwertsatz und
+  Mittelwertsatz ohne Link.
+
+## 4e. Mathe und Physik komplett (Auftrag des Nutzers vom 2026-12-01, 14:03)
+
+Wörtlich: „schliessen wir erst die wissensdatenbank für physik und mathe komplett ab, dann würde ich spring boot und
+type script machen […] aber das nur als ausblick, erst mathe und physik“ (Ausblick: Regel `code-chapter-outlook`).
+
+| Nr. | Stück | Stand |
+|---|---|---|
+| 1 | Analysis 1: Differentialrechnung (Grundlagen vor Newton und Taylor), dann Reelle Zahlen, Folgen, Reihen, Stetigkeit, Elementare Funktionen, Funktionenfolgen | fertig 2026-12-01, 16:43 |
+| 2 | Lineare Algebra 1: Algebraische Grundbegriffe, Lineare Gleichungssysteme, Matrizen, Skalarprodukt und Orthogonalität; Vektorräume und Lineare Abbildungen ergänzen | fertig 2026-12-01, 20:40 |
+| 3 | Quantenmechanik: Anfänge (Welle und Teilchen, Wellenfunktion, Unschärfe, Potentialtopf, Tunneleffekt, Oszillator, Postulate) | fertig 2026-12-01, 21:46 |
+| 4 | Atomphysik (neues Kapitel) | fertig 2026-12-01, 22:27 |
+| 5 | Kern-, Teilchen- und Astrophysik (Kapitel angelegt 2026-12-01, id 70, Unterkapitel Kernphysik, Teilchenphysik, Astrophysik; Astrophysik auf Wunsch des Nutzers dazu) | fertig 2026-12-02, 13:35 (39 Seiten nach dem Plan im Arbeitsprotokoll 2026-12-02 08:08 plus „Interstellares Medium und Sternentstehung“: zwei Werkzeugseiten der Quantenmechanik, Werkzeuge und Messmethoden 6, Teilchenphysik 12, Kernphysik 11, Astrophysik 11) |
+| 6 | Statistische Physik (neues Kapitel) | fertig 2026-12-02, 17:55 (Kapitel id 77, Platz 12 nach Molekülphysik; 13 Theorieseiten, zwei Übungsseiten) |
+| 7 | Mechanik: starrer Körper und Kreisel, beschleunigte Bezugssysteme, Fluide | fertig 2026-12-02, 18:31 (acht Seiten; dazu vorher die beiden Feder-Seiten) |
+| 8 | Wellen und Optik: Polarisation, Laser, optische Instrumente, Schall | fertig 2026-12-02, 19:10 (Polarisation schon um 15:16 vorgezogen; drei Theorieseiten und eine Übungsseite) |
+| 9 | Physik/Grundlagen: Größen, Einheiten, Messen | fertig 2026-12-02, 19:48 (vier Theorieseiten und eine Übungsseite in `PHYSIK/GRUNDLAGEN`) |
+
+Nur das jeweils nächste Stück wird genau geplant; die Seitentitel stehen im Arbeitsprotokoll.
+
+**Stück 1 fertig (2026-12-01, 14:07 bis 16:43):** 34 neue Seiten, jede Theorieseite mit Figur und Regler und sechs
+„Aufgaben zu dieser Seite“, je Unterkapitel eine Übungsseite (16 bis 24 Aufgaben).
+
+- Differentialrechnung: „Die Ableitung“, „Ableitungsregeln“, „Mittelwertsatz der Differentialrechnung“,
+  „Kurvendiskussion: Monotonie, Extrema, Krümmung“, „Die Regel von l’Hospital“, „Übungen: Differentialrechnung“
+  (Newton-Verfahren und Taylor rücken auf 7 bis 10).
+- Reelle Zahlen: „Körper- und Anordnungsaxiome“, „Betrag und Ungleichungen“, „Supremum und Vollständigkeit“,
+  „Intervallschachtelung und Abzählbarkeit“, „Übungen: Reelle Zahlen“.
+- Folgen: „Folgen und Grenzwerte“, „Rechnen mit Grenzwerten“, „Monotone Folgen und die Zahl e“, „Teilfolgen,
+  Häufungspunkte und Cauchy-Folgen“, „Übungen: Folgen“.
+- Reihen: „Reihen und Partialsummen“, „Konvergenzkriterien für Reihen“, „Absolute Konvergenz und Umordnung“,
+  „Übungen: Reihen“ (keine eigene Seite zu Potenzreihen: Konvergenzradius steht auf „Taylorreihe“).
+- Stetigkeit: „Grenzwerte von Funktionen“, „Stetige Funktionen“, „Zwischenwertsatz und Satz vom Maximum“,
+  „Gleichmäßige Stetigkeit“, „Übungen: Stetigkeit“.
+- Elementare Funktionen: „Exponentialfunktion und Logarithmus“, „Sinus, Kosinus und die Zahl π“, „Arkusfunktionen“,
+  „Hyperbelfunktionen“, „Übungen: Elementare Funktionen“.
+- Funktionenfolgen: „Punktweise und gleichmäßige Konvergenz“, „Vertauschen von Grenzwerten“, „Funktionenreihen und
+  Potenzreihen“, „Übungen: Funktionenfolgen“.
+- Nur einmal, sonst verlinkt: Bernoulli (Beweis bleibt auf „Vollständige Induktion“), Additionstheoreme und
+  Euler-Formel („Polarform und Euler-Formel“), Konvergenzradius („Taylorreihe“), Folgen im Raum und der allgemeine
+  Satz vom Maximum (Analysis 2). Nach jedem Unterkapitel ein Link-Durchlauf: 58 neue Links, davon 43 Sätze von Hand
+  auf älteren Seiten, die diese Grundlagen schon benutzten (z. B. „Folgen und Kompaktheit“ verweist jetzt für
+  Bolzano-Weierstraß auf Analysis 1, „Taylorreihe“ auf Quotienten- und Leibniz-Kriterium).
+
+**Stück 2 fertig (2026-12-01, 17:35 bis 20:40):** 18 neue Seiten in Lineare Algebra 1, jede der 14 Theorieseiten mit Figur
+und Regler und sechs „Aufgaben zu dieser Seite“, je neuem Unterkapitel eine Übungsseite (16 Aufgaben).
+
+- Algebraische Grundbegriffe: „Gruppen“, „Ringe, Körper und Restklassen“, „Übungen: Algebraische Grundbegriffe“.
+- Lineare Gleichungssysteme: „Lineare Gleichungssysteme und Gauß-Verfahren“, „Lösungsmengen und Rang“, „Übungen:
+  Lineare Gleichungssysteme“.
+- Matrizen: „Matrizen und Matrizenprodukt“, „Inverse Matrix“, „Übungen: Matrizen“.
+- Ergänzt vor den vorhandenen Seiten: „Vektorräume und Unterräume“ (vor „Basis“), „Lineare Abbildungen und ihre
+  Matrix“ und „Kern, Bild und Rang“ (vor „Basiswechsel bei linearen Abbildungen“), „Die Determinante“ (vor
+  „Determinanten entwickeln“).
+- Skalarprodukt und Orthogonalität: „Skalarprodukte und Normen“, „Orthonormalbasen und Gram-Schmidt“, „Orthogonale
+  Projektion und Ausgleichsrechnung“, „Orthogonale Matrizen und Spektralsatz“, „Übungen: Skalarprodukt und
+  Orthogonalität“.
+- Nur einmal, sonst verlinkt: Skalarprodukt im Raum und Normen („Skalarprodukt“, „Norm und Metrik“ in den Grundlagen
+  bzw. Analysis 2), Legendre-Polynome als Rechnung („Kugelflächenfunktionen“), Kriterium für Definitheit („Hesse-Matrix
+  und Extrema“). Eine Seite zur Regression gab es nicht; die Ausgleichsgerade steht jetzt auf „Orthogonale Projektion
+  und Ausgleichsrechnung“. Link-Durchläufe nach jedem Unterkapitel, zuletzt 14 Sätze von Hand auf älteren Seiten
+  (Fourier, Hesse-Matrix, Normalmoden, Schrödinger-Gleichung, Messunsicherheit u. a.).
+- Dazwischen auf Wunsch des Nutzers (17:18): Kapitel „Kern-, Teilchen- und Astrophysik“ mit „Radioaktivität“ und
+  „Zerfallsketten und Altersbestimmung“ (Stück 5 vorgezogen).
+
+**Stück 3 fertig (2026-12-01, 20:47 bis 21:46):** acht neue Seiten in Quantenmechanik vor und hinter der vorhandenen
+„Schrödinger-Gleichung als Eigenwertgleichung“ (jetzt Platz 4; die übrigen alten Seiten auf 10 bis 17), jede
+Theorieseite mit Figur und Regler und sechs Aufgaben.
+
+- 1 „Photoeffekt und Compton-Effekt“, 2 „Materiewellen und Doppelspalt“, 3 „Wellenpakete und Unschärferelation“,
+  5 „Der endliche Potentialtopf“, 6 „Potentialstufe und Tunneleffekt“, 7 „Der harmonische Oszillator“, 8 „Die
+  Postulate der Quantenmechanik“, 9 „Übungen: Anfänge der Quantenmechanik“ (16 Aufgaben).
+- Nur einmal, sonst verlinkt: Hohlraumstrahlung und Planck („Wärmestrahlung“, deshalb keine eigene Seite), Breiten
+  von Signalen („Faltung und Delta-Distribution“), Doppelspalt-Formeln („Interferenz“), p = h/λ für Licht („Energie
+  und Masse“), Normierung und unendlich hoher Topf („Schrödinger-Gleichung als Eigenwertgleichung“). Link-Durchlauf
+  mit 17 Sätzen von Hand auf älteren Seiten (u. a. Wärmestrahlung, Interferenz, Radioaktivität mit dem Tunneleffekt
+  des Alphateilchens, Phononen und Molekülschwingung mit dem Oszillator, Spin mit der Bornschen Regel).
+
+**Stück 4 fertig (2026-12-01, 21:48 bis 22:27):** neues Kapitel `PHYSIK/ATOMPHYSIK` (id 74, Platz 10 zwischen
+Quantenmechanik und Molekülphysik) mit sieben Seiten, jede Theorieseite mit Figur und Regler und sechs Aufgaben:
+1 „Rutherford-Streuung und der Atomkern“, 2 „Spektrallinien und das Bohrsche Atommodell“, 3 „Der Franck-Hertz-Versuch“,
+4 „Mehrelektronenatome und Periodensystem“, 5 „Röntgenstrahlung und das Moseley-Gesetz“, 6 „Übergänge, Lebensdauer
+und Einstein-Koeffizienten“, 7 „Übungen: Atomphysik“ (16 Aufgaben). Nur verlinkt: Ablenkwinkel der Rutherford-Streuung
+(„Zentralkräfte und Zweikörperproblem“), Pauli-Prinzip („Spin und Stern-Gerlach-Versuch“), exakte Energien des
+Wasserstoffs, Feinstruktur, Zeeman. Link-Durchlauf mit 14 Sätzen von Hand; dabei auf „Wasserstoffatom“ die ungenaue
+Aussage „2, 8 und 18 sind die Längen der Perioden“ berichtigt (Perioden 2, 8, 8, 18, … erst mit der Abschirmung).
+Der Laser bleibt für Stück 8.
+
+**Nachtrag Lineare Algebra 1 (Nachricht des Nutzers 2026-12-02, 06:36; fertig 07:57):** geprüft, was zu hermiteschen
+Matrizen, Inverse, Matrizenrechnung allgemein, Bezug zur Physik und ko-/kontravariant schon da war. Die Inverse
+(„Inverse Matrix“) und das Produkt waren da; es fehlten Adjungierte/selbstadjungiert, die gesammelten Rechenregeln,
+die Physik-Brücke und Indexschreibweise samt Tensoren. Sieben neue Seiten, jede Theorieseite mit Figur und Regler und
+sechs Aufgaben:
+
+- Matrizen: 3 „Rechenregeln und Kniffe der Matrizenrechnung“ (Transponieren, Spur, Blockmatrizen, Woodbury,
+  Neumann-Reihe, Kommutatoren, Matrixexponential), 4 „Wo Matrizen in der Physik vorkommen“ (Kopplungen, Normalmoden,
+  Optik-Matrizen, Lorentz-Transformation, Zwei-Niveau-System); „Übungen: Matrizen“ rückt auf 5.
+- Skalarprodukt und Orthogonalität: 5 „Adjungierte, hermitesche und unitäre Matrizen“ (selbstadjungiert, was das für
+  Umformungen heißt, reelle Eigenwerte, Erhaltung der Norm); „Übungen“ rückt auf 6.
+- Neues Unterkapitel „Indexschreibweise und Tensoren“ (id 75, letztes in Lineare Algebra 1): 1 „Summenkonvention,
+  Kronecker-Delta und Levi-Civita-Symbol“, 2 „Dualbasis: ko- und kontravariante Komponenten“, 3 „Tensoren und ihr
+  Verhalten beim Basiswechsel“, 4 „Übungen: Indexschreibweise und Tensoren“ (16 Aufgaben).
+- Nur einmal, sonst verlinkt: Determinante und Inverse (vorhandene Seiten), Spektralsatz, Metrik der Relativität
+  („Vierervektoren: Index oben, Index unten und die Metrik“, „Metrik und Abstand in der Raumzeit“), Trägheitstensor
+  als Physik („Drehbewegung“), Spannungstensor („Spannung, Dehnung und Hookesches Gesetz“), Feldstärketensor und
+  Krümmung (Relativität). Link-Durchlauf mit Sätzen von Hand auf 15 älteren Seiten; 296 Seiten, 49 Übungsseiten.
+
+**Stück 5, erster Teil (2026-12-02, 08:08 bis 10:06):** Themenlisten von Heidelberg, Ulm, Marburg, BTU Cottbus und
+Göttingen nur als Anregung gelesen; Teilchenphysik fehlte ganz. 16 neue Seiten, jede Theorieseite mit Figur und Regler
+und sechs Aufgaben:
+
+- Quantenmechanik (Werkzeuge): 15 „Addition von Drehimpulsen“ (Clebsch-Gordan, Triplett/Singulett, Erhaltung in
+  Zerfällen), 18 „Zeitabhängige Störung und Fermis Goldene Regel“.
+- Neues Unterkapitel „Werkzeuge und Messmethoden“ (id 76, erstes im Kapitel): 1 „Natürliche Einheiten und
+  relativistische Kinematik“, 2 „Wirkungsquerschnitt, Zerfallsbreite und Resonanzen“ (Z-Resonanz zählt Neutrinos).
+- Teilchenphysik: 1 „Der Teilchenzoo“, 2 „Erhaltungssätze: Ladung, Baryonen- und Leptonenzahl, Drehimpuls und Spin“
+  (Spinerhaltung, Helizität, π → eν), 3 „Feynman-Diagramme“, 4 „Isospin“, 5 „Das Quarkmodell“, 6 „Parität,
+  Ladungskonjugation und CP-Verletzung“, 7 „Übungen: Erhaltungssätze und Quarkmodell“, 8 „Starke Wechselwirkung“,
+  9 „Schwache Wechselwirkung“, 10 „Neutrinos und Neutrinooszillation“, 11 „Elektroschwache Vereinigung und das
+  Higgs-Boson“, 12 „Übungen: Wechselwirkungen und Standardmodell“.
+- Nur verlinkt: Stöße und Paarbildung („Energie und Masse“), Linienbreite („Übergänge, Lebensdauer und
+  Einstein-Koeffizienten“), Gesamtdrehimpuls j = ℓ ± ½ („Feinstruktur“), Pauli-Matrizen („Spin und
+  Stern-Gerlach-Versuch“), Drehmatrizen und Unitarität (Lineare Algebra 1). Link-Durchlauf mit 18 Sätzen von Hand auf
+  15 Seiten; 312 Seiten, 51 Übungsseiten. Offen in Stück 5: Werkzeuge 3–6, Kernphysik 4–11, Astrophysik 1–10.
+
+**Stück 5, zweiter Teil (2026-12-02, 10:08 bis 11:29):** 12 neue Seiten, jede Theorieseite mit Figur und Regler und
+sechs Aufgaben.
+
+- Werkzeuge und Messmethoden: 3 „Wechselwirkung von Strahlung mit Materie“ (Bethe-Kurve), 4 „Teilchendetektoren“
+  (Spuren im Magnetfeld), 5 „Teilchenbeschleuniger“ (Zyklotron-Spirale), 6 „Übungen: Werkzeuge und Messmethoden“.
+- Kernphysik: 4 „Größe der Kerne, Formfaktoren und Kernmomente“, 5 „Kernmodelle: Fermigas und Schalenmodell“
+  (Niveauschema mit zuschaltbarer Spin-Bahn-Kopplung), 6 „Alpha-, Beta- und Gammazerfall“ (Betaspektrum mit
+  Fermi-Funktion), 7 „Kernreaktionen“ (Coulombwall), 8 „Kernspaltung und Reaktor“ (prompte und verzögerte Neutronen),
+  9 „Kernfusion“ (Gamow-Fenster), 10 „Kernphysik in der Medizin: Strahlentherapie, PET und MRT“ (T1-Kontrast),
+  11 „Übungen: Kernphysik“.
+- „Kernaufbau“ nannte eine Seite „Kernspaltung und Kernfusion“; der Satz verweist jetzt auf die beiden getrennten
+  Seiten. Link-Durchlauf mit 10 Sätzen von Hand; 324 Seiten, 53 Übungsseiten. Offen in Stück 5: Astrophysik 1–10.
+
+**Stück 5, dritter Teil (2026-12-02, 11:31 bis 13:35):** Unterkapitel Astrophysik mit 11 Seiten, jede Theorieseite mit
+Figur und Regler und sechs (Kosmische Strahlung: sieben) Aufgaben:
+
+- 1 „Sterne beobachten: Helligkeit, Entfernung, Spektralklassen“, 2 „Sternaufbau: Gleichgewicht und Energietransport“,
+  3 „Energiequellen der Sterne: pp-Kette und CNO-Zyklus“, 4 „Interstellares Medium und Sternentstehung“ (Jeans-Masse
+  über der Dichte, Temperatur und Dichte per Regler), 5 „Sternentwicklung und Hertzsprung-Russell-Diagramm“,
+  6 „Kompakte Objekte: Weiße Zwerge und Neutronensterne“, 7 „Supernovae und die Entstehung der Elemente“, 8 „Galaxien und
+  Dunkle Materie“, 9 „Das frühe Universum: Nukleosynthese und Hintergrundstrahlung“ (Helium zählt Neutrinoarten),
+  10 „Kosmische Strahlung und Astroteilchenphysik“ (Spektrum mit Zählraten, Schauerprofil nach Greisen; GZK, Fermi,
+  Hillas, Gamma- und Neutrinoastronomie), 11 „Übungen: Astrophysik“ (16 Aufgaben).
+- „Interstellares Medium und Sternentstehung“ stand nicht im Plan: Beim Prüfen für die Übungen fehlten Jeans-Masse,
+  Freifallzeit, Protosterne, Braune Zwerge, Anfangsmassenfunktion und Staub überall. Als Rang 4 eingefügt; die
+  folgenden Seiten sind nachgerückt.
+- Nur verlinkt: Friedmann-Gleichungen, Schwarzschild, Gravitationswellen und Tests der ART (Relativität), Wärmestrahlung,
+  Virialsatz und Zeitskalen („Sternaufbau …“), 21-cm-Linie („Addition von Drehimpulsen“), Kohlenmonoxid („Rotation und
+  Schwingung von Molekülen“), Schauer und Tscherenkow-Licht („Wechselwirkung von Strahlung mit Materie“), Myonen und
+  Zeitdilatation. Link-Durchlauf mit 22 Sätzen von Hand auf 21 älteren Seiten (u. a. Kosmologie → frühes Universum,
+  Gravitationswellen → Kilonova und Gammablitz, Radiokarbon → kosmische Strahlung, Neutronensterne → Kompakte Objekte);
+  335 Seiten, 54 Übungsseiten.
+
+**Nachträge auf Wunsch des Nutzers (2026-12-02, 15:03 bis 16:07):** „brewster winkel hätte ich auch gerne erklärt
+[…] auch feder aufgaben also die energie in einer gespannten feder oder wie man die eigenfrequenz berechnet bei einem
+feder schwingpendel“ und auf meine Frage nach Exoplaneten „ja mach dazu auch eine seite“. Vorher geprüft: Der
+Brewster-Winkel stand nur als Merksatz auf „Reflexion und Brechung“, Federenergie und Federpendel auf „Arbeit, Energie
+und Leistung“ und „Schwingungen“ mit je einer Aufgabe. Neu, alle mit Figur und Regler:
+
+- „Polarisation, Fresnel-Formeln und Brewster-Winkel“ (Wellen und Optik, Platz 4; aus Stück 8 vorgezogen): s und p,
+  Fresnel-Formeln aus den Randbedingungen, Reflexionsgrade über dem Winkel, Herleitung des Brewster-Winkels mit dem
+  Dipolbild, Brewster-Fenster, Doppelbrechung und λ/4-Platte. Malus bleibt auf „Elektromagnetische Wellen“.
+- „Federn: Energie, Schaltungen und Federpendel“ (Mechanik, Platz 7; aus Stück 7 vorgezogen): Schraubenfeder, Arbeit
+  zwischen zwei Dehnungen, Reihe und parallel, senkrechte Feder, v(x), Federmasse, zwei Körper; dazu „Übungen: Federn
+  und Federpendel“ (Platz 10, 19 Aufgaben).
+- „Exoplaneten: Nachweis und Eigenschaften“ (Astrophysik, Platz 5): Radialgeschwindigkeit, Transit mit Lichtkurve,
+  weitere Methoden, Funde, Gleichgewichtstemperatur und habitable Zone.
+- Link-Durchlauf mit neun Sätzen von Hand; 339 Seiten, 55 Übungsseiten.
+- Reihenfolge danach (Nutzer: „baue erst die seiten fertig und dann die suche“): Stücke 6 bis 9, dann das Suchmodul.
+
+**Stück 6 fertig (2026-12-02, 16:11 bis 17:55):** neues Kapitel `PHYSIK/STATISTISCHE_PHYSIK` (id 77, Platz 12 zwischen
+Molekülphysik und Festkörperphysik), Themen nach der Gliederung „Statistische Physik“ (Theorie F) des KIT als Anregung.
+Jede Theorieseite mit Figur und Regler und sechs Aufgaben:
+
+- 1 „Mikrozustände, Makrozustände und Entropie“, 2 „Phasenraum und mikrokanonisches Ensemble“, 3 „Kanonisches
+  Ensemble und Zustandssumme“, 4 „Zwei-Niveau-System, Paramagnet und Oszillator“, 5 „Großkanonisches Ensemble und
+  chemisches Potential“, 6 „Quantenstatistik: Fermionen und Bosonen“, 7 „Das ideale Fermi-Gas“, 8 „Das ideale Bose-Gas
+  und Bose-Einstein-Kondensation“, 9 „Photonen und Phononen“, 10 „Ising-Modell und Molekularfeld“, 11 „Phasenübergänge:
+  Landau-Theorie und kritische Exponenten“, 12 „Fluktuationen, Brownsche Bewegung und Diffusion“, 13 „Entropie,
+  Information und Irreversibilität“, 14 und 15 „Übungen: Statistische Physik 1“ und „… 2“ (je 16 Aufgaben).
+- Nur einmal, sonst verlinkt: S = k ln Ω und Gleichverteilung (Thermodynamik), Fermi-Kugel, Fermi-Verteilung und
+  Elektronen-Wärmekapazität („Freies Elektronengas“), Entartungsdruck und Chandrasekhar („Kompakte Objekte“), Weiss und
+  Curie-Weiss („Magnetismus der Festkörper“), Planck und Stefan-Boltzmann („Wärmestrahlung“), Debye („Wärmekapazität
+  fester Körper“), Wärmeleitungsgleichung („Fourier-Methoden für Differentialgleichungen“).
+- Werte, die sich in der Figur nicht rechnen lassen, als Tabellen aus Python (μ des Fermi-Gases, C des Bose-Gases,
+  Molekularfeld). Link-Durchlauf mit 13 Sätzen von Hand auf älteren Seiten. 354 Seiten, 57 Übungsseiten.
+
+**Stück 7 fertig (2026-12-02, 17:57 bis 18:31):** acht neue Seiten im Kapitel `MECHANIK` (ohne Unterkapitel; Skripte
+`seite_mk_*`, `seite_ueb_starr`, `seite_ueb_fluide`), jede Theorieseite mit Figur und Regler und sechs Aufgaben:
+6 „Trägheitstensor und Hauptachsen“, 7 „Kreisel: Euler-Gleichungen, Präzession und Nutation“, 8 „Rotierende
+Bezugssysteme: Zentrifugal- und Corioliskraft“, 12 „Ruhende Fluide: Druck, Auftrieb und Oberflächenspannung“,
+13 „Strömungen: Kontinuität und Bernoulli“, 14 „Zähe Strömungen: Viskosität, Hagen-Poiseuille und Reynolds-Zahl“,
+17 „Übungen: Starrer Körper und rotierende Bezugssysteme“, 18 „Übungen: Fluide“ (je 14 Aufgaben). Nur verlinkt:
+Präzession als Merksatz („Drehbewegung“), Scheinkräfte als Formel („Die Newtonschen Gesetze“), Tensorformel („Tensoren
+und ihr Verhalten beim Basiswechsel“), Stokes und Einstein („Fluktuationen, Brownsche Bewegung und Diffusion“).
+Link-Durchlauf mit sechs Sätzen von Hand. 362 Seiten, 59 Übungsseiten.
+
+**Stück 8 fertig (2026-12-02, 18:36 bis 19:10):** drei Theorieseiten und eine Übungsseite im Kapitel
+`WELLEN_UND_OPTIK` (Skripte `seite_wo_akustik`, `seite_wo_instrumente`, `seite_wo_laser`, `seite_ueb_optik2`), jede
+Theorieseite mit Figur und Regler: 3 „Akustik: Hören, Musik und Ultraschall“ (Zweiklang mit Cent), 7 „Optische
+Instrumente: Linsensysteme, Kamera und Auflösung“ (zwei Linsen mit Strahlmatrizen), 10 „Der Laser“ (Verstärkungsprofil
+mit Resonatormoden), 12 „Übungen: Polarisation, Laser, Instrumente und Akustik“ (16 Aufgaben). Die Polarisation stand
+schon (vorgezogen um 15:16). Nur verlinkt: Schallgeschwindigkeit, Pegel, Doppler („Wellen: Grundbegriffe“), Saiten
+und Pfeifen („Überlagerung und stehende Wellen“), Lupe, Mikroskop, Fernrohr („Linsen und optische Abbildung“),
+Auflösungsgrenze („Beugung“), Einstein-Koeffizienten und Inversion („Übergänge, Lebensdauer und
+Einstein-Koeffizienten“). Link-Durchlauf mit 22 Sätzen von Hand; zehn davon benennen lose Nennungen wie „die nächste
+Seite“ auf älteren Seiten, die der Probelauf seit Stück 6 meldete. 366 Seiten, 60 Übungsseiten.
+
+**Stück 9 fertig (2026-12-02, 19:15 bis 19:48):** fünf Seiten im Kapitel `PHYSIK/GRUNDLAGEN` (Skripte `seite_gl_si`,
+`seite_gl_dimension`, `seite_gl_messgeraete`, `seite_gl_auswerten`, `seite_ueb_grundlagen`), jede Theorieseite mit Figur
+und Regler und sechs Aufgaben: 1 „Physikalische Größen und das SI-Einheitensystem“ (Zehnerpotenzen von 10⁻¹⁵ bis
+10²⁶ m mit Vorsatz und Beispielen), 2 „Dimensionsanalyse und Abschätzen“ (Quadrat-Würfel-Gesetz), 3 „Messgeräte:
+Nonius, Messschraube und Auflösung“ (Messschieber zum Ablesen), 4 „Messdaten auswerten: Diagramme und Linearisieren“
+(Planeten linear, doppelt-logarithmisch und als T² über a³), 5 „Übungen: Größen, Einheiten und Messen“ (16 Aufgaben);
+„Bewegung“ steht jetzt auf Platz 6. Nur verlinkt: Messunsicherheit, Fehlerfortpflanzung und Ergebnis angeben
+(„Messunsicherheit und Fehlerfortpflanzung“), Herleitung der Ausgleichsgeraden („Orthogonale Projektion und
+Ausgleichsrechnung“), Gleichverteilung („Weitere Verteilungen“), Celsius und Kelvin („Temperatur, Wärme und ideales
+Gas“), natürliche Einheiten. Link-Durchlauf mit zwölf Sätzen von Hand. 371 Seiten, 61 Übungsseiten. **Damit sind
+alle neun Stücke fertig;** als Nächstes kommt das Suchmodul (Plan im Arbeitsprotokoll vom 2026-12-02 15:03).
 
 ## 5. Offene Fragen
 

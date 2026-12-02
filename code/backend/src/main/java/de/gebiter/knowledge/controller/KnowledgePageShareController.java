@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import de.gebiter.knowledge.dto.KnowledgePageResolveRequest;
+import de.gebiter.knowledge.dto.KnowledgePageSearchRequest;
+import de.gebiter.knowledge.dto.KnowledgePageSearchResult;
 import de.gebiter.knowledge.dto.KnowledgeSolrFieldNameSet;
 import de.gebiter.knowledge.service.KnowledgePageService;
 
@@ -62,5 +64,17 @@ public class KnowledgePageShareController {
 		List<Map<String, Object>> foundKnowledgePages = knowledgePageService
 				.resolvePublishedKnowledgePages(resolveRequest);
 		return ResponseEntity.ok(foundKnowledgePages);
+	}
+
+	/**
+	 * READ: Sucht in den veröffentlichten Seiten (Freitext über Titel, Schlagwörter, Zusammenfassung und Text der Seite),
+	 * beste zuerst, ohne Inhalt, je Treffer mit Ausschnitten um die Fundstelle. Body:
+	 * {@code {"language": "de", "searchText": "Brewster"}}.
+	 */
+	@PostMapping("/search")
+	public ResponseEntity<KnowledgePageSearchResult> searchPublishedKnowledgePages(
+			@RequestBody KnowledgePageSearchRequest searchRequest) {
+		KnowledgePageSearchResult searchResult = knowledgePageService.searchPublishedKnowledgePages(searchRequest);
+		return ResponseEntity.ok(searchResult);
 	}
 }

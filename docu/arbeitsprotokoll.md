@@ -25,6 +25,4044 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-12-02 15:03 – Nachricht: Brewster-Winkel, Feder, Exoplaneten, erst Seiten, dann Suche mit Link im Frontend
+
+- Ansage (wörtlich): „brewster winkel hätte ich auch gerne erklärt schau mal ob wir den schoin haben, auch feder
+  aufgaben also die energie in einer gespannten feder oder wie man die eigenfrequenz berechnet bei einem feder
+  schwingpendel. im frontend musst du wissensdatenbank noch verlinken, denn wir brauchen ein suchmodul auf der wissens
+  hauptseite, weisst du was da zu tun ist? also baue erst die seiten fertig und dann die suche. und zu deiner 2. frage,
+  ja mach dazu auch eine seite“
+- Meine Deutung: „erst die Seiten fertig“ beantwortet Frage 1, also die Suche nach Stück 9 (Konzept 4e). Frage 2
+  (Exoplaneten): ja, eigene Seite in Astrophysik.
+- Plan: (1) Bestand Brewster-Winkel und Feder (Spannenergie, Eigenfrequenz Federpendel, Aufgaben) genau ansehen,
+  Lücken füllen. (2) Seite „Exoplaneten“ (Transit, Radialgeschwindigkeit, …) in Astrophysik. (3) Stücke 6 bis 9.
+  (4) Danach Suche: Solr-Felder (Volltext ganze Wörter, Schlagworte Edge-N-Gram), Such-Endpunkt ohne Anmeldung,
+  Suchfeld auf der Hauptseite `/wissen`, Link zur Wissensdatenbank in der Navigation; vorher Schlagworte aller Seiten
+  prüfen. Die Frage „weißt du, was da zu tun ist?“ beantworte ich nach einem Blick in den Code.
+- 15:07 Bestand (inhalte.json + lokale Seiten): **Brewster-Winkel** nur als Absatz mit Formel auf „Reflexion und Brechung“
+  (`tan α_B = n₂/n₁`, Glas 56,3°, Wasser 53,1°) und Aufgabe 12 in „Übungen: Wellen und Optik“; keine Herleitung,
+  keine Fresnel-Formeln, kein Polarisator, keine Doppelbrechung; Malus steht auf „Elektromagnetische Wellen“.
+  **Feder:** ½kx² auf „Arbeit, Energie und Leistung“ (Federkanone), Federpendel ω₀ = √(k/m) auf „Schwingungen“,
+  dazu Aufgaben 10 und 21 in „Übungen: Mechanik“; es fehlen Federn in Reihe und parallel, Energie zwischen zwei
+  Dehnungen, v(x), senkrechte Feder mit Energiebilanz, Masse der Feder. **Exoplaneten:** nichts.
+- Frontend: Kachel „Wissensdatenbank“ gibt es auf Start- und Login-Seite (`home/homeTiles.ts`); `/wissen` springt
+  zur ersten Rubrik (`KnowledgeStartPage`), eine Hauptseite fehlt; im Kopf (`AppHeader`) nur das Logo. Kern:
+  `title` TEXT_EDGE, `summary` TEXT_SUCHE, `tags` STRING; kein Feld mit dem Text des Inhalts.
+- Plan für jetzt (vorgezogen aus Stück 8 und 7): (a) „Polarisation, Fresnel-Formeln und Brewster-Winkel“ in
+  `WELLEN_UND_OPTIK` hinter „Reflexion und Brechung“ (Rang 4); (b) „Federn: Energie, Schaltungen und Federpendel“
+  in `MECHANIK` hinter „Schwingungen“ und „Übungen: Federn und Federpendel“ hinter „Übungen: Mechanik“; (c)
+  „Exoplaneten“ in Astrophysik hinter „Galaxien …“? (Platz beim Schreiben festlegen). Danach Stück 6.
+- 15:16 „Polarisation, Fresnel-Formeln und Brewster-Winkel“ auf dem Pi (eine Anmeldung, abgemeldet 204):
+  `POLARISATION_UND_BREWSTER_WINKEL` (`seite_wo_polarisation.py`), veröffentlicht, 10 Gleichungen, Platz 4 in
+  Wellen und Optik. Inhalt: s/p, Fresnel-Formeln aus den Randbedingungen (Rechenweg), Winkelform, Figur R_s/R_p über α
+  (Regler n, Richtung, α; in Python geprüft: Glas 45° 9,20 %/0,85 %, von innen 40° 39,05 %/10,01 %), Herleitung
+  Brewster und Dipolbild, Anwendungen, Doppelbrechung und λ/4, sechs Aufgaben. Gemessen 1300/1000/760: nichts
+  verkleinert. Außenansicht: erst 0 (Leitung langsam, Skript 81 s), mit `figurprobe.sh` gezeichnet. 336 Seiten.
+  Handverweise (Reflexion und Brechung, Elektromagnetische Wellen) kommen im Link-Durchlauf nach den Federn und
+  Exoplaneten.
+- 15:33 „Federn: Energie, Schaltungen und Federpendel“ auf dem Pi (eine Anmeldung, abgemeldet 204):
+  `FEDERN_UND_FEDERPENDEL` (`seite_mech_federn.py`), veröffentlicht, 11 Gleichungen, Platz 7 in Mechanik (hinter
+  Schwingungen). Inhalt: Schraubenfeder k = Gd⁴/(8D³n) mit Rechenweg, Arbeit zwischen zwei Dehnungen mit Figur
+  (k = 200 N/m, 10→20 cm 3 J, falsch 1 J), Reihe/parallel und der Körper zwischen zwei Wänden, senkrechte Feder,
+  v(x) und A aus Anfangswerten mit Energiefigur (A 8 cm, x 3 cm: 22,5/137,5 mJ, 0,74 m/s), Federmasse m_F/3, zwei
+  Körper mit reduzierter Masse, sechs Aufgaben. Bei 760 war (5) auf 0,84 verkleinert, umgebrochen, danach sauber. Von
+  außen: 2 von 2 Figuren gezeichnet.
+- 15:35 „Übungen: Federn und Federpendel“ auf dem Pi (eine Anmeldung, abgemeldet 204):
+  `UEBUNGEN_FEDERN_UND_FEDERPENDEL` (`seite_ueb_federn.py`), Art `EXERCISE`, 1 Gleichung, Platz 10 (hinter Übungen:
+  Mechanik). 19 Aufgaben in fünf Typen, alle Zahlen in Python geprüft (u. a. Fall auf Feder 10,9 cm/219 N, Bungee
+  21,0 m/2,4 g, Prellbock 14,1 cm/141 kN/0,44 s, Auto 1,44/1,29 Hz, Federmasse aus zwei Messungen k 20,2 N/m und
+  m_F 85 g). 338 Seiten, 55 Übungsseiten.
+- 15:41 „Exoplaneten: Nachweis und Eigenschaften“ auf dem Pi (eine Anmeldung, abgemeldet 204): `EXOPLANETEN`
+  (`seite_ap_exoplaneten.py`), veröffentlicht, 6 Gleichungen, Platz 5 in Astrophysik (hinter Sternentstehung).
+  Inhalt: Radialgeschwindigkeit mit Herleitung von K und Mindestmasse, Transit (Tiefe, Wahrscheinlichkeit, Dauer) mit
+  Figur der Lichtkurve aus der Überdeckung zweier Kreise (Regler R_p/R⋆, b, Zeit; in Python geprüft: k 0,1/b 0,3 1 %,
+  2,92 h; k 0,15/b 0,95 1,56 %), weitere Methoden, Funde, Gleichgewichtstemperatur und habitable Zone, sechs Aufgaben
+  (Sonne 12,5 m/s bzw. 0,089 m/s, 51 Peg b 0,48 M_J/0,053 AE, Transittiefen, Dichte 0,28 g/cm³, TRAPPIST-1e 228 K).
+  Von außen: 1 von 1 Figuren gezeichnet. 339 Seiten, 55 Übungsseiten.
+- 15:42–16:07 Link-Durchlauf 4: neun Handverweise (Block „Brewster, Federn, Exoplaneten“ in `pi_seitenlinks.py`,
+  jetzt 243), Probelauf 10 neue Links auf 9 Seiten, 9 von 9 greifen. `--anwenden`: erster Versuch brach beim Lesen
+  ab (Namensauflösung, nichts geschrieben); zweiter: 9 geändert, 0 Fehler, abgemeldet 204, nur das Zurücklesen
+  scheiterte an der Namensauflösung. Acht Skripte nachgezogen (wo_brechung, ed_wellen, mech_schwingungen,
+  mech_energie, ueb_mechanik, ap_entstehung, art_tests, srt_doppler), `pi_vergleich`: 12 von 12 gleich (mit den vier
+  neuen Seiten). Zweiter Probelauf (nach einem Netzaussetzer wiederholt): 0 neue Links, 0 offen. Werkzeuge gespiegelt.
+- 16:08 Doku: Konzept 4e (Zeilen 7 und 8 mit den vorgezogenen Seiten, Absatz „Nachträge auf Wunsch des Nutzers“),
+  `setup.md` privat (vier IDs), Regel `knowledge-base-module` (Antwort zur Suche, Stand 16:07). `vormerken.sh`:
+  0 Treffer. Nichts committet. Bericht an den Nutzer mit dem Plan für die Suche (Felder `searchText` TEXT_SUCHE aus
+  dem Inhalt und Edge-N-Gram für `tags`, Endpunkt `/api/share/knowledge-page/search` mit Highlighting, Schlagworte
+  prüfen, Hauptseite `/wissen` mit Suchfeld) und Frage 1: Eintrag „Wissensdatenbank“ im Kopf der Seite gemeint?
+- 16:11 **Plan Stück 6 (Statistische Physik).** Themen als Anregung: KIT „Statistische Physik“ (Theorie F, Inhalt
+  2015 und 2017: Wahrscheinlichkeit, mikrokanonisch/kanonisch/großkanonisch, Quantenstatistik, Bose-Gas und BEC,
+  Photonen, Phononen, Fermi-Gas, Spin-Systeme, Pauli-Paramagnetismus, van der Waals/Virial, Ising 1D,
+  Molekularfeld, Landau, Fluktuationen, kritische Exponenten, Master-/Fokker-Planck-/Langevin-Gleichung, Boltzmann-
+  Transport), Suchtreffer Jena, Kiel, Dresden, Darmstadt, Bayreuth, Hamburg (Fluktuationen, Brownsche Bewegung,
+  Landau). Bestand (nur verlinken, nicht wiederholen): Boltzmann-Faktor, Maxwell-Verteilung, Gleichverteilung,
+  freie Weglänge („Kinetische Gastheorie“), Entropie und ihre Bedeutung („Zweiter Hauptsatz und Entropie“), Potentiale
+  und Maxwell-Relationen, van der Waals, Planck und Stefan-Boltzmann („Wärmestrahlung“), Fermi-Verteilung („Freies
+  Elektronengas“), Einstein/Debye, Curie und Ferromagnet („Magnetismus der Festkörper“), Binomial/Normalverteilung
+  (Mathe). Neues Kapitel `PHYSIK/STATISTISCHE_PHYSIK` auf Platz 12 (nach Molekülphysik, vor Festkörperphysik), ohne
+  Unterkapitel, 15 Seiten: 1 „Mikrozustände, Makrozustände und Entropie“, 2 „Phasenraum und mikrokanonisches
+  Ensemble“, 3 „Kanonisches Ensemble und Zustandssumme“, 4 „Zwei-Niveau-System, Paramagnet und Oszillator“,
+  5 „Großkanonisches Ensemble und chemisches Potential“, 6 „Quantenstatistik: Fermionen und Bosonen“, 7 „Das ideale
+  Fermi-Gas“, 8 „Das ideale Bose-Gas und Bose-Einstein-Kondensation“, 9 „Photonen und Phononen“, 10 „Ising-Modell und
+  Molekularfeld“, 11 „Phasenübergänge: Landau-Theorie und kritische Exponenten“, 12 „Fluktuationen, Brownsche Bewegung
+  und Diffusion“, 13 „Entropie, Information und Irreversibilität“ (Shannon, Maximum-Entropie, H-Theorem und
+  Boltzmann-Gleichung, Landauer), 14 „Übungen: Statistische Physik 1“ (Seiten 1–5), 15 „Übungen: Statistische
+  Physik 2“ (Seiten 6–13). Jede Theorieseite mit Figur, Regler und sechs Aufgaben.
+- 16:13 Kapitel `PHYSIK/STATISTISCHE_PHYSIK` angelegt (id 77, Platz 12 nach Molekülphysik; eine Anmeldung, abgemeldet
+  204). Skripte heißen `seite_stp_*` (`seite_sp_*` ist schon Skalarprodukt).
+- 16:18 **Fehler gefunden und behoben:** In „Polarisation …“ (8) und „Federn …“ (5) stand die Begründung einer
+  Umformung als roher LaTeX-Text („(\beta= 90^\circ- \alpha_B)“), weil `reason()` alles in `\text{…}` setzt. Geprüft:
+  Formeln in `$…$` innerhalb von `\text` setzt MathLive richtig (ältere Seiten, z. B. „Übungen: Jordan-Normalform“
+  (27), am Bild gesehen), nur ohne `$` nicht. Neu im Helfer: `reason_math()`; `reason()` bricht ab, wenn außerhalb von
+  `$…$` ein Backslash, `^` oder `_` steht. Beide Seiten neu erzeugt, bei 760 gemessen (sauber), mit `pi_pflege.py`
+  geändert (eine Anmeldung, abgemeldet 204), Vergleich 2 von 2 gleich.
+- 16:23 Seite 1 „Mikrozustände, Makrozustände und Entropie“ (`seite_stp_mikro.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): `MIKROZUSTAENDE_UND_ENTROPIE`, 10 Gleichungen, Platz 1. Figur Ω/Ω_max über n/N aus der
+  Stirling-Form mit Regler lg N (ab 10⁴,5 zusätzlich als Strich, sonst zu schmal zum Zeichnen); Aufgaben in Python
+  geprüft (252/1024, ln C(100,50) 66,78 / 69,31 / 66,79, 4σ 3·10⁻⁵, R ln 2 5,76 J/K, 33 K / ∞ / −179 K). Bei 760
+  war der Rechenweg (5) auf 0,96: Begründung aus der Kette in den Text. Vor dem Messen `pi/sections.json` neu laden,
+  sonst kennt die Vorschau ein neues Kapitel nicht. Von außen: 1 von 1 Figuren gezeichnet. 340 Seiten.
+- 16:32 Seite 2 „Phasenraum und mikrokanonisches Ensemble“ (`seite_stp_phasenraum.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): 6 Gleichungen, Platz 2. Figur Anteil (r/R)ⁿ einer Kugel in n Dimensionen (Regler n 3 bis 3000;
+  300: 95,1 % in der 1-%-Schale). Sackur-Tetrode in Python geprüft (Ar 154,8, He 126,2 J/(mol K), λ He 0,05 nm,
+  Elektronen in Cu 4,3 nm gegen 0,23 nm Abstand). Bei 760 drei Gleichungen verkleinert, auf zwei Zeilen gesetzt,
+  danach sauber. Von außen: Figur gezeichnet. 341 Seiten.
+- 16:37 Seite 3 „Kanonisches Ensemble und Zustandssumme“ (`seite_stp_kanonisch.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): 10 Gleichungen, Platz 3. Figur Besetzung gleich weit liegender Niveaus (Regler k_BT/ε; bei ε:
+  Z 1,58, P₀ 63,2 %, U 0,58 ε, in Python geprüft). JessieCode-Lehre: eine Hilfsvariable `x =` in einer Text-Funktion
+  gab „Invalid left-hand side of assignment“, umbenannt in `bx`. Bei 760 zwei Gleichungen verkleinert, als `aligned`
+  gesetzt, danach sauber. Von außen: Figur gezeichnet. 342 Seiten.
+- 16:42 Seite 4 „Zwei-Niveau-System, Paramagnet und Oszillator“ (`seite_stp_modelle.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): 7 Gleichungen, Platz 4. Zwei Figuren: Schottky (U, C, S über k_BT/ε; Maximum 0,4392 bei 0,4168,
+  in Python geprüft) und Paramagnet tanh mit Curie-Gerade (Regler B, T; 1 T/1 K 58,6 %). Nur verlinkt: tanh-Formel
+  und Curie (Magnetismus der Festkörper), Einstein (Wärmekapazität fester Körper). Bei 760 zwei Gleichungen
+  umgebrochen. Von außen: 2 von 2 Figuren gezeichnet. 343 Seiten.
+- 16:47 Seite 5 „Großkanonisches Ensemble und chemisches Potential“ (`seite_stp_grosskanonisch.py`) auf dem Pi (eine
+  Anmeldung, abgemeldet 204): 8 Gleichungen, Platz 5. Figur Langmuir-Isotherme für N₂ (Regler ε, T; 0,45 eV/300 K:
+  p½ 16,5 kPa, 85,8 % bei 1 bar; in Python geprüft); Saha: halb ionisiert bei 10²⁰ m⁻³ 9000 K, 10²³ 14 000 K; μ(He)
+  −0,33 eV. Bei 760 drei Gleichungen umgebrochen. Von außen: Figur gezeichnet. 344 Seiten.
+- 16:53 Seite 6 „Quantenstatistik: Fermionen und Bosonen“ (`seite_stp_quanten.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): 8 Gleichungen, Platz 6. Figur ⟨n⟩ für FD, BE, klassisch (bei 1: 0,27/0,58/0,37); nλ³ in Python
+  (N₂ 1,7·10⁻⁷, He-4 flüssig 4,5, Cu 6800, Weißer Zwerg 1,3·10⁴); pV = 2U/3 hergeleitet. Wort „Kasten“ (Behälter für
+  Teilchen) durch „Behälter“ ersetzt. Bei 760 (4) auf 0,80: Fallunterscheidung in den Text. 345 Seiten.
+- 16:58 Seite 7 „Das ideale Fermi-Gas“ (`seite_stp_fermi.py`) auf dem Pi (eine Anmeldung, abgemeldet 204): 7 Gleichungen,
+  Platz 7. Zwei Figuren: besetzte Zustände D·f (Regler T/T_F) und μ(T) genau aus einer in Python gerechneten Tabelle
+  (Liste in JessieCode mit linearer Interpolation; Nulldurchgang 0,99 T_F; Sommerfeld bei 0,5 T_F 7 % daneben) mit
+  Sommerfeld und klassischem Grenzfall. Neu gegenüber „Freies Elektronengas“/„Kompakte Objekte“: 3/5 E_F, p₀ = 2/5 n
+  E_F (Cu 3,8·10¹⁰ Pa), Sommerfeld mit Herleitungsskizze, Pauli-Paramagnetismus hergeleitet, relativistisch n^{4/3},
+  Kern (37 MeV), He-3, kalte Atome. 346 Seiten.
+- 17:04 Seite 8 „Das ideale Bose-Gas und Bose-Einstein-Kondensation“ (`seite_stp_bose.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): 4 Gleichungen, Platz 8. Figur Kondensatanteil und C/(Nk) mit Knick bei T_c (oberhalb Tabelle aus
+  Python, Polylog über Robinson-Entwicklung, da mpmath/scipy fehlen; C(T_c) 1,9257). He-4 3,1 K, Rb 400 nK, Falle
+  450 nK. Bei 760 drei Gleichungen umgebrochen. 347 Seiten.
+- 17:10 Seite 9 „Photonen und Phononen“ (`seite_stp_photonen.py`) auf dem Pi (eine Anmeldung, abgemeldet 204):
+  8 Gleichungen, Platz 9. Figur Besetzung, Photonenzahl und Energie über ħω/k_BT (Maxima 1,59 und 2,82, in Python
+  geprüft); a = 7,566·10⁻¹⁶, σ = ac/4, U/N = 2,70 kT, Phononengas = Debye-T³ (gezeigt). Planck in λ, Wien,
+  Stefan-Boltzmann, Debye nur verlinkt. Bei 760 drei Gleichungen umgebrochen. 348 Seiten.
+- 17:15 Seite 10 „Ising-Modell und Molekularfeld“ (`seite_stp_ising.py`) auf dem Pi (eine Anmeldung, abgemeldet
+  204): 8 Gleichungen, Platz 10. Figur spontane Magnetisierung Quadratgitter: Molekularfeld (Tabelle aus Python,
+  T_c = 4J) gegen Onsager/Yang (T_c = 2,269 J; bei 2J 0,96/0,91). Transfermatrix-Aufgabe (Ring aus vier Spins,
+  Z = 121,23 per Abzählen und per Matrix in Python geprüft). Weiss-Gleichung und zeichnerische Lösung nur verlinkt
+  (Magnetismus der Festkörper). Bei 760 zwei Gleichungen umgebrochen. 349 Seiten.
+- 17:20 Seite 11 „Phasenübergänge: Landau-Theorie und kritische Exponenten“ (`seite_stp_landau.py`) auf dem Pi (eine
+  Anmeldung, abgemeldet 204): 5 Gleichungen, Platz 11. Figur Landau-Funktion mit Reglern T/T_c und h, Gleichgewicht
+  aus 20 unrollten Newton-Schritten (in Python geprüft). Exponenten MF/2D/3D, Universalität, Opaleszenz,
+  Renormierung; Übergang erster Ordnung mit m⁶ hergeleitet. Bei 1000/760 drei Gleichungen umgebaut. 350 Seiten.
+- 17:26 Seite 12 „Fluktuationen, Brownsche Bewegung und Diffusion“ (`seite_stp_brown.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): 8 Gleichungen, Platz 12. Figur Gauß-Kurve der Diffusion mit Regler t (Breite √(2Dt)). Zahlen in
+  Python: D Kugel 1 µm 4,3·10⁻¹³ m²/s, Perrin-Aufgabe k 1,38·10⁻²³ / N_A 6,0·10²³, Johnson 12,9/6,5 µV, Duft 14 h.
+  Wärmeleitungsgleichung und Gauß-Lösung nur verlinkt (Fourier-Methoden). Einstein-Beziehung auch aus Fokker-Planck.
+  351 Seiten.
+- 17:32 Seite 13 „Entropie, Information und Irreversibilität“ (`seite_stp_information.py`) auf dem Pi (eine
+  Anmeldung, abgemeldet 204): 5 Gleichungen, Platz 13. Figur binäre Entropie (p 0,9: 0,47 Bit). Max-Entropie mit
+  Lagrange, Boltzmann-Gleichung/H-Theorem/Einwände, Transport, Dämon, Szilard, Landauer (2,9·10⁻²¹ J). JessieCode:
+  `.toFixed` nicht benutzt, `zahl()` genommen. Bei 760 drei Gleichungen umgebrochen. 352 Seiten. Alle 13
+  Theorieseiten von Stück 6 stehen.
+- 17:36 „Übungen: Statistische Physik 1“ (`seite_ueb_stp1.py`) auf dem Pi (eine Anmeldung, abgemeldet 204): Art
+  `EXERCISE`, 1 Gleichung, Platz 14, 16 Aufgaben in fünf Typen (Zahlen in Python 17:34: Einstein 28…100…28/462,
+  Gummi 1,7·10⁻⁵ N/m, Ne/Ar 8,5 J/(mol K), HCl Z 19,7, Spin 1 0,575, NMR 3,2·10⁻⁵ und −0,028 K, H₂/N₂ 0,072/0,42,
+  Langmuir 0,45 eV, Dampfdruck ≈ 7 kPa, Saha Sonne 1,3·10⁻⁴). 353 Seiten.
+- 17:40 „Übungen: Statistische Physik 2“ (`seite_ueb_stp2.py`) auf dem Pi (eine Anmeldung, abgemeldet 204): Art
+  `EXERCISE`, Platz 15, 16 Aufgaben (Zahlen in Python 17:37). **Alle 15 Seiten von Stück 6 stehen**, Reihenfolge 1–15
+  wie geplant. 354 Seiten, 57 Übungsseiten.
+- 17:41–17:55 Link-Durchlauf 5: 13 Handverweise (Block „Statistische Physik: Verweise älterer Seiten“, jetzt 256),
+  Probelauf (zweiter Versuch nach Netzaussetzer): 22 neue Links auf 18 Seiten, 13 von 13 greifen. `--anwenden`:
+  18 geändert, 0 Fehler, abgemeldet 204, 18 von 18 zurückgelesen gleich. Zwölf ältere Skripte nachgezogen
+  (th_entropie, th_kinetisch, th_strahlung, th_real, fk_elektronengas, fk_magnetismus, fk_supraleitung, fk_halbleiter,
+  fk_waerme, ap_kompakt, ap_aufbau, lg_hamilton), sechs stp-Skripte neu erzeugt: `pi_vergleich` 18 von 18 gleich.
+  `pi/maxwell.json` (für `seite_th_real.py`) fehlte; aus der Maxwell-Konstruktion neu gerechnet, gibt die Seite auf
+  dem Pi genau wieder, dauerhaft gesichert unter `~/.local/share/gebieter9k-werkzeuge/pi/`. Zweiter Probelauf: 0.
+  **Stück 6 fertig (17:55).** 354 Seiten, 57 Übungsseiten.
+- 17:56 Doku zu Stück 6: Konzept 4e (Zeile 6 fertig, Absatz „Stück 6 fertig“), blockcontent („Was an den Seiten zur
+  statistischen Physik aufgefallen ist“, sechs Lehren), `setup.md` privat (15 IDs, Kapitel 77), Regel Stand 17:55.
+  `vormerken.sh`: 0 Treffer. Nichts committet.
+- 17:57 **Plan Stück 7 (Mechanik).** Bestand: „Drehbewegung“ hat Trägheitsmoment, Steiner, Rollen, Drehimpuls und
+  Präzession als Kasten (p1, Erdachse 26 000 Jahre); „Die Newtonschen Gesetze“ hat Scheinkräfte als Formel (s1,
+  Zentrifugal und Coriolis, Tiefdruck); Trägheitstensor nur als Beispiel bei Matrizen/Tensoren; zu Fluiden nichts.
+  Acht neue Seiten im Kapitel `MECHANIK` (ohne Unterkapitel), Skripte `seite_mk_*`: 6 „Trägheitstensor und
+  Hauptachsen“, 7 „Kreisel: Euler-Gleichungen, Präzession und Nutation“, 8 „Rotierende Bezugssysteme: Zentrifugal- und
+  Corioliskraft“ (hinter Drehbewegung); nach Gravitation 12 „Ruhende Fluide: Druck, Auftrieb und
+  Oberflächenspannung“, 13 „Strömungen: Kontinuität und Bernoulli“, 14 „Zähe Strömungen: Viskosität, Hagen-Poiseuille
+  und Reynolds-Zahl“; hinter den Übungsseiten 17 „Übungen: Starrer Körper und rotierende Bezugssysteme“, 18 „Übungen:
+  Fluide“. Danach Lagrange/Hamilton ab 19. Jede Theorieseite mit Figur, Regler und sechs Aufgaben.
+- 18:01 „Trägheitstensor und Hauptachsen“ (`seite_mk_tensor.py`) auf dem Pi (eine Anmeldung, abgemeldet 204):
+  5 Gleichungen, Platz 6 in Mechanik. Figur Platte mit ω und L (Regler θ, a/b; 30°/2: 36,59°, in Python geprüft).
+  Unwucht 15,5 N m / 155 N, Quader 0,025/0,050/0,065 kg m². JessieCode: `atan2` nicht verwendet (`atan(ly/lx)`).
+  Bei 760 zwei Gleichungen umgebrochen. 355 Seiten.
+- 18:04 „Kreisel: Euler-Gleichungen, Präzession und Nutation“ (`seite_mk_kreisel.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): 5 Gleichungen, Platz 7. Figur Nutationsbögen der Achse (Regler ω_N/ω_P; 10: 9,92°, in Python
+  geprüft); mittlere Achse instabil (Quader 0,48 ω), Euler-Periode der Erde 305 Tage, Spielzeugkreisel 2,7 s / 13 Hz /
+  1,6°. Bogensekunden als `^{\prime\prime}` (zwei Stellen, sonst schneidet Python den Rohstring). 356 Seiten.
+- 18:09 „Rotierende Bezugssysteme: Zentrifugal- und Corioliskraft“ (`seite_mk_rotierend.py`) auf dem Pi (eine
+  Anmeldung, abgemeldet 204): 5 Gleichungen, Platz 8. Figur Puck auf drehender Scheibe (Regler Umdrehungen).
+  Zahlen in Python: 0,034 m/s², 84 min, Eimer 8,0 cm, Foucault Berlin 30,2 h, Ostabweichung 1,4 cm, Zug 4,7 kN,
+  geostrophischer Wind 7,5 m/s. 357 Seiten.
+- 18:12 „Ruhende Fluide: Druck, Auftrieb und Oberflächenspannung“ (`seite_mk_hydrostatik.py`) auf dem Pi (eine
+  Anmeldung, abgemeldet 204): 4 Gleichungen, Platz 12. Figur schwimmender Quader (Regler ρ_K, ρ_F; Eis/Meer 89,46 %).
+  Zahlen in Python (Taucher 3,96 bar, Hebebühne 147 N, Krone 16,7 g/cm³, Kapillar 2,9/14,7/73 cm, Blase 5 Pa). 358 Seiten.
+- 18:16 „Strömungen: Kontinuität und Bernoulli“ (`seite_mk_bernoulli.py`) auf dem Pi (eine Anmeldung, abgemeldet
+  204): 3 Gleichungen, Platz 13. Figur Venturi-Rohr mit Steigrohren (Regler Querschnitt, v₁; 0,5/2 m/s: 0,61 m, 6 kPa).
+  Zahlen in Python (Schlauch 82 cm, Torricelli 5,9 m/s, Prandtl 208/280 km/h, Dach 54 kN, Venturi 11,1 L/s, c_A 1,9).
+  Flügel ohne den Mythos der gleichen Laufzeit. 359 Seiten.
+- 18:19 „Zähe Strömungen: Viskosität, Hagen-Poiseuille und Reynolds-Zahl“ (`seite_mk_viskos.py`) auf dem Pi (eine
+  Anmeldung, abgemeldet 204): 8 Gleichungen, Platz 14. Figur Poiseuille-Profil (Regler R; 0,8: 40,96 %/64 %). Zahlen
+  in Python (Ader 41 %/2,44, Nadel 4,8 kPa, Schluff 1,4 mm/s Re 0,06, Aorta Re 2300, Fallschirm 54/6,6 m/s). Reihenfolge
+  Mechanik geprüft: 6–8 neu, 12–14 Fluide, Übungen 15/16, Lagrange ab 17. 360 Seiten.
+- 18:22 „Übungen: Starrer Körper und rotierende Bezugssysteme“ (`seite_ueb_starr.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): Art `EXERCISE`, 1 Gleichung, Platz 17, 14 Aufgaben (Zahlen in Python 18:20: Stab 3,6 N m, Würfel
+  2/3 ma², Erde 2,1·10²⁹ J, Rad 4,8 s, Karussell 5,5/2,1 m/s², Station 20 s / 6 %, Geschoss 160 m, Spiegel 15/min,
+  Sydney 42,9 h). 361 Seiten.
+- 18:25 „Übungen: Fluide“ (`seite_ueb_fluide.py`) auf dem Pi (eine Anmeldung, abgemeldet 204): Art `EXERCISE`,
+  1 Gleichung, Platz 18, 14 Aufgaben (Zahlen in Python 18:23). **Alle acht Seiten von Stück 7 stehen.** 362 Seiten,
+  59 Übungsseiten.
+- 18:26–18:31 Link-Durchlauf 6: sechs Handverweise (Block „Mechanik Stück 7“, jetzt 262), Probelauf 12 Links auf
+  9 Seiten, 6 von 6 greifen; `--anwenden`: 9 geändert, 0 Fehler, abgemeldet 204, 9 von 9 zurückgelesen gleich. Skripte
+  nachgezogen (mech_drehung, mech_newton, te_tensoren, divrot, lg_beispiele) und neu erzeugt: `pi_vergleich` 9 von 9.
+  Zweiter Probelauf 0. **Stück 7 fertig (18:31).** 362 Seiten, 59 Übungsseiten.
+- 18:32 Doku zu Stück 7: Konzept 4e (Zeile 7 fertig, Absatz), blockcontent („Was an den Seiten zur Mechanik (Stück 7)
+  aufgefallen ist“, vier Lehren), `setup.md` privat (acht IDs), Regel. Dabei bemerkt: Ich hatte mehrere Uhrzeiten
+  vorweggenommen (z. B. „Stück 7 fertig 18:35“, echt 18:31). Alle betroffenen Stellen in Protokoll, Konzept,
+  `setup.md` und Regel auf die Zeiten der Werkzeuge berichtigt. `vormerken.sh` folgt.
+- Regel `log-current-work` um die Lehre zu vorweggenommenen Uhrzeiten ergänzt (nur Zeiten aus den Werkzeugen).
+  `vormerken.sh` nach den Berichtigungen: 0 Treffer.
+- **Plan Stück 8 (Wellen und Optik, Rest).** Bestand: Schallgeschwindigkeit, Dezibel, Doppler, Machscher Kegel
+  („Wellen: Grundbegriffe“), Saiten, Pfeifen, Klangfarbe („Überlagerung und stehende Wellen“), Auge, Lupe, Mikroskop,
+  Fernrohr, Abbildungsfehler („Linsen und optische Abbildung“), Auflösungsgrenze („Beugung“), Einstein-Koeffizienten
+  und Inversion (Atomphysik, Zwei-Niveau-Seite); Polarisation steht seit heute. Neu, Skripte `seite_wo_*`:
+  „Akustik: Hören, Musik und Ultraschall“ (Platz 3, hinter Überlagerung), „Optische Instrumente: Linsensysteme, Kamera
+  und Auflösung“ (hinter Linsen), „Der Laser“ (hinter Beugung), „Übungen: Laser, Instrumente und Akustik“ (ans Ende).
+  Jede Theorieseite mit Figur, Regler und sechs Aufgaben.
+- 18:36 „Der Laser“ (`seite_wo_laser.py`) auf dem Pi (eine Anmeldung, abgemeldet 204): 4 Gleichungen, Platz 8 in
+  Wellen und Optik (hinter Beugung). Figur Verstärkungsprofil mit Resonatormoden (Regler L, Schwelle; 30 cm/50 %:
+  3 Moden, 500 MHz; Doppler-Breite Neon 1,51 GHz in Python). Zahlen: Schwelle 1,8 %/m, Gauß-Strahl 0,4 mrad / 150 km
+  am Mond, Pointer 2,7·10¹⁵ Photonen/s, Ti:Sa 21 fs. 363 Seiten.
+- 18:41 „Optische Instrumente: Linsensysteme, Kamera und Auflösung“ (`seite_wo_instrumente.py`) auf dem Pi (eine
+  Anmeldung, abgemeldet 204): 5 Gleichungen, Platz 6 (hinter Linsen). Figur zwei Linsen mit Strahlmatrizen (Regler d,
+  f₂; −20/5 cm: f 13,33 cm, Brennpunkt 6,67 cm dahinter, in Python mit Matrizen geprüft). Kamera (DOF 1,7 m, H 10 m),
+  Abbe 196 nm, ELT 3,1·10⁷, EHT 33 µas. 364 Seiten.
+- 18:46–18:50 „Akustik: Hören, Musik und Ultraschall“ (`seite_wo_akustik.py`): erster Versuch brach beim
+  Verbindungsaufbau zum ersten Anmeldeschritt ab (Zeitüberschreitung im Netz; Anfrage nie beim Server, keine Sitzung,
+  kein Einmalcode verbraucht, nichts angelegt). Zweiter Versuch 18:50 (eine Anmeldung, abgemeldet 204): `AKUSTIK`,
+  5 Gleichungen, Platz 3; genau eine Seite mehr im Kern (365). Figur Zweiklang mit Cent und nächstem reinen
+  Intervall (Quinte 701,955 Cent). Zahlen in Python (Gehörgang 3,4 kHz, Komma 23,5 Cent, Terz +13,7, R Luft/Gewebe
+  99,9 %, Gewebe/Knochen 43 %, Nachhall 3,2/0,68 s, Flasche 126 Hz). Reihenfolge Wellen und Optik: 1 Wellen,
+  2 Überlagerung, 3 Akustik, 4 Reflexion, 5 Polarisation, 6 Linsen, 7 Instrumente, 8 Interferenz, 9 Beugung, 10 Laser,
+  11 Übungen.
+- Übungsseite „Übungen: Polarisation, Laser, Instrumente und Akustik“ angelegt 18:57 (`UEBUNGEN_POLARISATION_LASER_INSTRUMENTE_AKUSTIK`, Platz 12, `EXERCISE`, 16 Aufgaben, 1 Gleichung; 366 Seiten, 60 Übungsseiten).
+- Link-Durchlauf 7 angewendet 19:10 (erster Versuch 19:05 brach beim Lesen an der Namensauflösung ab, vor der
+  Anmeldung, nichts geschrieben): 22 Sätze von Hand → 33 Links auf 20 Seiten (12 zu Laser, Instrumenten, Akustik;
+  10 lose Nennungen „nächste/vorige Seite“ mit Titel benannt: Analysis, Statistik, ART, Kernphysik, Teilchenphysik
+  und drei Seiten der statistischen Physik). 20 Skripte nachgezogen, `pi_vergleich` 20 von 20 gleich, zweiter
+  Probelauf 0; 284 Handverweise; Werkzeuge gespiegelt. **Stück 8 fertig (19:10).** 366 Seiten, 60 Übungsseiten.
+- Den vorigen Eintrag hatte ich auf Englisch geschrieben; auf Deutsch neu gefasst.
+- Doku zu Stück 8: Konzept 4e (Zeile 8 fertig 19:10, Absatz „Stück 8 fertig“), blockcontent („Was an den Seiten zu
+  Wellen und Optik (Stück 8) aufgefallen ist“, zwei Lehren; die zu Bogensekunden stand schon da), `setup.md` privat
+  (vier IDs), Regel (Stand 19:10). `vormerken.sh`: 0 Treffer. Nichts committet.
+- **Plan Stück 9 (Physik/Grundlagen).** Bestand: Kapitel `PHYSIK/GRUNDLAGEN` (id 27) hat nur „Bewegung: Ort,
+  Geschwindigkeit, Beschleunigung“ (Rang 1). Messunsicherheit, Fehlerfortpflanzung, Ergebnis runden und angeben
+  stehen in Mathe („Messunsicherheit und Fehlerfortpflanzung“), die Ausgleichsgerade als Rechnung in Lineare Algebra
+  („Orthogonale Projektion und Ausgleichsrechnung“), natürliche Einheiten in „Natürliche Einheiten und relativistische
+  Kinematik“, Voltmeter und Amperemeter in „Strom, Widerstand und Leistung“: nur verlinken. Es fehlen SI, Vorsätze,
+  Umrechnen, Dimensionsanalyse, Abschätzen, Messgeräte (Nonius, Messschraube), Auflösung, Richtigkeit und Präzision,
+  Diagramme und Linearisieren. Neu in `GRUNDLAGEN`, Skripte `seite_gl_*`, jede Theorieseite mit Figur, Regler und
+  sechs Aufgaben: (1) „Physikalische Größen und das SI-Einheitensystem“ (Figur: Zehnerpotenzen von 10⁻¹⁵ m bis
+  10²⁶ m mit Vorsatz und Beispiel), (2) „Dimensionsanalyse und Abschätzen“ (Figur: Quadrat-Würfel-Gesetz), (3)
+  „Messgeräte: Nonius, Messschraube und Auflösung“ (Figur: Messschieber mit Nonius zum Ablesen), (4) „Messdaten
+  auswerten: Diagramme und Linearisieren“ (Figur: Planetendaten linear und doppelt-logarithmisch), (5) „Übungen:
+  Größen, Einheiten und Messen“. „Bewegung“ rückt hinter die Übungen (Rang 6).
+- 19:21 „Physikalische Größen und das SI-Einheitensystem“ (`seite_gl_si.py`) auf dem Pi (eine Anmeldung, abgemeldet
+  204): `GROESSEN_UND_EINHEITEN`, 5 Gleichungen, Platz 1 in `PHYSIK/GRUNDLAGEN` (Bewegung jetzt 2). Figur Zehnerpotenzen
+  10⁻¹⁵ bis 10²⁶ m mit Vorsatz, Bereich und Beispielen (Liste aus Python; Lichtjahr, Proxima 40 Pm, Andromeda 24 Zm,
+  Universum 880 Ym in Python geprüft). Gemessen 1300/1000/760: nichts verkleinert (Gleichung (1) dafür ohne Beispiel).
+  367 Seiten. Verweis auf „Dimensionsanalyse und Abschätzen“ wird Link, sobald die Seite steht.
+- 19:26 „Dimensionsanalyse und Abschätzen“ (`seite_gl_dimension.py`) auf dem Pi (eine Anmeldung, abgemeldet 204):
+  `DIMENSIONSANALYSE_UND_ABSCHAETZEN`, 6 Gleichungen, Platz 2 (Bewegung jetzt 3). Figur Quadrat-Würfel-Gesetz (Regler
+  lg k, vier Balken auf logarithmischer Achse: k, k², k³, 1/k). Zahlen in Python: Planck-Länge 1,6·10⁻³⁵ m, -Zeit
+  5,4·10⁻⁴⁴ s, Fluchtgeschwindigkeit 11,2 km/s, Druckwelle 1,0·10¹⁴ J (25 kt), Atmosphäre 5,3·10¹⁸ kg. JessieCode:
+  auch `h` geht als Name einer Hilfsvariable nicht (wie `x`), `hq` genommen. Gemessen: nichts verkleinert. 368 Seiten.
+- 19:31 „Messgeräte: Nonius, Messschraube und Auflösung“ (`seite_gl_messgeraete.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): `MESSGERAETE`, 5 Gleichungen, Platz 3 (Bewegung jetzt 4). Figur Messschieber mit Nonius (Regler
+  Länge 0 bis 30 mm; blau die Null, rot der deckende Strich, Messwert als Text). Begriffe, Δ/√12 mit Link auf „Weitere
+  Verteilungen“ (g3), Messschraube, Digitalanzeige (Prozent plus Digits), Zeit, Masse, Temperatur, Strom kurz.
+  Gemessen: nichts verkleinert (Gleichung (5) zweizeilig). 369 Seiten.
+- 19:37 „Messdaten auswerten: Diagramme und Linearisieren“ (`seite_gl_auswerten.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): `MESSDATEN_AUSWERTEN`, 6 Gleichungen, Platz 4 (Bewegung jetzt 5). Figur acht Planeten in drei
+  Darstellungen (Regler: linear, doppelt-logarithmisch mit Steigung 1,5, T² über a³), Achsen und Beschriftung je
+  Darstellung aus Listen. Pendelreihe in Python: m = 4,04 s²/m, g = (9,77 ± 0,09) m/s². Ausgleichsgerade mit S_xy/S_xx
+  (Herleitung verlinkt auf g2 der Ausgleichsrechnung). Gemessen: nichts verkleinert. 370 Seiten.
+- 19:40 „Übungen: Größen, Einheiten und Messen“ (`seite_ueb_grundlagen.py`) auf dem Pi (eine Anmeldung, abgemeldet
+  204): `UEBUNGEN_GROESSEN_EINHEITEN_MESSEN`, Platz 5, `EXERCISE`, 16 Aufgaben, 1 Gleichung; Bewegung jetzt 6. Gemessen:
+  nichts verkleinert. 371 Seiten, 61 Übungsseiten.
+- 19:43 „Physikalische Größen und das SI-Einheitensystem“ mit `pi_pflege.py` berichtigt (eine Anmeldung, abgemeldet
+  204): Die Umrechnung Celsius → Kelvin stand als eigene Gleichung schon auf „Temperatur, Wärme und ideales Gas“ (t1);
+  jetzt nur Verweis darauf, 4 statt 5 Gleichungen. Dabei wurde der Verweis auf „Dimensionsanalyse und Abschätzen“ Link.
+- Link-Durchlauf 8 angewendet 19:46: 12 Sätze von Hand → 12 Links auf 11 Seiten (Ausgleichsrechnung, Schwingungen,
+  Gravitation, Bewegung, Strom, Temperatur, natürliche Einheiten, Weitere Verteilungen, Messunsicherheit ×2,
+  Exponentialfunktion, Zähe Strömungen), zurückgelesen gleich. „Bewegung“ hat kein Skript (nur auf dem Pi). 10 Skripte
+  nachgezogen; `pi_vergleich` 15 von 15 gleich (mit den fünf neuen Seiten); zweiter Probelauf 0; 296 Handverweise;
+  Werkzeuge gespiegelt. **Stück 9 fertig (19:48).** 371 Seiten, 61 Übungsseiten.
+- Die WEITER-Zeile von 19:40 stand über zwei Zeilen und wurde deshalb nicht zur Zeile „Angefangen“; hier von Hand
+  nachgezogen (`protokoll.py` erkennt nur eine einzeilige WEITER-Zeile).
+- Doku zu Stück 9: Konzept 4e (Zeile 9 fertig 19:48, Absatz „Stück 9 fertig“ mit dem Satz, dass alle neun Stücke
+  fertig sind), blockcontent („Was an den Seiten zu den Grundlagen (Stück 9) aufgefallen ist“, vier Lehren),
+  `setup.md` privat (fünf IDs, Berichtigung 19:43), Regel (Stand 19:48). `vormerken.sh`: 0 Treffer. Nichts committet.
+- **Bauplan Suchmodul (19:51, nach Blick in den Code).** Bestand: Im Backend gibt es noch keine Suchabfrage (kein
+  edismax, kein Highlighting); die Suchgewichte stehen schon je Feld im Solr-Manager (`KNOWLEDGE`: title 5, tags 4,
+  summary 3). Die Vorlage liegt nicht auf dem Laptop; ihr Highlighting ist in `konzept-file-kern.md` Abschnitt 14
+  beschrieben (unified, Fundstelle zwischen zwei Markierzeichen, Ausschnitt geht mit zum Client). Schritte, je für sich
+  fertig: (1) generischer Such-Baustein im Paket `solr` (qf aus den Suchgewichten der Felddefinitionen, Filter,
+  Highlighting), damit die Dateisuche ihn später auch nimmt; (2) Feld `searchText` (TEXT_SUCHE, gespeichert, „Wer
+  liest“ leer, Suchgewicht 1) über den Solr-Manager, gefüllt vom Backend aus dem Inhalt ohne Formeln, Links und
+  Fettdruck (`KnowledgeContentReader`); (3) `POST /api/share/knowledge-page/search`; (4) alle Seiten einmal mit
+  unverändertem Inhalt speichern, damit `searchText` gefüllt wird; Schlagworte aller Seiten prüfen; (5) Frontend:
+  `/wissen` mit Suchfeld und Treffern (Suchbegriff in der Adresse `?suche=`), ohne Suchbegriff die Rubriken; Link
+  „Wissensdatenbank“ im Kopf jeder Seite. Auf den Pi kommt der Code nur über Git: Commit und Push macht der Nutzer.
+- 19:52 Entwurf Schritt (1), nach dem Lesen von `SolrDocumentFieldService`, `SolrDocumentService`, `SolrFieldType`,
+  `application.yaml` (Suchgewicht −1 = nicht durchsucht, 0 bis 10 = Faktor in `qf`, steht dort schon) und
+  `KnowledgePageService` (Inhalt geändert → `equationGuids` neu; dort kommt `searchText` dazu):
+  `SolrDocumentFieldService.getSearchFieldWeights(core)` (Felder mit Gewicht ≥ 0 und indexiert, dazu ihr
+  Ngram-Zwilling mit demselben Gewicht); neuer `SolrSearchService.createSearchQueryParams(core, Suchtext,
+  Highlight-Felder)` (edismax, qf, tie, mm, hl unified mit zwei Markierzeichen, Ausschnittlänge; Werte in
+  `gebiter.solr.search.*`); `SolrDocumentService.searchSolrDocuments` liefert `SolrSearchPage` (Dokumente +
+  Highlighting je id, Record im dto-Paket). Der Aufrufer ergänzt fq, fl, rows.
+- 19:55 Schritt (1) gebaut, kompiliert ohne Fehler (`./mvnw -o compile`): `application.yaml` `gebiter.solr.search.*`
+  (Parser edismax, Highlighting unified, höchstens 200 Zeichen und 50 Treffer, tie 0,1, mm 100%, Markierzeichen
+  U+0002/U+0003, Ausschnitt 180 Zeichen); `solr/dto/SolrSearchPage`; `SolrDocumentFieldService.getSearchFieldWeights`;
+  `SolrDocumentService.searchSolrDocuments`; neu `solr/service/SolrSearchService` (`createSearchQueryParams`,
+  `searchSolrDocuments`). Noch nicht auf dem Pi (Code nur über Git).
+- 19:57 Schritt (2) gebaut, kompiliert: `gebiter.knowledge.field.search-text: searchText`;
+  `gebiter.knowledge.content.*` um Titel-, Text- und Listenschlüssel, Muster für Formel, Gleichungsverweis, Fettdruck,
+  Link und den Platzhalter „…“ für Formeln; `KnowledgeContentReader.readSearchText`; `KnowledgePageService` setzt
+  `searchText` beim Anlegen und wenn sich der Inhalt ändert (Backend-Feld, nie vom Client). Mit einem Wegwerf-Programm
+  an „Messgeräte …“ geprüft: 74 Zeilen, keine `$`, `[[`, `**`, `](/` mehr, Links nur mit Text. Reihenfolge auf dem
+  Pi: ERST das Feld im Solr-Manager anlegen, DANN das neue Backend, sonst scheitert jedes Speichern an einem
+  unbekannten Feld.
+- 19:59 Schritt (3) gebaut, kompiliert: Records `KnowledgePageSearchRequest` (`language`, `searchText`),
+  `KnowledgePageSearchHit` (Feld-Map ohne Inhalt + je Feld ein Ausschnitt), `KnowledgePageSearchResult` (`foundCount`,
+  `hits`); `KnowledgePageService.searchPublishedKnowledgePages` (nur PUBLISHED, Sprache aktiv, Ausschnitte aus
+  title, summary, searchText); `POST /api/share/knowledge-page/search`. Abfrage nur lesend direkt gegen Solr auf dem Pi
+  geprüft (Skript im Scratchpad, Zugang aus `.env`, nicht ausgegeben): „Brewster Winkel“ → 4 Treffer, die
+  Polarisationsseite vorn (Score 42 gegen 11), Fundstellen zwischen U+0002/U+0003. **Panne:** Beim Suchen in
+  `docu/setup.md` nach „/solr/“ wurden zwei Zeilen mit dem Solr-Kennwort ausgegeben (Filter griff nicht); dem Nutzer
+  melden. Künftig in `setup.md` nur zählen oder nach festen Schlüsseln suchen.
+- 20:00 Entwurf Frontend nach dem Lesen (`KnowledgeStartPage` leitet heute nur zur ersten Rubrik um; im Subheader ist
+  „Wissensdatenbank“ nur Text; `useUrlTextParam`, `useCachedLoadedData`, Origin aus `navigation/`; Konzept
+  Navigation: zentrale Suche mit `?q=`): Deutung von „wissensdatenbank verlinken“: „Wissensdatenbank“ im Subheader
+  wird Link auf `/wissen`, die Hauptseite mit der Suche. `/wissen`: Suchfeld (`?q=`, REPLACE nach Tipp-Pause), ohne
+  Suchtext Kacheln der Rubriken, mit Suchtext die Treffer (`useCachedLoadedData('KNOWLEDGE_SEARCH', …)`) mit Art,
+  Titel, Ort (Rubrik › Kapitel) und Ausschnitt; ein Treffer öffnet die Seite mit Origin „Suche“. Global:
+  `solr/solrSearchHighlight.ts` (Markierzeichen wie `gebiter.solr.search.highlight-*`), `components/HighlightSnippet.tsx`.
+- 20:08 Frontend gebaut (Typprüfung und `npm run build` ohne Fehler): `KnowledgeStartPage` ist die Hauptseite mit
+  Suchfeld (`?q=`), Kacheln der Rubriken ohne Suchtext, Treffer mit Suchtext (`KnowledgeSearchHitList`);
+  „Wissensdatenbank“ im Subheader ist Link auf `/wissen`; global `components/HighlightSnippet.tsx`,
+  `solr/solrSearchHighlight.ts`; Typen und `searchPublishedKnowledgePages` im Hook; `searchText` auch im
+  `KnowledgeSolrFieldNameSet` (Backend und Frontend), damit kein Feldname im Frontend steht; Texte, CSS (base + Theme).
+  Mit der lokalen Vorschau (Ersatz-Suche im Scratchpad-Werkzeug `vorschau.py`) angesehen: Kacheln, Trefferliste mit
+  markierter Fundstelle, Link im Subheader. Doku: `solr-cores/KNOWLEDGE.md` (geplantes Feld, Abschnitt „Suche“,
+  Endpunkt, Verwendung), `solr-cores/README.md` („Freitextsuche“), `konzept-file-kern.md` Abschnitt 14.
+- **Angefangen 20:08: vormerken, dann dem Nutzer berichten: Commit und Push macht er; danach auf dem Pi Felder im Solr-Manager anlegen (searchText, Ngram-Zwilling für tags), `git pull`, bauen, starten, alle Seiten einmal speichern, Suche prüfen.**
+
+## 2026-12-02 06:36 – Nachricht: Matrizen prüfen und ergänzen, Suche, Kern-Teilchen-Astro gründlicher
+
+- Ansage (wörtlich): „prüfe auch ob wir hermitsche matrizen drin haben, inverse berechnen, generelle matrixrechnungen
+  und die relation wo wir das in der physik brauchen, also arum haben wir ja überhaupt die mathematik um etwas in der
+  physik beschreiben zu können. in einem deutlich späteren schritt will ich ja zu den ganzen seiten auch noch
+  implementierungen haben, die das in einer schönen simulation oder sonstigen coolen berechnung grafisch darstellen,
+  aber das nur als ausblick, so langsam dürfte es auch sinnvoller sein, wenn du sicherstellst dass die ganzen seiten
+  genügend repräsentative schlagworte haben und wir ein suchmodul machen, dass in der wissensdatenbank sucht. das ist
+  ja auch der hauptgag warum wir das in einem solr kern ablegen, dass wir eine pfeilschnelle solr volltextsuche haben.
+  sprich normale worte nur bei einem voll match und die schlagworte mit edge n gram aufgearbeitet. zurück zur matrix,
+  auch erklährt haben was selbsadjungiert ist und auch immer was das jeweils dann für rechnungen und umstellungen
+  bedeutet da bitte alle kniffe die es zur matrix rechnung gibt. du hast auch bei KTA die ganzen elementarteilchen
+  spinerhaltungen und co vergessen, das war SCHLAMPIG!!!! schau da bei anderen unis was die alle im modul kert teilchen
+  astro alles haben. ich meine da war auch was mit ko und kontravarianten matrizenrechnungen. für alles gilt prüfe o es
+  schon da ist, ich habe noch nicht alle seiten durchgearbeitet / mach weiter“
+- Plan: (1) „Kernaufbau und Bindungsenergie“ fertig prüfen und anlegen (war geschrieben). (2) Bestand Matrizen prüfen
+  (hermitesch, selbstadjungiert, Inverse, Rechenregeln, Bezug zur Physik, ko- und kontravariant), fehlende Seiten
+  schreiben. (3) Modulinhalte von Kern-, Teilchen- und Astrophysik an Universitäten nachsehen (nur als Themenliste,
+  nichts übernehmen), Plan für Stück 5 vollständig machen (Quantenzahlen, Spin, Erhaltungssätze, Symmetrien, …).
+  (4) Ausblick Simulationen und Wunsch Suchmodul (Volltext nur bei vollem Wort, Schlagworte mit Edge-N-Gram) in die
+  Regeln; Reihenfolge der Suche beim Nutzer erfragen.
+- **Seite fertig 06:39**: „Kernaufbau und Bindungsenergie“ (`seite_kp_bindung.py`, Key
+  `KERNAUFBAU_UND_BINDUNGSENERGIE`; k1, k2): Nukleonen und Nuklidkarte, Bindungsenergie aus dem Massendefekt (Fe-56:
+  492 MeV, 8,79 je Nukleon; Helium-Beispiel bleibt auf „Energie und Masse“), Tröpfchenmodell mit Figur (B/A nach
+  Weizsäcker gegen gemessene Werte, A per Regler, Beiträge der Glieder), Kernkraft und magische Zahlen, sechs Aufgaben.
+  Formel in Python an bekannten Kernen geprüft (Fe 8,85/8,79; Pb 7,86/7,87; U 7,62/7,57); in Aufgabe 2 hatte ich das
+  Coulomb-Glied falsch (1003 statt 961 MeV), vor dem Anlegen berichtigt.
+- Seite auf dem Pi angelegt 06:39 (eine Anmeldung, abgemeldet 204): `KERNAUFBAU_UND_BINDUNGSENERGIE`,
+  veröffentlicht, 2 `equationGuids` (`01a23543-8940-7afb-9f6d-8521b36f8fb8_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: NICHT ANGESEHEN; 289 Seiten im Kern.
+- Außenansicht beim Anlegen scheiterte am Bildschirmfoto (TypeError), Probe: Figur gezeichnet. `ansehen.py` fängt
+  ein gescheitertes Bildschirmfoto jetzt ab und schreibt den Stand als letzte Zeile (gespiegelt).
+- **Bestand Matrizen (06:45, alle 289 Seiten neu geladen und durchsucht):** Inverse vorhanden („Inverse Matrix“: 2×2,
+  Gauß-Jordan, Regeln; Übungen). Rechenregeln nur knapp („Matrizen und Matrizenprodukt“); es fehlen Spur, Blockmatrizen,
+  Potenzen, Adjunkte und Cayley-Hamilton für die Inverse, Neumann-Reihe, Matrixgleichungen als Sammlung. Hermitesch,
+  selbstadjungiert, adjungiert, unitär nur in Nebensätzen. Ko- und kontravariant: Grundidee und Metrik auf
+  „Vierervektoren“; Summenkonvention, Kronecker-Delta, Levi-Civita, Dualbasis, Tensoren als Mathematik fehlen.
+  Plan (Lineare Algebra 1):
+  1. `RECHENREGELN_UND_KNIFFE_DER_MATRIZENRECHNUNG` „Rechenregeln und Kniffe der Matrizenrechnung“ (Matrizen, Platz 3).
+  2. `ADJUNGIERTE_HERMITESCHE_UND_UNITAERE_MATRIZEN` „Adjungierte, hermitesche und unitäre Matrizen“ (Skalarprodukt und
+     Orthogonalität, Platz 5; Übungen rücken auf 6).
+  3. `MATRIZEN_IN_DER_PHYSIK` „Wo Matrizen in der Physik vorkommen“ (Matrizen, Platz 4; Übersicht mit Beispielen und
+     Links auf die Physikseiten).
+  4. Neues Unterkapitel `TENSOREN` „Indexschreibweise und Tensoren“: Summenkonvention, Kronecker- und Levi-Civita-Symbol;
+     Dualbasis und ko-/kontravariante Komponenten (Grundidee bleibt auf „Vierervektoren“, verlinkt); Tensoren; Übungen.
+  Danach Kern-, Teilchen- und Astrophysik (Modulinhalte nachsehen).
+- **Seite fertig 06:50**: „Rechenregeln und Kniffe der Matrizenrechnung“ (`seite_mat_kniffe.py`, Key
+  `RECHENREGELN_UND_KNIFFE_DER_MATRIZENRECHNUNG`; k1–k10): Grundregeln als Liste mit Links (nichts doppelt), Spur und
+  zyklisches Vertauschen, symmetrischer/antisymmetrischer Teil, Inverse ohne Gauß (Cayley-Hamilton), Neumann-Reihe mit
+  Figur (Teilsummen per Regler, in Python geprüft), Blockmatrizen und Schur-Komplement, Sherman-Morrison, Matrixgleichungen
+  und Kommutatoren, je Abschnitt ein Physik-Hinweis, sechs Aufgaben. Zahlen in der Figur erst nur zweistellig (Abstand
+  „0“), jetzt drei bzw. vier Stellen.
+- Seite auf dem Pi angelegt 06:50 (eine Anmeldung, abgemeldet 204): `RECHENREGELN_UND_KNIFFE_DER_MATRIZENRECHNUNG`,
+  veröffentlicht, 10 `equationGuids` (`01a2354e-1a8b-7100-bf79-cf4822a5a507_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 10 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 290 Seiten im Kern.
+- **Seite fertig 06:55**: „Adjungierte, hermitesche und unitäre Matrizen“ (`seite_sp_hermitesch.py`, Key
+  `ADJUNGIERTE_HERMITESCHE_UND_UNITAERE_MATRIZEN`; h1–h6): komplexes Skalarprodukt, Adjungierte mit Regeln,
+  selbstadjungiert = hermitesch (Hinweis zum Unterschied bei Operatoren), unitär und e^(−iHt) mit Figur (Eigenwerte
+  von H auf der reellen Achse, von U auf dem Einheitskreis, t per Regler), normale Matrizen, ein eigener Abschnitt
+  „Was man damit rechnen und umstellen darf“, Physik-Abschnitt, sechs Aufgaben (Beispiele in Python geprüft). In
+  Figurtexten macht JSXGraph aus ^ eine Hochstellung: exp(…) geschrieben.
+- Seite auf dem Pi angelegt 06:55 (eine Anmeldung, abgemeldet 204): `ADJUNGIERTE_HERMITESCHE_UND_UNITAERE_MATRIZEN`,
+  veröffentlicht, 6 `equationGuids` (`01a23552-4afe-7d1e-9650-f52e25cb8950_de`), Platz 5. Von außen ohne Anmeldung
+  angesehen: 6 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 291 Seiten im Kern.
+- **Seite fertig 07:00**: „Wo Matrizen in der Physik vorkommen“ (`seite_mat_physik.py`, Key `MATRIZEN_IN_DER_PHYSIK`;
+  p1–p5): drei Grundaufgaben (Gleichungssystem, Koordinatenwechsel, Eigenwertproblem) mit je einem Beispiel
+  (Netzwerk, Drehung und Lorentz mit Rapidität, gekoppelte Pendel und Hauptachsen, Zwei-Niveau-System mit Figur der
+  vermiedenen Kreuzung, Δ per Regler) und Links auf 23 Seiten, sechs Aufgaben. Figur erst mit falschem
+  Seitenverhältnis (0,99 statt 0,71, Steigung der Diagonale verzerrt), berichtigt; Werte wie in Python (Δ = −4:
+  −4,24/0,24, 5 %; Δ = 1: −0,62/1,62, 72 %).
+- Seite auf dem Pi angelegt 07:00 (eine Anmeldung, abgemeldet 204): `MATRIZEN_IN_DER_PHYSIK`, veröffentlicht, 5
+  `equationGuids` (`01a23557-427e-79f4-a3de-cbe27b4b9476_de`), Platz 4. Von außen ohne Anmeldung angesehen: 5
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 292 Seiten im Kern.
+- Unterkapitel angelegt 07:04 (`pi_gliederung.py`, eine Anmeldung, abgemeldet 204):
+  `MATHE/LINEARE_ALGEBRA_EINS/TENSOREN` „Indexschreibweise und Tensoren“ (id 75), als neuntes Unterkapitel.
+- **Seite fertig 07:07**: „Summenkonvention, Kronecker-Delta und Levi-Civita-Symbol“ (`seite_te_index.py`, Key
+  `SUMMENKONVENTION_KRONECKER_UND_LEVI_CIVITA`; i1–i7): Summenkonvention mit Regeln, Kronecker-Delta, Levi-Civita für
+  Kreuzprodukt, Spatprodukt und Determinante, Figur (ε_ijk als Matrix bei festem k, k per Regler, in allen drei
+  Stellungen geprüft), Epsilon-Delta-Identität mit doppeltem Kreuzprodukt, symmetrisch mal antisymmetrisch, Physik
+  (Drehimpuls, Vertauschungsrelationen), sechs Aufgaben.
+- Seite auf dem Pi angelegt 07:07 (eine Anmeldung, abgemeldet 204): `SUMMENKONVENTION_KRONECKER_UND_LEVI_CIVITA`,
+  veröffentlicht, 7 `equationGuids` (`01a2355d-4279-7b1a-a1f6-04f434fe6d76_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 7 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 293 Seiten im Kern.
+- **Seite fertig 07:11**: „Dualbasis: ko- und kontravariante Komponenten“ (`seite_te_dual.py`, Key
+  `DUALBASIS_KO_UND_KONTRAVARIANT`; d1–d6): Dualbasis, beide Komponentenarten als Skalarprodukte, inverse Metrik,
+  Kreuzprodukt-Formel (reziprokes Gitter verlinkt), Basiswechsel in Matrixform (oben mit S⁻¹, unten mit S), Einordnung
+  physikalischer Größen (Gradient kovariant, Polarkoordinaten), Figur (schiefe Basis und Dualbasis, Winkel per Regler),
+  sechs Aufgaben. Grundidee und Bild der zwei Komponentenarten bleiben auf „Vierervektoren“ (verlinkt, nicht wiederholt).
+- Seite auf dem Pi angelegt 07:11 (eine Anmeldung, abgemeldet 204): `DUALBASIS_KO_UND_KONTRAVARIANT`,
+  veröffentlicht, 6 `equationGuids` (`01a23561-43ff-7076-b530-c6d7692c2509_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 6 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 294 Seiten im Kern.
+- **Seite fertig 07:16**: „Tensoren und ihr Verhalten beim Basiswechsel“ (`seite_te_tensoren.py`, Key
+  `TENSOREN_UND_BASISWECHSEL`; t1–t5): Stufe, Umrechnen beim Drehen (T′ = R T Rᵀ) mit Figur (symmetrischer Tensor als
+  Ellipse, Achsen per Regler, Komponenten ändern sich, Spur und Determinante nicht, Hauptachsen bei 31,7°), lineare
+  Abbildung (S⁻¹AS) gegen Bilinearform (SᵀgS), äußeres Produkt, Verjüngen, Quotientenregel, Tensoren der Physik
+  (Trägheitstensor mit Formel, Spannung, Leitfähigkeit, Relativität), sechs Aufgaben. Trägheits-, Spannungs- und
+  allgemeine Tensoren gab es im Bestand nicht (geprüft).
+- Seite auf dem Pi angelegt 07:16 (eine Anmeldung, abgemeldet 204): `TENSOREN_UND_BASISWECHSEL`, veröffentlicht, 5
+  `equationGuids` (`01a23565-9a76-7eb1-b53e-97bfbc647ffe_de`), Platz 3. Von außen ohne Anmeldung angesehen: 5
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 295 Seiten im Kern.
+- **Seite fertig 07:19**: „Übungen: Indexschreibweise und Tensoren“ (`seite_ueb_tensoren.py`, Key
+  `UEBUNGEN_INDEXSCHREIBWEISE_UND_TENSOREN`, `EXERCISE`; x3, e3 als Gleichungen): 16 Aufgaben in vier Typen
+  (Indexschreibweise, Levi-Civita, Dualbasis und Basiswechsel, Tensoren), Zahlen in Python nachgerechnet.
+- Seite auf dem Pi angelegt 07:19 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_INDEXSCHREIBWEISE_UND_TENSOREN`,
+  veröffentlicht, 2 `equationGuids` (`01a23568-65ad-747c-b1bf-410a8bd97ec2_de`), Platz 4, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 2 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 296 Seiten im Kern.
+- Link-Durchlauf Matrizen und Tensoren, angewendet 07:35: 16 Handverweise (Block „# Matrizen, hermitesch, Tensoren
+  (2026-12-02 07:21)“, jetzt 184) auf Matrizenprodukt, Inverse Matrix, Spektralsatz, Skalarprodukte und Normen,
+  Postulate, Spin, Vierervektoren ×2, Metrik und Abstand, Feldstärketensor, Koordinaten und Basiswechsel,
+  Charakteristisches Polynom, Kreuzprodukt, Drehbewegung, Reziprokes Gitter, Spannung/Dehnung; 15 Seiten geändert,
+  zurückgelesen gleich. In 11 Skripten nachgezogen (vier Seiten ohne Skript). Offen: zweiter Probelauf (erst
+  Zeitgrenze, dann Internet weg: „Temporary failure in name resolution“, 07:43) und Vergleich der 19 Skripte mit
+  dem Pi (`skripte_matrix.txt` im Arbeitsordner, Werkzeuge gespiegelt).
+- Netz wieder da (07:4x): zweiter Probelauf 0; Vergleich der 19 Skripte (neue Matrizen- und Tensorseiten, berührte
+  ältere, Kernaufbau) mit dem Pi: 19 von 19 gleich. **Matrizen-Teil fertig**: 7 neue Seiten (Rechenregeln und Kniffe,
+  Wo Matrizen in der Physik vorkommen, Adjungierte/hermitesche/unitäre Matrizen, Unterkapitel Indexschreibweise und
+  Tensoren mit Summenkonvention/Levi-Civita, Dualbasis, Tensoren, Übungen); 296 Seiten, 49 Übungsseiten.
+- Doku zum Matrizen-Teil nachgezogen (08:02): Konzept 4e „Nachtrag Lineare Algebra 1“, `blockcontent.md` (Lehren:
+  ^ und _ in Figurtexten, zahl() zweistellig, Seitenverhältnis, Bestand zuerst, Netzausfall), `setup.md` (privater
+  Block mit allen IDs), Stand in der Regel; vorgemerkt, 0 Treffer geheimer Werte.
+- **Themenlisten Kern-, Teilchen- und Astrophysik (08:08)**, nur als Anregung gelesen: Heidelberg (Gliederung „Physik V“
+  2006/07 und Skript „Physik V – PEP4“), Ulm und Marburg (Modul „Kern-, Teilchen- und Astrophysik“), BTU Cottbus
+  („Kern- und Teilchenphysik, Kosmologie“, „Teilchen- und Astroteilchenphysik“), Göttingen (Astrophysik). HU Berlin
+  sperrt Programme aus (nicht umgangen). Bestand: Teilchenphysik fehlt ganz (Quark, Lepton, Hadron, Isospin, Parität
+  als Symmetrie, Feynman, Gluon, Higgs, W/Z, Neutrinooszillation: 0 Treffer); Kernphysik nur Radioaktivität,
+  Zerfallsketten, Kernaufbau; Astrophysik nur über die ART-Seiten (Schwarzschild, Friedmann, Gravitationswellen).
+  Auch die Werkzeuge der Quantenmechanik fehlen: Addition von Drehimpulsen (Clebsch-Gordan) und Fermis Goldene Regel.
+- **Plan Stück 5 (Reihenfolge des Schreibens):**
+  1. Quantenmechanik: „Addition von Drehimpulsen“ (nach „Spin und Stern-Gerlach-Versuch“; Gesamtdrehimpuls der
+     Feinstruktur verlinkt), „Zeitabhängige Störung und Fermis Goldene Regel“ (nach „Zeeman-Effekt“).
+  2. Neues Unterkapitel „Werkzeuge und Messmethoden“ (erstes im Kapitel): „Natürliche Einheiten und relativistische
+     Kinematik“ (Schwerpunktsenergie, Schwelle; Stöße bleiben auf „Energie und Masse“), „Wirkungsquerschnitt,
+     Zerfallsbreite und Resonanzen“ (Luminosität, Breit-Wigner; Linienbreite verlinkt).
+  3. Teilchenphysik: „Der Teilchenzoo: Leptonen, Quarks und Austauschteilchen“, „Erhaltungssätze: Ladung, Baryonen- und
+     Leptonenzahl, Drehimpuls und Spin“, „Feynman-Diagramme“, „Isospin“, „Das Quarkmodell: Mesonen und Baryonen“,
+     „Parität, Ladungskonjugation und CP-Verletzung“, „Übungen: Erhaltungssätze und Quarkmodell“, „Starke
+     Wechselwirkung: Farbe, Gluonen und tiefinelastische Streuung“, „Schwache Wechselwirkung: W, Z und Quarkmischung“,
+     „Neutrinos und Neutrinooszillation“, „Elektroschwache Vereinigung und das Higgs-Boson“, „Übungen: Wechselwirkungen
+     und Standardmodell“.
+  4. Werkzeuge und Messmethoden weiter: „Wechselwirkung von Strahlung mit Materie“, „Teilchendetektoren“,
+     „Teilchenbeschleuniger“, „Übungen: Werkzeuge und Messmethoden“.
+  5. Kernphysik 4 bis 11: „Größe der Kerne, Formfaktoren und Kernmomente“, „Kernmodelle: Fermigas und Schalenmodell“,
+     „Alpha-, Beta- und Gammazerfall“, „Kernreaktionen“, „Kernspaltung und Reaktor“, „Kernfusion“, „Kernphysik in der
+     Medizin: Strahlentherapie, PET und MRT“, „Übungen: Kernphysik“.
+  6. Astrophysik: „Sterne beobachten: Helligkeit, Entfernung, Spektralklassen“, „Sternaufbau: Gleichgewicht und
+     Energietransport“, „Energiequellen der Sterne: pp-Kette und CNO-Zyklus“, „Sternentwicklung und
+     Hertzsprung-Russell-Diagramm“, „Kompakte Objekte: Weiße Zwerge und Neutronensterne“, „Supernovae und die Entstehung
+     der Elemente“, „Galaxien und Dunkle Materie“, „Das frühe Universum: Nukleosynthese und Hintergrundstrahlung“,
+     „Kosmische Strahlung und Astroteilchenphysik“, „Übungen: Astrophysik“.
+  Nur verlinkt, nicht doppelt: Stöße und Paarbildung („Energie und Masse“), Linienbreite und Auswahlregeln
+  („Übergänge, Lebensdauer und Einstein-Koeffizienten“), Gamow-Faktor („Potentialstufe und Tunneleffekt“), Fermi-Gas
+  („Freies Elektronengas“), Schwarze Löcher, Friedmann, Gravitationswellen (ART), Dosis („Radioaktivität“), Noether
+  (Mechanik). Später als Richtung: Relativistische Quantenmechanik (Klein-Gordon, Dirac, γ-Matrizen), Lie-Gruppen
+  SU(2)/SU(3) als Mathe-Seite.
+- **Seite fertig (gemessen kurz vor 08:19)**: „Addition von Drehimpulsen“ (`seite_qm_drehimpulsaddition.py`, Key `ADDITION_VON_DREHIMPULSEN`;
+  d1–d9): Regel für j und m mit Zählprobe, Abzählen der Zustände mit Figur (Gitter |m₁, m₂⟩ und Pyramide der
+  Multipletts, 2j₁ und 2j₂ per Regler, bei 0/0, 1/½, 3/2/2 und 3/3 angesehen), Triplett und Singulett, S₁·S₂ aus dem
+  Quadrat, Leiteroperatoren, Clebsch-Gordan-Koeffizienten (mit Racah-Formel in Python nachgerechnet), Erhaltung des
+  Gesamtdrehimpulses in Zerfällen (Neutrino im Betazerfall, ρ⁰ → π⁺π⁻, Landau-Yang), sechs Aufgaben. In JessieCode
+  müssen die Regler VOR den Funktionen stehen, die sie lesen (sonst „undefined“).
+- Seite auf dem Pi angelegt 08:19 (eine Anmeldung, abgemeldet 204): `ADDITION_VON_DREHIMPULSEN`, veröffentlicht,
+  9 `equationGuids` (`01a2359f-cf61-769c-8396-d39e5210fe02_de`), Platz 15 (Feinstruktur, Zeeman, Übungen rücken auf
+  16–18). Von außen ohne Anmeldung angesehen: 9 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 297 Seiten.
+- **Seite fertig (gemessen kurz vor 08:26)**: „Zeitabhängige Störung und Fermis Goldene Regel“ (`seite_qm_goldene_regel.py`,
+  Key `ZEITABHAENGIGE_STOERUNG_UND_GOLDENE_REGEL`; g1–g8): Ansatz, Koeffizienten in erster Ordnung, konstante Störung
+  mit Figur (sin²(ωt/2)/ω², t per Regler; Höhe t²/4, Nullstellen ±2π/t, Fläche πt/2, numerisch geprüft), Goldene
+  Regel, periodische Störung, Zustandsdichte freier Teilchen und Photonen, Lebensdauer und Breite Γ = ħ/τ, Grenzen,
+  sechs Aufgaben (Breite bei 1 ns 4,1 µeV, Betaspektrum aus dem Phasenraum, Z-Boson 2,6·10⁻²⁵ s).
+- Seite auf dem Pi angelegt 08:26 (eine Anmeldung, abgemeldet 204): `ZEITABHAENGIGE_STOERUNG_UND_GOLDENE_REGEL`,
+  veröffentlicht, 8 `equationGuids` (`01a235a5-f283-779f-ab61-605461fb1474_de`), Platz 18 (Übungen auf 19). Von außen
+  ohne Anmeldung angesehen: 8 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 298 Seiten.
+- Unterkapitel angelegt 08:27 (`pi_gliederung.py`, eine Anmeldung, abgemeldet 204):
+  `PHYSIK/KERN_TEILCHEN_UND_ASTROPHYSIK/WERKZEUGE_UND_MESSMETHODEN` „Werkzeuge und Messmethoden“ (id 76), als erstes
+  Unterkapitel (Reihenfolge 76, 71, 72, 73).
+- **Seite fertig (gemessen kurz vor 08:32)**: „Natürliche Einheiten und relativistische Kinematik“
+  (`seite_wm_kinematik.py`, Key `NATUERLICHE_EINHEITEN_UND_KINEMATIK`; n1–n8): Einheiten und ħc, natürliche Einheiten,
+  invariante Masse (Higgs aus zwei Photonen), Schwerpunktsenergie mit Figur (Kollider gegen feste Scheibe, E per
+  Regler, Werte wie in Python), Schwelle (Antiproton 5,63 GeV), Zweikörperzerfall, sechs Aufgaben (π⁰-Schwelle
+  144,7 MeV, Λ → pπ⁻ 101 MeV, LHC an fester Scheibe 10¹⁷ eV). Stöße und Paarbildung bleiben auf „Energie und Masse“.
+- Seite auf dem Pi angelegt 08:32 (eine Anmeldung, abgemeldet 204): `NATUERLICHE_EINHEITEN_UND_KINEMATIK`,
+  veröffentlicht, 8 `equationGuids` (`01a235ab-906b-7aa0-9bde-6d94de871a91_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 8 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 299 Seiten.
+- **Seite fertig (gemessen kurz vor 08:39)**: „Wirkungsquerschnitt, Zerfallsbreite und Resonanzen“
+  (`seite_wm_wirkungsquerschnitt.py`, Key `WIRKUNGSQUERSCHNITT_UND_RESONANZEN`; w1–w7): Rate und Wirkungsquerschnitt mit
+  Größenordnungen, differentiell (Rutherford verlinkt), Luminosität, Schwächung und freie Weglänge, Breit-Wigner mit
+  Höhe aus den Spins, Partialbreiten, Z-Resonanz mit Figur (Zahl der Neutrinoarten per Regler, Gipfel 47,6/41,4/36,4 nb
+  wie in Python; Hinweis auf die Abstrahlung im Anfangszustand), sechs Aufgaben.
+- Seite auf dem Pi angelegt 08:39 (eine Anmeldung, abgemeldet 204): `WIRKUNGSQUERSCHNITT_UND_RESONANZEN`, veröffentlicht,
+  7 `equationGuids` (`01a235b1-7617-7e45-86a9-108bc8d35052_de`), Platz 2. Von außen ohne Anmeldung angesehen:
+  7 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 300 Seiten.
+- **Seite fertig (gemessen kurz vor 08:46)**: „Der Teilchenzoo: Leptonen, Quarks und Austauschteilchen“ (`seite_tp_zoo.py`,
+  Key `TEILCHENZOO`; z1–z3): Generationen als Tabelle (ohne `\hline`, das der Formelsatz nicht kennt), Hadronen,
+  Massen mit Figur (logarithmisch, Steckbrief je Teilchen per Regler; Listen in JessieCode funktionieren),
+  Antiteilchen, vier Wechselwirkungen, Reichweite und Yukawa-Potential, wer was spürt, sechs Aufgaben.
+- Seite auf dem Pi angelegt 08:46 (eine Anmeldung, abgemeldet 204): `TEILCHENZOO`, veröffentlicht, 3 `equationGuids`
+  (`01a235b7-ed14-7cde-b98f-219972cc5df8_de`), Platz 1. Von außen ohne Anmeldung angesehen: 3 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 301 Seiten.
+- **Seite fertig (gemessen kurz vor 08:53)**: „Erhaltungssätze: Ladung, Baryonen- und Leptonenzahl, Drehimpuls und Spin“
+  (`seite_tp_erhaltung.py`, Key `ERHALTUNGSSAETZE_DER_TEILCHENPHYSIK`; e1–e7): absolute Erhaltungsgrößen, Strangeness
+  und Übersicht stark/elektromagnetisch/schwach, Reaktions-Prüfer als Figur (zwölf Reaktionen, Bilanzen rechnet das
+  Skript aus den Quantenzahlen), Drehimpuls und Spin in Reaktionen (gerade Änderung halbzahliger Spins, Spin aus der
+  Winkelverteilung, Photonen), Helizität und Unterdrückung π → eν (1,28·10⁻⁴ in Python), sechs Aufgaben.
+- Seite auf dem Pi angelegt 08:53 (eine Anmeldung, abgemeldet 204): `ERHALTUNGSSAETZE_DER_TEILCHENPHYSIK`,
+  veröffentlicht, 7 `equationGuids` (`01a235be-f064-739d-8b54-79178d44efa0_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 7 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 302 Seiten.
+- Frage an den Nutzer (08:56, im Text gestellt): Wann das Suchmodul kommen soll, direkt nach Stück 5 oder erst nach
+  den Stücken 6 bis 9. Antwort steht aus; bis dahin weiter an Stück 5.
+- **Seite fertig (gemessen kurz vor 09:02)**: „Feynman-Diagramme“ (`seite_tp_feynman.py`, Key `FEYNMAN_DIAGRAMME`;
+  f1–f4): Bausteine, Kopplung und Ordnung (Positronium), vier Diagramme als Figur (e⁺e⁻ → μ⁺μ⁻, Møller, Compton,
+  Betazerfall; Linien mit NaN-Koordinaten ein- und ausgeblendet), Propagator und Rutherford, Fermi-Konstante und
+  g_W = 0,65 (α_W ≈ 1/29, in Python), σ = 4πα²/3s = 86,9 nb/s, Schleifen, sechs Aufgaben. JessieCode kennt kein
+  „!=“ (Parse error): nur „==“ verwenden.
+- Seite auf dem Pi angelegt 09:02 (eine Anmeldung, abgemeldet 204): `FEYNMAN_DIAGRAMME`, veröffentlicht, 4
+  `equationGuids` (`01a235c6-aa9f-7956-a12c-71a56c14db23_de`), Platz 3. Von außen ohne Anmeldung angesehen:
+  4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 303 Seiten.
+- **Seite fertig (gemessen kurz vor 09:08)**: „Isospin“ (`seite_tp_isospin.py`, Key `ISOSPIN`; i1–i5): Nukleon-Dublett,
+  Multipletts, Gell-Mann-Nishijima, Zerlegung mit Clebsch-Gordan (Verweis auf d9 der Drehimpuls-Seite), Amplituden,
+  Δ-Resonanz mit Figur (Amplitude I = 1/2 per Regler, am Gipfel 9 : 1 : 2 bzw. 9 : 1,16 : 2,08 wie in Python),
+  Brechung (Massen, Spiegelkerne ³H/³He 0,76 MeV), sechs Aufgaben (pp → dπ⁺ doppelt so häufig wie np → dπ⁰).
+- Seite auf dem Pi angelegt 09:08 (eine Anmeldung, abgemeldet 204): `ISOSPIN`, veröffentlicht, 5 `equationGuids`
+  (`01a235cb-dfbf-768e-8b97-d328ffc50301_de`), Platz 4. Von außen ohne Anmeldung angesehen: 5 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 304 Seiten.
+- **Seite fertig (gemessen kurz vor 09:14)**: „Das Quarkmodell: Mesonen und Baryonen“ (`seite_tp_quarkmodell.py`, Key
+  `QUARKMODELL`; q1–q5): Quantenzahlen u, d, s, Multipletts 8 ⊕ 1 und 10 ⊕ 8 ⊕ 8 ⊕ 1, Figur mit fünf Multipletts in
+  der I₃-S-Ebene (Name, Quarkinhalt, Masse; per Regler), Spins aus der Drehimpulsaddition, Abstandsregel und Ω⁻ (1681
+  vorhergesagt, 1672 gemessen), μ_p/μ_n = −3/2 (gemessen −1,46), Δ⁺⁺ und Farbe, schwere Quarks, sechs Aufgaben.
+- Seite auf dem Pi angelegt 09:14 (eine Anmeldung, abgemeldet 204): `QUARKMODELL`, veröffentlicht, 5 `equationGuids`
+  (`01a235d2-213a-79be-b8e4-3269533b9020_de`), Platz 5. Von außen ohne Anmeldung angesehen: 5 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 305 Seiten.
+- **Seite fertig (gemessen kurz vor 09:21)**: „Parität, Ladungskonjugation und CP-Verletzung“ (`seite_tp_paritaet.py`, Key
+  `PARITAET_UND_CP_VERLETZUNG`; c1–c6): Parität von Zuständen und Teilchen, Wu-Experiment mit Figur (Verteilung vor
+  und nach der Paritätsoperation, a per Regler; erst mit senkrechter Spiegellinie gezeichnet, an der sich aber der
+  Spin umkehren müsste: berichtigt), C-Parität (π⁰, Positronium), Neutrinos und CP, neutrale Kaonen und CP-Verletzung,
+  Kobayashi-Maskawa, CPT und Materie im Universum, sechs Aufgaben.
+- Seite auf dem Pi angelegt 09:21 (eine Anmeldung, abgemeldet 204): `PARITAET_UND_CP_VERLETZUNG`, veröffentlicht,
+  6 `equationGuids` (`01a235d7-9a07-7f63-bc31-66bb09bcfb7d_de`), Platz 6. Von außen ohne Anmeldung angesehen:
+  6 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 306 Seiten.
+- **Seite fertig (gemessen kurz vor 09:24)**: „Übungen: Erhaltungssätze und Quarkmodell“ (`seite_ueb_teilchen1.py`, Key
+  `UEBUNGEN_ERHALTUNGSSAETZE_UND_QUARKMODELL`, 16 Aufgaben in fünf Typen, u. a. Entdeckungsreaktion des Ω⁻,
+  Δ → Nπ nur mit L = 1, K*⁺ → K⁰π⁺ : K⁺π⁰ = 2 : 1, Gell-Mann-Okubo, Wasserstoff 2s).
+- Seite auf dem Pi angelegt 09:24 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_ERHALTUNGSSAETZE_UND_QUARKMODELL`,
+  veröffentlicht, 2 `equationGuids` (`01a235da-c012-7b62-8d3a-df5cd2f2a21c_de`), Platz 7, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 2 Gleichungen, keine Fehler; 307 Seiten, 50 Übungsseiten.
+- **Seite fertig (gemessen kurz vor 09:29)**: „Starke Wechselwirkung: Farbe, Gluonen und tiefinelastische Streuung“
+  (`seite_tp_stark.py`, Key `STARKE_WECHSELWIRKUNG`; s1–s5): Farbe und acht Gluonen, R-Verhältnis mit Figur (Zahl der
+  Farben per Regler, ungefähre Messplateaus grau und so beschriftet; N_c = 3 gibt 2,13/3,55/3,90), Potential und
+  Confinement, laufende Kopplung (α_s(m_Z) = 0,118 mit Λ = 0,088 GeV in Python), tiefinelastische Streuung, Jets,
+  Quark-Gluon-Plasma, sechs Aufgaben.
+- Seite auf dem Pi angelegt 09:29 (eine Anmeldung, abgemeldet 204): `STARKE_WECHSELWIRKUNG`, veröffentlicht,
+  5 `equationGuids` (`01a235df-bddc-7131-974c-bf7f62d2ee44_de`), Platz 8. Von außen ohne Anmeldung angesehen:
+  5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 308 Seiten.
+- **Seite fertig (gemessen kurz vor 09:34)**: „Schwache Wechselwirkung: W, Z und Quarkmischung“ (`seite_tp_schwach.py`, Key
+  `SCHWACHE_WECHSELWIRKUNG`; w1–w3): geladene Ströme, Myonzerfall (τ = 2,19 µs aus G_F in Python), fünfte Potenz,
+  Leptonenuniversalität (τ-Lebensdauer 2,91·10⁻¹³ s vorhergesagt), Cabibbo-Drehung mit Figur (Winkel per Regler),
+  CKM-Matrix und Unitarität, neutrale Ströme, W und Z, neun Zerfallskanäle des W, sechs Aufgaben.
+- Seite auf dem Pi angelegt 09:34 (eine Anmeldung, abgemeldet 204): `SCHWACHE_WECHSELWIRKUNG`, veröffentlicht,
+  3 `equationGuids` (`01a235e4-2ba0-7c18-beca-d787562925fa_de`), Platz 9. Von außen ohne Anmeldung angesehen:
+  3 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 309 Seiten.
+- **Seite fertig (gemessen kurz vor 09:38)**: „Neutrinos und Neutrinooszillation“ (`seite_tp_neutrinos.py`, Key
+  `NEUTRINOS_UND_OSZILLATION`; o1–o4): Nachweis und drei Sorten, Sonnen- und atmosphärische Neutrinos, SNO,
+  Oszillation zweier Sorten mit Herleitung, Figur (Überlebenswahrscheinlichkeit über L/E, Mischung und Δm² per
+  Regler; erstes Minimum 496 km/GeV wie in Python), PMNS, offene Fragen (KATRIN < 0,45 eV), sechs Aufgaben
+  (Schwelle inverser Betazerfall 1,806 MeV, Reaktor 2,0 km, SN 1987A).
+- Seite auf dem Pi angelegt 09:38 (eine Anmeldung, abgemeldet 204): `NEUTRINOS_UND_OSZILLATION`, veröffentlicht,
+  4 `equationGuids` (`01a235e8-150b-7d3d-9d0c-938bcbee27f8_de`), Platz 10. Von außen ohne Anmeldung angesehen:
+  4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 310 Seiten.
+- **Seite fertig (gemessen kurz vor 09:43)**: „Elektroschwache Vereinigung und das Higgs-Boson“ (`seite_tp_higgs.py`, Key
+  `ELEKTROSCHWACH_UND_HIGGS`; h1–h4): Weinberg-Drehung, sin²θ_W = 0,223, m_W-Vorhersage 80,3 GeV, warum Massen ein
+  Problem sind, Higgs-Potential mit Figur (Vorzeichen per Regler, Kugel im Minimum), Massen und Yukawa-Kopplungen
+  (v = 246,2 GeV, λ = 0,13 in Python), das Higgs-Boson 2012, Grenzen des Standardmodells, sechs Aufgaben.
+- Seite auf dem Pi angelegt 09:43 (eine Anmeldung, abgemeldet 204): `ELEKTROSCHWACH_UND_HIGGS`, veröffentlicht,
+  4 `equationGuids` (`01a235ec-b370-7614-8611-68a0eb79263c_de`), Platz 11. Von außen ohne Anmeldung angesehen:
+  4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 311 Seiten.
+- **Seite fertig (gemessen kurz vor 09:47)**: „Übungen: Wechselwirkungen und Standardmodell“ (`seite_ueb_teilchen2.py`, Key
+  `UEBUNGEN_WECHSELWIRKUNGEN_UND_STANDARDMODELL`, 16 Aufgaben in vier Typen, u. a. B-Lebensdauer 1,5 ps aus
+  Myonzerfall und |V_cb|, Sonnenneutrinos 6,4·10¹⁰ cm⁻² s⁻¹, goldener Kanal H → 4ℓ).
+- Seite auf dem Pi angelegt 09:47 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_WECHSELWIRKUNGEN_UND_STANDARDMODELL`,
+  veröffentlicht, 1 `equationGuids` (`01a235ef-8237-7786-9f9f-709648c125b8_de`), Platz 12, Art `EXERCISE`;
+  312 Seiten, 51 Übungsseiten. **Teilchenphysik komplett (12 Seiten).**
+- **Link-Durchlauf fertig (10:02 angewandt, 10:06 zweiter Probelauf 0):** 18 Sätze von Hand (Block „Kern-/Teilchenphysik,
+  Werkzeuge, Drehimpulsaddition, Goldene Regel“ in `pi_seitenlinks.py`, jetzt 202 Handverweise) auf 15 Seiten: Spin,
+  Feinstruktur, Mehrelektronenatome (→ Addition von Drehimpulsen), Übergänge (→ Goldene Regel), Radioaktivität (→
+  Schwache Wechselwirkung, Neutrinos), Energie und Masse (→ Kinematik, Teilchenzoo), Rutherford (→ Wirkungsquerschnitt,
+  Feynman), Kernaufbau (→ Isospin), Adjungierte (→ CKM), Summenkonvention (→ Farbe im Quarkmodell), Noether (→
+  Erhaltungssätze), Wo Matrizen … (→ Neutrinooszillation), Gruppen (→ Isospin, Quarkmodell), dazu zwei „nächste Seite“
+  auf Teilchenzoo und Isospin benannt. Zurückgelesen 15 von 15 gleich; Skripte nachgezogen; Vergleich 29 von 29
+  gleich (Liste `skripte_kta.txt`); 312 Seiten, 51 Übungsseiten. Offen: „Kernaufbau“ nennt eine Seite „Kernspaltung und
+  Kernfusion“; die Seite bekommt genau diesen Titel (statt „Kernspaltung und Reaktor“ und „Kernfusion“ getrennt) oder
+  der Verweis wird beim Anlegen angepasst.
+- Doku nachgezogen (bis 10:08): Konzept 4e (Zeile 5 und Absatz „Stück 5, erster Teil“), `blockcontent.md` (Lehren
+  Teilchenphysik: JessieCode-Fallen, NaN-Ausblenden, kein `\hline`, Physik der Figur prüfen), `setup.md` (privater
+  Block mit allen IDs), Stand in der Regel; vorgemerkt, 0 Treffer geheimer Werte.
+- **Seite fertig (gemessen kurz vor 10:12)**: „Wechselwirkung von Strahlung mit Materie“ (`seite_wm_strahlung.py`, Key
+  `STRAHLUNG_UND_MATERIE`; r1–r4): Bethe-Formel mit Figur (Wasser/Blei und βγ per Regler, Minimum 2,05 bzw. 1,14
+  MeV cm²/g wie in Python, ohne Dichte-Effekt gekennzeichnet), Reichweite und Bragg-Kurve, Bremsstrahlung und
+  Strahlungslänge, Tscherenkow, Photonen, Neutronen, sechs Aufgaben. Nennt „Teilchendetektoren“ (folgt; Link im
+  nächsten Durchlauf).
+- Seite auf dem Pi angelegt 10:12 (eine Anmeldung, abgemeldet 204): `STRAHLUNG_UND_MATERIE`, veröffentlicht,
+  4 `equationGuids` (`01a23606-ae95-7edc-b45b-8295a4417cd5_de`), Platz 3. Von außen ohne Anmeldung angesehen:
+  4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 313 Seiten.
+- **Seite fertig (gemessen kurz vor 10:17)**: „Teilchendetektoren“ (`seite_wm_detektoren.py`, Key `TEILCHENDETEKTOREN`;
+  d1–d4): Gas- und Halbleiterdetektoren, Szintillatoren, Impuls aus der Krümmung mit Figur (zwei Spuren, p und B per
+  Regler, r und Pfeilhöhe wie in Python; Feldrichtung erst falsch als ⊙ gezeichnet, nach q v × B auf ⊗ berichtigt;
+  Flugzeitformel erst mit c³, berichtigt auf c), Kalorimeter, Teilchen unterscheiden, Detektor am Kollider, sechs
+  Aufgaben.
+- Seite auf dem Pi angelegt 10:17 (eine Anmeldung, abgemeldet 204): `TEILCHENDETEKTOREN`, veröffentlicht,
+  4 `equationGuids` (`01a2360b-a0f8-756a-b65a-d0f780e687b0_de`), Platz 4. Von außen ohne Anmeldung angesehen:
+  4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 314 Seiten.
+- **Seite fertig (gemessen kurz vor 10:23)**: „Teilchenbeschleuniger“ (`seite_wm_beschleuniger.py`, Key
+  `TEILCHENBESCHLEUNIGER`; b1–b4): elektrostatisch und Tandem, Linearbeschleuniger, Zyklotron mit Figur (Spiralbahn
+  eines Protons, halbe Umläufe per Regler; Spalt erst senkrecht gezeichnet, berichtigt: waagrecht zwischen den Dosen),
+  Synchrotron und Fokussierung, Synchrotronstrahlung (LEP 3,4 GeV, LHC 6,7 keV je Umlauf in Python), Kollider und
+  Anwendungen, sechs Aufgaben.
+- Seite auf dem Pi angelegt 10:23 (eine Anmeldung, abgemeldet 204): `TEILCHENBESCHLEUNIGER`, veröffentlicht,
+  4 `equationGuids` (`01a23610-dc0f-7440-91ea-5013bb23c3f1_de`), Platz 5. Von außen ohne Anmeldung angesehen:
+  4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 315 Seiten.
+- **Seite fertig (gemessen kurz vor 10:27)**: „Übungen: Werkzeuge und Messmethoden“ (`seite_ueb_werkzeuge.py`, Key
+  `UEBUNGEN_WERKZEUGE_UND_MESSMETHODEN`, 16 Aufgaben in fünf Typen, u. a. Z aus zwei Myonen, J/ψ an fester Scheibe
+  9400 GeV, pile-up 50, Tscherenkow in Luft 1,4°, Energie im LHC-Strahl 362 MJ).
+- Seite auf dem Pi angelegt 10:27 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_WERKZEUGE_UND_MESSMETHODEN`,
+  veröffentlicht, 1 `equationGuids` (`01a23614-7f29-7dde-b188-b117da7d7078_de`), Platz 6, Art `EXERCISE`; 316 Seiten,
+  52 Übungsseiten. **Werkzeuge und Messmethoden komplett (6 Seiten).**
+- **Seite fertig (gemessen kurz vor 10:33)**: „Größe der Kerne, Formfaktoren und Kernmomente“ (`seite_kp_groesse.py`, Key
+  `KERNGROESSE_UND_KERNMOMENTE`; g1–g5): Elektronenstreuung und Formfaktor, homogene Kugel mit Figur (|F|²
+  logarithmisch, A per Regler; erste Nullstelle qR = 4,49, Blei 14,3° bei 500 MeV wie in Python; Seitenverhältnis
+  erst verrechnet, Achsen umskaliert), Radius und Dichte, Fermi-Verteilung, Kernspin, Kernmagneton und NMR,
+  Quadrupolmoment, sechs Aufgaben. Nennt „Kernmodelle: Fermigas und Schalenmodell“ (folgt).
+- Seite auf dem Pi angelegt 10:33 (eine Anmeldung, abgemeldet 204): `KERNGROESSE_UND_KERNMOMENTE`, veröffentlicht,
+  5 `equationGuids` (`01a23619-e816-7eab-b82f-62fa073d81eb_de`), Platz 4. Von außen ohne Anmeldung angesehen:
+  5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 317 Seiten.
+- **Seite fertig (gemessen kurz vor 10:39)**: „Kernmodelle: Fermigas und Schalenmodell“ (`seite_kp_modelle.py`, Key
+  `KERNMODELLE`; m1–m3): Fermigas (p_F 263 MeV/c, E_F 37 MeV), Schalenmodell mit Figur (Niveauschema für N = 0–6,
+  Strichlänge = 2j + 1, Farbe = l, Spin-Bahn-Kopplung per Regler; mit D = 0,025 und C = 0,14 ħω liegen die Lücken bei
+  2, 8, 20, 28, 50, 82, 126, in Python geprüft und im Skript berechnet), Spin und Parität von ¹⁷O, ⁴¹Ca, ¹⁵N, ²⁰⁹Bi,
+  Grenzen, sechs Aufgaben (Asymmetrie aus dem Fermigas).
+- Seite auf dem Pi angelegt 10:39 (eine Anmeldung, abgemeldet 204): `KERNMODELLE`, veröffentlicht, 3 `equationGuids`
+  (`01a2361f-881b-744d-8fc1-1ebd0c2e51a2_de`), Platz 5. Von außen ohne Anmeldung angesehen: 3 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 318 Seiten.
+- **Seite fertig (gemessen kurz vor 10:44)**: „Alpha-, Beta- und Gammazerfall“ (`seite_kp_zerfaelle.py`, Key
+  `ALPHA_BETA_GAMMA_ZERFALL`; z1–z5): Q-Werte aus Atommassen, Alphazerfall und Rückstoß, Betaspektrum mit Fermi-Funktion
+  als Figur (Art, Q, Z per Regler; Kupfer-64 mittlere Energie 0,19/0,28 MeV wie Python und Literatur), Kurie,
+  Auswahlregeln Fermi/Gamow-Teller, Doppelbeta, Gammaübergänge, Isomere, Konversion, sechs Aufgaben.
+- Seite auf dem Pi angelegt 10:44 (eine Anmeldung, abgemeldet 204): `ALPHA_BETA_GAMMA_ZERFALL`, veröffentlicht,
+  5 `equationGuids` (`01a23624-65de-74b7-8ff1-d4fd0be75920_de`), Platz 6. Von außen ohne Anmeldung angesehen:
+  5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 319 Seiten.
+- **Seite fertig (gemessen kurz vor 10:50)**: „Kernreaktionen“ (`seite_kp_reaktionen.py`, Key `KERNREAKTIONEN`; r1–r5):
+  Schreibweise, Q-Wert, Schwelle, Coulombwall mit Figur (Geschoss und Zielkern per Regler; p+Pb 14,2 MeV, α+U 28,4 MeV
+  wie in Python; erst zu hoch gezeichnet, Energieachse gestaucht, Topfwand ergänzt), Compoundkern, Neutronen und
+  1/v-Gesetz, Aktivierung, Anwendungen, sechs Aufgaben (Rutherford 1919, Chadwick 1932).
+- Seite auf dem Pi angelegt 10:50 (eine Anmeldung, abgemeldet 204): `KERNREAKTIONEN`, veröffentlicht, 5
+  `equationGuids` (`01a23629-5825-7349-8c7a-05ed194d90f8_de`), Platz 7. Von außen ohne Anmeldung angesehen:
+  5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 320 Seiten.
+- **Seite fertig (gemessen kurz vor 10:55)**: „Kernspaltung und Reaktor“ (`seite_kp_spaltung.py`, Key
+  `KERNSPALTUNG_UND_REAKTOR`; s1–s3): Entdeckung, Spaltbarriere und Z²/A, warum U-235 thermisch spaltet, Energiebilanz
+  und Spaltprodukte, Kettenreaktion mit Figur (prompt gegen verzögert, k per Regler; 0,07 s gegen 55 s wie in
+  Python), Vier-Faktor-Formel, Reaktor, Nachzerfallswärme, Abfall, Oklo, sechs Aufgaben.
+- Seite auf dem Pi angelegt 10:55 (eine Anmeldung, abgemeldet 204): `KERNSPALTUNG_UND_REAKTOR`, veröffentlicht,
+  3 `equationGuids` (`01a2362d-ed7f-7bdf-8d2f-2c5beb106c62_de`), Platz 8. Von außen ohne Anmeldung angesehen:
+  3 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 321 Seiten.
+- **Seite fertig (gemessen kurz vor 11:00)**: „Kernfusion“ (`seite_kp_fusion.py`, Key `KERNFUSION`; f1–f4): Reaktionen
+  und Q-Werte, Coulombwall und Tunneln, Gamow-Fenster mit Figur (kT per Regler; D-T bei 10 keV: E₀ 30,9 keV, Breite
+  40,6 keV wie in Python), Lawson-Kriterium, Tokamak/Stellarator/NIF, Fusion in Sternen, sechs Aufgaben.
+- Seite auf dem Pi angelegt 11:00 (eine Anmeldung, abgemeldet 204): `KERNFUSION`, veröffentlicht, 4 `equationGuids`
+  (`01a23632-9bd1-7419-a847-7a6e7292680a_de`), Platz 9. Von außen ohne Anmeldung angesehen: 4 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 322 Seiten.
+- **Seite fertig (gemessen kurz vor 11:05)**: „Kernphysik in der Medizin: Strahlentherapie, PET und MRT“
+  (`seite_kp_medizin.py`, Key `KERNPHYSIK_IN_DER_MEDIZIN`; md1–md5): linear-quadratisches Modell und Fraktionierung,
+  Strahlentherapie, Tracer, SPECT, PET mit Flugzeit, Therapie mit Nukliden, MRT mit Figur (T1-Erholung dreier Gewebe,
+  TR per Regler; 0,81/0,63/0,22 bei 1 s wie in Python), Gradient und Fourier, Dosis im Vergleich, sechs Aufgaben.
+  Zahl der Protonen je Liter Wasser erst falsch (10²⁸), berichtigt auf 7·10²⁵.
+- Seite auf dem Pi angelegt 11:05 (eine Anmeldung, abgemeldet 204): `KERNPHYSIK_IN_DER_MEDIZIN`, veröffentlicht,
+  5 `equationGuids` (`01a23637-3884-7d15-9924-8c47fb432ae1_de`), Platz 10. Von außen ohne Anmeldung angesehen:
+  5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 323 Seiten.
+- **Seite fertig (gemessen kurz vor 11:10)**: „Übungen: Kernphysik“ (`seite_ueb_kernphysik.py`, Key `UEBUNGEN_KERNPHYSIK`,
+  16 Aufgaben in fünf Typen, u. a. Curie aus Radium, Kalium 40 im Körper, Blei 207/209 im Schalenmodell, Natrium 22,
+  Schwelle ⁷Li(p,n), Massenverlust der Sonne, Protonentherapie).
+- Erster Versuch 11:10: Zeitüberschreitung beim POST (60 s), Abmeldung 204; Seitenliste zweimal geprüft (11:13,
+  323 Seiten, Seite nicht da), deshalb ein zweiter Versuch: auf dem Pi angelegt 11:14 (eine Anmeldung, abgemeldet
+  204): `UEBUNGEN_KERNPHYSIK`, veröffentlicht, 1 `equationGuids` (`01a2363f-69de-7894-8735-0f40ce48e92f_de`), Platz 11,
+  Art `EXERCISE`; 324 Seiten, 53 Übungsseiten (genau eine Seite dazu). **Kernphysik komplett (11 Seiten).**
+- **Link-Durchlauf 2 fertig (11:24 angewandt):** 10 Sätze von Hand (Block „Werkzeuge 3-6 und Kernphysik 4-11“, jetzt
+  212 Handverweise) auf Kernaufbau (Verweis jetzt auf „Kernspaltung und Reaktor“ und „Kernfusion“, dazu
+  Schalenmodell), Radioaktivität (→ Strahlung und Materie, Medizin), Magnetfeld (→ Beschleuniger), Hertzscher Dipol
+  (→ Beschleuniger), Tunneleffekt (→ Kernfusion, Zerfälle), Spin (→ Medizin), Rutherford (→ Kerngröße); dazu zwei
+  automatische Links auf neuen Seiten. Zurückgelesen 9 von 9 gleich; Skripte nachgezogen; Vergleich 19 von 19 gleich
+  (Liste `skripte_kta2.txt`); zweiter Probelauf 0; 324 Seiten, 53 Übungsseiten.
+- Doku-Zwischenstand bis 11:31: Konzept 4e („Stück 5, zweiter Teil“), `setup.md` (IDs), Regel-Stand; vorgemerkt, 0 Treffer.
+- **Seite fertig (gemessen kurz vor 11:35)**: „Sterne beobachten: Helligkeit, Entfernung, Spektralklassen“
+  (`seite_ap_beobachten.py`, Key `STERNE_BEOBACHTEN`; o1–o5): Parallaxe und Parsec, Größenklassen, Entfernungsmodul mit
+  Figur (Objekt und Entfernung per Regler; Sonne bei 1 AE −26,7 wie in Python), Leuchtkraft und Wien, Spektralklassen,
+  Standardkerzen, sechs Aufgaben. Lehre: `''` für Bogensekunden in Python-Rohstrings trennt den String; `^{\prime\prime}`.
+- Seite auf dem Pi angelegt 11:35 (eine Anmeldung, abgemeldet 204): `STERNE_BEOBACHTEN`, veröffentlicht,
+  5 `equationGuids` (`01a23652-f139-7734-bdfb-249e3d506dad_de`), Platz 1. Von außen ohne Anmeldung angesehen:
+  5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 325 Seiten.
+- **Seite fertig (gemessen kurz vor 11:41)**: „Sternaufbau: Gleichgewicht und Energietransport“ (`seite_ap_aufbau.py`, Key
+  `STERNAUFBAU`; ss1–ss4): hydrostatisches Gleichgewicht, Virialsatz (2,9 MK mittlere Temperatur), drei Zeitskalen
+  (1 h, 3·10⁷ a, 10¹⁰ a), Strahlung als Irrfahrt mit Figur (400 Schritte, feste Saat, Schrittzahl per Regler; Werte
+  wie in Python), Konvektion, L ∝ M^3,5, Eddington, sechs Aufgaben.
+- Seite auf dem Pi angelegt 11:41 (eine Anmeldung, abgemeldet 204): `STERNAUFBAU`, veröffentlicht, 4 `equationGuids`
+  (`01a23658-1665-7877-b983-d940c6c280a8_de`), Platz 2. Von außen ohne Anmeldung angesehen: 4 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 326 Seiten.
+- **Seite fertig (gemessen kurz vor 11:46)**: „Energiequellen der Sterne: pp-Kette und CNO-Zyklus“ (`seite_ap_ppcno.py`, Key
+  `PP_KETTE_UND_CNO`; pc1–pc5): Bilanz 26,73 MeV, pp-Kette mit Flaschenhals und Zweigen, CNO-Zyklus (\xrightarrow
+  geht im Formelsatz) und Stickstoff, Temperaturabhängigkeit mit Figur (T per Regler; Anteil CNO 1,6 %/96,5 % bei
+  15,7/25 Mio. K, Schnitt 20,3 Mio. K wie in Python; erst zu flach, senkrecht gestreckt), Heliumbrennen und
+  Hoyle-Zustand, sechs Aufgaben.
+- Seite auf dem Pi angelegt 11:46 (eine Anmeldung, abgemeldet 204): `PP_KETTE_UND_CNO`, veröffentlicht, 5
+  `equationGuids` (`01a2365d-1287-7484-9be3-49c991a13874_de`), Platz 3. Von außen ohne Anmeldung angesehen:
+  5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 327 Seiten.
+- **Seite fertig (gemessen kurz vor 11:52)**: „Sternentwicklung und Hertzsprung-Russell-Diagramm“ (`seite_ap_hrd.py`, Key
+  `STERNENTWICKLUNG_HRD`; h1–h2): HRD als Figur (Linien gleichen Radius, sechs bekannte Sterne, Hauptreihe als
+  Näherung, Masse per Regler; 10 M☉: 3160 L☉, 17 200 K, 3·10⁷ a wie in Python; Sirius B mit R = 0,0084 R☉ → 0,025 L☉
+  statt widersprüchlicher Tabellenwerte), Lebensdauer, Lebenslauf, schwere Sterne, Sternhaufen, sechs Aufgaben.
+- Seite auf dem Pi angelegt 11:52 (eine Anmeldung, abgemeldet 204): `STERNENTWICKLUNG_HRD`, veröffentlicht,
+  2 `equationGuids` (`01a23662-2eb7-7119-820a-b46a77ebf4f0_de`), Platz 4. Von außen ohne Anmeldung angesehen:
+  2 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 328 Seiten.
+- **Seite fertig (gemessen kurz vor 11:57)**: „Kompakte Objekte: Weiße Zwerge und Neutronensterne“ (`seite_ap_kompakt.py`,
+  Key `KOMPAKTE_OBJEKTE`; k1–k5): Entartungsdruck, Masse-Radius-Beziehung mit Figur (Näherung nach Nauenberg, Masse per
+  Regler; 0,6 M☉ → 8629 km, 0,44 t/cm³ wie in Python), Chandrasekhar-Grenze, Neutronensterne, Pulsare (Krebs 3,8·10⁸ T),
+  Verschmelzungen, sechs Aufgaben.
+- Seite auf dem Pi angelegt 11:57 (eine Anmeldung, abgemeldet 204): `KOMPAKTE_OBJEKTE`, veröffentlicht, 5
+  `equationGuids` (`01a23666-dc54-739c-a69c-d6c75e7dd030_de`), Platz 5. Von außen ohne Anmeldung angesehen:
+  5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 329 Seiten.
+- **Seite fertig (gemessen kurz vor 12:01)**: „Supernovae und die Entstehung der Elemente“ (`seite_ap_supernovae.py`, Key
+  `SUPERNOVAE_UND_NUKLEOSYNTHESE`; sn1–sn2): Kernkollaps und Neutrinos, 1987A, Typ Ia mit Figur (Leistung aus Ni-56 und
+  Co-56, Bateman, Nickelmasse per Regler; nach 100 d 3,5·10³⁵ W wie in Python; erst Tage gegen Zehnerpotenzen ohne
+  Umrechnung und Hochzahlen mit ^, beides berichtigt: y = 50 (log P − 33,5), Hochzahlen als Unicode), Elemente bis
+  Eisen, s- und r-Prozess, Kilonova, sechs Aufgaben.
+- Seite auf dem Pi angelegt 12:01 (eine Anmeldung, abgemeldet 204): `SUPERNOVAE_UND_NUKLEOSYNTHESE`, veröffentlicht,
+  2 `equationGuids` (`01a2366a-aabc-7082-b01e-c0b50bf2b300_de`), Platz 6. Von außen ohne Anmeldung angesehen:
+  2 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 330 Seiten.
+- **Seite fertig (gemessen kurz vor 12:06)**: „Galaxien und Dunkle Materie“ (`seite_ap_galaxien.py`, Key
+  `GALAXIEN_UND_DUNKLE_MATERIE`; ga1–ga2): Milchstraße und Sgr A*, Galaxienarten, Rotationskurve mit Figur (Hernquist plus
+  pseudoisothermer Halo, Halo per Regler; 205 km/s bei der Sonne, 98 km/s bei 40 kpc ohne Halo wie in Python), Haufen,
+  Linsen, Geschosshaufen, Kandidaten, sechs Aufgaben.
+- Seite auf dem Pi angelegt 12:06 (eine Anmeldung, abgemeldet 204): `GALAXIEN_UND_DUNKLE_MATERIE`, veröffentlicht,
+  2 `equationGuids` (`01a2366e-a7e5-711e-83f0-eac17ab24273_de`), Platz 7. Von außen ohne Anmeldung angesehen:
+  2 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 331 Seiten.
+- 12:14 Astrophysik 8 „Das frühe Universum: Nukleosynthese und Hintergrundstrahlung“ auf dem Pi angelegt (eine Anmeldung, abgemeldet 204): `FRUEHES_UNIVERSUM`, veröffentlicht, 4 Gleichungen, Platz 8. Figur Heliumanteil über der Zahl der Neutrinoarten geprüft (N = 3 → 0,247 im Messband, N = 4 → 0,26). Gleichung (2) bei 760 px verkleinert, mit `aligned` geteilt, danach nichts verkleinert. Von außen ohne Anmeldung: 1 von 1 Figuren gezeichnet, keine Fehler; 332 Seiten im Kern.
+- Vorher geprüft (12:16): GZK, IceCube, Knie, Fermi-Beschleunigung, Gammablitze, Neutrinoastronomie gab es nirgends; Höhenstrahlung, Myonen, Tscherenkow und Schauer gibt es auf „Zeitdilatation …“, „Wechselwirkung von Strahlung mit Materie“, „Teilchendetektoren“ und werden nur verlinkt.
+- 12:32 Astrophysik 9 „Kosmische Strahlung und Astroteilchenphysik“ auf dem Pi angelegt (eine Anmeldung, abgemeldet 204): `KOSMISCHE_STRAHLUNG` (`seite_ap_kosmisch.py`; ks1–ks8), veröffentlicht, 8 Gleichungen, Platz 9. Zwei Figuren: Fluss über E mit Zählraten (Modell 1,06·10⁴ (E/GeV)^−1,7, Knie 4·10¹⁵, Knöchel 5·10¹⁸, Abbruch; bei 10¹⁹ eV 1 je km² in 4,94 Jahren wie in Python) und Schauerprofil nach Greisen (10¹⁵ eV: Xmax 602 g/cm², Nmax 9,04·10⁵; 10²⁰ eV: 1028 g/cm²). Gleichung (1) bei 760 px verkleinert, mit `aligned` geteilt. Von außen ohne Anmeldung: 2 von 2 Figuren gezeichnet, keine Fehler; 333 Seiten im Kern.
+- 12:40 Beim Planen der Übungen geprüft: Sternentstehung (Jeans-Masse, Freifallzeit, Protostern, Hayashi, Braune Zwerge, Anfangsmassenfunktion), Staub/Extinktion und interstellares Medium gibt es auf keiner Seite (nur „Rayleigh-Jeans“ und die 21-cm-Linie auf „Addition von Drehimpulsen“). Fester Bestandteil der Astro-Teile in KTA-Modulen, also nachgeholt: neue Seite „Interstellares Medium und Sternentstehung“ (`STERNENTSTEHUNG`, `seite_ap_entstehung.py`, is1–is5, Figur Jeans-Masse über der Dichte, Regler T und n; geprüft 10 K/10⁴ → 5,38 M☉, 100 K/10⁶ → 17 M☉). Platz 4 vor dem HRD; Plätze sind Ränge, die folgenden Seiten rücken um eins nach. Gleichung (3) bei 760 px geteilt.
+- 12:42 `STERNENTSTEHUNG` auf dem Pi angelegt (eine Anmeldung, abgemeldet 204), veröffentlicht, 5 Gleichungen, Platz 4; Reihenfolge nachgelesen: 1 Sterne beobachten, 2 Sternaufbau, 3 pp/CNO, 4 Sternentstehung, 5 HRD, 6 Kompakte Objekte, 7 Supernovae, 8 Galaxien, 9 Frühes Universum, 10 Kosmische Strahlung. Von außen ohne Anmeldung: 1 von 1 Figuren gezeichnet, keine Fehler; 334 Seiten im Kern.
+- 12:48 „Übungen: Astrophysik“ auf dem Pi angelegt (eine Anmeldung, abgemeldet 204): `UEBUNGEN_ASTROPHYSIK` (`seite_ueb_astrophysik.py`, u1–u16, fünf Typen), veröffentlicht, Art `EXERCISE`, 2 Gleichungen, Platz 11. Alle Ergebnisse vorher in Python gerechnet (Sirius 2,06 + 1,03 M☉, Wega M = 0,73/m = 0,16, Strahlungsdruck 5·10⁻⁴, Sonne 1,0·10¹⁰ a, Krebspulsar 4,5·10³¹ W/τ 1260 a, z = 0,235, Akkretion 0,17, Sgr A* 4,3·10⁶ M☉, 411 cm⁻³, T_ν 1,95 K, kosmische Strahlung 3 % der SN-Leistung, 18 TeV, GRB 1,2·10⁴⁵ J). Von außen ohne Anmeldung: keine Fehler; 335 Seiten, 54 Übungsseiten. Damit sind alle 11 Seiten Astrophysik da.
+- 13:05 Link-Durchlauf 3: 21 Handverweise älterer Seiten auf die neuen Astro-Seiten in `pi_seitenlinks.py` (Block „Astrophysik: Verweise älterer Seiten …“), Probelauf: 27 neue Links auf 23 Seiten, 21 von 21 Handverweisen greifen. Jetzt `--anwenden`.
+- 13:09 erstes `--anwenden` brach in der Lesephase an der Namensauflösung ab (Netzausfall), vor der Anmeldung, nichts geschrieben; 13:09–13:14 neu gestartet: 23 Seiten geändert, 0 Fehler, 23 von 23 zurückgelesen und gleich (eine Anmeldung, abgemeldet 204).
+- 13:15 20 Skripte nachgezogen (art_einstein, art_kosmologie, art_schwarzschild, art_tests, art_wellen, kp_bindung, kp_fusion, kp_groesse, kp_reaktionen, kp_zerfallsketten, mech_drehung, mech_gravitation, mol_rotschwing, qm_drehimpulsaddition, srt_dilatation, tp_higgs, tp_neutrinos, tp_zoo, wm_kinematik, wm_strahlung), neu erzeugt mit ap_hrd, ap_kompakt, ap_galaxien: `pi_vergleich` 23 von 23 gleich.
+- 13:16–13:18 Nachtrag: HRD verweist im Einstieg auf „Interstellares Medium und Sternentstehung“ (Handverweis + Skript), angewendet: 1 Seite, zurückgelesen gleich. Vergleich der fünf neuen bzw. geänderten Astro-Seiten: 5 von 5 gleich. Werkzeuge gespiegelt.
+- 13:35 Zweiter Probelauf (nach einem weiteren Netzaussetzer neu gestartet): 0 neue Links, 0 Handverweise offen. Link-Durchlauf 3 fertig.
+- 13:37 Doku zum Abschluss von Stück 5: Konzept 4e (Zeile 5 „fertig 13:35“, Absatz „Stück 5, dritter Teil“), blockcontent („Was an den Seiten zur Astrophysik aufgefallen ist“, sechs Lehren), `setup.md` privat (IDs der 11 Astro-Seiten), Regel-Stand 13:35. `vormerken.sh`: erst 1 Treffer (eine kurze Ziffernfolge aus einer Kommentarzeile der `.env` steckte zufällig in der Zeichenkette der Ziffern 0–9 einer neuen blockcontent-Zeile; kein Wert offengelegt), Zeile umformuliert, danach 0 Treffer. Nichts committet.
+- **Stück 5 fertig (13:35).** 335 Seiten, 54 Übungsseiten.
+- Bericht an den Nutzer geschickt (Fragen: Suchmodul jetzt oder nach Stück 9; Seite Exoplaneten). Antwort 15:03, siehe dort.
+
+## 2026-12-01 14:03 – Auftrag: Wissensdatenbank Mathe und Physik komplett abschließen
+
+- Ansage (wörtlich): „ja mach 1. schliesses wir erst die wissensdatenbank für physik und mathe komplett ab, dann würde
+  ich spring boot und type script machen. also grundlegendes, wie arbeiten wir mit hooks wie wird ein request
+  bearbeitet, aufbau von spring in controller service und repo, sftp client broker, sämtliche tokens und
+  zugriffssteuerungen, wie wir tabellen aus postgres im ram vorrätig halten um schnell darauf zugreifen zu können. da
+  möchte ich dann auch flussdiagramme und der gleichen im frontend darstellen, also unser wissensdatenbank exitor wird
+  dafür höchstwahrscheinlich erweitert werden. aber das nur als ausblick, erst mathe und physik“
+- Ausblick als Regel `code-chapter-outlook` abgelegt (Index-Zeile in `MEMORY.md`).
+- Laptop war neu gestartet (Arbeitsordner leer): aus `~/.local/share/gebieter9k-werkzeuge` zurückkopiert,
+  `jsxgraphcore.js` aus `node_modules` geholt, `sections.json`, `field-name-set.json`, `alle-seiten.json` öffentlich
+  neu geladen (48 Abschnitte, 219 Seiten). Nicht mehr da: `pi/maxwell.json` (nur für `seite_th_real.py`, bei Bedarf
+  neu rechnen), `pi/vierervektoren.json`, Pläne.
+- Bestand geprüft. Leer oder dünn: Mathe/Analysis 1 (Reelle Zahlen, Folgen, Reihen, Stetigkeit, Elementare
+  Funktionen, Funktionenfolgen leer; Differentialrechnung ohne Grundlagen), Mathe/Lineare Algebra 1 (Algebraische
+  Grundbegriffe, Lineare Gleichungssysteme, Matrizen, Skalarprodukt und Orthogonalität leer). Physik: Anfänge der
+  Quantenmechanik, Atomphysik, Kern- und Teilchenphysik, Statistische Physik fehlen; Mechanik ohne starren Körper,
+  beschleunigte Bezugssysteme und Fluide; Optik ohne Polarisation und Laser; Physik/Grundlagen nur eine Seite.
+- Reihenfolge (von mir, wie in der Literatur; Stand je Stück im Konzept, Abschnitt 4e): 1 Analysis 1,
+  Differentialrechnung zuerst (Antwort „ja mach 1“), dann Reelle Zahlen, Folgen, Reihen, Stetigkeit, Elementare
+  Funktionen, Funktionenfolgen; 2 Lineare Algebra 1 auffüllen; 3 Quantenmechanik-Grundlagen; 4 Atomphysik;
+  5 Kern- und Teilchenphysik; 6 Statistische Physik; 7 Mechanik-Ergänzungen; 8 Optik-Ergänzungen; 9 Physik-Grundlagen.
+- Plan Stück 1 (Differentialrechnung, vor Newton und Taylor, Plätze 1 bis 6): 1 „Die Ableitung“, 2 „Ableitungsregeln“,
+  3 „Mittelwertsatz der Differentialrechnung“, 4 „Kurvendiskussion: Monotonie, Extrema, Krümmung“, 5 „Die Regel von
+  l’Hospital“, 6 „Übungen: Differentialrechnung“. Newton, Taylor-Polynom, Taylorreihe, Übungen: Taylor rücken auf 7–10.
+- **Seite 1 fertig 14:07**: „Die Ableitung“ (`seite_dr_ableitung.py`, Unterkapitel `DIFFERENTIALRECHNUNG`; d1, d2, t1,
+  t2, b1, s1, k1): Differenzenquotient, Figur (Sekante → Tangente, x0 und h per Regler), Tangente und lineare Näherung,
+  Ableitungen aus der Definition, nicht differenzierbar, höhere Ableitungen, sechs Aufgaben.
+- Seite auf dem Pi angelegt 14:07 (eine Anmeldung, abgemeldet 204): `DIE_ABLEITUNG`, veröffentlicht, 7
+  `equationGuids` (`01a231b7-9efb-75e6-bede-3e613e0a8397_de`), Platz 1. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 220 Seiten im Kern.
+- **Seite 2 fertig 14:11**: „Ableitungsregeln“ (`seite_dr_regeln.py`; r1–r6, i1): Linearität, Produktregel mit Figur
+  (wachsendes Rechteck f·g, Ecke verschwindet), Quotient, Kette, Umkehrfunktion, logarithmisch, implizit; Tabelle der
+  Grundfunktionen nur verlinkt (Hauptsatz); sechs Aufgaben.
+- Seite auf dem Pi angelegt 14:11 (eine Anmeldung, abgemeldet 204): `ABLEITUNGSREGELN`, veröffentlicht, 7
+  `equationGuids` (`01a231bb-3328-7bf5-aac6-00b0acf6bb19_de`), Platz 2. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 221 Seiten im Kern.
+- **Seite 3 fertig 14:14**: „Mittelwertsatz der Differentialrechnung“ (`seite_dr_mittelwert.py`; f1, r1, m1, s1, c1):
+  Fermat, Rolle, Mittelwertsatz mit Figur (a, b per Regler; die Figur sucht bis zu drei Stellen ξ selbst),
+  Folgerungen, Schrankensatz, verallgemeinerter Satz, sechs Aufgaben (u. a. Abschnittskontrolle, √101).
+- Seite auf dem Pi angelegt 14:14 (eine Anmeldung, abgemeldet 204): `MITTELWERTSATZ_DER_DIFFERENTIALRECHNUNG`,
+  veröffentlicht, 5 `equationGuids` (`01a231be-41f2-7d36-8ec3-3c1fde8d987d_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 222 Seiten im Kern.
+- **Seite 4 fertig 14:18**: „Kurvendiskussion: Monotonie, Extrema, Krümmung“ (`seite_dr_kurven.py`, Key
+  `KURVENDISKUSSION`; e1, e2, k1, w1, o1): Monotonie, Extrema (auch höhere Ableitungen), Krümmung, Wendepunkt, Figur
+  (f, f′, f″ von x³/3 − px, p per Regler), Vorgehen, Optimieren (Schachtel), sechs Aufgaben (u. a. Dose).
+- Seite auf dem Pi angelegt 14:18 (eine Anmeldung, abgemeldet 204): `KURVENDISKUSSION`, veröffentlicht, 5
+  `equationGuids` (`01a231c1-a1ea-7149-962e-63fccf7fc763_de`), Platz 4. Von außen ohne Anmeldung angesehen: 5
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 223 Seiten im Kern.
+- **Seite 5 fertig 14:22**: „Die Regel von l’Hospital“ (`seite_dr_hospital.py`, Key `REGEL_VON_L_HOSPITAL`; h1, w1,
+  w1b, w2): Regel mit Begründung, Beispiele, Sinus-Zirkel, Rangordnung des Wachstums mit Figur (xⁿ gegen eˣ
+  logarithmisch, Schnittpunkt per Bisektion), andere Formen und e, Vorsicht, sechs Aufgaben.
+- Seite auf dem Pi angelegt 14:22 (eine Anmeldung, abgemeldet 204): `REGEL_VON_L_HOSPITAL`, veröffentlicht, 4
+  `equationGuids` (`01a231c5-048a-7753-9c2e-30254d0bd4a3_de`), Platz 5. Von außen ohne Anmeldung angesehen: 4
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 224 Seiten im Kern.
+- **Seite 6 fertig 14:25**: „Übungen: Differentialrechnung“ (`seite_ueb_differential.py`, Art `EXERCISE`): 24 Aufgaben in
+  sechs Typen (u. a. Brechungsgesetz aus Fermat, Leistungsanpassung). Unterkapitel Differentialrechnung jetzt: 1–6 neu,
+  7 Newton, 8 Taylor-Polynom, 9 Taylorreihe, 10 Übungen: Taylor. 225 Seiten, 36 Übungsseiten.
+- Seite auf dem Pi angelegt 14:25 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_DIFFERENTIALRECHNUNG`, veröffentlicht,
+  1 `equationGuids` (`01a231c7-c7c7-7a1c-a2b2-edbad60a0487_de`), Platz 6, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 225 Seiten im Kern.
+- 14:32 Link-Durchlauf Differentialrechnung: 9 Handverweise (Block „# Differentialrechnung (2026-12-01 14:32)“ in
+  `pi_seitenlinks.py`, jetzt 69), dazu 3 automatische Links auf den neuen Seiten; 11 Seiten geändert, 11 von 11
+  zurückgelesen gleich, zweiter Probelauf 0. Auch die Pi-Seiten ohne Skript (Newton-Verfahren, Taylor-Polynom,
+  Taylorreihe, Übungen: Taylor) haben je einen Link. In 7 Skripte übernommen, Vergleich mit dem Pi 11 von 11 gleich.
+- Plan Unterkapitel „Reelle Zahlen“ (Analysis 1, Platz 2), Reihenfolge wie in der Literatur: 1 „Körper- und
+  Anordnungsaxiome“, 2 „Betrag und Ungleichungen“ (Dreiecksungleichung, Fallunterscheidung, Bernoulli mit Link auf
+  „Vollständige Induktion“), 3 „Supremum und Vollständigkeit“ (Schranken, Archimedes, √2 nicht rational),
+  4 „Intervallschachtelung und Abzählbarkeit“ (Wurzel durch Halbieren, ℚ abzählbar, ℝ nicht), 5 „Übungen: Reelle
+  Zahlen“. Jede Seite mit Figur und Aufgaben.
+- **Seite 1 fertig 14:37**: „Körper- und Anordnungsaxiome“ (`seite_rz_axiome.py`, Key `KOERPER_UND_ANORDNUNGSAXIOME`;
+  z1, k1, n1, o1, o2, u1): Zahlbereiche, Körperaxiome und Folgerungen (0·a = 0), Anordnung mit Figur (Verschieben
+  erhält, Malnehmen mit c < 0 dreht die Reihenfolge, c per Regler), Intervalle, Ungleichungen lösen, sechs Aufgaben.
+- Seite auf dem Pi angelegt 14:37 (eine Anmeldung, abgemeldet 204): `KOERPER_UND_ANORDNUNGSAXIOME`, veröffentlicht,
+  6 `equationGuids` (`01a231d2-f99a-7551-8ce7-487ecdb0baec_de`), Platz 1. Von außen ohne Anmeldung angesehen: 6
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 226 Seiten im Kern.
+- **Seite 2 fertig 14:42**: „Betrag und Ungleichungen“ (`seite_rz_betrag.py`, Key `BETRAG_UND_UNGLEICHUNGEN`; b1, b2, d1, d2,
+  e1, q1, m1): Betrag, Umgebung, Dreiecksungleichung (auch nach unten), Ungleichungen mit Beträgen, Figur
+  (|x − 1| + |x + 2| unter y = k, k per Regler), Bernoulli (Beweis bleibt auf „Vollständige Induktion“, Verweis auf
+  deren Gleichung), Mittel-Ungleichung, sechs Aufgaben.
+- Seite auf dem Pi angelegt 14:42 (eine Anmeldung, abgemeldet 204): `BETRAG_UND_UNGLEICHUNGEN`, veröffentlicht, 7
+  `equationGuids` (`01a231d7-f90f-77b0-aa5a-4326c937b916_de`), Platz 2. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 227 Seiten im Kern.
+- **Seite 3 fertig 14:48**: „Supremum und Vollständigkeit“ (`seite_rz_supremum.py`, Key `SUPREMUM_UND_VOLLSTAENDIGKEIT`; w1,
+  m0, s1, s2, a1, d1): √2 irrational, Schranken, Supremum mit ε-Kriterium, Figur (Menge 1 − 1/n, Streifen (1 − ε, 1]
+  per Regler, erstes Element darin), Vollständigkeitsaxiom, Archimedes, ℚ dicht, sechs Aufgaben.
+- Seite auf dem Pi angelegt 14:48 (eine Anmeldung, abgemeldet 204): `SUPREMUM_UND_VOLLSTAENDIGKEIT`, veröffentlicht,
+  6 `equationGuids` (`01a231dd-6b84-75c6-b7c4-c95007504130_de`), Platz 3. Von außen ohne Anmeldung angesehen: 6
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 228 Seiten im Kern.
+- **Seite 4 fertig 14:53**: „Intervallschachtelung und Abzählbarkeit“ (`seite_rz_schachtelung.py`, Key
+  `INTERVALLSCHACHTELUNG_UND_ABZAEHLBARKEIT`; i1, h1, z1, p1, c1): Satz mit Beweis, offene Intervalle und ℚ als
+  Gegenbeispiele, √2 durch Halbieren mit Figur (Zeile je Schritt, n per Regler, Mitte und Quadrat), Dezimalbrüche und
+  Perioden, ℤ und ℚ abzählbar, Cantors Diagonalverfahren, sechs Aufgaben.
+- Seite auf dem Pi angelegt 14:53 (eine Anmeldung, abgemeldet 204): `INTERVALLSCHACHTELUNG_UND_ABZAEHLBARKEIT`,
+  veröffentlicht, 5 `equationGuids` (`01a231e1-dfc8-7fdb-adfd-4400b33328ff_de`), Platz 4. Von außen ohne Anmeldung
+  angesehen: 5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 229 Seiten im Kern.
+- **Seite 5 fertig 14:56**: „Übungen: Reelle Zahlen“ (`seite_ueb_reelle_zahlen.py`, Art `EXERCISE`): 20 Aufgaben in
+  fünf Typen (Axiome, Ungleichungen, Beträge, Supremum, Schachtelung/Dezimalbrüche/Abzählen). Unterkapitel Reelle
+  Zahlen damit fertig: 5 Seiten. 230 Seiten, 37 Übungsseiten.
+- Seite auf dem Pi angelegt 14:56 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_REELLE_ZAHLEN`, veröffentlicht, 3
+  `equationGuids` (`01a231e4-7cdf-7f4a-9da5-95fd23d9f22a_de`), Platz 5, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 3 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 230 Seiten im Kern.
+- 14:59 Link-Durchlauf Reelle Zahlen: 6 Handverweise (Block „# Reelle Zahlen (2026-12-01 14:59)“, jetzt 75), dazu 4
+  automatische; 8 Seiten geändert, 8 von 8 zurückgelesen gleich, zweiter Probelauf 0. In 5 Skripte übernommen
+  (`VOLLSTAENDIGE_INDUKTION` hat kein Skript), Vergleich mit dem Pi 10 von 10 gleich.
+- Plan Unterkapitel „Folgen“ (Analysis 1, Platz 4). „Folgen und Kompaktheit“ (Analysis 2) behandelt Punktfolgen im
+  ℝⁿ und setzt Bolzano-Weierstraß für Zahlenfolgen „aus Analysis 1“ voraus; das kommt hier mit Beweis. Seiten:
+  1 „Folgen und Grenzwerte“ (ε-Definition, Eindeutigkeit, beschränkt, divergent, gegen unendlich), 2 „Rechnen mit
+  Grenzwerten“ (Grenzwertsätze, Einschließung, wichtige Grenzwerte), 3 „Monotone Folgen und die Zahl e“ (Monotonie-
+  kriterium, Heron, e), 4 „Teilfolgen, Häufungspunkte und Cauchy-Folgen“ (Bolzano-Weierstraß in ℝ, lim sup, Cauchy),
+  5 „Übungen: Folgen“.
+- **Seite 1 fertig 15:04**: „Folgen und Grenzwerte“ (`seite_fo_grenzwert.py`, Key `FOLGEN_UND_GRENZWERTE`; g1, g2, b1,
+  e1): explizit und rekursiv, ε-Definition mit Figur (aₙ = 2 + 3(−1)ⁿ/n, Streifen per Regler, N und Glieder davor
+  rot), Grenzwert aus der Definition, eindeutig und beschränkt, divergent und bestimmt divergent, sechs Aufgaben.
+- Seite auf dem Pi angelegt 15:04 (eine Anmeldung, abgemeldet 204): `FOLGEN_UND_GRENZWERTE`, veröffentlicht, 4
+  `equationGuids` (`01a231ec-2666-7b0c-82ff-cfeeb10289e5_de`), Platz 1. Von außen ohne Anmeldung angesehen: 4
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 231 Seiten im Kern.
+- **Seite 2 fertig 15:09**: „Rechnen mit Grenzwerten“ (`seite_fo_rechnen.py`, Key `RECHNEN_MIT_GRENZWERTEN`; s1, s2,
+  r1, p1, e1, e2, w1, w2, w3): Grenzwertsätze mit Beweis, Brüche aus Polynomen, Einschließen, geometrische Folge mit
+  Figur (qⁿ, q per Regler, alle Fälle), n-te Wurzeln, Wachstum, sechs Aufgaben.
+- Seite auf dem Pi angelegt 15:09 (eine Anmeldung, abgemeldet 204): `RECHNEN_MIT_GRENZWERTEN`, veröffentlicht, 9
+  `equationGuids` (`01a231f0-862e-7598-a1ef-033713bd0c04_de`), Platz 2. Von außen ohne Anmeldung angesehen: 9
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 232 Seiten im Kern.
+- **Seite 3 fertig 15:14**: „Monotone Folgen und die Zahl e“ (`seite_fo_monoton.py`, Key
+  `MONOTONE_FOLGEN_UND_DIE_ZAHL_E`; m1, m2, h1, e0, e0b, e1, e2): Monotonie prüfen, Monotoniekriterium mit Beweis,
+  Heron mit Figur (Treppe an f(x) = (x + 2/x)/2, Start per Regler), e als Intervallschachtelung, Zinseszins, sechs
+  Aufgaben.
+- Seite auf dem Pi angelegt 15:14 (eine Anmeldung, abgemeldet 204): `MONOTONE_FOLGEN_UND_DIE_ZAHL_E`,
+  veröffentlicht, 7 `equationGuids` (`01a231f4-c618-7441-99bc-ff34ecefcfcb_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 7 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 233 Seiten im Kern.
+- **Seite 4 fertig 15:18**: „Teilfolgen, Häufungspunkte und Cauchy-Folgen“ (`seite_fo_teilfolgen.py`, Key
+  `TEILFOLGEN_HAEUFUNGSPUNKTE_UND_CAUCHY_FOLGEN`; t1, l1, b1, c1, c2): Teilfolgen, Häufungspunkte, lim sup/lim inf
+  mit Figur ((−1)ⁿ(1 + 1/n), Streifen der Breite ε, Zählung darüber/darunter), Bolzano-Weierstraß mit Beweis durch
+  Halbieren, Cauchy-Kriterium, sechs Aufgaben.
+- Seite auf dem Pi angelegt 15:18 (eine Anmeldung, abgemeldet 204): `TEILFOLGEN_HAEUFUNGSPUNKTE_UND_CAUCHY_FOLGEN`,
+  veröffentlicht, 5 `equationGuids` (`01a231f8-8cdb-78f0-a7c9-c62dc1ea4c1d_de`), Platz 4. Von außen ohne Anmeldung
+  angesehen: 5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 234 Seiten im Kern.
+- **Seite 5 fertig 15:21**: „Übungen: Folgen“ (`seite_ueb_folgen.py`, Art `EXERCISE`): 20 Aufgaben in fünf Typen
+  (Definition, Ausrechnen, rekursiv/monoton, Teilfolgen/Cauchy, wahr oder falsch). Unterkapitel Folgen damit fertig:
+  5 Seiten. 235 Seiten, 38 Übungsseiten.
+- Seite auf dem Pi angelegt 15:21 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_FOLGEN`, veröffentlicht, 1
+  `equationGuids` (`01a231fb-3a33-7b34-814e-22d9e474c708_de`), Platz 5, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 235 Seiten im Kern.
+- 15:22 Link-Durchlauf Folgen: 6 Handverweise (Block „# Folgen (2026-12-01 15:22)“, jetzt 81), dazu 3 automatische;
+  6 Seiten geändert, 6 von 6 zurückgelesen gleich, zweiter Probelauf 0. In 4 Skripte übernommen, Vergleich mit dem
+  Pi 9 von 9 gleich.
+- Plan Unterkapitel „Reihen“ (Analysis 1, Platz 5). „Taylorreihe“ setzt Quotientenkriterium, Leibniz-Kriterium und
+  harmonische Reihe voraus und behandelt den Konvergenzradius; deshalb keine eigene Seite zu Potenzreihen. Seiten:
+  1 „Reihen und Partialsummen“ (geometrische, harmonische, Teleskopreihe, notwendiges Kriterium, Regeln, Cauchy),
+  2 „Konvergenzkriterien für Reihen“ (Majorante, Minorante, Quotient, Wurzel, Leibniz, Integralvergleich), 3 „Absolute
+  Konvergenz und Umordnung“ (Umordnungssatz, Riemann, Cauchy-Produkt), 4 „Übungen: Reihen“.
+- **Seite 1 fertig 15:29**: „Reihen und Partialsummen“ (`seite_re_partialsummen.py`, Key `REIHEN_UND_PARTIALSUMMEN`;
+  r1, r2, g1, g2, h1, t1, c1): Partialsummen, geometrische Reihe mit Figur (sₙ und Grenzwert, q per Regler),
+  notwendiges Kriterium, harmonische Reihe, Teleskopreihen, Regeln, Cauchy-Kriterium, sechs Aufgaben.
+- Seite auf dem Pi angelegt 15:29 (eine Anmeldung, abgemeldet 204): `REIHEN_UND_PARTIALSUMMEN`, veröffentlicht, 7
+  `equationGuids` (`01a23202-932a-7262-8502-289fc101e57f_de`), Platz 1. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 236 Seiten im Kern.
+- **Seite 2 fertig 15:32**: „Konvergenzkriterien für Reihen“ (`seite_re_kriterien.py`, Key
+  `KONVERGENZKRITERIEN_FUER_REIHEN`; i1, i2, q1, l1, l2): Majorante/Minorante, Integralkriterium mit Figur (Rechtecke
+  unter und über 1/xˢ, s per Regler, Summe der ersten 1000 Glieder), Quotient, Wurzel, Leibniz mit Fehlerschranke,
+  Wegweiser, sechs Aufgaben.
+- Seite auf dem Pi angelegt 15:32 (eine Anmeldung, abgemeldet 204): `KONVERGENZKRITERIEN_FUER_REIHEN`,
+  veröffentlicht, 5 `equationGuids` (`01a23205-aca3-76a0-8805-036337ed7a20_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 237 Seiten im Kern.
+- **Seite 3 fertig 15:35**: „Absolute Konvergenz und Umordnung“ (`seite_re_umordnung.py`, Key
+  `ABSOLUTE_KONVERGENZ_UND_UMORDNUNG`; a1, p1, p2, p3): absolut und bedingt, beide Umordnungssätze mit Figur
+  (alternierende harmonische Reihe auf ein Ziel t umgeordnet, t per Regler, 150 Partialsummen), Cauchy-Produkt mit
+  Gegenbeispiel, sechs Aufgaben.
+- Seite auf dem Pi angelegt 15:35 (eine Anmeldung, abgemeldet 204): `ABSOLUTE_KONVERGENZ_UND_UMORDNUNG`,
+  veröffentlicht, 4 `equationGuids` (`01a23208-7732-7895-977d-310499d86224_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 238 Seiten im Kern.
+- **Seite 4 fertig 15:38**: „Übungen: Reihen“ (`seite_ueb_reihen.py`, Art `EXERCISE`): 20 Aufgaben in fünf Typen
+  (Werte, Konvergenz, alternierend, Umordnung/Produkt, Anwendungen). Unterkapitel Reihen damit fertig: 4 Seiten.
+  239 Seiten, 39 Übungsseiten.
+- Seite auf dem Pi angelegt 15:38 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_REIHEN`, veröffentlicht, 1
+  `equationGuids` (`01a2320b-1bd7-75b0-87ee-a78dd6991327_de`), Platz 4, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 239 Seiten im Kern.
+- 15:39 Link-Durchlauf Reihen: 6 Handverweise (Block „# Reihen (2026-12-01 15:39)“, jetzt 87; Taylorreihe zweimal,
+  Übungen: Taylor, Koch-Kurve, Laurentreihen, Konvergenz von Fourier-Reihen), dazu 1 automatischer; 6 Seiten
+  geändert, 6 von 6 zurückgelesen gleich, zweiter Probelauf 0. In 2 Skripte übernommen (die übrigen drei Seiten haben
+  keins), Vergleich mit dem Pi 6 von 6 gleich.
+- Plan Unterkapitel „Stetigkeit“ (Analysis 1, Platz 6). „Stetigkeit in mehreren Veränderlichen“ (Analysis 2) hat
+  Definition im Raum, Gegenbeispiele und den Satz vom Maximum allgemein; hier die Grundlagen in einer Veränderlichen.
+  Seiten: 1 „Grenzwerte von Funktionen“ (Folgen und ε-δ, einseitig, im Unendlichen, sin x/x), 2 „Stetige Funktionen“
+  (Definition, Bausteine, Arten von Unstetigkeit, Fortsetzung), 3 „Zwischenwertsatz und Satz vom Maximum“ (mit
+  Beweisen, Nullstellen, Umkehrfunktion), 4 „Gleichmäßige Stetigkeit“ (Lipschitz, Satz von Heine), 5 „Übungen:
+  Stetigkeit“.
+- **Seite 1 fertig 15:46**: „Grenzwerte von Funktionen“ (`seite_st_grenzwerte.py`, Key `GRENZWERTE_VON_FUNKTIONEN`;
+  d1, d2, b1, w1, w2): Folgen- und ε-δ-Definition, Beispiele mit Figur (x² bei 1, zu ε das größte δ, Graphstück im
+  Streifen), einseitig, im Unendlichen, uneigentlich, Rechenregeln, sin x/x, sechs Aufgaben.
+- Seite auf dem Pi angelegt 15:46 (eine Anmeldung, abgemeldet 204): `GRENZWERTE_VON_FUNKTIONEN`, veröffentlicht, 5
+  `equationGuids` (`01a23212-6d49-7963-bfdf-329e49da090d_de`), Platz 1. Von außen ohne Anmeldung angesehen: 5
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 240 Seiten im Kern.
+- **Seite 2 fertig 15:50**: „Stetige Funktionen“ (`seite_st_stetig.py`, Key `STETIGE_FUNKTIONEN`; s1, s2): Definition
+  dreifach, Bausteine, differenzierbar ⇒ stetig, Arten von Unstetigkeit mit Figur (hebbar, Sprung, Pol, Oszillation
+  per Regler), stetige Fortsetzung, Dirichlet-Funktion, sechs Aufgaben.
+- Seite auf dem Pi angelegt 15:50 (eine Anmeldung, abgemeldet 204): `STETIGE_FUNKTIONEN`, veröffentlicht, 2
+  `equationGuids` (`01a23215-b4c5-70be-86ec-1758a7633337_de`), Platz 2. Von außen ohne Anmeldung angesehen: 2
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 241 Seiten im Kern.
+- **Seite 3 fertig 15:54**: „Zwischenwertsatz und Satz vom Maximum“ (`seite_st_zwischenwert.py`, Key
+  `ZWISCHENWERTSATZ_UND_SATZ_VOM_MAXIMUM`; z1, z2, z2b, m1): Zwischenwertsatz mit Beweis durch Halbieren und Figur
+  (x³ − 3x + 1, alle ξ mit f(ξ) = c, c per Regler), Anwendungen, Satz vom Maximum mit Beweis und Gegenbeispielen,
+  stetige Umkehrfunktionen, sechs Aufgaben.
+- Seite auf dem Pi angelegt 15:54 (eine Anmeldung, abgemeldet 204): `ZWISCHENWERTSATZ_UND_SATZ_VOM_MAXIMUM`,
+  veröffentlicht, 4 `equationGuids` (`01a23219-b912-7e24-897d-40f49057b17e_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 242 Seiten im Kern.
+- **Seite 4 fertig 15:58**: „Gleichmäßige Stetigkeit“ (`seite_st_gleichmaessig.py`, Key `GLEICHMAESSIGE_STETIGKEIT`;
+  g1, l1): Definition und Unterschied, Beispiele/Gegenbeispiele mit Figur (größtes δ für 1/x an der Stelle a, a und ε
+  per Regler), Lipschitz, Satz von Heine mit Beweis, Integrierbarkeit, sechs Aufgaben.
+- Seite auf dem Pi angelegt 15:58 (eine Anmeldung, abgemeldet 204): `GLEICHMAESSIGE_STETIGKEIT`, veröffentlicht, 2
+  `equationGuids` (`01a2321c-ff1f-7c01-901f-f4270b72013e_de`), Platz 4. Von außen ohne Anmeldung angesehen: 2
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 243 Seiten im Kern.
+- **Seite 5 fertig 16:00**: „Übungen: Stetigkeit“ (`seite_ueb_stetigkeit.py`, Art `EXERCISE`): 20 Aufgaben in fünf
+  Typen (Grenzwerte, Stetigkeit prüfen, Zwischenwertsatz, Maximum/gleichmäßig, wahr oder falsch). Unterkapitel
+  Stetigkeit damit fertig: 5 Seiten. 244 Seiten, 40 Übungsseiten.
+- Seite auf dem Pi angelegt 16:00 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_STETIGKEIT`, veröffentlicht, 1
+  `equationGuids` (`01a2321f-576a-7082-be0e-d5002050954f_de`), Platz 5, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 244 Seiten im Kern.
+- 16:01 Link-Durchlauf Stetigkeit: 6 Handverweise (Block „# Stetigkeit (2026-12-01 16:01)“, jetzt 93), dazu 1
+  automatischer; 7 Seiten geändert, 7 von 7 zurückgelesen gleich, zweiter Probelauf 0. In 6 Skripte übernommen,
+  Vergleich mit dem Pi 11 von 11 gleich.
+- Plan Unterkapitel „Elementare Funktionen“ (Analysis 1, Platz 7). Vorhanden: Euler-Formel und Additionstheoreme
+  („Polarform und Euler-Formel“), Reihen als Taylorreihen („Taylorreihe“), Ableitungen von ln, arcsin, arctan
+  („Ableitungsregeln“); Hyperbelfunktionen werden auf vielen Seiten benutzt, haben aber keine eigene. Seiten:
+  1 „Exponentialfunktion und Logarithmus“ (Reihe, Funktionalgleichung, ln, aˣ, logₐ), 2 „Sinus, Kosinus und die
+  Zahl π“ (Reihen, π als Nullstelle, Periode, Tangens), 3 „Arkusfunktionen“ (Umkehrungen auf Teilintervallen), 4
+  „Hyperbelfunktionen“ (cosh, sinh, tanh, Umkehrungen, Kettenlinie), 5 „Übungen: Elementare Funktionen“.
+- **Seite 1 fertig 16:10**: „Exponentialfunktion und Logarithmus“ (`seite_ef_exp.py`, Key
+  `EXPONENTIALFUNKTION_UND_LOGARITHMUS`; e1, f1, f2, l1, l2, l2b, a1, a2): Exponentialreihe, Funktionalgleichung über
+  das Cauchy-Produkt, Folgerungen, ln, aˣ und logₐ mit Figur (Basis per Regler, Spiegelung an y = x), sechs Aufgaben.
+- Seite auf dem Pi angelegt 16:10 (eine Anmeldung, abgemeldet 204): `EXPONENTIALFUNKTION_UND_LOGARITHMUS`,
+  veröffentlicht, 8 `equationGuids` (`01a23228-3bef-76e7-9433-ecd4408b044f_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 8 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 245 Seiten im Kern.
+- **Seite 2 fertig 16:15**: „Sinus, Kosinus und die Zahl π“ (`seite_ef_trig.py`, Key `SINUS_KOSINUS_UND_DIE_ZAHL_PI`;
+  r1–r5, p1, p2): Reihen, Euler-Formel, Additionstheoreme (Herleitung bleibt auf „Polarform und Euler-Formel“),
+  π als doppelte erste Nullstelle des Kosinus mit Figur (Partialsummen, deren erste Nullstelle, Grad per Regler),
+  Periodizität, Werte, Tangens, Bogenmaß, sechs Aufgaben.
+- Seite auf dem Pi angelegt 16:15 (eine Anmeldung, abgemeldet 204): `SINUS_KOSINUS_UND_DIE_ZAHL_PI`, veröffentlicht,
+  7 `equationGuids` (`01a2322c-9acf-7684-9a83-eb7e6d81308e_de`), Platz 2. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 246 Seiten im Kern.
+- **Seite 3 fertig 16:19**: „Arkusfunktionen“ (`seite_ef_arkus.py`, Key `ARKUSFUNKTIONEN`; a1, a2, a3, l1, l1b, d1,
+  d1b): arcsin, arccos, arctan mit Figur (Funktion, umgekehrtes Stück, Spiegelbild, per Regler), Rückweg und alle
+  Lösungen, Ableitungen und ∫1/(1 + x²), sechs Aufgaben.
+- Seite auf dem Pi angelegt 16:19 (eine Anmeldung, abgemeldet 204): `ARKUSFUNKTIONEN`, veröffentlicht, 7
+  `equationGuids` (`01a23230-2ab8-7282-9ec2-fab6c1df8a33_de`), Platz 3. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 247 Seiten im Kern.
+- **Seite 4 fertig 16:23**: „Hyperbelfunktionen“ (`seite_ef_hyperbel.py`, Key `HYPERBELFUNKTIONEN`; h1, h1b, h2, h2b,
+  r1, r2, u1–u3): Definition, Reihen, Regeln, Hyperbel mit Figur (Kreis- und Hyperbelsektor gleicher Fläche, t per
+  Regler), Areafunktionen, Kettenlinie, Rapidität, Kriechfall, sechs Aufgaben.
+- Seite auf dem Pi angelegt 16:23 (eine Anmeldung, abgemeldet 204): `HYPERBELFUNKTIONEN`, veröffentlicht, 9
+  `equationGuids` (`01a23234-457e-7cdf-9802-4b0e0792524f_de`), Platz 4. Von außen ohne Anmeldung angesehen: 9
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 248 Seiten im Kern.
+- **Seite 5 fertig 16:25**: „Übungen: Elementare Funktionen“ (`seite_ueb_elementar.py`, Art `EXERCISE`): 20 Aufgaben
+  in fünf Typen (exp/ln, sin/cos, Arkus, Hyperbel, Grenzwerte). Unterkapitel Elementare Funktionen damit fertig:
+  5 Seiten. 249 Seiten, 41 Übungsseiten.
+- Seite auf dem Pi angelegt 16:25 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_ELEMENTARE_FUNKTIONEN`,
+  veröffentlicht, 1 `equationGuids` (`01a23236-68ff-79fe-9580-a19c17b57c8a_de`), Platz 5, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 249 Seiten im Kern.
+- 16:27 Link-Durchlauf Elementare Funktionen: 7 Handverweise (Block „# Elementare Funktionen (2026-12-01 16:27)“, jetzt
+  100), dazu 1 automatischer; 7 Seiten geändert, 7 von 7 zurückgelesen gleich, zweiter Probelauf 0. In 7 Skripte
+  übernommen, Vergleich mit dem Pi 12 von 12 gleich.
+- Plan Unterkapitel „Funktionenfolgen“ (Analysis 1, Platz 10, letztes Unterkapitel). „Konvergenz von Fourier-Reihen“
+  und „Taylorreihe“ benutzen gleichmäßige Konvergenz und Konvergenzradius; hier die Grundlagen. Seiten: 1 „Punktweise
+  und gleichmäßige Konvergenz“, 2 „Vertauschen von Grenzwerten“ (Integral, Ableitung, Gegenbeispiele),
+  3 „Funktionenreihen und Potenzreihen“ (Weierstraß-Kriterium, gliedweise ableiten und integrieren), 4 „Übungen:
+  Funktionenfolgen“.
+- **Seite 1 fertig 16:33**: „Punktweise und gleichmäßige Konvergenz“ (`seite_ff_konvergenz.py`, Key
+  `PUNKTWEISE_UND_GLEICHMAESSIGE_KONVERGENZ`; p1, g1, g2, s1, c1): punktweise, xⁿ mit springender Grenzfunktion,
+  Supremumsnorm, gleichmäßig mit Figur (xⁿ, größter Abstand auf [0, q], n und q per Regler), Stetigkeit der
+  Grenzfunktion, Cauchy-Kriterium, sechs Aufgaben.
+- Seite auf dem Pi angelegt 16:33 (eine Anmeldung, abgemeldet 204): `PUNKTWEISE_UND_GLEICHMAESSIGE_KONVERGENZ`,
+  veröffentlicht, 5 `equationGuids` (`01a2323c-d3a8-761b-97b0-4ade3f673a65_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 250 Seiten im Kern.
+- **Seite 2 fertig 16:36**: „Vertauschen von Grenzwerten“ (`seite_ff_vertauschen.py`, Key `VERTAUSCHEN_VON_GRENZWERTEN`;
+  d1, i1, i2, a1): Reihenfolge zählt, Integral und Grenzwert mit Beweis und Figur (wandernde Zacke mit Fläche 1,
+  n per Regler), Ableitung und Grenzwert, Satz von Dini, sechs Aufgaben.
+- Seite auf dem Pi angelegt 16:36 (eine Anmeldung, abgemeldet 204): `VERTAUSCHEN_VON_GRENZWERTEN`, veröffentlicht, 4
+  `equationGuids` (`01a2323f-fb77-75d0-8c2a-3991e505b1ca_de`), Platz 2. Von außen ohne Anmeldung angesehen: 4
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 251 Seiten im Kern.
+- **Seite 3 fertig 16:39**: „Funktionenreihen und Potenzreihen“ (`seite_ff_reihen.py`, Key
+  `FUNKTIONENREIHEN_UND_POTENZREIHEN`; w1, g1, g2): Weierstraß-Kriterium mit Beweis, gleichmäßige Konvergenz im
+  Innern mit Figur (Arkustangensreihe, Abstand innen und bei 1,2, Gliederzahl per Regler), gliedweise ableiten und
+  integrieren, sechs Aufgaben.
+- Seite auf dem Pi angelegt 16:39 (eine Anmeldung, abgemeldet 204): `FUNKTIONENREIHEN_UND_POTENZREIHEN`,
+  veröffentlicht, 3 `equationGuids` (`01a23243-1261-7688-bd7e-0a61fc8a602b_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 3 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 252 Seiten im Kern.
+- **Seite 4 fertig 16:42**: „Übungen: Funktionenfolgen“ (`seite_ueb_funktionenfolgen.py`, Art `EXERCISE`): 16 Aufgaben
+  in vier Typen. Unterkapitel Funktionenfolgen damit fertig: 4 Seiten. Analysis 1 hat jetzt in allen Unterkapiteln
+  Seiten. 253 Seiten, 42 Übungsseiten.
+- Seite auf dem Pi angelegt 16:42 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_FUNKTIONENFOLGEN`, veröffentlicht, 1
+  `equationGuids` (`01a23245-527f-7262-a78c-406d58aafcb1_de`), Platz 4, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 253 Seiten im Kern.
+- 16:43 Link-Durchlauf Funktionenfolgen: 3 Handverweise (Block „# Funktionenfolgen (2026-12-01 16:43)“, jetzt 103),
+  dazu 2 automatische; 4 Seiten geändert, 4 von 4 zurückgelesen gleich, zweiter Probelauf 0; Vergleich 6 von 6.
+- Blockende Analysis 1: alle 52 heute geschriebenen oder berührten Skripte neu erzeugt, Vergleich mit dem Pi 52 von
+  52 gleich. Doku: `konzept-wissensdatenbank.md` 4e (Stück 1 fertig, Liste der Seiten), `blockcontent.md` (sechs
+  Lehren: Polygon-Ecken einzeln, Grenzen als Funktionen, NaN zum Umschalten, Reglerrundung, Abschneiden und
+  Pixelmaße, Zahlen vorher rechnen), `setup.md` (privater Block mit allen 34 Seiten-IDs), Regel
+  `knowledge-base-module` (Stand 16:43).
+- 16:49 vorgemerkt (`vormerken.sh`: 0 Treffer geheimer Werte, Werkzeuge in `~/.local/share/gebieter9k-werkzeuge`
+  gespiegelt). Nichts committet, nichts am Code, kein Bau. Stück 1 (Analysis 1) abgeschlossen.
+- 16:49 vorgemerkt; Stück 1 (Analysis 1) abgeschlossen, Bericht an den Nutzer.
+- **Ansage 17:18 (wörtlich):** „ich glaube zu radioaktivem zerfall, wachstum und wärmefluss haben wir noch nichts,
+  prüfe das mal, wenn ja ok wenn noch nicht vorhanden dann nachtragen. und ich glaube mit einer art latex konnte man
+  skizzen und schaubilder "zeichnen" hat mir mal zu hochschulzeiten wer gesagt, weisst du was ich meine und wäre das
+  auch was für uns? und das ganze kapitel kern teilchen astrophysik haben wir glaube noch nicht“
+- Plan: 1. alle Seiten nach Zerfall, Wachstum, Wärmeleitung und nach Kern-, Teilchen-, Astrophysik durchsuchen
+  (Vermutung des Nutzers belegen); 2. Fehlendes nachtragen, Verwandtes mitnehmen; 3. Frage zu LaTeX-Zeichnungen (TikZ)
+  beantworten; 4. Astrophysik in Konzept 4e aufnehmen.
+- **Nachricht 17:20 (wörtlich):** „danach mach weiter mit Als Nächstes kommt Stück 2, Lineare Algebra, was du
+  vorgeschlagen hast“ – also erst diese Prüfung samt Nachtrag, dann Stück 2.
+- 17:20 Befund (alle 253 Seiten öffentlich neu gelesen und durchsucht):
+  - **Wärmefluss: vorhanden.** „Wärmetransport“ (Thermodynamik: Wärmeleitung, Wärmeübergang und -durchgang, Abkühlen
+    nach Newton), „Wärmestrahlung“, die Wärmeleitungsgleichung auf „Fourier-Methoden für Differentialgleichungen“.
+  - **Wachstum: vorhanden**, mathematisch: „Trennung der Variablen“ (Beispiel 1 Wachstum und Zerfall, Beispiel 4
+    logistisches Wachstum), beschränktes Wachstum auf „Lineare Differentialgleichungen erster Ordnung“.
+  - **Radioaktiver Zerfall: nur als Rechenbeispiel** (N′ = −λN und Halbwertszeit auf „Trennung der Variablen“,
+    C-14-Aufgabe, Massendefekt auf „Energie und Masse“). Strahlungsarten, Aktivität, Dosis, Zerfallsketten und
+    Altersbestimmung fehlen.
+  - **Kern-, Teilchen-, Astrophysik: fehlt** (kein Kapitel; „Nukleon“, „Quark“, „Kernfusion“, „Hauptreihe“ kommen
+    nirgends vor). Kern/Teilchen steht als Stück 5 in Konzept 4e, Astrophysik noch nicht.
+- Plan Nachtrag: Kapitel `PHYSIK/KERN_TEILCHEN_UND_ASTROPHYSIK` „Kern-, Teilchen- und Astrophysik“ (wie der Band der
+  Literatur) nach Festkörperphysik, vor Werkstoffkunde, mit Unterkapiteln Kernphysik, Teilchenphysik, Astrophysik.
+  Jetzt in Kernphysik: 1 „Radioaktivität“ (Strahlungsarten, Zerfallsgleichungen, Aktivität, Zerfallsgesetz als
+  Statistik, Abschirmung, Dosis), 2 „Zerfallsketten und Altersbestimmung“. Der Rest des Kapitels bleibt Stück 5,
+  Astrophysik kommt dort dazu. Danach Stück 2.
+- **Kapitel angelegt 17:21** (`pi_gliederung.py`, eine Anmeldung, abgemeldet 204): `PHYSIK/KERN_TEILCHEN_UND_ASTROPHYSIK`
+  (id 70) mit `KERNPHYSIK` (71), `TEILCHENPHYSIK` (72), `ASTROPHYSIK` (73); Kapitel auf Platz 12, Werkstoffkunde
+  rückt auf 13 (Reihenfolge der ids: 27, 60, 68, 61, 62, 63, 24, 69, 51, 67, 64, 70, 65).
+- **Seite 1 fertig 17:26**: „Radioaktivität“ (`seite_kp_radioaktivitaet.py`, Key `RADIOAKTIVITAET`; k1, z1, z2, g1,
+  g1b, g2, a1, d1): Nuklide, α/β/γ mit Zerfallsgleichungen, Zerfallsgesetz als Zufallsgesetz mit Figur (225 Kerne mit
+  festen Zufallslebensdauern, Startwert 163; Zeit per Regler; Treppe der übrigen neben N₀·2^(−t/T)), Aktivität,
+  Zählstatistik, Abschirmung, Dosis, sechs Aufgaben. Inhalt 107 500 Zeichen (die 450 Punkte der Figur).
+- Seite auf dem Pi angelegt 17:26 (eine Anmeldung, abgemeldet 204): `RADIOAKTIVITAET`, veröffentlicht, 8
+  `equationGuids` (`01a2326d-f17b-796e-9eeb-05599ef1a3ab_de`), Platz 1. Von außen ohne Anmeldung angesehen: 8
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 254 Seiten im Kern.
+- **Seite 2 fertig 17:30**: „Zerfallsketten und Altersbestimmung“ (`seite_kp_zerfallsketten.py`, Key
+  `ZERFALLSKETTEN_UND_ALTERSBESTIMMUNG`; k1, k1b, l1, t1, g1, c1, u1): Mutter und Tochter mit Lösung und Figur (Kette
+  A → B → C, beide Halbwertszeiten per Regler, Maximum der Tochter), säkulares und laufendes Gleichgewicht, natürliche
+  Reihen und Radon, C-14 und Uran-Blei, sechs Aufgaben.
+- Seite auf dem Pi angelegt 17:30 (eine Anmeldung, abgemeldet 204): `ZERFALLSKETTEN_UND_ALTERSBESTIMMUNG`,
+  veröffentlicht, 7 `equationGuids` (`01a23271-998b-7ef1-96ff-17f1d5e95bef_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 7 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 255 Seiten im Kern.
+- 17:31 Link-Durchlauf Radioaktivität: 5 Handverweise (Block „# Radioaktivität (2026-12-01 17:31)“, jetzt 108),
+  dazu 1 automatischer; 6 Seiten geändert, 6 von 6 zurückgelesen gleich, zweiter Probelauf 0; in 5 Skripte
+  übernommen, Vergleich 7 von 7 gleich. Doku: Konzept 4e (Stück 5 jetzt „Kern-, Teilchen- und Astrophysik“, angefangen),
+  `setup.md` (privater Block mit Gliederung und beiden Seiten-IDs).
+- Frage des Nutzers zu LaTeX-Zeichnungen: gemeint ist TikZ (PGF), dazu pgfplots, circuitikz, tikz-feynman. Antwort mit
+  Abwägung im Chat (KaTeX kann es nicht; TikZJax im Browser oder SVG beim Schreiben erzeugen; interaktiv bleibt
+  JSXGraph). Entscheidung liegt beim Nutzer; nichts gebaut.
+- 17:34 vorgemerkt (0 Treffer). TikZ-Antwort an den Nutzer geschickt (Empfehlung: JSXGraph bleibt; TikZ als SVG erst
+  mit der Editor-Erweiterung im Code-Kapitel gegen Mermaid abwägen; nichts gebaut).
+- **Stück 2 Lineare Algebra 1, Plan 17:35.** Vorhanden: „Basis“ (Erzeugendensystem, Unabhängigkeit, Dimension),
+  „Koordinaten und Basiswechsel“, „Basiswechsel bei linearen Abbildungen“, „Determinanten entwickeln“, Eigenwerte
+  komplett; anschaulich in Grundlagen: „Vektoren und Komponenten“, „Skalarprodukt“, „Kreuzprodukt“. Neu, in der
+  Reihenfolge der Unterkapitel:
+  - Algebraische Grundbegriffe: „Gruppen“ (mit Permutationen), „Ringe, Körper und Restklassen“, Übungen.
+  - Lineare Gleichungssysteme: „Lineare Gleichungssysteme und Gauß-Verfahren“, „Lösungsmengen und Rang“, Übungen.
+  - Matrizen: „Matrizen und Matrizenprodukt“, „Inverse Matrix“, Übungen.
+  - Vektorräume: „Vektorräume und Unterräume“ (vor „Basis“).
+  - Lineare Abbildungen: „Lineare Abbildungen und ihre Matrix“, „Kern, Bild und Rang“ (vor dem Basiswechsel).
+  - Determinanten: „Die Determinante“ (Eigenschaften, Leibniz, Volumen, Produktsatz, Cramer; vor dem Entwickeln).
+  - Skalarprodukt und Orthogonalität: „Skalarprodukte und Normen“, „Orthonormalbasen und Gram-Schmidt“,
+    „Orthogonale Projektion und Ausgleichsrechnung“, „Orthogonale Matrizen und Spektralsatz“, Übungen.
+  Zusammen 18 Seiten; nach jedem Unterkapitel Link-Durchlauf.
+- **Seite 1 fertig 17:39**: „Gruppen“ (`seite_ag_gruppen.py`, Key `GRUPPEN`; f1, p1): Definition, Beispiele mit Figur
+  (acht Symmetrien des Quadrats, a und b per Regler, beide Reihenfolgen), Folgerungen, Untergruppen, Lagrange,
+  Permutationen und Signum, sechs Aufgaben. Gelernt: Zuweisungen an Parameter einer JessieCode-Funktion wirken nicht
+  (Ecken blieben stehen); Formeln ausgeschrieben.
+- Seite auf dem Pi angelegt 17:39 (eine Anmeldung, abgemeldet 204): `GRUPPEN`, veröffentlicht, 2 `equationGuids`
+  (`01a23279-96a7-7dc4-8015-9586b2c355f1_de`), Platz 1. Von außen ohne Anmeldung angesehen: 2 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 256 Seiten im Kern.
+- **Seite 2 fertig 17:43**: „Ringe, Körper und Restklassen“ (`seite_ag_ringe.py`, Key `RINGE_KOERPER_UND_RESTKLASSEN`; r1,
+  r1b, m1, e1, e1b, e2): Ringe, Körper (Axiome nur verlinkt), Nullteiler, Restklassen mit Figur (Multiplikationstafel
+  von ℤ/n, n per Regler, Inverse blau, Nullteiler rot), Primzahl-Satz, euklidischer Algorithmus, Fermat, sechs Aufgaben.
+- Seite auf dem Pi angelegt 17:43 (eine Anmeldung, abgemeldet 204): `RINGE_KOERPER_UND_RESTKLASSEN`, veröffentlicht,
+  6 `equationGuids` (`01a2327d-0e90-71d5-a547-fdab60364b4e_de`), Platz 2. Von außen ohne Anmeldung angesehen: 6
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 257 Seiten im Kern.
+- **Seite 3 fertig 17:45**: „Übungen: Algebraische Grundbegriffe“ (`seite_ueb_algebra.py`, Art `EXERCISE`): 16 Aufgaben in vier
+  Typen (Gruppen erkennen, Permutationen, modulo n, Ringe und Körper). Unterkapitel Algebraische Grundbegriffe fertig.
+- Seite auf dem Pi angelegt 17:45 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_ALGEBRAISCHE_GRUNDBEGRIFFE`,
+  veröffentlicht, 1 `equationGuids` (`01a2327f-54fe-7b15-a8a7-5c55bec22df0_de`), Platz 3, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 258 Seiten im Kern.
+- Link-Durchlauf Algebraische Grundbegriffe: 1 Handverweis („Körper- und Anordnungsaxiome“: ℤ ist nur ein Ring),
+  1 Seite geändert, zurückgelesen gleich; Vorwärtsverweise auf noch fehlende LA-Seiten bleiben bis dahin Text.
+  Vergleich 4 von 4 gleich.
+- **Seite 1 fertig 17:50**: „Lineare Gleichungssysteme und Gauß-Verfahren“ (`seite_lgs_gauss.py`, Key
+  `LINEARE_GLEICHUNGSSYSTEME_UND_GAUSS_VERFAHREN`; f1, b1, b2, u1, u2): Form, drei Fälle mit Figur (zwei Geraden, a und c
+  per Regler), Zeilenumformungen, Gauß am Beispiel, freie Unbekannte, Pivotsuche, sechs Aufgaben.
+- Seite auf dem Pi angelegt 17:50 (eine Anmeldung, abgemeldet 204): `LINEARE_GLEICHUNGSSYSTEME_UND_GAUSS_VERFAHREN`,
+  veröffentlicht, 5 `equationGuids` (`01a23284-0ff4-7869-8b6b-72197f29a36d_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 259 Seiten im Kern.
+- **Seite 2 fertig 17:54**: „Lösungsmengen und Rang“ (`seite_lgs_rang.py`, Key `LOESUNGSMENGEN_UND_RANG`; r1, l1, l2): Rang,
+  Lösbarkeit und Parameterzahl mit Figur (Stufenform eines Systems mit a und b per Regler, Rang und Fall), Gestalt
+  spezielle + homogene Lösung, quadratische Systeme, sechs Aufgaben.
+- Seite auf dem Pi angelegt 17:54 (eine Anmeldung, abgemeldet 204): `LOESUNGSMENGEN_UND_RANG`, veröffentlicht, 3
+  `equationGuids` (`01a23287-3250-7d7f-828a-7ae157e51ad6_de`), Platz 2. Von außen ohne Anmeldung angesehen: 3
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 260 Seiten im Kern.
+- **Seite 3 fertig 17:56**: „Übungen: Lineare Gleichungssysteme“ (`seite_ueb_lgs.py`, Art `EXERCISE`): 16 Aufgaben in vier
+  Typen (Gauß, Parameter, Gestalt, Anwendungen). Unterkapitel Lineare Gleichungssysteme fertig.
+- Seite auf dem Pi angelegt 17:56 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_LINEARE_GLEICHUNGSSYSTEME`,
+  veröffentlicht, 1 `equationGuids` (`01a23289-71cb-7c9b-ad62-a8e0e66801f9_de`), Platz 3, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 261 Seiten im Kern.
+- Link-Durchlauf Lineare Gleichungssysteme: 4 Handverweise (Eigenwerte und Eigenvektoren, Koordinaten und
+  Basiswechsel, Eigenräume und Vielfachheiten, Lineare DGL erster Ordnung), 1 automatischer; 5 Seiten geändert,
+  zurückgelesen gleich, zweiter Probelauf 0; Vergleich 4 von 4 gleich.
+- **Seite 1 fertig 18:02**: „Matrizen und Matrizenprodukt“ (`seite_mat_produkt.py`, Key `MATRIZEN_UND_MATRIZENPRODUKT`; d1, v1,
+  p1, p2, t1): Matrizen, Matrix mal Vektor mit Figur (2×2-Matrix bildet ein F ab, vier Einträge per Regler, Spalten als
+  Bilder von e₁, e₂), Produkt als Hintereinanderausführung, Rechenregeln, Transponierte, sechs Aufgaben.
+- Seite auf dem Pi angelegt 18:02 (eine Anmeldung, abgemeldet 204): `MATRIZEN_UND_MATRIZENPRODUKT`, veröffentlicht,
+  5 `equationGuids` (`01a2328f-2fee-7f1f-b9a9-152305739f40_de`), Platz 1. Von außen ohne Anmeldung angesehen: 5
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 262 Seiten im Kern.
+- **Seite 2 fertig 18:05**: „Inverse Matrix“ (`seite_mat_inverse.py`, Key `INVERSE_MATRIX`; d1, f1, g1, g2, g3, r1): Definition,
+  2×2-Formel mit Figur (Bild des Einheitsquadrats, Fläche ad − bc, A⁻¹ per Regler), Gauß-Jordan mit Elementarmatrizen,
+  Regeln und GL(n), sechs Aufgaben.
+- Seite auf dem Pi angelegt 18:05 (eine Anmeldung, abgemeldet 204): `INVERSE_MATRIX`, veröffentlicht, 6
+  `equationGuids` (`01a23291-e36a-7dd1-b791-c8f8a8df70d9_de`), Platz 2. Von außen ohne Anmeldung angesehen: 6
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 263 Seiten im Kern.
+- **Seite 3 fertig 18:08**: „Übungen: Matrizen“ (`seite_ueb_matrizen.py`, Art `EXERCISE`): 16 Aufgaben in vier Typen
+  (Produkte, Inverse, Matrixgleichungen, Anwendungen). Unterkapitel Matrizen fertig.
+- Seite auf dem Pi angelegt 18:08 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_MATRIZEN`, veröffentlicht, 1
+  `equationGuids` (`01a23294-0029-7edb-8c64-672b72dbf2d5_de`), Platz 3, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 264 Seiten im Kern.
+- Link-Durchlauf Matrizen: 3 Handverweise (Koordinaten und Basiswechsel, Jacobi-Matrix zweimal), 6 automatische
+  auf die neuen LA-Seiten; 7 Seiten geändert, zurückgelesen gleich, zweiter Probelauf 0; Vergleich 9 von 9 gleich.
+- **Seite fertig 18:14**: „Vektorräume und Unterräume“ (`seite_vr_unterraeume.py`, Key `VEKTORRAEUME_UND_UNTERRAEUME`;
+  v1, v1b, v2, h1, h2): Definition, Beispiele bis Funktionen, Unterraumkriterium mit Figur (Gerade y = mx + c, u + w und
+  2u, Unterraum nur bei c = 0), Spann, Schnitt, Summe, Dimensionsformel, sechs Aufgaben. Platz 1; „Basis“ jetzt 2,
+  „Koordinaten und Basiswechsel“ 3, Übungen 4.
+- Seite auf dem Pi angelegt 18:14 (eine Anmeldung, abgemeldet 204): `VEKTORRAEUME_UND_UNTERRAEUME`, veröffentlicht,
+  5 `equationGuids` (`01a2329a-2c2f-7e74-9974-635892f056ae_de`), Platz 1. Von außen ohne Anmeldung angesehen: 5
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 265 Seiten im Kern.
+- **Seite fertig 18:18**: „Lineare Abbildungen und ihre Matrix“ (`seite_la_matrix.py`, Key
+  `LINEARE_ABBILDUNGEN_UND_IHRE_MATRIX`; d1, d1b, m1, m2, p1, h1): Definition, Spalten = Bilder der Basisvektoren mit
+  Figur (Drehung, Spiegelung, Projektion, Scherung eines Hauses, Art und Winkel per Regler, Matrix), Ableitung als
+  Matrix, Hintereinander, sechs Aufgaben. Platz 1; Basiswechsel jetzt 2, Übungen 3.
+- Seite auf dem Pi angelegt 18:18 (eine Anmeldung, abgemeldet 204): `LINEARE_ABBILDUNGEN_UND_IHRE_MATRIX`,
+  veröffentlicht, 6 `equationGuids` (`01a2329d-1e03-7625-a02b-ae91f6ad6bd3_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 6 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 266 Seiten im Kern.
+- **Seite fertig 18:21**: „Kern, Bild und Rang“ (`seite_la_kern.py`, Key `KERN_BILD_UND_RANG`; k1, k1b, i1, r1, b1): Kern und
+  Bild, injektiv ⇔ Kern null, Dimensionsformel mit Figur (Bild des Einheitskreises unter (1 2; t 4), Zusammenfallen
+  bei t = 2 mit Kern und Bild), Folgerungen, Rechnen mit Gauß, sechs Aufgaben. Platz 2.
+- Seite auf dem Pi angelegt 18:21 (eine Anmeldung, abgemeldet 204): `KERN_BILD_UND_RANG`, veröffentlicht, 5
+  `equationGuids` (`01a232a0-2bdb-78bf-99d1-f5dfa1a1b30b_de`), Platz 2. Von außen ohne Anmeldung angesehen: 5
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 267 Seiten im Kern.
+- **Seite fertig 18:25**: „Die Determinante“ (`seite_det_determinante.py`, Key `DIE_DETERMINANTE`; a1, g1, l1, p1, c1):
+  Fläche mit Vorzeichen mit Figur (Parallelogramm, Winkel von v₂ per Regler, blau/orange), Grundeigenschaften, Gauß,
+  Leibniz, Produktsatz, Cramer, sechs Aufgaben. Platz 1; „Determinanten entwickeln“ jetzt 2, Übungen 3. Gelernt: ein
+  Vieleck mit NaN-Ecken bleibt sichtbar stehen; das inaktive Vieleck fällt jetzt auf den Ursprung zusammen.
+- Seite auf dem Pi angelegt 18:25 (eine Anmeldung, abgemeldet 204): `DIE_DETERMINANTE`, veröffentlicht, 5
+  `equationGuids` (`01a232a3-f76e-7a02-a978-cf65f1853a4f_de`), Platz 1. Von außen ohne Anmeldung angesehen: 5
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 268 Seiten im Kern.
+- Link-Durchlauf Vektorräume, Lineare Abbildungen, Determinanten: 7 Handverweise (Basis, Basiswechsel bei linearen
+  Abbildungen, Determinanten entwickeln, Übungen: Determinanten, Charakteristisches Polynom, Transformationsformel,
+  Eigenwerte und Eigenvektoren), 8 automatische; 13 Seiten geändert, zurückgelesen gleich, zweiter Probelauf 0.
+  Vergleich der 10 berührten Skripte mit dem Pi: 10 von 10 gleich.
+- **Seite fertig 18:40**: „Skalarprodukte und Normen“ (`seite_sp_normen.py`, Key `SKALARPRODUKTE_UND_NORMEN`; s1, s2,
+  g1, f1, n1, c1, c2, c3, c4, w1, w2, p1, p2, a5): drei Regeln, Gram-Matrix, Skalarprodukt für Funktionen, Hinweis
+  hermitesch, Norm, Cauchy-Schwarz mit Beweis (Aufklapper), Winkel und Pythagoras (1 und x auf [0, 1]: 30°),
+  Parallelogrammgleichung und Polarisation, Figur (Ellipse der Länge 1 für G = (1 c; c 1), c per Regler, e₁, e₂ und
+  das senkrechte w), sechs Aufgaben. Grundlagen („Skalarprodukt“, „Norm und Metrik“) verlinkt statt wiederholt.
+  Figur bei c = −0,8, 0 und 0,8 angesehen, Werte wie in Python (w = (±1,333; 1,667), Winkel 143,1° und 36,9°).
+- Seite auf dem Pi angelegt 18:40 (eine Anmeldung, abgemeldet 204): `SKALARPRODUKTE_UND_NORMEN`, veröffentlicht, 14
+  `equationGuids` (`01a232b1-6454-7071-b5fb-2e28b1cf897c_de`), Platz 1. Von außen ohne Anmeldung angesehen: 13
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 269 Seiten im Kern.
+- **Seite fertig 18:52**: „Orthonormalbasen und Gram-Schmidt“ (`seite_sp_gram_schmidt.py`, Key
+  `ORTHONORMALBASEN_UND_GRAM_SCHMIDT`; o1, k1, k2, g1, g2, b1–b4, l1, l2, q1, q2): Orthonormalsysteme und lineare
+  Unabhängigkeit, Koordinaten als Skalarprodukte, Parseval, Gram-Schmidt mit Figur (v₁ = (3, 1), v₂ = (t; 2,5) per
+  Regler, Anteil grün, Rest rot, e₂ fest), Beispiel im Raum, Legendre-Polynome, A = QR, sechs Aufgaben. Figur bei
+  t = −2 und 3,5 wie in Python (⟨e₁, v₂⟩ = −1,11 und 4,11; u₂ = (−0,95; 2,85) und (−0,4; 1,2)). Bei 760 px waren
+  (8) und (11) verkleinert (0,68 und 0,53): u₃ auf drei Zeilen, Legendre-Polynome untereinander; dann nichts mehr.
+- Seite auf dem Pi angelegt 18:52 (eine Anmeldung, abgemeldet 204): `ORTHONORMALBASEN_UND_GRAM_SCHMIDT`,
+  veröffentlicht, 13 `equationGuids` (`01a232bc-af6f-7cb5-969b-01d8b6c0316d_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 13 Gleichungen, 0 von 1 Figuren gezeichnet, keine Fehler; 270 Seiten im Kern.
+- Die Außenansicht beim Anlegen meldete „0 von 1 Figuren gezeichnet“. Geprüft mit eigener Probe (Firefox ohne
+  Fenster, länger gewartet): Die Leitung war langsam (Hauptskript 78 s, Zeichenbibliothek 50 s), danach war die Figur
+  gezeichnet (SVG mit 17 Elementen, Werte bei t = 1: 1,74 und (−0,65; 1,95)). Kein Fehler im Inhalt.
+- **Seite fertig 19:12**: „Orthogonale Projektion und Ausgleichsrechnung“ (`seite_sp_projektion.py`, Key
+  `ORTHOGONALE_PROJEKTION_UND_AUSGLEICHSRECHNUNG`; c1, c2, c3, p1, p2, n1, n2, g1, g2): orthogonales Komplement,
+  (im A)⊥ = ker Aᵀ, Projektion als nächster Punkt, Projektionsmatrizen, Normalgleichungen, kleinste Quadrate (Gauß
+  1801 Ceres, Legendre 1805), Ausgleichsgerade mit Figur (vier Messpunkte, Probegerade durch den Schwerpunkt, Steigung
+  per Regler, Quadrate der Abweichungen als Flächen), sechs Aufgaben. Figur bei b = 0, 1, 2 wie in Python (Summe 6,
+  1, 6). Eine Regressionsseite gab es noch nicht (geprüft); Verweis auf „Messunsicherheit und Fehlerfortpflanzung“.
+- Seite auf dem Pi angelegt 19:12 (eine Anmeldung, abgemeldet 204): `ORTHOGONALE_PROJEKTION_UND_AUSGLEICHSRECHNUNG`,
+  veröffentlicht, 9 `equationGuids` (`01a232ce-df8c-7ee2-8183-074834ba3d59_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 9 Gleichungen, 0 von 1 Figuren gezeichnet, keine Fehler; 271 Seiten im Kern.
+- Außenansicht wieder „0 von 1“ wegen der langsamen Leitung; mit der Probe nachgesehen: gezeichnet (SVG, 38 Elemente,
+  Startwert b = 0,4 mit Summe 2,8 wie in Python).
+- **Seite fertig 19:35**: „Orthogonale Matrizen und Spektralsatz“ (`seite_sp_spektralsatz.py`, Key
+  `ORTHOGONALE_MATRIZEN_UND_SPEKTRALSATZ`; o1, o2, o3, o3b, y1, y2, s1, s2, h1): orthogonale Matrizen (Drehung,
+  Spiegelung, O(n)), symmetrische Matrizen (reelle Eigenwerte mit Beweis im Aufklapper, senkrechte Eigenvektoren),
+  Spektralsatz mit Beweisidee und Figur (A = (2 1; 1 2), x auf dem Einheitskreis per Regler, Ax, Eigenrichtungen),
+  Hauptachsen und Definitheit, Anwendungen (Hesse, Normalmoden, hermitesch), sechs Aufgaben. Figur bei 0°, 30°, 45°,
+  135°, 180° wie in Python (26,6°, 9,9°, Eigenvektor, Eigenvektor, 26,6°). Bei 760 px war (3) verkleinert (0,69):
+  Dreh- und Spiegelmatrix in zwei Gleichungen; dann nichts mehr.
+- Seite auf dem Pi angelegt 19:35 (eine Anmeldung, abgemeldet 204): `ORTHOGONALE_MATRIZEN_UND_SPEKTRALSATZ`,
+  veröffentlicht, 9 `equationGuids` (`01a232e4-1895-7c6e-9611-fc6018ff5a0f_de`), Platz 4. Danach brach `anlegen.sh`
+  wegen der langsamen Leitung ab: Außenansicht ohne Ergebnis, die Seitenliste kam nur halb an (343 KB, `-m 30`).
+  Liste mit 240 s Zeitgrenze neu geholt und geprüft (272 Seiten, 45 Übungsseiten, Plätze 1–4 richtig), Werkzeuge von
+  Hand gespiegelt. Außenansicht mit der Probe (zweiter Ladeversuch): Figur gezeichnet, Startwert 30° mit 9,9°.
+- Werkzeug `anlegen.sh` robuster (20:21): Seitenliste mit 240 s Zeitgrenze, bis zu drei Versuche, erst nach
+  JSON-Prüfung übernommen; `ansehen.py` wartet bis 120 s und übersteht eine leere Antwort.
+- **Seite fertig 20:24**: „Übungen: Skalarprodukt und Orthogonalität“ (`seite_ueb_skalarprodukt.py`, Key
+  `UEBUNGEN_SKALARPRODUKT_UND_ORTHOGONALITAET`, `EXERCISE`): 16 Aufgaben in vier Typen (Skalarprodukte und Normen,
+  Orthonormalbasen, Projektion und Ausgleich, orthogonale und symmetrische Matrizen), alle Zahlen in Python
+  nachgerechnet. Bei 760 px war (2) verkleinert (0,97): Gleichungssystem untereinander; dann nichts mehr.
+- Seite auf dem Pi angelegt 20:24 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_SKALARPRODUKT_UND_ORTHOGONALITAET`,
+  veröffentlicht, 2 `equationGuids` (`01a23310-bef9-75ef-8a64-8fad00894373_de`), Platz 5, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 2 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 273 Seiten im Kern.
+- Link-Durchlauf Skalarprodukt und Orthogonalität (angewendet 20:35): 14 Handverweise (Übungen: Basis und
+  Koordinaten, Periodische Funktionen und Orthogonalität ×3, Hesse-Matrix und Extrema, Kleine Schwingungen und
+  Normalmoden, Schrödinger-Gleichung als Eigenwertgleichung, Norm und Metrik, Kugelflächenfunktionen, Übungen:
+  Eigenwerte und Diagonalisieren, Diagonalisierbarkeit, Skalarprodukt (neuer Punkt „Allgemein“), Messunsicherheit
+  und Fehlerfortpflanzung, Gruppen), 5 automatische; 16 Seiten geändert, zurückgelesen gleich, zweiter Probelauf 0.
+  In 9 Skripten nachgezogen (Skalarprodukt, Diagonalisierbarkeit, Übungen: Basis und Koordinaten haben kein Skript);
+  `seite_ueb_eigenwerte.py`: alte Escape-Warnung `',\ '` → `r',\ '` (Ausgabe gleich). Vergleich der 13 berührten
+  Skripte mit dem Pi: 13 von 13 gleich.
+- **Stück 2 fertig (20:40–20:45):** alle 20 Skripte des Stücks (Lineare Algebra 1 und Kernphysik) neu erzeugt und mit
+  dem Pi verglichen: 20 von 20 gleich. Doku: `konzept-wissensdatenbank.md` 4e (Zeile 2 „fertig 2026-12-01, 20:40“,
+  Absatz mit allen 18 Seiten), `blockcontent.md` Abschnitt „Was an den Seiten zu Lineare Algebra 1 aufgefallen ist“
+  (sechs Punkte), `setup.md` privater Block 17:35 bis 20:40 mit allen IDs, Regel `knowledge-base-module` Stand
+  20:40. `figurprobe.sh`/`.py` zu den Werkzeugen gelegt und gespiegelt.
+- Vorgemerkt 20:47 (0 Treffer geheimer Werte; dabei eine ältere Änderung an `solr-cores/KNOWLEDGE.md` vom 2026-11-29).
+  Zwischenstand an den Nutzer geschickt.
+- **Stück 3 Quantenmechanik: Anfänge, Plan 20:47** (Auftrag 14:03, Konzept 4e Nr. 3). Vorhanden in `QUANTENMECHANIK`
+  (ohne Unterkapitel): 1 „Schrödinger-Gleichung als Eigenwertgleichung“ (Wellenfunktion und Normierung, Orts- und
+  Impulsoperator, Hamilton-Operator, unendlich hoher Topf), 2–9 Kugelkoordinaten bis Zeeman. Der Oszillator steht nur
+  als Ergebnis auf „Rotation und Schwingung von Molekülen“, Materiewellen nur kurz auf „Interferenz“. Es fehlen
+  Hohlraumstrahlung, Photoeffekt, Compton, de Broglie, Unschärfe, endlicher Topf, Tunneleffekt, Oszillator mit
+  Herleitung, Postulate. Plan (Plätze nach dem Einfügen; die vorhandenen 2–9 rücken auf 11–18):
+  1. `HOHLRAUMSTRAHLUNG_UND_PLANCKS_QUANTEN` „Hohlraumstrahlung und Plancks Quanten“ (Wien, Stefan-Boltzmann,
+     Rayleigh-Jeans und die UV-Katastrophe, Plancks Formel; Figur Spektrum mit Temperatur-Regler).
+  2. `PHOTOEFFEKT_UND_COMPTON_EFFEKT` „Photoeffekt und Compton-Effekt“ (E = hf, Austrittsarbeit, Gegenfeldmethode;
+     Photonenimpuls, Compton-Formel; Figur).
+  3. `MATERIEWELLEN_UND_DOPPELSPALT` „Materiewellen und Doppelspalt“ (de Broglie, Davisson-Germer, Doppelspalt mit
+     einzelnen Elektronen, Wahrscheinlichkeitsdeutung; Normierung bleibt auf Platz 5, verlinkt).
+  4. `WELLENPAKETE_UND_UNSCHAERFERELATION` „Wellenpakete und Unschärferelation“ (Überlagerung, Gruppen- und
+     Phasengeschwindigkeit, Δx Δp ≥ ħ/2, Abschätzungen; Beweis über Cauchy-Schwarz verlinkt).
+  5. vorhanden: „Schrödinger-Gleichung als Eigenwertgleichung“.
+  6. `ENDLICHER_POTENTIALTOPF` „Der endliche Potentialtopf“ (gebundene Zustände, Bestimmungsgleichung grafisch,
+     Ausläufer in die Wand; Figur mit Tiefe per Regler).
+  7. `POTENTIALSTUFE_UND_TUNNELEFFEKT` „Potentialstufe und Tunneleffekt“ (Reflexion an der Stufe, Barriere,
+     Durchlässigkeit; Alphazerfall verlinkt auf „Radioaktivität“, Rastertunnelmikroskop).
+  8. `HARMONISCHER_OSZILLATOR` „Der harmonische Oszillator“ (Leiteroperatoren, E = ħω(n + ½), Hermite-Funktionen;
+     Figur n per Regler).
+  9. `POSTULATE_DER_QUANTENMECHANIK` „Die Postulate der Quantenmechanik“ (Zustand, hermitesche Operatoren, Messung,
+     Erwartungswert, Kommutator, Zeitentwicklung; Spektralsatz verlinkt).
+  10. `UEBUNGEN_ANFAENGE_DER_QUANTENMECHANIK` „Übungen: Anfänge der Quantenmechanik“ (16 Aufgaben).
+- Planänderung 20:48 nach Prüfung („jedes Thema nur einmal“): Hohlraumstrahlung, Planck-Gesetz,
+  Ultraviolett-Katastrophe, Wien und Stefan-Boltzmann stehen schon auf „Wärmestrahlung“ (Thermodynamik, Platz 11, mit
+  Figur); die Breiten-Unschärfe von Signalen auf „Fourier-Transformation“ und „Faltung und Delta-Distribution“
+  (Abschnitt „Energie und Unschärfe“). Seite 1 des Plans entfällt, die neuen Seiten verlinken dorthin. Neue Plätze:
+  1 Photoeffekt und Compton-Effekt, 2 Materiewellen und Doppelspalt, 3 Wellenpakete und Unschärferelation,
+  4 vorhanden Schrödinger, 5 Der endliche Potentialtopf, 6 Potentialstufe und Tunneleffekt, 7 Der harmonische
+  Oszillator, 8 Die Postulate der Quantenmechanik, 9 Übungen; die vorhandenen 2–9 rücken auf 10–17.
+- **Seite fertig 20:53**: „Photoeffekt und Compton-Effekt“ (`seite_qm_photoeffekt.py`, Key
+  `PHOTOEFFEKT_UND_COMPTON_EFFEKT`; e1–e4, c0, c1, c2, d1, d2): Beobachtungen, Einsteins Gleichung, Figur 1
+  (Geraden für Cäsium und Zink, Frequenz per Regler, sichtbarer Bereich gelb), Gegenfeldmethode und Millikan,
+  Photonen zählen (1240 eV nm, innerer Photoeffekt verlinkt auf „Halbleiter“), Compton mit Herleitung im Aufklapper
+  und Figur 2 (Impulsdreieck, Winkel per Regler), sechs Aufgaben. Planck und Hohlraum verlinkt auf „Wärmestrahlung“,
+  p = h/λ auf „Energie und Masse“. Figuren bei f = 4, 7, 16 und θ = 0°, 60°, 180° wie in Python (1,65/2,89/6,62 eV;
+  λ′ = λ, 1,5 λ, 3 λ). Konzept 4e Zeile 3 „angefangen“.
+- Seite auf dem Pi angelegt 20:53 (eine Anmeldung, abgemeldet 204): `PHOTOEFFEKT_UND_COMPTON_EFFEKT`,
+  veröffentlicht, 9 `equationGuids` (`01a2332b-734a-7e30-9608-647af2388ccf_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 7 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 274 Seiten im Kern.
+- **Seite fertig 21:01**: „Materiewellen und Doppelspalt“ (`seite_qm_materiewellen.py`, Key
+  `MATERIEWELLEN_UND_DOPPELSPALT`; m1, m2, g1, b1): de Broglie mit Beispielen (Elektron, Neutron, C₆₀, Baseball,
+  relativistisch 200 kV), Davisson und Germer, Thomson, Doppelspalt mit einzelnen Elektronen, Figur (500 Treffer mit
+  festem Zufall, N per Regler, darunter Häufigkeit gegen |ψ|²), Borns Deutung mit Mischglied, sechs Aufgaben. Doppelspalt-
+  Formeln bleiben auf „Interferenz“, Normierung auf „Schrödinger-Gleichung als Eigenwertgleichung“ (verlinkt). Erst
+  175 KB Inhalt (600 Treffer, lange Bedingungsketten), mit Hilfsfunktionen `hy`/`c` und 500 Treffern 108 KB (wie
+  „Radioaktivität“). Balken bei N = 10 wie in Python (3 und 2 Treffer abgeschnitten, sonst je einer).
+- Seite auf dem Pi angelegt 21:01 (eine Anmeldung, abgemeldet 204): `MATERIEWELLEN_UND_DOPPELSPALT`, veröffentlicht,
+  4 `equationGuids` (`01a23332-897b-70e2-b85d-04ce16baff7f_de`), Platz 2. Von außen ohne Anmeldung angesehen: 4
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 275 Seiten im Kern.
+- **Seite fertig 21:07**: „Wellenpakete und Unschärferelation“ (`seite_qm_unschaerfe.py`, Key
+  `WELLENPAKETE_UND_UNSCHAERFERELATION`; w1–w4, u1, u2, v1–v5, s1, s2): ebene Welle und Paket, Gaußsches Paket mit
+  Figur (σ per Regler, oben Re ψ und Hülle, unten |φ(k)|², rot ±Δx und ±Δk), Heisenberg mit Kommutator, Energie und
+  Zeit (Linienbreite), Phasen- und Gruppengeschwindigkeit, Auseinanderlaufen (Elektron 0,1 nm: τ = 1,7·10⁻¹⁶ s; Kugel
+  1 g, 1 µm: 2·10¹⁹ s), Abschätzungen (Bohr-Radius und −13,6 eV, Nullpunktsenergie, keine Elektronen im Kern), sechs
+  Aufgaben. Δt·Δω ≥ ½ bleibt auf „Faltung und Delta-Distribution“, Gruppengeschwindigkeit der Wellen auf „Überlagerung
+  und stehende Wellen“ (verlinkt). „Kasten“ in Aufgabe 6 durch „Potentialtopf“ ersetzt. Figur bei σ = 0,5 und 3 wie
+  in Python (Δk = 1 und 0,17).
+- Seite auf dem Pi angelegt 21:07 (eine Anmeldung, abgemeldet 204): `WELLENPAKETE_UND_UNSCHAERFERELATION`,
+  veröffentlicht, 13 `equationGuids` (`01a23338-6990-7d0a-91f0-ba33eca27a88_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 13 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 276 Seiten im Kern.
+- **Seite fertig 21:19**: „Der endliche Potentialtopf“ (`seite_qm_endlicher_topf.py`, Key `ENDLICHER_POTENTIALTOPF`;
+  t1–t5): Lösungen innen und außen, Eindringtiefe, Anschlussbedingungen, Bestimmungsgleichungen (Newton-Verfahren
+  verlinkt), Zahl der Zustände ⌈2z₀/π⌉, Figur (Topf mit bis zu vier Zuständen, z₀ per Regler; Nullstellen in Python
+  per Bisektion als Tabelle je Reglerstellung), Beispiel 1-nm-Schicht mit 1 eV (0,19 und 0,70 eV statt 0,38 und
+  1,50 eV), sechs Aufgaben. Figur bei z₀ = 1, 3,25, 6 wie in Python (E/V₀ = 0,55; 0,14/0,52/0,99; 0,05/0,2/0,44/0,76).
+- Seite auf dem Pi angelegt 21:19 (eine Anmeldung, abgemeldet 204): `ENDLICHER_POTENTIALTOPF`, veröffentlicht, 5
+  `equationGuids` (`01a23342-d047-7059-8f06-a7f29feb1655_de`), Platz 5. Von außen ohne Anmeldung angesehen: 5
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 277 Seiten im Kern.
+- **Seite fertig 21:25**: „Potentialstufe und Tunneleffekt“ (`seite_qm_tunneleffekt.py`, Key
+  `POTENTIALSTUFE_UND_TUNNELEFFEKT`; p1, p2, b1, b2): Stufe mit Reflexion auch bei E > V₀ (Rechenweg im Aufklapper),
+  Barriere exakt und genähert, Figur (|ψ|² exakt, Energie und Breite per Regler; Formeln in Python gegen die komplexe
+  Rechnung geprüft, Abweichung 10⁻¹⁶), Anwendungen (Alphazerfall U-238/Po-212, Rastertunnelmikroskop, Sonne, Flash),
+  sechs Aufgaben. Figur bei (0,5; 2), (0,1; 0,5), (0,9; 4) wie in Python (T = 21,08 %, 59,76 %, 11,93 %).
+- Seite auf dem Pi angelegt 21:25 (eine Anmeldung, abgemeldet 204): `POTENTIALSTUFE_UND_TUNNELEFFEKT`,
+  veröffentlicht, 4 `equationGuids` (`01a23348-86a9-7f6d-9d3d-a4240f843213_de`), Platz 6. Von außen ohne Anmeldung
+  angesehen: 4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 278 Seiten im Kern.
+- **Seite fertig 21:30**: „Der harmonische Oszillator“ (`seite_qm_oszillator.py`, Key `HARMONISCHER_OSZILLATOR`;
+  o1–o6, o3b, o4b, o4c, h1, h2): Hamilton-Operator, Leiteroperatoren mit Rechenweg, Leiter nach oben und unten,
+  E = ħω(n + ½), Hermite-Funktionen, Figur (Parabel, Niveaus, |ψ_n|² und klassische Dichte, n per Regler; Anteil
+  außerhalb der Umkehrpunkte in Python integriert: 15,73 % bis 7,02 %), Moleküle, Phononen, Photonen, sechs Aufgaben.
+  Die Molekülseite behält Ergebnis und Grundzustand, verweist künftig hierher. Bei 760 px (5) verkleinert (0,96):
+  Kommutator als eigene Gleichung.
+- Seite auf dem Pi angelegt 21:30 (eine Anmeldung, abgemeldet 204): `HARMONISCHER_OSZILLATOR`, veröffentlicht, 11
+  `equationGuids` (`01a2334d-9b5c-7a2e-83d0-4dd65c5f9464_de`), Platz 7. Von außen ohne Anmeldung angesehen: 10
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 279 Seiten im Kern.
+- **Seite fertig 21:35**: „Die Postulate der Quantenmechanik“ (`seite_qm_postulate.py`, Key
+  `POSTULATE_DER_QUANTENMECHANIK`; q1–q8, r1): fünf Postulate (Zustand, hermitesche Operatoren, Bornsche Regel,
+  Zustand nach der Messung, Zeitentwicklung), Erwartungswert und Streuung mit Spin-Figur (θ per Regler, Balken für
+  Messungen längs z und x, Erwartungswerte als Projektionen), Kommutator und Robertson mit Beweis über Cauchy-Schwarz
+  im Aufklapper, sechs Aufgaben. Figur bei 0°, 105°, 270° wie in Python (37 %/98 %, −0,26/0,97); „−0“ bei 270° durch
+  Runden vor dem Vorzeichen behoben.
+- Seite auf dem Pi angelegt 21:35 (eine Anmeldung, abgemeldet 204): `POSTULATE_DER_QUANTENMECHANIK`, veröffentlicht,
+  9 `equationGuids` (`01a23352-03d6-7a48-859a-f859c9640361_de`), Platz 8. Von außen ohne Anmeldung angesehen: 8
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 280 Seiten im Kern.
+- **Seite fertig 21:38**: „Übungen: Anfänge der Quantenmechanik“ (`seite_ueb_qm_anfaenge.py`, Key
+  `UEBUNGEN_ANFAENGE_DER_QUANTENMECHANIK`, `EXERCISE`): 16 Aufgaben in vier Typen (Photonen und Materiewellen,
+  Unschärfe und Wellenpakete, Töpfe und Barrieren, Oszillator und Postulate), alle Zahlen in Python nachgerechnet.
+- Seite auf dem Pi angelegt 21:38 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_ANFAENGE_DER_QUANTENMECHANIK`,
+  veröffentlicht, 1 `equationGuids` (`01a23354-fc8e-7547-9dc7-d6a994c713cb_de`), Platz 9, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 281 Seiten im Kern.
+- Link-Durchlauf Anfänge der Quantenmechanik (angewendet 21:44): 17 Handverweise (Block „# Anfänge der
+  Quantenmechanik (2026-12-01 21:41)“, jetzt 154) auf Schrödinger-Gleichung als Eigenwertgleichung ×3, Rotation und
+  Schwingung von Molekülen, Interferenz, Wärmestrahlung, Energie und Masse, Faltung und Delta-Distribution,
+  Born-Oppenheimer, Radioaktivität, Halbleiter, Gitterschwingungen und Phononen, Drehimpuls, Spin, Skalarprodukte und
+  Normen, Orthogonale Matrizen und Spektralsatz, Wasserstoffatom; dazu automatische Links. 18 Seiten geändert,
+  zurückgelesen gleich, zweiter Probelauf 0. In 17 Skripten nachgezogen; Vergleich der 23 berührten Skripte (dazu alle
+  neuen) mit dem Pi: 23 von 23 gleich.
+- **Stück 3 fertig (21:46):** Konzept 4e Zeile 3 „fertig 2026-12-01, 21:46“ mit Absatz, `blockcontent.md` Abschnitt
+  „Was an den Seiten zu den Anfängen der Quantenmechanik aufgefallen ist“ (fünf Punkte), `setup.md` privater Block
+  20:47 bis 21:46 mit allen IDs, Regel `knowledge-base-module` Stand 21:46, Werkzeuge gespiegelt.
+- Vorgemerkt 21:46 (0 Treffer geheimer Werte). Zwischenbericht zu Stück 3 an den Nutzer.
+- **Stück 4 Atomphysik, Plan** (Auftrag 14:03, Konzept 4e Nr. 4). Neues Kapitel `PHYSIK/ATOMPHYSIK` „Atomphysik“ ohne
+  Unterkapitel, Platz 10 zwischen Quantenmechanik und Molekülphysik. Vorhanden und nur verlinkt: Ablenkwinkel der
+  Rutherford-Streuung („Zentralkräfte und Zweikörperproblem“), Pauli-Prinzip und 2n² („Spin und Stern-Gerlach-Versuch“),
+  exakte Energien und Orbitale des Wasserstoffs („Wasserstoffatom: Radialgleichung und Orbitale“), Feinstruktur, Zeeman.
+  Seiten:
+  1. `RUTHERFORD_STREUUNG_UND_ATOMKERN` „Rutherford-Streuung und der Atomkern“ (Wirkungsquerschnitt aus b(θ),
+     Geiger und Marsden, Kerngröße; Figur Bahnen je Stoßparameter).
+  2. `SPEKTRALLINIEN_UND_BOHRSCHES_ATOMMODELL` „Spektrallinien und das Bohrsche Atommodell“ (Balmer, Rydberg, Serien,
+     Bohrs Postulate, reduzierte Masse und Deuterium, wasserstoffähnliche Ionen, Grenzen; Figur Termschema).
+  3. `FRANCK_HERTZ_VERSUCH` „Der Franck-Hertz-Versuch“ (Stromkurve mit Regler, 4,9 eV, UV-Linie).
+  4. `MEHRELEKTRONENATOME_UND_PERIODENSYSTEM` „Mehrelektronenatome und Periodensystem“ (Abschirmung,
+     Besetzungsreihenfolge, Hundsche Regeln; Figur Ionisierungsenergien).
+  5. `ROENTGENSTRAHLUNG` „Röntgenstrahlung und das Moseley-Gesetz“ (Bremsstrahlung, Duane-Hunt, Kα, Moseley; Figur
+     Spektrum einer Röhre mit Spannung per Regler).
+  6. `UEBERGAENGE_UND_EINSTEIN_KOEFFIZIENTEN` „Übergänge, Lebensdauer und Einstein-Koeffizienten“ (Absorption,
+     spontane und erzwungene Emission, Linienbreiten, Auswahlregeln, Besetzungsumkehr als Vorstufe des Lasers).
+  7. `UEBUNGEN_ATOMPHYSIK` „Übungen: Atomphysik“ (16 Aufgaben).
+- Kapitel angelegt 21:49 (`pi_gliederung.py`, eine Anmeldung, abgemeldet 204): `PHYSIK/ATOMPHYSIK` „Atomphysik“ (id 74),
+  Reihenfolge der Physik-Kapitel gesetzt (200), Atomphysik auf Platz 10.
+- **Seite fertig 21:52**: „Rutherford-Streuung und der Atomkern“ (`seite_at_rutherford.py`, Key
+  `RUTHERFORD_STREUUNG_UND_ATOMKERN`; r1–r4): Geiger und Marsden, Ablenkwinkel (verlinkt auf Zentralkräfte), Figur
+  (Hyperbelbahnen für zehn Stoßparameter, Energie per Regler, am Bildrand abgeschnitten), Wirkungsquerschnitt mit
+  Rechenweg, Beispiel Gold 7,7 MeV (14,8 fm, Anteil 4·10⁻⁵ bei 1 µm), Kernradius, sechs Aufgaben. Figur bei E = 0,5,
+  1, 4 wie in Python (127°/53°, 90°/28°, 28°/7°).
+- Seite auf dem Pi angelegt 21:52 (eine Anmeldung, abgemeldet 204): `RUTHERFORD_STREUUNG_UND_ATOMKERN`,
+  veröffentlicht, 4 `equationGuids` (`01a23361-7e67-7aa0-8513-d08d78d7ef01_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 282 Seiten im Kern.
+- **Seite fertig 21:58**: „Spektrallinien und das Bohrsche Atommodell“ (`seite_at_bohr.py`, Key
+  `SPEKTRALLINIEN_UND_BOHRSCHES_ATOMMODELL`; b1–b4, b2b): Linienspektrum, Rydberg-Formel und Serien, Bohrs drei
+  Postulate mit Rechenweg, Termschema als Figur (Serie und oberes Niveau per Regler, λ und Farbbereich), reduzierte
+  Masse und Deuterium (0,18 nm), Ionen mit einem Elektron, Grenzen des Modells, sechs Aufgaben. Figur bei 3→2, 6→2,
+  6→1, 4→3 wie in Python (656,5 / 410,3 / 93,8 / 1875,6 nm). Bei 760 px (2) verkleinert (0,88): a₀ eigene Gleichung.
+- Seite auf dem Pi angelegt 21:58 (eine Anmeldung, abgemeldet 204): `SPEKTRALLINIEN_UND_BOHRSCHES_ATOMMODELL`,
+  veröffentlicht, 5 `equationGuids` (`01a23366-f65c-777f-ae96-dc34115f1658_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 283 Seiten im Kern.
+- **Seite fertig 22:03**: „Der Franck-Hertz-Versuch“ (`seite_at_franck_hertz.py`, Key `FRANCK_HERTZ_VERSUCH`; f1):
+  Aufbau, Stromkurve nach einem einfachen Modell (ausdrücklich als Modell gekennzeichnet; Kontaktspannung 2,7 V,
+  Maxima bei 6,9 / 11,8 / 16,7 / 21,6 / 26,5 V) mit Spannung per Regler und Anregungszonen in der Röhre, Linie bei
+  254 nm, Neon, sechs Aufgaben. Erst zählte die Röhre ohne Kontaktspannung (6 Zonen bei 30 V gegen 5 Einbrüche);
+  jetzt rechnen Röhre und Kurve beide mit U − 2,7 V (bei 30 V fünf, bei 15 V zwei Zonen bei 0,40 und 0,80).
+- Seite auf dem Pi angelegt 22:03 (eine Anmeldung, abgemeldet 204): `FRANCK_HERTZ_VERSUCH`, veröffentlicht, 1
+  `equationGuids` (`01a2336b-9023-7df7-bb99-24396b05eb00_de`), Platz 3. Von außen ohne Anmeldung angesehen: 1
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 284 Seiten im Kern.
+- **Seite fertig 22:07**: „Mehrelektronenatome und Periodensystem“ (`seite_at_periodensystem.py`, Key
+  `MEHRELEKTRONENATOME_UND_PERIODENSYSTEM`; m1, m2): Abschirmung und Z_eff (Li 1,26), Abhängigkeit von ℓ,
+  Besetzungsreihenfolge, Perioden 2/8/8/18/18/32/32 (statt 2n², Pauli verlinkt), Figur (erste Ionisierungsenergien
+  Z = 1–20 als Tabellenwerte, Element per Regler mit Konfiguration und Grundzustand), Hundsche Regeln mit C, N, O,
+  sechs Aufgaben. Figur bei Z = 1, 8, 19 angesehen (H 13,60; O 13,62 ³P₂; K 4,34).
+- Seite auf dem Pi angelegt 22:07 (eine Anmeldung, abgemeldet 204): `MEHRELEKTRONENATOME_UND_PERIODENSYSTEM`,
+  veröffentlicht, 2 `equationGuids` (`01a2336e-fadb-72f1-9907-3d9a03c9acde_de`), Platz 4. Von außen ohne Anmeldung
+  angesehen: 2 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 285 Seiten im Kern.
+- **Seite fertig 22:11**: „Röntgenstrahlung und das Moseley-Gesetz“ (`seite_at_roentgen.py`, Key `ROENTGENSTRAHLUNG`;
+  x1, x2): Röhre, Bremsstrahlung und Duane-Hunt, K-Linien und Moseley (Cu 8,0 keV/155 pm gegen gemessen 8,05/154),
+  Figur (Spektrum einer Molybdän-Röhre als Modell: Kramers-Band und Kα/Kβ erst über 20 kV, Spannung per Regler),
+  Anwendungen, sechs Aufgaben. Figur bei 15, 30, 40 kV angesehen (λmin 82,7 / 41,3 / 31,0 pm). Erst `max` und
+  `?:` im Figurtext (gibt es in JessieCode nicht sicher), ersetzt durch eine Hilfsfunktion; bei 760 px (2) verkleinert
+  (0,73): Moseley-Gleichung auf zwei Zeilen.
+- Seite auf dem Pi angelegt 22:11 (eine Anmeldung, abgemeldet 204): `ROENTGENSTRAHLUNG`, veröffentlicht, 2
+  `equationGuids` (`01a23373-28dc-7ffc-a846-6a8b933ae9f8_de`), Platz 5. Von außen ohne Anmeldung angesehen: 2
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 286 Seiten im Kern.
+- **Seite fertig 22:16**: „Übergänge, Lebensdauer und Einstein-Koeffizienten“ (`seite_at_einstein.py`, Key
+  `UEBERGAENGE_UND_EINSTEIN_KOEFFIZIENTEN`; e1–e7, e2c, e4b): drei Vorgänge, Einstein-Relationen aus Planck mit
+  Rechenweg, Lebensdauer, natürliche und Doppler-Breite (Na 1,7 GHz gegen 10 MHz), Auswahlregeln und metastabile
+  Zustände (21-cm-Linie verlinkt auf „Feinstruktur“, dort geprüft), Besetzungsumkehr mit Figur (zwei gegen vier
+  Niveaus, Pumprate per Regler), sechs Aufgaben. Laser nur als Ausblick ohne Seitentitel (kommt mit Stück 8).
+  Figur bei W = 0, 2, 10 A wie in Python (0,4 und 0,67 bei 2 A).
+- Seite auf dem Pi angelegt 22:16 (eine Anmeldung, abgemeldet 204): `UEBERGAENGE_UND_EINSTEIN_KOEFFIZIENTEN`,
+  veröffentlicht, 9 `equationGuids` (`01a23376-fc02-7f1f-a5f2-bf30b5b760e9_de`), Platz 6. Von außen ohne Anmeldung
+  angesehen: 8 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 287 Seiten im Kern.
+- **Seite fertig 22:21**: „Übungen: Atomphysik“ (`seite_ueb_atomphysik.py`, Key `UEBUNGEN_ATOMPHYSIK`, `EXERCISE`;
+  s1, m3 als Gleichungen): 16 Aufgaben in vier Typen (Rutherford und Kern, Spektren, mehrere Elektronen und
+  Röntgenlinien, Übergänge), alle Zahlen in Python nachgerechnet. Erst ohne Gleichung (Messung fand keine Zeilen,
+  Übungsseiten brauchen eine), dann zwei Aufgaben mit Gleichung; bei 760 px (1) verkleinert (0,75): R_H in den Text.
+- Seite auf dem Pi angelegt 22:21 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_ATOMPHYSIK`, veröffentlicht, 2
+  `equationGuids` (`01a2337c-0c89-7ff6-b7fa-436b2778024a_de`), Platz 7, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 2 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 288 Seiten im Kern.
+- Link-Durchlauf Atomphysik (angewendet 22:26): 14 Handverweise (Block „# Atomphysik (2026-12-01 22:23)“, jetzt 168)
+  auf Zentralkräfte, Wasserstoffatom ×2 (dabei „2, 8 und 18 sind die Längen der Perioden“ berichtigt), Spin, Zeeman,
+  Rotation und Schwingung, Der Hertzsche Dipol, Weitere Verteilungen, Molekülorbitale, Wellenpakete, Radioaktivität,
+  Kristallstruktur, dazu zwei eigene Seiten: Ich hatte „Hertzscher Dipol“ statt „Der Hertzsche Dipol“ geschrieben
+  (Probelauf meldete „Titel ohne Seite“), auf dem Pi und in den Skripten berichtigt. 13 Seiten geändert, zurückgelesen
+  gleich, zweiter Probelauf 0; 18 Skripte mit dem Pi verglichen: 18 von 18 gleich.
+- **Stück 4 fertig (22:27):** Konzept 4e Zeile 4 „fertig 2026-12-01, 22:27“ mit Absatz, `blockcontent.md` Abschnitt
+  „Was an den Seiten zur Atomphysik aufgefallen ist“ (fünf Punkte), `setup.md` privater Block 21:48 bis 22:27 mit allen
+  IDs, Regel `knowledge-base-module` Stand 22:27, Werkzeuge gespiegelt.
+- Vorgemerkt 22:28 (0 Treffer). Zwischenbericht zu Stück 4 an den Nutzer.
+- **Stück 5 Kern-, Teilchen- und Astrophysik, Plan** (Konzept 4e Nr. 5; Kapitel id 70 mit Unterkapiteln KERNPHYSIK 71,
+  TEILCHENPHYSIK 72, ASTROPHYSIK 73). Vorhanden: „Radioaktivität“, „Zerfallsketten und Altersbestimmung“; Massendefekt am
+  Heliumkern auf „Energie und Masse“; Neutronensterne, Schwarze Löcher, Friedmann und Hintergrundstrahlung in der ART.
+  Neue Seiten (Platz im Unterkapitel):
+  - KERNPHYSIK: 3 `KERNAUFBAU_UND_BINDUNGSENERGIE` „Kernaufbau und Bindungsenergie“ (Nuklidkarte, Bindungsenergie je
+    Nukleon, Tröpfchenmodell mit Figur), 4 `KERNSPALTUNG_UND_KERNFUSION` „Kernspaltung und Kernfusion“, 5
+    `UEBUNGEN_KERNPHYSIK` „Übungen: Kernphysik“.
+  - TEILCHENPHYSIK: 1 `TEILCHEN_UND_WECHSELWIRKUNGEN` „Teilchen und Wechselwirkungen: das Standardmodell“, 2
+    `ERHALTUNGSSAETZE_UND_ZERFAELLE` „Erhaltungssätze, Zerfälle und Feynman-Diagramme“, 3 `BESCHLEUNIGER_UND_DETEKTOREN`
+    „Beschleuniger und Detektoren“, 4 `UEBUNGEN_TEILCHENPHYSIK` „Übungen: Teilchenphysik“.
+  - ASTROPHYSIK: 1 `STERNE_ENERGIE_UND_ENTWICKLUNG` „Sterne: Energiequelle und Entwicklung“, 2 `STERNLEICHEN` „Weiße
+    Zwerge, Neutronensterne und Schwarze Löcher“, 3 `URKNALL_UND_ELEMENTE` „Urknall und die Entstehung der Elemente“, 4
+    `UEBUNGEN_ASTROPHYSIK` „Übungen: Astrophysik“.
+- 22:29–22:31 Seite „Kernaufbau und Bindungsenergie“ geschrieben (`seite_kp_bindung.py`), Inhalt ohne Formelfehler, Figur bei A = 10, 56, 238 gezeichnet; weiter im Abschnitt 2026-12-02 06:36.
+
+## 2026-11-30 22:47 – Auftrag: Integralrechnung in Analysis 1
+
+- Ansage (wörtlich, Antwort auf meine Frage, ob ich die fehlende Integralrechnung ergänzen soll): „ja mach“.
+- Geprüft: Unterkapitel `MATHE/ANALYSIS_EINS/INTEGRALRECHNUNG` (id 37) gibt es, ohne Seiten. Integrale werden schon
+  benutzt (Mehrfach-, Kurven- und Oberflächenintegrale, Bogenlänge, Fourier, Residuensatz, Statistik, Arbeit), aber
+  die Grundlagen fehlen. Ebenfalls leer: Reelle Zahlen, Folgen, Reihen, Stetigkeit, Elementare Funktionen,
+  Funktionenfolgen; Differentialrechnung hat nur Newton-Verfahren und Taylor (im Bericht nennen, nicht bauen).
+- Plan: neun Seiten im Unterkapitel Integralrechnung, Titel genau so, je mit Figur und Aufgaben: 1 „Das bestimmte
+  Integral und Riemann-Summen“, 2 „Stammfunktion und Hauptsatz“, 3 „Partielle Integration“, 4 „Integration durch
+  Substitution“, 5 „Partialbruchzerlegung“, 6 „Uneigentliche Integrale“, 7 „Anwendungen der Integralrechnung“,
+  8 „Numerische Integration“ (verwandt), 9 „Übungen: Integralrechnung“. Danach Links (auch von den Seiten, die
+  Integrale schon benutzen), Vergleich, Doku.
+- **Seite 1 fertig 22:51**: „Das bestimmte Integral und Riemann-Summen“ (`seite_int_riemann.py`, Unterkapitel
+  `INTEGRALRECHNUNG`; r1, r3, r4, e1, e2, e2b, e3, m1, m2): Riemann-Summen mit Figur (JSXGraph `riemannsum`,
+  n und Art per Regler; die Summe rechnet die Figur selbst, weil JessieCode `.Value()` daran nicht erlaubt),
+  Definition, ∫x² aus der Definition, Rechenregeln, Mittelwertsatz, sechs Aufgaben.
+- Seite auf dem Pi angelegt 22:51 (eine Anmeldung, abgemeldet 204): `BESTIMMTES_INTEGRAL_UND_RIEMANN_SUMMEN`,
+  veröffentlicht, 9 `equationGuids` (`01a22e71-2fd2-73dc-9ab9-f459fb37a0d6_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 9 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 211 Seiten im Kern.
+- **Seite 2 fertig 22:56**: „Stammfunktion und Hauptsatz“ (`seite_int_hauptsatz.py`; i1, h1, h1_a, s1, t1, h2, h3,
+  h4): Integralfunktion mit Figur (Fläche bis x oben, F mit Tangente unten; Fläche als feine Riemann-Summe zwischen
+  Achse und Kurve, weil eine geschlossene Kurve am Sprung abriss), Hauptsatz beide Teile, Grundintegrale als Tabelle
+  (`\hline` kennt der Prüfer nicht, deshalb `{l|l}`), Physik, variable Grenzen, sechs Aufgaben.
+- Seite auf dem Pi angelegt 22:56 (eine Anmeldung, abgemeldet 204): `STAMMFUNKTION_UND_HAUPTSATZ`, veröffentlicht, 8
+  `equationGuids` (`01a22e75-2dad-7a9d-874a-18431fad7703_de`), Platz 2. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 212 Seiten im Kern.
+- **Seite 3 fertig 22:59**: „Partielle Integration“ (`seite_int_partiell.py`; p1, p2, b1–b7): Regel, LIATE,
+  geometrische Bedeutung mit Figur (zwei Flächen aus Polygonen mit 24 beweglichen Ecken), Beispiele (Potenzen,
+  Faktor 1, im Kreis, Reduktionsformel/Wallis, mit Grenzen), sechs Aufgaben (u. a. Gammafunktion, Fourier-Koeffizienten).
+- Seite auf dem Pi angelegt 22:59 (eine Anmeldung, abgemeldet 204): `PARTIELLE_INTEGRATION`, veröffentlicht, 9
+  `equationGuids` (`01a22e78-9d0f-764a-b18d-74cf92f30009_de`), Platz 3. Von außen ohne Anmeldung angesehen: 9
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 213 Seiten im Kern.
+- **Seite 4 fertig 23:02**: „Integration durch Substitution“ (`seite_int_substitution.py`; s1–s6): Regel mit
+  Figur (gleich große Flächen über x und über u = x², Regler b), lineare und logarithmische Substitution, Beispiele,
+  Substitution rückwärts (Kreis, sinh, Weierstraß), sechs Aufgaben (u. a. Ellipse, Normierung der Normalverteilung).
+- Seite auf dem Pi angelegt 23:02 (eine Anmeldung, abgemeldet 204): `INTEGRATION_DURCH_SUBSTITUTION`,
+  veröffentlicht, 6 `equationGuids` (`01a22e7b-335a-7733-b329-f0c4f6e44711_de`), Platz 4. Von außen ohne Anmeldung
+  angesehen: 6 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 214 Seiten im Kern.
+- **Seite 5 fertig 23:06**: „Partialbruchzerlegung“ (`seite_int_partialbruch.py`; p1–p3, b1, b2, i1, i2):
+  Polynomdivision, Ansatz-Tabelle (ohne Wörter in der Formel), Zuhaltemethode, Teile integrieren, Figur zu
+  1/(x² + q) (ln, Doppelpol, arctan), sechs Aufgaben (u. a. logistisch, Laplace). Partialbrüche wurden auf
+  „Laplace-Transformation“ und „Trennung der Variablen“ schon benutzt; beim Link-Durchlauf dorthin verlinken.
+- Seite auf dem Pi angelegt 23:06 (eine Anmeldung, abgemeldet 204): `PARTIALBRUCHZERLEGUNG`, veröffentlicht, 7
+  `equationGuids` (`01a22e7e-e365-77ea-9d99-d4228c58f5c8_de`), Platz 5. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 215 Seiten im Kern.
+- **Seite 6 fertig 23:10**: „Uneigentliche Integrale“ (`seite_int_uneigentlich.py`; u1–u4, k1, w1): zwei Arten,
+  Hauptwert, Potenzen als Maßstab mit Figur (p und Abschnitt b per Regler, beide Seiten), Vergleichskriterium,
+  bedingte Konvergenz, wichtige Werte (Gauß verlinkt auf „Transformationsformel“ g4), Arbeit ins Unendliche,
+  sechs Aufgaben (u. a. Gabriels Horn, C-14).
+- Seite auf dem Pi angelegt 23:10 (eine Anmeldung, abgemeldet 204): `UNEIGENTLICHE_INTEGRALE`, veröffentlicht, 6
+  `equationGuids` (`01a22e82-829d-7469-a4f6-5b44cb050e65_de`), Platz 6. Von außen ohne Anmeldung angesehen: 6
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 216 Seiten im Kern.
+- **Seite 7 fertig 23:13**: „Anwendungen der Integralrechnung“ (`seite_int_anwendungen.py`; a1, v0–v2, m1, s1, s2,
+  g1): Fläche zwischen Kurven, Cavalieri, Rotationskörper mit Figur (Vase mit Querschnitten, Regler b), Schalen,
+  Mantelfläche, Schwerpunkt, Guldin, Physik; Bogenlänge und Trägheitsmoment nur verlinkt; sechs Aufgaben.
+- Seite auf dem Pi angelegt 23:13 (eine Anmeldung, abgemeldet 204): `ANWENDUNGEN_DER_INTEGRALRECHNUNG`,
+  veröffentlicht, 8 `equationGuids` (`01a22e85-1cc5-79bf-ac24-90e79923b94d_de`), Platz 7. Von außen ohne Anmeldung
+  angesehen: 8 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 217 Seiten im Kern.
+- **Seite 8 fertig 23:17**: „Numerische Integration“ (`seite_int_numerisch.py`; n1, n2, n4, f1, f2, r1): Mittelpunkt,
+  Trapez, Simpson mit Figur (`riemannsum` mit 'trapezoidal'/'simpson', Summe selbst gerechnet, deutsche Zahlen
+  über eigene Formatfunktion), Fehler, Beispiel e^(−x²), Richardson, Romberg, Gauß, sechs Aufgaben.
+- Seite auf dem Pi angelegt 23:17 (eine Anmeldung, abgemeldet 204): `NUMERISCHE_INTEGRATION`, veröffentlicht, 6
+  `equationGuids` (`01a22e89-2fc9-7824-b454-8a0b3e19cc5d_de`), Platz 8. Von außen ohne Anmeldung angesehen: 6
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 218 Seiten im Kern.
+- **Seite 9 fertig 23:20**: „Übungen: Integralrechnung“ (`seite_ueb_integral.py`, Art `EXERCISE`): 25 neue Aufgaben in
+  sechs Typen. Alle neun Seiten im Unterkapitel Integralrechnung stehen; 219 Seiten, 35 Übungsseiten.
+- Seite auf dem Pi angelegt 23:20 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_INTEGRALRECHNUNG`, veröffentlicht, 2
+  `equationGuids` (`01a22e8b-cd7d-79f3-89be-fb5919ff6e90_de`), Platz 9, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 2 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 219 Seiten im Kern.
+- **Link-Durchlauf fertig**: Probelauf 18 neue Links auf 15 Seiten (7 Vorwärtsverweise, 11 Sätze von Hand: Laplace und
+  Trennung → Partialbruchzerlegung; Trennung, Transformationsformel, Bogenlänge → Substitution; Gradientenfelder,
+  Wahrscheinlichkeit → Hauptsatz; Normalverteilung → numerische Integration; Residuen-Integrale → uneigentliche
+  Integrale; Fourier-Reihen, lineare DGL erster Ordnung → partielle Integration); angewendet (eine Anmeldung,
+  abgemeldet 204), 15 von 15 zurückgelesen und gleich; zweiter Probelauf 0. Dieselben Änderungen in elf älteren
+  Skripten; `pi_vergleich.py`: 19 von 19 gleich, 103 Links. 219 Seiten, 35 Übungsseiten.
+- **Doku fertig**: Konzept Abschnitt 4d (neu, mit den weiter leeren Unterkapiteln), Lücke in 4c als erledigt markiert,
+  `blockcontent.md` Abschnitt „Integralrechnung“ (sechs Punkte), `setup.md` privater Block mit allen ids, Regel
+  `knowledge-base-module` (Stand 23:25).
+- **Vorgemerkt 23:26** (`vormerken.sh`): Dateien unter `docu/`; Treffer geheimer Werte: 0; HEAD weiter `e131ab4`,
+  nichts committet. Kein Code geändert, kein Bau. **Auftrag 22:47 erledigt.** Nicht selbst gesehen: Regler auf dem
+  Pi bedient, Links dort angeklickt, Telefon, Chrome.
+- **23:26 Bericht gegeben.** Nächster Auftrag: Abschnitt „2026-12-01 14:03“ darüber.
+
+## 2026-11-30 21:53 – Auftrag: Lagrange-Mechanik, extra ausführlich, mit vielen Beispielaufgaben
+
+- Ansage (wörtlich, Antwort auf meine Frage nach der Lagrange-Mechanik): „ja bitte extra ausführlich lagrange
+  mechanik mit genügend beispielaufgaben“.
+- Geprüft (Regel: genannte Themen prüfen, Verwandtes mitnehmen): Vorhanden und nur verlinkt: Lagrange-Multiplikatoren
+  („Extrema mit Nebenbedingungen“), zwei gekoppelte Pendel und ω₀ aus V″ („Schwingungen“), Systeme linearer
+  Differentialgleichungen, Wirkung und Lagrangedichte der Felder („Feldtheorie: der Feldstärketensor“), effektives
+  Potential der ART, Kepler. Fehlt: Zwangsbedingungen, d’Alembert, Lagrange-Gleichungen, Variationsrechnung,
+  Noether, Normalmoden als Verfahren, Hamilton-Mechanik.
+- Plan: in `PHYSIK/MECHANIK` nach „Übungen: Mechanik“ (Plätze 9 bis 18) zehn Seiten, Titel genau so, je mit Figur und
+  Aufgaben: 9 „Zwangsbedingungen und generalisierte Koordinaten“, 10 „Das Prinzip von d’Alembert und die
+  Lagrange-Gleichungen“, 11 „Lagrange-Gleichungen: Beispiele Schritt für Schritt“, 12 „Variationsrechnung und
+  Hamiltonsches Prinzip“, 13 „Zwangskräfte und Lagrange-Multiplikatoren“, 14 „Erhaltungsgrößen und das
+  Noether-Theorem“, 15 „Zentralkräfte und Zweikörperproblem“, 16 „Kleine Schwingungen und Normalmoden“,
+  17 „Hamilton-Mechanik“ (verwandt), 18 „Übungen: Lagrange- und Hamilton-Mechanik“. Danach Links, Vergleich, Doku.
+- **Seite 9 fertig 21:58**: „Zwangsbedingungen und generalisierte Koordinaten“ (`seite_lg_zwang.py`; z1, f1, q1, q2,
+  t1, t2, t2b, d1, d1b, d2, d3): Freiheitsgrade, holonom/skleronom/rheonom/nicht holonom, generalisierte Koordinaten,
+  Konfigurationsraum mit Figur (Doppelpendel und Torus, zwei Regler), T als quadratische Form, Doppelpendel,
+  Zwangskräfte, sechs Aufgaben. Gelernt: Der Prüfer kennt `\dots` nicht, `\ldots` geht.
+- Seite auf dem Pi angelegt 21:58 (eine Anmeldung, abgemeldet 204):
+  `ZWANGSBEDINGUNGEN_UND_GENERALISIERTE_KOORDINATEN`, veröffentlicht, 11 `equationGuids`
+  (`01a22e40-e6c6-7863-9e8e-6b936f05c599_de`), Platz 9. Von außen ohne Anmeldung angesehen: 10 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 201 Seiten im Kern.
+- **Seite 10 fertig 22:04**: „Das Prinzip von d’Alembert und die Lagrange-Gleichungen“ (`seite_lg_lagrange.py`;
+  v1, v2, a1, g1, g2, h1, h2, l0, l1, l2, b1–b4): virtuelle Arbeit mit Figur (Pendel, F, Z, δr, Regler 0°–80°),
+  Hebel, d’Alembert, generalisierte Kräfte, Herleitung (Rechenweg), L = T − V, Rezept, Pendel, Fallmaschine,
+  sechs Aufgaben (Hebel, Feder, schiefe Ebene mit Reibung, Rolle mit Trägheit, Eichung, Dissipationsfunktion).
+- Seite auf dem Pi angelegt 22:04 (eine Anmeldung, abgemeldet 204):
+  `PRINZIP_VON_D_ALEMBERT_UND_LAGRANGE_GLEICHUNGEN`, veröffentlicht, 14 `equationGuids`
+  (`01a22e46-5033-773e-81c4-1ea726a04c0a_de`), Platz 10. Von außen ohne Anmeldung angesehen: 12 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 202 Seiten im Kern.
+- **Seite 11 fertig 22:10**: „Lagrange-Gleichungen: Beispiele Schritt für Schritt“ (`seite_lg_beispiele.py`, Key
+  `LAGRANGE_GLEICHUNGEN_BEISPIELE`; r1, k1–k3, w1, w2, w2b, p1, p2, z1, z2, s1, s2, d1, d2, f1–f3, e1–e3): neun
+  durchgerechnete Systeme (Draht, Ring mit Figur „effektives Potential, Symmetriebrechung“, Keil, bewegte
+  Aufhängung, Rollen, Kugel- und Kegelpendel, Doppelpendel, Federpendel, Ladung im Feld), sechs Aufgaben.
+  Bei 760 waren sechs Gleichungen zu breit; geteilt, danach keine.
+- Seite auf dem Pi angelegt 22:10 (eine Anmeldung, abgemeldet 204): `LAGRANGE_GLEICHUNGEN_BEISPIELE`,
+  veröffentlicht, 21 `equationGuids` (`01a22e4b-2768-7d8a-9698-4cb65a5232ca_de`), Platz 11. Von außen ohne Anmeldung
+  angesehen: 20 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 203 Seiten im Kern.
+- **Seite 12 fertig 22:16**: „Variationsrechnung und Hamiltonsches Prinzip“ (`seite_lg_variation.py`; j1–j4, el, b1,
+  c1–c3, k1, h1–h3): Funktionale, Euler-Lagrange mit Figur (Länge benachbarter Wege, L(ε)), Beltrami,
+  Brachistochrone mit Figur (Zykloide gegen Gerade, Regler für das Ziel), Kettenlinie, Hamiltonsches Prinzip,
+  relativistische Wirkung, Ausblick Felder und Feynman, sechs Aufgaben. Aufgefallen: In Analysis 1 fehlt die
+  Integralrechnung ganz (auch partielle Integration); hier nur die Formel im Text, im Bericht nennen.
+  Für den Link-Durchlauf merken: Geodäten (Euler-Lagrange im Rechenweg) und Feldstärketensor (Ausblick Wirkung)
+  von Hand auf diese Seite verlinken.
+- Seite auf dem Pi angelegt 22:16 (eine Anmeldung, abgemeldet 204): `VARIATIONSRECHNUNG_UND_HAMILTONSCHES_PRINZIP`,
+  veröffentlicht, 13 `equationGuids` (`01a22e50-c0ff-7f1e-b2b8-2cfb7ce8fc64_de`), Platz 12. Von außen ohne Anmeldung
+  angesehen: 11 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 204 Seiten im Kern.
+- **Seite 13 fertig 22:19**: „Zwangskräfte und Lagrange-Multiplikatoren“ (`seite_lg_multiplikatoren.py`; m1–m4,
+  p1–p3, k1, k2, a1, c1): Methode mit Herleitung, erste Art, Bedingungen an Geschwindigkeiten, Seilkraft des Pendels
+  mit Figur (Startwinkel 10°–170°, schlaffes Seil grau), Abheben von der Kuppe (48,2°), Fallmaschine, Kette,
+  sechs Aufgaben (u. a. Dido, rollende Scheibe nicht holonom).
+- Seite auf dem Pi angelegt 22:19 (eine Anmeldung, abgemeldet 204): `ZWANGSKRAEFTE_UND_LAGRANGE_MULTIPLIKATOREN`,
+  veröffentlicht, 11 `equationGuids` (`01a22e54-1818-7137-a811-95f8383df8db_de`), Platz 13. Von außen ohne Anmeldung
+  angesehen: 11 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 205 Seiten im Kern.
+- **Seite 14 fertig 22:23**: „Erhaltungsgrößen und das Noether-Theorem“ (`seite_lg_noether.py`; z1, e1–e3, n1, n2):
+  zyklische Koordinaten, h und Energie (mit Gegenbeispiel drehender Draht), Noether mit Beweis, Figur (Oszillator,
+  Drehsymmetrie per Regler gebrochen, L_z(t) und E), Tabelle Symmetrie → Erhaltungsgröße, Runge-Lenz, sechs
+  Aufgaben (u. a. Schraubensymmetrie, Galilei → Schwerpunktsatz).
+- Seite auf dem Pi angelegt 22:23 (eine Anmeldung, abgemeldet 204): `ERHALTUNGSGROESSEN_UND_NOETHER_THEOREM`,
+  veröffentlicht, 6 `equationGuids` (`01a22e57-4ea6-70f2-be57-2b5c2dcab8c3_de`), Platz 14. Von außen ohne Anmeldung
+  angesehen: 6 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 206 Seiten im Kern.
+- **Seite 15 fertig 22:28**: „Zentralkräfte und Zweikörperproblem“ (`seite_lg_zentral.py`; z0, z1, z1b, c1–c3, c3b,
+  b1–b3, r1): reduzierte Masse (Erde–Mond, Sonne–Jupiter, Wasserstoff), effektives Potential mit Figur (Kepler,
+  ℓ und E per Regler, Bahn daneben, zu kleine Energie wird auf den Kreis begrenzt), Binet, Exzentrizität,
+  Runge-Lenz, Bertrand, Rutherford, sechs Aufgaben. Kepler-Gesetze nur verlinkt.
+- Seite auf dem Pi angelegt 22:28 (eine Anmeldung, abgemeldet 204): `ZENTRALKRAEFTE_UND_ZWEIKOERPERPROBLEM`,
+  veröffentlicht, 11 `equationGuids` (`01a22e5b-bf9c-7c96-9214-2688f4f6e945_de`), Platz 15. Von außen ohne Anmeldung
+  angesehen: 11 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 207 Seiten im Kern.
+- **Seite 16 fertig 22:33**: „Kleine Schwingungen und Normalmoden“ (`seite_lg_normalmoden.py`; s1–s6, p1, p1b, p2,
+  p2b, m1, m2, m2b): quadratische Näherung mit Massen- und Steifigkeitsmatrix, Eigenwertproblem, Orthogonalität,
+  Normalkoordinaten, Nullmoden, Doppelpendel mit Figur (Form 1, 2 oder gemischt, Zeit per Regler), dreiatomiges
+  Molekül (CO₂: Modell 1,91, gemessen 1,69), sechs Aufgaben. Zwei gekoppelte Pendel nur verlinkt („Schwingungen“).
+- Seite auf dem Pi angelegt 22:33 (eine Anmeldung, abgemeldet 204): `KLEINE_SCHWINGUNGEN_UND_NORMALMODEN`,
+  veröffentlicht, 13 `equationGuids` (`01a22e60-31ad-7c34-80db-f21f3d1750bb_de`), Platz 16. Von außen ohne Anmeldung
+  angesehen: 13 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 208 Seiten im Kern.
+- **Seite 17 fertig 22:36**: „Hamilton-Mechanik“ (`seite_lg_hamilton.py`; h0–h2, k1, k2, f1, p1, p2, l1): Legendre
+  (verlinkt Thermodynamische Potentiale), kanonische Gleichungen mit Herleitung, Phasenraum mit Figur (Pendel,
+  Separatrix, Energie per Regler), Fläche und Bohr-Sommerfeld, Poisson-Klammern und Kommutator, Liouville,
+  sechs Aufgaben.
+- Seite auf dem Pi angelegt 22:36 (eine Anmeldung, abgemeldet 204): `HAMILTON_MECHANIK`, veröffentlicht, 9
+  `equationGuids` (`01a22e63-2478-76f0-8bb9-10fb0eac5c9a_de`), Platz 17. Von außen ohne Anmeldung angesehen: 9
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 209 Seiten im Kern.
+- **Seite 18 fertig 22:40**: „Übungen: Lagrange- und Hamilton-Mechanik“ (`seite_ueb_lagrange.py`, Art `EXERCISE`):
+  27 neue Aufgaben in sechs Typen (L aufstellen, Gleichungen lösen, Erhaltungsgrößen, Zwangskräfte,
+  Variationsrechnung, Hamilton und Normalmoden). Alle zehn Seiten stehen (Mechanik Plätze 9 bis 18); 210 Seiten.
+- Seite auf dem Pi angelegt 22:40 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_LAGRANGE_UND_HAMILTON_MECHANIK`,
+  veröffentlicht, 2 `equationGuids` (`01a22e67-62d2-7a3e-a1fe-d2aa4c2d3d93_de`), Platz 18, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 2 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 210 Seiten im Kern.
+- **Link-Durchlauf fertig 22:45**: Probelauf 20 neue Links auf 12 Seiten (13 Vorwärtsverweise, 7 von Hand:
+  Feldstärketensor und Geodäten → Variationsrechnung, Schwingungen → Normalmoden, Schwarzschild und Kepler-Gesetze →
+  Zentralkräfte, Thermodynamische Potentiale und Schrödinger-Gleichung → Hamilton-Mechanik); angewendet (eine
+  Anmeldung, abgemeldet 204), 12 von 12 zurückgelesen und gleich; zweiter Probelauf 0. Dieselben Änderungen in
+  sieben älteren Skripten; `pi_vergleich.py`: 17 von 17 gleich, 144 Links. 210 Seiten, 34 Übungsseiten.
+- **Doku fertig**: Konzept Abschnitt 4c (neu) und ART-Absatz angepasst, `blockcontent.md` Abschnitt
+  „Lagrange-Mechanik“ (sechs Punkte), `setup.md` privater Block mit allen ids, Regel `knowledge-base-module`
+  (Stand 22:45). Berichtigung: Der Eintrag zum Link-Durchlauf hieß zuerst „22:47“, echte Zeit 22:45.
+- **Vorgemerkt 22:46** (`vormerken.sh`): Dateien unter `docu/`; Treffer geheimer Werte: 0; HEAD weiter `e131ab4`,
+  nichts committet. Kein Code geändert, kein Bau. **Auftrag 21:53 erledigt.** Nicht selbst gesehen: Regler auf dem
+  Pi bedient, Links dort angeklickt, Telefon, Chrome.
+- **22:46 Bericht gegeben.** Nächster Auftrag: Abschnitt „2026-11-30 22:47“ darüber.
+
+## 2026-11-30 16:35 – Auftrag: Fourier, Plasmonenkopplung und Valenzbänder, Thermodynamik, Eisen-Kohlenstoff, ART
+
+- Ansage (wörtlich): „in mathe will ich noch super ausführlich die fourier zerlegung und entwicklung haben, als
+  theorie und mit einigen aufgaben die das jeweils nochmal konkret verdeutlichen. wenn ich dir themen nenne prüfe
+  auch immer ob wir diese themen schon haben und wenn nein ob es noch verwandte themen gibt, die wir dann
+  mitaufgreifen könnnten. in der festkörper und oder molekülphysik sollten wir auch auf jeden fall die
+  plasmonenkopplung behandeln und ich meine die valenzbänder, zumindest kann ich mich daran noch shemenhaft
+  erinnern. und thermodynamik nicht vergessen das kreisprozess gerechne. bei werkstoffkunde auch das eisen
+  kohlenstoff zeug behandeln. zu deinen fragen: 1. du kannst das gern umordnen wie es in der literatur üblich ist.
+  werkstoffkunde würde ich bei physik lassen, weil das ja so zu sgen nur ein wenn auch ein sehr umfangreiches modul
+  ist. ergänzung. mach auch noch ein kapitel allgemeine relativitätstheorie, wenn wir schon ein SRT haben ;)“
+- Neue Regel für immer (in `Vollidiot` festhalten): Nennt der Nutzer Themen, prüfe ich, ob es sie schon gibt, und
+  wenn nicht, welche verwandten Themen mit aufgegriffen werden können.
+- Antworten auf meine Fragen: (1) Kapitel in Physik so ordnen, wie es in der Literatur üblich ist. (2) Werkstoffkunde
+  bleibt ein Kapitel in Physik.
+- Geprüft 16:35 (Seitenliste vom Pi, 157 Seiten): Fourier nur als Nebenthema auf „Reelle Integrale mit dem
+  Residuensatz“; keine Laplace-Transformation; keine Thermodynamik (nur Wärmekapazität fester Körper,
+  Wärmeleitung durch Phononen, Wärmedehnung); keine Molekülphysik; keine Plasmonen (Drude-Modell steht auf
+  „Freies Elektronengas“); Valenzband auf „Bändermodell“ und „Halbleiter“, aber ohne Bänder aus Atomorbitalen;
+  Eisen-Kohlenstoff nur als Stahlecke auf „Eisen und Stahl“ (dort auch Härten und Glühen); keine ART (vorhanden:
+  „Gravitation und Kepler-Gesetze“, „Vierervektoren“, „Feldtheorie: der Feldstärketensor“).
+- Plan (Reihenfolge des Nutzers, je Kapitel wie bisher: schreiben, prüfen, getrennt messen, anlegen, verlinken,
+  vergleichen, Doku, vormerken):
+  0. Regel speichern; Kapitel in Physik umordnen (Grundlagen, Mechanik, Thermodynamik, Elektrizitätslehre,
+     Elektrodynamik, Wellen und Optik, SRT, ART, Quantenmechanik, Molekülphysik, Festkörperphysik, Werkstoffkunde;
+     neue Kapitel werden beim Anlegen an ihren Platz gesetzt).
+  1. Mathe, neues Kapitel „Fourier-Analysis“: Orthogonalität, Fourier-Reihen (reell, komplex), Konvergenz mit
+     Gibbs und Parseval, Fourier-Transformation, Faltung und Delta, Anwendungen auf Differentialgleichungen,
+     diskrete Transformation und Abtasttheorem; verwandt dazu Laplace-Transformation; zwei Übungsseiten.
+  2. Physik, neues Kapitel „Molekülphysik“ (verwandt, Grundlage für beides): Born-Oppenheimer, H₂⁺ und
+     Molekülorbitale, Hybridisierung, Rotation und Schwingung, Übungen. In der Festkörperphysik dazu: „Bänder aus
+     Atomorbitalen“ (Tight-Binding, Valenzband von Silizium), „Plasmonen“, „Plasmonenkopplung“; Übungen ergänzen.
+  3. Physik, neues Kapitel „Thermodynamik“ mit vielen gerechneten Kreisprozessen (ideales Gas, Hauptsätze,
+     Zustandsänderungen, Carnot, Otto, Diesel, Joule, Stirling, Entropie, reale Gase, Potentiale, Übungen).
+  4. Werkstoffkunde: vollständiges Eisen-Kohlenstoff-Diagramm und Wärmebehandlung (ZTU) als eigene Seiten;
+     „Eisen und Stahl“ dann ohne Doppelungen, mit Links.
+  5. Physik, neues Kapitel „Allgemeine Relativitätstheorie“.
+- Regel gespeichert 16:37: `Vollidiot/check-topics-and-related.md` (Themen prüfen, Verwandtes mitnehmen), Zeile im
+  Index; drei andere Index-Zeilen dafür kürzer gefasst (Einzelheiten stehen in den Regel-Dateien), Index 16,4 KiB.
+- Kapitel in Physik umgeordnet 16:39: `pi_gliederung.py` kann jetzt auch die Kapitel einer Rubrik ordnen (Plan mit
+  `chapterKeysInOrder`; derselbe Endpunkt `PUT /api/admin/knowledge-section/listing-position`, den es für
+  Unterkapitel schon gab). Eine Anmeldung, 200, abgemeldet 204. Von außen gelesen: Grundlagen 1, Mechanik 2,
+  Elektrizitätslehre 3, Elektrodynamik 4, Wellen und Optik 5, SRT 6, Quantenmechanik 7, Festkörperphysik 8,
+  Werkstoffkunde 9. Adressen der Seiten unverändert (sie enthalten nur Keys).
+- **Kapitel 1 dieses Auftrags (Fourier-Analysis), Plan, 16:40.** Neues Kapitel `MATHE/FOURIER_ANALYSIS` hinter
+  Funktionentheorie. Seiten (Titel genau so): 1 „Periodische Funktionen und Orthogonalität“, 2 „Fourier-Reihen“,
+  3 „Komplexe Fourier-Reihe“, 4 „Konvergenz von Fourier-Reihen“, 5 „Übungen: Fourier-Reihen“, 6
+  „Fourier-Transformation“, 7 „Faltung und Delta-Distribution“, 8 „Fourier-Methoden für Differentialgleichungen“,
+  9 „Diskrete Fourier-Transformation und Abtasttheorem“, 10 „Laplace-Transformation“ (verwandt), 11 „Übungen:
+  Fourier-Transformation“. Jede Theorieseite bekommt am Ende einen Block „Aufgaben zu dieser Seite“ (drei bis fünf
+  Aufgaben mit Ansatz und Lösung zum Aufklappen), weil der Nutzer Aufgaben will, „die das jeweils nochmal konkret
+  verdeutlichen“. Verlinkt statt neu geschrieben: Skalarprodukt, Basis, Euler-Formel, Taylorreihe, Fourier-Integrale
+  mit dem Residuensatz, erzwungene Schwingung, Wellengleichung, Saite, Einzelspalt, Normalverteilung, Wechselstrom.
+- **Kapitel `MATHE/FOURIER_ANALYSIS` angelegt 16:40** (id 66, 201) und in derselben Anmeldung auf Platz 7 gesetzt
+  (vor Statistik, 200, abgemeldet 204); von außen gelesen.
+- Fourier-Analysis, Seite 1 „Periodische Funktionen und Orthogonalität“ (`seite_fa_orthogonal.py`): 15 Gleichungen
+  (p1 bis p3, s1, s2 Skalarprodukt und Norm, o1 bis o3 Orthogonalität mit Rechenweg o1a, o1b, k1 bis k3
+  Koeffizienten und beste Näherung, x1 Beispiel, a4_l1 in einer Aufgabe), fünf Aufgaben mit Ansatz und Lösung,
+  eine Figur mit zwei Reglern (Produkt zweier Grundschwingungen auf einer Periode, positive Fläche rot, negative
+  blau; das Integral wird angezeigt). Neu in Figuren: Fläche unter einer Kurve mit dem JSXGraph-Element
+  `integral` (vorher an einer Probe getestet; seine vier Hilfspunkte ausgeblendet). Links auf „Polarform und
+  Euler-Formel“, „Skalarprodukt“, „Basis“, „Taylorreihe“. Nachgerechnet: alle Orthogonalitätsrelationen für
+  m, n = 0 bis 3 numerisch, Beispiel b₁ = 2 und dass es das Minimum ist, Aufgaben (a₁ = −4, π²/3, −2/3, Normen).
+  Erste Messung 16:44: Zeilen (3) und (10) bei 760 verkleinert, NICHT hochgeladen; beide auf zwei Zeilen, zweite
+  Messung 16:44 bei 1300/1000/760: nichts verkleinert, 11 von 11 Aufklappern offen; Bild angesehen.
+- Seite auf dem Pi angelegt 16:45 (eine Anmeldung, abgemeldet 204): `PERIODISCHE_FUNKTIONEN_UND_ORTHOGONALITAET`,
+  veröffentlicht, 15 `equationGuids` (`01a22d21-beed-72c5-af7f-aad61c7a0416_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 12 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 158 Seiten im Kern.
+- Vorwärtsverweise auf dieser Seite, noch ohne Link: „Komplexe Fourier-Reihe“, „Fourier-Reihen“ (zweimal).
+- Fourier-Analysis, Seite 2 „Fourier-Reihen“ (`seite_fa_reihen.py`): 18 Gleichungen (r1 Reihe, y1, y2 Symmetrie, b1
+  bis b8 die vier Grundbeispiele Rechteck, Sägezahn, Dreieck, gleichgerichteter Sinus, a1 Amplitude und Phase, x1
+  Rechteckspannung 1 kHz, h1 Sinusreihe auf [0, L], vier Gleichungen in Aufgaben), sechs Aufgaben mit Lösung,
+  eine Figur mit zwei Reglern (Funktion und Zahl der Glieder; drei Perioden, Teilsumme, Amplitudenspektrum bis
+  n = 12, fehlender Anteil der mittleren Leistung). Neu in Figuren: Schleife `for (…; …; …)` in einer Funktion
+  (vorher an einer Probe getestet, Wert gleich der Rechnung). Die Koeffizientenformeln stehen nur auf Seite 1
+  und sind verlinkt. Nachgerechnet: alle Koeffizienten der Beispiele und Aufgaben für n = 1 bis 6 numerisch,
+  Mittelwerte, Amplituden 6,37/2,12/1,27 V, π²/6, Leistungsanteil 6,69 % in der Figur. Erste Messung 16:51:
+  sieben Zeilen bei 760 verkleinert (ausgeschriebene Reihen), NICHT hochgeladen; jede auf zwei Zeilen, ein
+  „mit“ aus einer Formelzeile genommen; letzte Messung 16:52 bei 1300/1000/760: nichts verkleinert, 12 von 12
+  Aufklappern offen; Bild angesehen.
+- Seite auf dem Pi angelegt 16:53 (eine Anmeldung, abgemeldet 204): `FOURIER_REIHEN`, veröffentlicht, 18
+  `equationGuids` (`01a22d28-eec0-7860-a943-50a2b083254c_de`), Platz 2. Von außen ohne Anmeldung angesehen: 14
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 159 Seiten im Kern.
+- Vorwärtsverweise auf dieser Seite, noch ohne Link: „Konvergenz von Fourier-Reihen“ (zweimal), „Fourier-Methoden
+  für Differentialgleichungen“ (zweimal).
+- Fourier-Analysis, Seite 3 „Komplexe Fourier-Reihe“ (`seite_fa_komplex.py`): 13 Gleichungen (u1 Euler, c1 bis c3
+  Reihe, Orthogonalität, Koeffizienten, z1, z2 Umrechnung, g1 bis g3 Verschieben, Ableiten, Modulieren mit
+  Rechenweg g2a, p1 Pulsfolge, zwei in Aufgaben), fünf Aufgaben mit Lösung, eine Figur mit Regler (Pulsfolge
+  oben, Koeffizienten c₋₁₂ bis c₁₂ als Balken mit der Hülle sin x/x unten; Tastverhältnis einstellbar; bei 0,25
+  und 0,1 angesehen). Links auf „Polarform und Euler-Formel“ (zweimal), „Fourier-Reihen“ (zweimal), „Periodische
+  Funktionen und Orthogonalität“. Nachgerechnet (numerisch): Orthogonalität, Rechteck, e^t, Dreieck und seine
+  Ableitung, Verschiebung um eine Viertelperiode, Umrechnung an einer beliebigen reellen Funktion, Pulsfolge
+  c₀ bis c₄, 0,225 und 0,159. Messungen 16:56 (Zeile (3) bei 760 auf 0,96, NICHT hochgeladen; Formel gekürzt),
+  16:57 sauber, nach einer Wortänderung 16:58 noch einmal sauber; Bild angesehen. **Fehler von mir:** Die letzte
+  Messung und das Anlegen standen in einem Befehl. Die Sperre in `anlegen.sh` hat die Messung geprüft (sauber),
+  es ist also nichts Falsches hochgegangen; trotzdem halte ich die Regel „nie verketten“ wieder ein.
+- Seite auf dem Pi angelegt 16:58 (eine Anmeldung, abgemeldet 204): `KOMPLEXE_FOURIER_REIHE`, veröffentlicht, 13
+  `equationGuids` (`01a22d2d-aaa1-76c9-9129-3d5694a0df75_de`), Platz 3. Von außen ohne Anmeldung angesehen: 10
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 160 Seiten im Kern.
+- Vorwärtsverweise auf dieser Seite, noch ohne Link: „Fourier-Methoden für Differentialgleichungen“,
+  „Fourier-Transformation“, „Faltung und Delta-Distribution“.
+- Fourier-Analysis, Seite 4 „Konvergenz von Fourier-Reihen“ (`seite_fa_konvergenz.py`): 8 Gleichungen (d1
+  Dirichlet, d2 gleichmäßige Konvergenz, g1 Gibbs-Konstante, p1, p2 Parseval komplex und reell, p3 π²/8 aus
+  Parseval, k1 Klirrfaktor, a2_l1 π⁴/90 in einer Aufgabe), fünf Aufgaben mit Lösung, eine Figur mit Regler
+  (Teilsumme des Rechtecks nahe am Sprung, erste Spitze markiert, Grenzwert 1,179 eingezeichnet; bei n = 9 und
+  n = 99 angesehen). Links auf „Fourier-Reihen“ (viermal), „Komplexe Fourier-Reihe“, „Periodische Funktionen
+  und Orthogonalität“, „Taylorreihe“. Vorab ausgerechnet und nachgeprüft: Gibbs-Konstante 1,1790 (8,95 % der
+  Sprunghöhe), Lage und Höhe der ersten Spitze für n = 1 bis 199, Leibniz-Reihe, π⁴/90, Koeffizienten von
+  t³ − π²t, Klirrfaktoren 0,483 und 0,803, nötige Gliederzahlen 41 und 61. In der Figur zuerst ungerundete
+  Zahlen (Hilfsfunktion stand hinter ihrer Verwendung) und Achsenzahlen auf der Kurve; behoben. Getrennt
+  gemessen 17:02 bei 1300/1000/760: nichts verkleinert, 10 von 10 Aufklappern offen; Bild angesehen.
+- Seite auf dem Pi angelegt 17:02 (eine Anmeldung, abgemeldet 204): `KONVERGENZ_VON_FOURIER_REIHEN`, veröffentlicht,
+  8 `equationGuids` (`01a22d31-d7b4-7ac5-b61d-826b5010cf8e_de`), Platz 4. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 161 Seiten im Kern.
+- Fourier-Analysis, Seite 5 „Übungen: Fourier-Reihen“ (`seite_fa_ueb_reihen.py`, Art Übung): 19 selbst geschriebene
+  Aufgaben mit Ansatz und Lösung in vier Typen (Koeffizienten berechnen 5, Periode, Symmetrie, Umformen 6,
+  Konvergenz und Parseval 4, Anwendungen 4: Tiefpass, Gleichrichter, gezupfte Saite, Lautsprecher); keine
+  Aufgabe doppelt zu den Aufgaben auf den Theorieseiten. Alle Koeffizienten vorab numerisch gegen die
+  geschlossenen Formeln gerechnet (e^−|t|, halber Sägezahn, Pulsfolge, cos(t/2), t komplex, cosh(t − π),
+  Tiefpass 11,4/2,35/0,95 V, Gleichrichter 207/138/27,6 V, Saite, 23 Teiltöne). In der Zusammenfassung stand
+  „zwanzig“, berichtigt auf neunzehn. Getrennt gemessen 17:07 bei 1300/1000/760: nichts verkleinert, 38 von 38
+  Aufklappern offen; Bild angesehen.
+- Seite auf dem Pi angelegt 17:07 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_FOURIER_REIHEN`, veröffentlicht, 7
+  `equationGuids` (`01a22d36-0c51-7741-97dd-1e753d17aa60_de`), Platz 5, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 0 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 162 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Faltung und Delta-Distribution“.
+- Fourier-Analysis, Seite 6 „Fourier-Transformation“ (`seite_fa_transformation.py`): 16 Gleichungen (h1 Übergang von
+  der Reihe, d1, d2 Transformation und Rücktransformation, b1 bis b4 Rechteck, einseitige und zweiseitige
+  Exponentialfunktion, Gauß mit Rechenweg b4a, r1 bis r5 Rechenregeln, drei in Aufgaben), fünf Aufgaben mit
+  Lösung, eine Figur mit zwei Reglern (Puls oben, Spektrum unten; Rechteck, Gauß, zweiseitig exponentiell bei
+  gleicher Halbwertsbreite; Produkt der Halbwertsbreiten 7,58/5,55/2,77, vorab ausgerechnet; drei Stellungen
+  angesehen, erste Nullstelle nachgemessen). Links auf „Komplexe Fourier-Reihe“ (zweimal), „Reelle Integrale mit
+  dem Residuensatz“, „Normalverteilung“, „Schwingungen“, „Beugung“. Nachgerechnet (numerische Integrale): alle
+  vier Grundbeispiele bei drei Frequenzen, 1/(1 + t²) (Abweichung nur durch Abschneiden des Integrals, belegt),
+  alle fünf Rechenregeln an der Gauß-Funktion, Aufgaben 3 bis 5. Erste Messung 17:12: Zeile (16) bei 760
+  verkleinert, NICHT hochgeladen; auf zwei Zeilen, zweite Messung 17:13 bei 1300/1000/760: nichts verkleinert;
+  Bild angesehen.
+- Seite auf dem Pi angelegt 17:13 (eine Anmeldung, abgemeldet 204): `FOURIER_TRANSFORMATION`, veröffentlicht, 16
+  `equationGuids` (`01a22d3b-7c92-7d97-b1fb-6bd5ea8ead35_de`), Platz 6. Von außen ohne Anmeldung angesehen: 12
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 163 Seiten im Kern.
+- Fourier-Analysis, Seite 7 „Faltung und Delta-Distribution“ (`seite_fa_faltung.py`): 11 Gleichungen (f1 Faltung,
+  s1, s2 Faltungssatz mit Rechenweg s1a, l1 lineare Systeme, t1 bis t3 Delta und Spektren, p1 Plancherel, p2
+  Unschärferelation, a4_l1 in einer Aufgabe), sechs Aufgaben mit Lösung, eine Figur mit zwei Reglern (oben f
+  und das gespiegelte, verschobene g mit der Fläche ihres Produkts, unten das Ergebnis mit Punkt; g wählbar:
+  Rechteck oder e^−τ). **Fehler in der Figur, beim Ansehen bemerkt:** Das JSXGraph-Element `integral` füllt
+  immer bis zur Achse y = 0; bei einer angehobenen Grundlinie war ein breites Band gefüllt. Obere Grundlinie
+  auf y = 0 gelegt. Links auf „Fourier-Transformation“ (viermal), „Komplexe Fourier-Reihe“, „Normalverteilung“,
+  „Wechselstrom“, „Ein- und Ausschaltvorgänge“. Nachgerechnet (numerisch): beide Faltungen der Figur an mehreren
+  Stellen, Gauß mal Gauß (Breiten 0,4 und 0,3 geben 0,5), Transformierte des Dreiecks, Plancherel, Unschärfe der
+  Gauß-Funktion = 1/2, Delta als Grenzwert schmaler Pulse, Übertragungsfunktion des RC-Glieds, Aufgabe 5
+  (0,865 und 0,117). Getrennt gemessen 17:17 bei 1300/1000/760: nichts verkleinert, 13 von 13 Aufklappern
+  offen; Bild angesehen.
+- Seite auf dem Pi angelegt 17:18 (eine Anmeldung, abgemeldet 204): `FALTUNG_UND_DELTA_DISTRIBUTION`,
+  veröffentlicht, 11 `equationGuids` (`01a22d3f-f034-7f53-94cf-931a7076e23a_de`), Platz 7. Von außen ohne Anmeldung
+  angesehen: 9 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 164 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Diskrete Fourier-Transformation und Abtasttheorem“.
+- Fourier-Analysis, Seite 8 „Fourier-Methoden für Differentialgleichungen“ (`seite_fa_dgl.py`): 10 Gleichungen (s1
+  bis s3 Schwinger mit periodischer Kraft und Übertragungsfunktion, w1 bis w3 Wärmeleitung mit Produktansatz und
+  Sinusreihe, v1, v2 Saite, g1, g2 Wärmeleitung ohne Ränder), fünf Aufgaben mit Lösung, zwei Figuren mit Reglern:
+  Schwinger mit Rechteckkraft (Anregung und Dämpfung einstellbar; Auslenkung aus 21 Gliedern, stärkste
+  Oberschwingung wird genannt; bei Ω = 0,33 und 0,9 angesehen), abkühlender Stab (Zeit einstellbar; volle Reihe
+  und erstes Glied; Mitte 77,23 °C bei τ = 0,05 und 47,45 °C bei 0,1 wie vorab gerechnet). Links auf „Lineare
+  Differentialgleichungen zweiter Ordnung“ (zweimal), „Trennung der Variablen“, „Wellen: Grundbegriffe“,
+  „Überlagerung und stehende Wellen“ und vier Seiten des Kapitels. Nachgerechnet: alle Lösungen durch Einsetzen
+  in ihre Gleichungen (numerische Ableitungen), Wärmeleitungskern, Zeitkonstanten 921 s und 102 s, Breiten
+  4,7/14,8/46,9 cm, 14 Minuten, Beträge bei Ω = 0,33 (im Entwurf 4,24 für Ω = 1/3, jetzt 4,20 passend zum
+  Regler). Erste Messung 17:23: Zeilen (8) und (10) bei 760 verkleinert, NICHT hochgeladen; auf zwei Zeilen,
+  zweite Messung 17:24 sauber; Bild angesehen.
+- Seite auf dem Pi angelegt 17:25 (eine Anmeldung, abgemeldet 204): `FOURIER_METHODEN_FUER_DIFFERENTIALGLEICHUNGEN`,
+  veröffentlicht, 10 `equationGuids` (`01a22d46-69c1-735a-87cf-914693ba7225_de`), Platz 8. Von außen ohne Anmeldung
+  angesehen: 10 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 165 Seiten im Kern.
+- Fourier-Analysis, Seite 9 „Diskrete Fourier-Transformation und Abtasttheorem“ (`seite_fa_dft.py`): 8 Gleichungen
+  (n1 Abtasttheorem, n2 Rekonstruktion, n3 Aliasing, d1, d2 DFT und Umkehrung, d3 Beispiel N = 4 von Hand, f1, f2
+  FFT), fünf Aufgaben mit Lösung, zwei Figuren mit Reglern: Aliasing (Signalfrequenz einstellbar, Abtastwerte und
+  die langsamste Schwingung durch dieselben Werte; bei 3 Hz und 13 Hz angesehen), Leckeffekt (DFT von 32 Werten,
+  Perioden im Fenster und Hann-Fenster einstellbar; Werte 0,61/0,66 und 0,42 wie vorab gerechnet). Links auf
+  „Faltung und Delta-Distribution“ (zweimal), „Fourier-Transformation“, „Komplexe Fourier-Reihe“, „Konvergenz
+  von Fourier-Reihen“, „Polarform und Euler-Formel“ (Einheitswurzeln). Nachgerechnet: DFT von (1, 2, 0, −1) und
+  Rückweg, Kosinus mit 3 Perioden auf 16 Werten, Rekonstruktion eines bandbegrenzten Signals mit der Spaltfunktion,
+  Aliasing (gleiche Abtastwerte), Orthogonalität der Einheitswurzeln, FFT-Zerlegung für alle m, Zahlen der
+  Aufgaben. Erste Messung 17:29: drei Zeilen verkleinert, zwei davon mit Text in der Formel; Text in die Sätze
+  gezogen, die FFT-Zerlegung auf zwei Zeilen, „statt“ als Pfeil; ein ungenauer Satz zur FFT genau gefasst (und
+  nachgerechnet). Letzte Messung 17:30 sauber; Bild angesehen.
+- Seite auf dem Pi angelegt 17:31 (eine Anmeldung, abgemeldet 204):
+  `DISKRETE_FOURIER_TRANSFORMATION_UND_ABTASTTHEOREM`, veröffentlicht, 8 `equationGuids`
+  (`01a22d4b-b15f-7b46-b516-29ff583d49b6_de`), Platz 9. Von außen ohne Anmeldung angesehen: 8 Gleichungen, 2 von 2
+  Figuren gezeichnet, keine Fehler; 166 Seiten im Kern.
+- Fourier-Analysis, Seite 10 „Laplace-Transformation“ (verwandt; `seite_fa_laplace.py`): 11 Gleichungen (d1
+  Definition, p1 Tabelle der Paare, r1 bis r4 Ableitung mit Anfangswerten, Dämpfung, Verzögerung, Faltung, x1
+  bis x3 drei Anfangswertprobleme, h1 Übertragungsfunktion, a3_l1 in einer Aufgabe), sechs Aufgaben mit Lösung,
+  eine Figur mit zwei Reglern (Pole in der s-Ebene, stabile Halbebene eingefärbt, daneben die Impulsantwort; bei
+  δ = 0,2, 1 und −0,1 angesehen). Links auf „Fourier-Transformation“, „Faltung und Delta-Distribution“,
+  „Residuensatz“, „Lineare Differentialgleichungen erster und zweiter Ordnung“, „Ein- und Ausschaltvorgänge“.
+  Nachgerechnet (numerische Laplace-Integrale bei s = 1,3 + 0,4i): alle Paare der Tabelle und der Aufgaben,
+  Ableitungsregel, alle Lösungen durch Einsetzen in die Gleichungen samt Anfangswerten, Endwert 3/2. Getrennt
+  gemessen 17:34 bei 1300/1000/760: nichts verkleinert, 12 von 12 Aufklappern offen; Bild angesehen.
+- Seite auf dem Pi angelegt 17:35 (eine Anmeldung, abgemeldet 204): `LAPLACE_TRANSFORMATION`, veröffentlicht, 11
+  `equationGuids` (`01a22d4f-7b1b-7703-abde-67e56fd7dc4a_de`), Platz 10. Von außen ohne Anmeldung angesehen: 10
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 167 Seiten im Kern.
+- Fourier-Analysis, Seite 11 „Übungen: Fourier-Transformation“ (`seite_fa_ueb_trans.py`, Art Übung): 18 selbst
+  geschriebene Aufgaben mit Ansatz und Lösung in vier Typen (Transformationen 5, Regeln, Faltung, Plancherel 4,
+  Delta, Abtasten, DFT 4, Anwendungen und Laplace 5). Alle Ergebnisse vorab numerisch geprüft (Transformierte
+  von t e^−at, Dreieck, Wellenzug, verschobener modulierter Gauß, verschobener Lorentz, t·Gauß; ∫ sin²x/x² = π;
+  Faltung von e^−|t| mit sich selbst an drei Stellen; DFT; Speichenrad −1,2 Hz; Linienbreite 9,9 MHz; 80 MHz;
+  drei Laplace-Lösungen). Vier Verweise standen ohne Seitennamen (nur „(↗)“); ergänzt. Messungen 17:39, 17:41,
+  17:42 jeweils sauber, 36 von 36 Aufklappern offen; Bild angesehen.
+- Seite auf dem Pi angelegt 17:43 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_FOURIER_TRANSFORMATION`,
+  veröffentlicht, 8 `equationGuids` (`01a22d56-e9e4-7871-b258-76079ce61777_de`), Platz 11, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 0 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 168 Seiten im Kern.
+- **Kapitel Fourier-Analysis abgeschlossen, 17:44 bis 17:50.** Drei lose Sätze auf älteren Seiten von Hand benannt
+  („Überlagerung und stehende Wellen“: Klangfarbe → „Fourier-Reihen“; „Reelle Integrale mit dem Residuensatz“:
+  Fourier-Transformationen → „Fourier-Transformation“; „Weitere Verteilungen“: Linienbreite →
+  „Fourier-Transformation“). Probelauf 18 Links auf 9 Seiten; `--anwenden` 17:46: eine Anmeldung, abgemeldet 204,
+  geändert 9, Fehler 0, zurückgelesen und gleich 9 von 9. **Fehler im Link-Werkzeug bemerkt:** Der zweite
+  Probelauf meldete denselben Satz noch einmal, weil mein Eintrag Text anhängt und der alte Text im neuen
+  enthalten bleibt; ein dritter Lauf hätte ihn verdoppelt. Auf dem Pi steht er nur einmal (gezählt).
+  `pi_seitenlinks.py` überspringt einen Eintrag jetzt, wenn der Teil des neuen Textes vor dem Seitentitel schon da
+  ist; danach Probelauf 0. Alle 14 Skripte neu erzeugt und verglichen: gleich 14 von 14, 134 Links, 168 Seiten,
+  29 Übungsseiten. Werkzeuge gespiegelt.
+- Doku nachgezogen: Konzept Abschnitt 4a (Antworten des Nutzers, Umordnung) und neuer Abschnitt 4b (Themen vom
+  2026-11-30 mit Prüfergebnis und Stand), `blockcontent.md` (Abschnitt „Was an den Seiten zur Fourier-Analysis
+  aufgefallen ist“, acht Punkte), `setup.md` (privat: Umordnung, ids der elf Seiten), Regel
+  `knowledge-base-module` (Antworten, neuer Auftrag, Stand 17:46).
+- **Vorgemerkt 17:50** (`vormerken.sh`): dieselben vier Dateien unter `docu/`; Treffer geheimer Werte: 0; HEAD weiter
+  `e131ab4`, nichts committet. Kein Code geändert, kein Bau.
+- **Punkt 2 des Auftrags, Plan, 17:52.** Plasmonenkopplung und Valenzbänder gehören in die Festkörperphysik; als
+  verwandtes Thema und Grundlage für beides kommt ein Kapitel „Molekülphysik“ nach Quantenmechanik: Molekülorbitale
+  sind dieselbe Rechnung wie Bänder aus Atomorbitalen (Kette, Ring), und die Kopplung zweier Plasmonen wird genau
+  wie zwei Atomorbitale in bindende und lockernde Moden aufgespalten. Vorhanden und nur verlinkt: Wasserstoffatom
+  und Orbitale, Pauli-Prinzip, Drehimpuls, Trägheitsmoment, Schwingungen, Bindung in Festkörpern, Bändermodell,
+  Drude-Modell (Freies Elektronengas). Seiten (Titel genau so):
+  - Molekülphysik: 1 „Born-Oppenheimer-Näherung und das Wasserstoff-Molekülion“, 2 „Molekülorbitale und chemische
+    Bindung“, 3 „Hybridisierung und konjugierte Moleküle“, 4 „Rotation und Schwingung von Molekülen“, 5 „Übungen:
+    Molekülphysik“.
+  - Festkörperphysik, eingeschoben: „Plasmonen“ und „Plasmonenkopplung“ nach „Freies Elektronengas“, „Bänder aus
+    Atomorbitalen“ nach „Bändermodell“; neue Aufgaben als zusätzlicher Typ auf „Übungen: Festkörperphysik“. Die
+    Seiten dahinter rücken nach; dafür neues Werkzeug `pi_plaetze.py` (Plätze mehrerer Seiten in einer Anmeldung
+    über das normale Ändern).
+- **Kapitel angelegt 17:52** (`pi_gliederung.py`, eine Anmeldung, Abmelden 204): `PHYSIK/MOLEKUELPHYSIK`
+  „Molekülphysik“ (Zeile 201); Reihenfolge der Physik von außen gelesen: 1 Grundlagen, 2 Mechanik,
+  3 Elektrizitätslehre, 4 Elektrodynamik, 5 Wellen und Optik, 6 SRT, 7 Quantenmechanik, 8 Molekülphysik,
+  9 Festkörperphysik, 10 Werkstoffkunde.
+- **Seite 1 angelegt 18:06** (eine Anmeldung, Abmelden 204): `BORN_OPPENHEIMER_UND_WASSERSTOFF_MOLEKUELION`
+  „Born-Oppenheimer-Näherung und das Wasserstoff-Molekülion“, Platz 1, 26 Gleichungen, zwei Figuren (Potentialkurven
+  U₊/U₋ und Dichte entlang der Achse, Abstand je mit Regler), sechs Aufgaben. Verwandt aufgenommen, weil es fehlte:
+  das Variationsprinzip mit Beweis. Zahlen vorher nachgerechnet: LCAO 2,49 a₀ und 1,76 eV, mit ζ = 1,24 dann
+  2,00 a₀ und 2,35 eV, genau 2,00 a₀ und 2,79 eV. Messung: bei 760 px war das Gleichungssystem in Matrixform
+  verkleinert (0,92), jetzt zwei Zeilen und die Säkulargleichung eigens; danach in allen Breiten nichts verkleinert,
+  15 von 15 Aufklappern offen. Von außen ohne Anmeldung: 22 Gleichungen sichtbar (4 in geschlossenen Aufklappern),
+  2 Figuren gezeichnet, keine Probleme. Mein Fehler beim Aufruf: zuerst den Dateinamen mit Ordner übergeben; die Sperre
+  hat abgebrochen, bevor etwas gesendet wurde.
+- **Seite 2 angelegt 18:16** (eine Anmeldung, Abmelden 204): `MOLEKUELORBITALE_UND_CHEMISCHE_BINDUNG`
+  „Molekülorbitale und chemische Bindung“, Platz 2, 9 Gleichungen, drei Figuren (Überlappung σ/π als Skizze;
+  Schema der Molekülorbitale Li₂ bis Ne₂ mit Regler für das Molekül, Elektronen nach Hund, Wechsel σ2p/π2p
+  zwischen N₂ und O₂; polare Bindung im Modell mit zwei Niveaus, Δ einstellbar), sieben Aufgaben. Verwandt
+  aufgenommen: Ansatz von Heitler und London, parallele Spins und Austausch (verlinkt auf „Magnetismus der
+  Festkörper“), Ionizitätsgrad. Zahlen für H₂ selbst nachgerechnet (Zwei-Elektronen-Integrale über 1s-Orbitale):
+  Molekülorbital-Ansatz 2,7 eV bei 0,85 Å, Heitler-London 3,2 eV bei 0,87 Å; die 10 eV für parallele Spins stehen
+  ausdrücklich als Wert dieses Ansatzes da. Messung: nichts verkleinert, 14 von 14 Aufklappern offen; von außen
+  9 Gleichungen, 3 Figuren gezeichnet, keine Probleme.
+- **Seite 3 angelegt 18:24** (eine Anmeldung, Abmelden 204): `HYBRIDISIERUNG_UND_KONJUGIERTE_MOLEKUELE`
+  „Hybridisierung und konjugierte Moleküle“, Platz 3, 10 Gleichungen, zwei Figuren (Hybridorbital als
+  Polardiagramm, Mischung n einstellbar, Winkel aus cos θ = −1/n; Hückel-Niveaus für Kette oder Ring mit 2 bis 12
+  Atomen samt Skizze des Moleküls, Elektronen nach Hund, π-Energie, Lücke und Gewinn durch Delokalisierung), sechs
+  Aufgaben. Verwandt aufgenommen: freie Elektronenpaare (Wasser, Ammoniak), Einfach-/Doppel-/Dreifachbindung,
+  Regel 4n + 2, Farbe langer Ketten, Polyacetylen, Übergang zu Diamant und Graphit. Figuren geprüft mit Benzol,
+  Cyclobutadien (zwei ungepaarte Elektronen, kein Gewinn) und Kette aus 7 Atomen (halb besetztes Niveau bei α).
+  Messung: nichts verkleinert, 13 von 13 Aufklappern offen; von außen 10 Gleichungen, 2 Figuren gezeichnet.
+- **Seite 4 angelegt 18:30** (eine Anmeldung, Abmelden 204): `ROTATION_UND_SCHWINGUNG_VON_MOLEKUELEN`
+  „Rotation und Schwingung von Molekülen“, Platz 4, 16 Gleichungen, zwei Figuren (Morse-Potential mit seinen
+  Niveaus, ħω/Dₑ einstellbar; Schwingungs-Rotations-Spektrum von H³⁵Cl mit R- und P-Zweig, Temperatur einstellbar),
+  sieben Aufgaben. Verwandt aufgenommen, weil es fehlte: der quantenmechanische harmonische Oszillator mit
+  Herleitung über Leiteroperatoren (die Seite „Gitterschwingungen und Phononen“ nennt nur das Ergebnis und bekommt
+  beim Link-Durchgang am Kapitelende einen Verweis hierher); dazu Franck-Condon-Prinzip und charakteristische
+  Temperaturen. Zahlen nachgerechnet (CO 1,13 Å; HCl 516 N/m, DCl 2145 cm⁻¹, D₀ 4,43 eV; H₂ nach Morse 17 statt
+  15 Niveaus, so auch im Text). Messung: nichts verkleinert, 15 von 15 Aufklappern; von außen 13 Gleichungen
+  (3 in geschlossenem Aufklapper), 2 Figuren gezeichnet.
+- **Seite 5 angelegt 18:40** (eine Anmeldung, Abmelden 204): `UEBUNGEN_MOLEKUELPHYSIK` „Übungen: Molekülphysik“,
+  Platz 5, Art `EXERCISE`, zwanzig Aufgaben in fünf Typen (Variationsprinzip und LCAO; Molekülorbitale; Hybride und
+  Hückel; Rotation und Schwingung; gemischt), alle Zahlen vorher nachgerechnet. Vor dem Messen geändert: Aufgabe b1
+  sprach vom „Kasten“ (Teilchen im Kasten), jetzt „unendlich hoher Potentialtopf“ wie auf der Schrödinger-Seite;
+  die Seite hatte keine abgesetzte Gleichung (Sperre hätte gegriffen), jetzt drei, die beiden Linienformeln auf je
+  zwei Zeilen (bei 760 px vorher 0,84). Kapitel Molekülphysik damit vollständig: 5 Seiten.
+- **Festkörperphysik, Plätze 18:41:** neue Reihenfolge 1 Kristall … 6 Freies Elektronengas, 7 Plasmonen,
+  8 Plasmonenkopplung, 9 Bändermodell, 10 Bänder aus Atomorbitalen, 11 Halbleiter, 12 Magnetismus,
+  13 Supraleitung, 14 Übungen. Zuerst die vorhandenen Seiten umsetzen (`pi_plaetze.py`, eine Anmeldung).
+- **Plätze 18:43, ohne Wirkung und ohne Schaden** (`pi_plaetze.py`, eine Anmeldung, Abmelden 204): fünf Seiten
+  sollten auf 9, 11, 12, 13, 14 rücken. Das Backend antwortete 7→9, 7→11, 7→11, 8→11, 8→11; danach standen von außen
+  alle fünf wieder auf 7 bis 11 in der alten Reihenfolge. Ursache, am Code belegt
+  (`KnowledgePageService.createListingPositionsWithPageAt`): Der Platz ist ein Rang; jedes Setzen zählt alle
+  Geschwister ab 1 neu durch, ein Platz hinter dem letzten heißt „ans Ende“. Meine fünf Schritte haben sich so genau
+  aufgehoben. Inhalte vorher und nachher über den öffentlichen Einzelabruf verglichen (Titel, Zusammenfassung,
+  Inhalt, Tags, Gleichungen, Status): gleiche Prüfsummen. Mein Fehler: das Verhalten nicht vorher am Code
+  nachgesehen. Folge: Die neuen Seiten bekommen beim Anlegen direkt ihren Rang (7, 8, 10); Beschreibung von
+  `pi_plaetze.py` berichtigt.
+- **Plasmonen angelegt 18:49** (eine Anmeldung, Abmelden 204): `PLASMONEN` „Plasmonen“, Festkörperphysik Platz 7;
+  die Seiten dahinter sind wie erwartet nachgerückt (Bändermodell 8 … Übungen 12). 12 Gleichungen, zwei Figuren
+  (Reflexionsvermögen eines Drude-Metalls, ħωₚ und ε∞ einstellbar; Absorption einer kleinen Kugel aus Silber oder
+  Gold, Umgebung einstellbar), sechs Aufgaben. Verwandt aufgenommen, weil es fehlte: die dielektrische Funktion
+  nach Drude mit n = √ε und Reflexion; dazu Oberflächenplasmonen, Polaritonen, Fröhlich-Bedingung mit Herleitung
+  des Dipols einer Kugel. Zahlen nachgerechnet (Na 6,0 eV/205 nm, Al 15,8 eV, Ionosphäre 9 MHz, Silber in Wasser
+  403 nm, Gold 498 nm). Vor dem Hochladen berichtigt: zwei Seitentitel („Reflexion und Brechung“, „Kondensator“),
+  eine zweifelhafte Begründung in Aufgabe a4 (Oxidschicht) gestrichen. Messung: nichts verkleinert, 14 von 14
+  Aufklappern; von außen 10 Gleichungen, 2 Figuren gezeichnet.
+- **Plasmonenkopplung angelegt 18:55** (eine Anmeldung, Abmelden 204): `PLASMONENKOPPLUNG` „Plasmonenkopplung“,
+  Platz 8 (Bändermodell 9 … Übungen 13). 6 Gleichungen, zwei Figuren (Spektrum eines Kugelpaars gegen eine
+  einzelne Kugel, Abstand d/a, Richtung des Felds und Metall einstellbar; Skizze der vier Moden mit Ladungen),
+  sechs Aufgaben. Inhalt: Dipolmodell mit Herleitung der Resonanz, längs ins Rote und quer ins Blaue, dunkle
+  gegenphasige Moden, Grenzen des Modells, Hybridisierung wie bei Molekülorbitalen (verlinkt), Anwendungen,
+  starke Kopplung mit Molekülen (dieselbe Formel wie zwei verschiedene Atome, verlinkt). Zahlen nachgerechnet
+  (Silberpaar in Wasser bei d = 2,2a: 431/392 nm gegen 403 nm; Berührung 442 nm). Vor dem Hochladen berichtigt:
+  „Ring“ statt „hohle Kugel“ bei der Nanoschale; Formel der starken Kopplung bei 760 px 0,91, jetzt zwei Zeilen.
+  Von außen: 6 Gleichungen, 2 Figuren gezeichnet, keine Probleme.
+- **Bänder aus Atomorbitalen angelegt 19:01** (eine Anmeldung, Abmelden 204): `BAENDER_AUS_ATOMORBITALEN`, Platz 10;
+  Festkörperphysik jetzt in der geplanten Reihenfolge 1 … 14 (von außen gelesen). 6 Gleichungen, zwei Figuren (Ring
+  aus N Atomen als Punkte auf der Bandkurve, besetzt/halb/leer; s- und p-Band einer Kette, Kopplung einstellbar,
+  Lücke grau oder Überlappung), sechs Aufgaben. Valenzband aus bindenden, Leitungsband aus lockernden
+  sp³-Kombinationen, schwere und leichte Löcher, direkte und indirekte Lücke (das Warum: Impuls des Photons; die
+  Folgen stehen auf „Halbleiter“ und sind verlinkt), d-Bänder. Vor dem Hochladen: halb besetzte Niveaus eigens
+  markiert, Figur 2 flacher, Text zum Niveauabstand als Näherung für großes N gekennzeichnet (bei N = 4 war er
+  irreführend). Messung: nichts verkleinert, 13 von 13 Aufklappern; von außen 6 Gleichungen, 2 Figuren gezeichnet.
+- **Zwei Seiten geändert 19:03 und 19:10** (je eine Anmeldung, Abmelden 204):
+  - `BAENDER_AUS_ATOMORBITALEN`: Aufgabe a1 war dieselbe Rechnung wie Aufgabe e2 auf „Übungen: Festkörperphysik“
+    (Band mit t = 1 eV, a = 0,3 nm, m* = 0,42 m). Ersetzt durch s-Band gegen d-Band (0,24 m gegen 0,81 m) mit
+    Verweis auf die Übungsseite. Neu gemessen, nichts verkleinert.
+  - `UEBUNGEN_FESTKOERPERPHYSIK`: neuer „Typ 7: Plasmonen und Bänder aus Atomorbitalen“ mit sieben Aufgaben
+    (Lithium 8,05 eV/154 nm; Silber bei 2 eV ε = −15,25, 25 nm; Oberflächenplasmon an Luft/Glas 3,67/3,34 eV;
+    Prisma-Winkel 43,5°; Plasmonen-Lineal 431→412 nm; quadratisches Gitter mit Fermi-Fläche als Quadrat; Phonon
+    beim Silizium 1700-mal so viel Wellenzahl wie das Photon), Einleitung „dreizehn Seiten“, Zusammenfassung
+    „Vierundvierzig Aufgaben …“, zwei Tags. Vorher mit dem alten Stand verglichen: alle übrigen Abschnitte
+    unverändert. Vor dem Hochladen berichtigt: Verweis „Aufgabe g2“ (die Seite zeigt fortlaufende Nummern).
+    Messung: nichts verkleinert.
+- Mein Fehler im Eintrag 19:01: „WEITER“ über zwei Zeilen, dadurch keine offene Zeile; um 19:11 von Hand gesetzt.
+- **Link-Durchgang 19:15** (eine Anmeldung, Abmelden 204): achtzehn Links auf elf Seiten, davon sieben Sätze von
+  Hand in `BY_HAND` (Phononen → „Rotation und Schwingung von Molekülen“ für die Herleitung des Oszillators; Bindung →
+  „Molekülorbitale und chemische Bindung“ und „Hybridisierung und konjugierte Moleküle“; Bändermodell und Halbleiter
+  → „Bänder aus Atomorbitalen“; Magnetismus → Austausch beim H₂; Freies Elektronengas → „Plasmonen“). Zurückgelesen:
+  11 von 11 gleich; zweiter Probelauf: 0. Dieselben Sätze in die sieben Skripte übernommen; danach 19 Skripte
+  (Festkörperphysik 14, Molekülphysik 5) neu erzeugt und mit dem Pi verglichen: 19 von 19 gleich.
+- **Doku 19:20:** Konzept Abschnitt 4b (Zeile „Plasmonenkopplung, Valenzbänder“ jetzt vorhanden, Stand Molekülphysik
+  und Festkörper), `blockcontent.md` neuer Abschnitt „Was an den Seiten zur Molekülphysik, zu Plasmonen und Bändern
+  aufgefallen ist“ (neun Punkte, u. a. Platz als Rang, Übungsseite braucht eine abgesetzte Gleichung, Aufgaben-
+  verweise) und dort in Punkt 8 des Fourier-Abschnitts „Kasten“ durch „ContentBox“ ersetzt; `setup.md` privater
+  Block mit ids; Gedächtnis `knowledge-base-module` (Stand 19:15).
+- **Vorgemerkt 19:19** (`vormerken.sh`): vier Dateien unter `docu/`; Treffer geheimer Werte: 0; HEAD weiter `e131ab4`,
+  nichts committet. Kein Code geändert, kein Bau. Punkt 2 des Auftrags ist damit fertig.
+- **Punkt 3 des Auftrags, Plan, 19:20.** Geprüft (Seitenliste vom Pi): Zur Thermodynamik gibt es nichts; Wärmeleitung
+  kommt nur als Beispiel vor („Fourier-Methoden für Differentialgleichungen“, „Gitterschwingungen und Phononen“),
+  Wärmestrahlung, Boltzmann-Verteilung und Entropie fehlen ganz. Neues Kapitel `PHYSIK/THERMODYNAMIK`
+  „Thermodynamik“ nach Mechanik, zwölf Seiten (Titel genau so), jede Theorieseite mit Figur und eigenen Aufgaben,
+  Schwerpunkt Kreisprozesse wie gewünscht:
+  1 „Temperatur, Wärme und ideales Gas“, 2 „Kinetische Gastheorie“ (mit Maxwell-Verteilung, Boltzmann-Faktor,
+  Höhenformel, Gleichverteilungssatz; verwandt), 3 „Erster Hauptsatz und Zustandsänderungen“, 4 „Kreisprozesse und
+  Carnot-Prozess“ (mit Kältemaschine und Wärmepumpe), 5 „Zweiter Hauptsatz und Entropie“, 6 „Technische
+  Kreisprozesse“ (Otto, Diesel, Joule, Stirling, Dampf), 7 „Übungen: Kreisprozesse“, 8 „Reale Gase und
+  Phasenübergänge“, 9 „Thermodynamische Potentiale“, 10 „Wärmetransport“, 11 „Wärmestrahlung“ (verwandt),
+  12 „Übungen: Thermodynamik“. Verlinkt statt neu: Arbeit und Energie, Rotation und Schwingung von Molekülen
+  (Wärmekapazität der Gase), Wärmekapazität fester Körper, Wärmeleitungsgleichung, Zustandsdiagramme.
+- **Kapitel angelegt 19:19** (`pi_gliederung.py`, eine Anmeldung, Abmelden 204): `PHYSIK/THERMODYNAMIK`
+  „Thermodynamik“ (Zeile 68), von außen gelesen auf Platz 3 nach Mechanik; die Kapitel dahinter rücken nach
+  (Elektrizitätslehre 4 … Werkstoffkunde 11).
+- **Seite 1 angelegt 19:23** (eine Anmeldung, Abmelden 204): `TEMPERATUR_WAERME_UND_IDEALES_GAS` „Temperatur, Wärme
+  und ideales Gas“, Platz 1, 7 Gleichungen, zwei Figuren (Isothermen eines Mols, T und V einstellbar; Erwärmen von
+  1 kg Eis zu Dampf, Wärme einstellbar), sechs Aufgaben. Wärmedehnung und Wärmespannung nicht neu, sondern verlinkt
+  („Spannung, Dehnung und Hookesches Gesetz“); neu nur die Volumenausdehnung und die Anomalie des Wassers. Vor dem
+  Messen: Wörter in einer Formel (`\text{beim Schmelzen}`) in den Satz verlegt; Beschriftungen der Figur in die
+  Legende. Messung: nichts verkleinert, 12 von 12 Aufklappern; von außen 7 Gleichungen, 2 Figuren gezeichnet.
+- **Seite 2 angelegt** (siehe Zeile darunter, eine Anmeldung, Abmelden 204): `KINETISCHE_GASTHEORIE` „Kinetische
+  Gastheorie“, Platz 2, 10 Gleichungen, eine Figur (Maxwell-Verteilung, Gas und Temperatur einstellbar, drei
+  Geschwindigkeiten als Linien), sechs Aufgaben. Verwandt aufgenommen: Gleichverteilungssatz, Boltzmann-Faktor,
+  Höhenformel, freie Weglänge. Zahlen nachgerechnet (N₂ 422/476/517 m/s, Skalenhöhe 8,4 km, 66 nm). In der Figur
+  wurde „v_rms“ als Tiefstellung verstümmelt, jetzt „√⟨v²⟩“; Achse bis 3000 m/s. Messung: nichts verkleinert.
+- **Seite 2 war um 19:27 angelegt** (Uhrzeit im Eintrag darüber fehlte).
+- **Seite 3 angelegt** (Uhrzeit in der Zeile von `anlegen.sh`; eine Anmeldung, Abmelden 204):
+  `ERSTER_HAUPTSATZ_UND_ZUSTANDSAENDERUNGEN` „Erster Hauptsatz und Zustandsänderungen“, Platz 3, 7 Gleichungen, eine
+  Figur (ein Mol Luft im p-V-Diagramm, Art der Änderung und Faktor einstellbar, Fläche der Arbeit gefüllt, W, Q, ΔU
+  und Endzustand angezeigt), sechs Aufgaben (Diesel 994 K/66 bar, Isotherme 1729 J, Isobare, Luftpumpe 150 °C,
+  Schall 343/1007 m/s, trockenadiabatischer Gradient 9,8 K/km). Wörter in Formeln („konst.“) durch den
+  Anfangszustand ersetzt. Messung: nichts verkleinert.
+- **Seite 4 angelegt** (Uhrzeit in der Zeile von `anlegen.sh` unten; eine Anmeldung, Abmelden 204):
+  `KREISPROZESSE_UND_CARNOT_PROZESS` „Kreisprozesse und Carnot-Prozess“, Platz 4, 5 Gleichungen, zwei Figuren
+  (Energieflüsse von Wärmekraft- und Kältemaschine als Skizze; Carnot-Prozess eines Mols einatomigen Gases im
+  p-V-Diagramm, beide Temperaturen und Ausdehnung einstellbar, Wärmen, Arbeit und η angezeigt), sechs
+  Rechenaufgaben (Carnot ganz durchgerechnet, Kraftwerk, Kühlschrank, Wärmepumpe, Rechteckprozess gegen Carnot).
+  Vor dem Messen: in der Skizze hatte ich Unicode-Hochzeichen als Tiefstellung benutzt (darunter ein Beta), jetzt
+  Klartext; Regler auseinandergerückt. Messung: nichts verkleinert.
+- **Seite 5 angelegt** (Uhrzeit in der Zeile von `anlegen.sh`; eine Anmeldung, Abmelden 204):
+  `ZWEITER_HAUPTSATZ_UND_ENTROPIE` „Zweiter Hauptsatz und Entropie“, Platz 5, 5 Gleichungen, zwei Figuren
+  (Entropiezunahme beim Temperaturausgleich zweier Körper, Temperatur einstellbar; Carnot-Prozess im T-S-Diagramm
+  als Rechteck, Temperaturen und ΔS einstellbar), sechs Aufgaben (Eis schmilzt 1223 J/K, Wärmeleitung 0,83 J/K,
+  Mischen +36 J/K, Erfinder-Maschine −0,17 J/K, freie gegen umkehrbare Ausdehnung, 2⁻¹⁰⁰). Vor dem Messen:
+  Seitentitel „Binomial- und Poisson-Verteilung“ berichtigt, Achse der T-S-Figur ohne falsche Skala, Bereich der
+  zweiten Figur so, dass die Kurve im Bild bleibt. Messung: nichts verkleinert.
+- **Seite 6 angelegt** (Uhrzeit in der Zeile von `anlegen.sh`; eine Anmeldung, Abmelden 204): `TECHNISCHE_KREISPROZESSE`
+  „Technische Kreisprozesse“, Platz 6, 4 Gleichungen, zwei Figuren (Otto, Diesel oder Joule im p-V-Diagramm mit
+  Verdichtung und Einspritzverhältnis, η und Carnot zum Vergleich; Wirkungsgrade über ε bzw. π), sechs
+  Rechenaufgaben (Otto ganz durchgerechnet 0,60; Diesel 0,65; Vergleich; Gasturbine 0,54 mit 46 % Verdichterarbeit;
+  Stirling mit/ohne Regenerator 0,67/0,27; Gas und Dampf 0,58). Dampfkraftwerk qualitativ (Dampftafeln nötig).
+  Messung: nichts verkleinert.
+- **Seite 7 angelegt** (Uhrzeit in der Zeile von `anlegen.sh`; eine Anmeldung, Abmelden 204): `UEBUNGEN_KREISPROZESSE`
+  „Übungen: Kreisprozesse“, Platz 7, Art `EXERCISE`, zwanzig Rechenaufgaben in fünf Typen (Zustandsänderungen;
+  Carnot; Kreisprozesse aus einfachen Schritten mit dem Dreieck, auf dessen Gerade die Wärme das Vorzeichen
+  wechselt; Motoren und Turbinen; Kältemaschinen und Wärmepumpen), alle Zahlen vorher nachgerechnet. Zusammen
+  mit den „Aufgaben zu dieser Seite“ der Seiten 3, 4 und 6 sind es jetzt 38 Aufgaben zu Kreisprozessen und
+  Zustandsänderungen. Messung: nichts verkleinert.
+- **Seite 8 angelegt** (Uhrzeit in der Zeile von `anlegen.sh`; eine Anmeldung, Abmelden 204):
+  `REALE_GASE_UND_PHASENUEBERGAENGE` „Reale Gase und Phasenübergänge“, Platz 8, 5 Gleichungen, eine Figur
+  (Van-der-Waals-Isothermen in reduzierten Größen, T/Tc einstellbar; die Maxwell-Konstruktion habe ich vorab
+  genau gerechnet und als Tabelle 0,80 … 1,00 in die Figur gelegt, geprüft am bekannten Wert 0,647 bei 0,9),
+  sechs Aufgaben (CO₂ kritisch 304 K/74 bar, Druck ideal 24,9 gegen 22,4 bar, Siedepunkt Zugspitze 90 °C und
+  Topf 120 °C, Dampfdruck bei 20 °C, Druckschmelzen −0,0074 K/bar mit Schlittschuh, kritische Temperatur und
+  Gasflasche). Messung: nichts verkleinert.
+- **Seite 9 angelegt** (Uhrzeit in der Zeile von `anlegen.sh`; eine Anmeldung, Abmelden 204):
+  `THERMODYNAMISCHE_POTENTIALE` „Thermodynamische Potentiale“, Platz 9, 7 Gleichungen, eine Figur (freie Enthalpie
+  von Eis, Wasser und Dampf, Temperatur einstellbar, stabile Phase angezeigt), sechs Aufgaben (Eis bei ±10 °C,
+  größte Arbeit 1729 J, Maxwell-Relation, Abkühlung von CO₂ bei freier Ausdehnung 6,3 K, Kalkbrennen 1110 K,
+  Phasenregel). Satz von Schwarz, totales Differential und Integrabilitätsbedingung verlinkt statt erklärt.
+  Messung: nichts verkleinert.
+- **Seite 10 angelegt** (Uhrzeit in der Zeile von `anlegen.sh`; eine Anmeldung, Abmelden 204): `WAERMETRANSPORT`
+  „Wärmetransport“, Platz 10, 5 Gleichungen, eine Figur (Temperaturverlauf durch Ziegel und Dämmung, Dicke der
+  Dämmung und Außentemperatur einstellbar, U-Wert, Wärmestrom und Grenztemperatur angezeigt), sechs Aufgaben
+  (Fenster 214/41 W, Wand 0,22 gegen 2,1 W/(m² K), Grenztemperatur 17,6 °C, Kaffee τ = 14 min, Garzeit 25 min,
+  Eis auf dem See 11/22 cm). Wärmeleitungsgleichung, Wiedemann-Franz und Phononen verlinkt. Vor dem Messen:
+  Seitentitel „Kirchhoffsche Regeln und Netzwerke“ berichtigt, Beschriftungen entzerrt. Messung: nichts verkleinert.
+- **Seite 11 angelegt** (Uhrzeit in der Zeile von `anlegen.sh`; eine Anmeldung, Abmelden 204): `WAERMESTRAHLUNG`
+  „Wärmestrahlung“, Platz 11, 5 Gleichungen, eine Figur (Planck-Kurve, Temperatur einstellbar, Rayleigh-Jeans zum
+  Vergleich, λmax, σT⁴ und Anteil im Sichtbaren durch Integration in der Figur; geprüft bei 2700 K: 7 %), sechs
+  Aufgaben (Wien, Sonnentemperatur aus der Solarkonstante 5770 K, Abstrahlung eines Menschen 140 W, Erde 255 K,
+  Herleitung von Wien, Thermoskanne 6,3 W/m²). Messung: nichts verkleinert.
+- **Seite 12 angelegt 20:09** (eine Anmeldung, Abmelden 204): `UEBUNGEN_THERMODYNAMIK` „Übungen: Thermodynamik“,
+  Platz 12, Art `EXERCISE`, zwanzig Aufgaben in fünf Typen (Wärme und Gas; kinetische Gastheorie; Entropie; reale
+  Gase, Phasen, Potentiale; Wärmetransport und Strahlung), alle Zahlen vorher nachgerechnet. Kapitel Thermodynamik
+  damit vollständig: 12 Seiten, 188 Seiten im Kern, 32 Übungsseiten.
+- **Kapitelabschluss Thermodynamik 20:13 bis 20:17:** Link-Durchgang (eine Anmeldung, Abmelden 204): vierzehn Links
+  auf elf Seiten, davon vier Sätze von Hand (Rotation und Schwingung → Gleichverteilungssatz; Wärmekapazität fester
+  Körper → Gleichverteilungssatz; Fourier-Methoden → Wärmetransport; Schrödinger → Planck-Konstante auf
+  „Wärmestrahlung“); zurückgelesen 11 von 11 gleich, zweiter Probelauf 0. Dieselben Sätze in die vier Skripte
+  übernommen; Vergleich mit dem Pi: 16 von 16 gleich (Thermodynamik 12, dazu die vier geänderten Seiten). Doku:
+  Konzept 4b (Zeile Thermodynamik vorhanden, Stand), `blockcontent.md` neuer Abschnitt „Was an den Seiten zur
+  Thermodynamik aufgefallen ist“ (sechs Punkte), `setup.md` privater Block mit ids, Gedächtnis
+  `knowledge-base-module` (Stand 20:13).
+- **Vorgemerkt 20:16** (`vormerken.sh`): vier Dateien unter `docu/`; Treffer geheimer Werte: 0; HEAD weiter `e131ab4`,
+  nichts committet. Kein Code geändert, kein Bau. Punkt 3 des Auftrags ist damit fertig.
+- **Punkt 4 des Auftrags, Plan, 20:22.** Geprüft: „Eisen und Stahl“ hat die Stahlecke (bis 1,6 % C, 600 bis
+  1000 °C) mit Figur, Härten, Anlassen, Einsatzhärten, Glühen, Stahlsorten und ein paar Sätze Gusseisen; es fehlen
+  das ganze Diagramm (δ-Gebiet, Peritektikum bei 1493 °C, Eutektikum und Ledeburit bei 1147 °C, Primärzementit),
+  die Gefüge der Gusseisen, das stabile System, ZTU-Schaubilder, Bainit, Härtbarkeit und Stirnabschreckversuch,
+  Anlassstufen und weitere Randschichtverfahren. Damit jedes Thema einmal steht:
+  - neu „Das Eisen-Kohlenstoff-Diagramm“ (Platz 10): ganzes Diagramm als Figur mit Gebiet, Phasen und
+    Hebelgesetz für jeden Punkt; Gefügeschaubild bei Raumtemperatur (zweite Figur); Abkühlen von Stählen und
+    Gusseisen; stabiles und metastabiles System; Gusseisensorten (aus „Eisen und Stahl“ hierher).
+  - neu „Wärmebehandlung des Stahls“ (Platz 11): ZTU-Schaubild mit Abkühlkurven, Martensit und Bainit,
+    Härtbarkeit und Stirnabschreckversuch, Anlassen mit Stufen, Vergüten, alle Glühverfahren, Randschichthärten
+    (Härten, Anlassen, Glühen, Einsatzhärten aus „Eisen und Stahl“ hierher).
+  - „Eisen und Stahl“ wird zur Übersicht: reines Eisen und Kohlenstoff, neu (verwandt) Herstellung vom Erz zum
+    Stahl und Wirkung der Legierungselemente, Stahlsorten und Namen; Links auf die beiden neuen Seiten. Die
+    Gleichung `x1` (Hebelgesetz) zieht um; „Übungen: Werkstoffkunde“ Aufgabe f6 bekommt den neuen Verweis und einen
+    neuen Typ mit Aufgaben zu Diagramm und Wärmebehandlung. Die Verweise auf „Eisen und Stahl“ in
+    „Legierungen und Zustandsdiagramme“ (eutektoid) und „Werkstoffprüfung …“ (Einsatzhärten) zeigen danach auf die
+    neuen Seiten.
+- **„Das Eisen-Kohlenstoff-Diagramm“ angelegt** (Uhrzeit in der Zeile von `anlegen.sh`; eine Anmeldung, Abmelden 204):
+  `EISEN_KOHLENSTOFF_DIAGRAMM`, Werkstoffkunde Platz 10, 4 Gleichungen (drei Umwandlungen, Hebelgesetz `h1`), zwei
+  Figuren (ganzes Diagramm mit Gebiet, Phasen, Zusammensetzungen und Hebelgesetz für jeden Punkt, geprüft bei
+  0,4 %/800 °C und 3 %/1100 °C; Gefügeschaubild bei Raumtemperatur, geprüft bei 3 %), sechs Aufgaben. Messung:
+  nichts verkleinert.
+- **„Wärmebehandlung des Stahls“ angelegt** (Uhrzeit in der Zeile von `anlegen.sh`; eine Anmeldung, Abmelden 204):
+  `WAERMEBEHANDLUNG_DES_STAHLS`, Platz 11, 3 Gleichungen, drei Figuren (ZTU-Schaubild schematisch für 0,45 % C mit
+  vier Abkühlkurven, die ich vorher gegen die Umwandlungslinien gerechnet habe: Wasser Martensit, Öl Bainit und
+  Martensit, Luft und Ofen Ferrit und Perlit; Stirnabschreckversuch C45 gegen 42CrMo4 als schematische Richtwerte;
+  Temperaturbereiche der Glühverfahren in der Stahlecke), sechs Aufgaben (Härtetemperaturen, Ms nach Andrews,
+  Stahlwahl nach Jominy, Aufkohlungstiefe 0,35 mm, Abkühlzeit des Kerns 51 s, Festigkeit aus Härte). Vor dem
+  Messen: Wörter aus einer Formel genommen (zwei Gleichungen t1, t2), Elementsymbole aufrecht, eine mehrdeutige
+  Verweisformulierung berichtigt. Messung: nichts verkleinert.
+- **Umbau 20:37 bis 20:41** (je eine Anmeldung, Abmelden 204, je vorher gemessen, nichts verkleinert):
+  - `UEBUNGEN_WERKSTOFFKUNDE` (20:37) zuerst, damit kein Verweis ins Leere zeigt: Aufgabe f6 verweist jetzt auf das
+    Hebelgesetz `h1` der Seite „Das Eisen-Kohlenstoff-Diagramm“; Einleitung „vierzehn Seiten“; neuer Typ 8 mit fünf
+    Aufgaben (unterkritisch gehärtet 91 % Austenit, Gusseisen 3,5 %, Stahl 1,0 %, Aufkohlen 21/11 h, Ms von
+    42CrMo4 326 °C); Zusammenfassung „Einundfünfzig Aufgaben …“. Mit dem alten Stand verglichen: nur Einleitung,
+    Typ 6 und der neue Typ 8 unterscheiden sich.
+  - `EISEN_UND_STAHL` (20:38) als Übersicht: Stahlecke mit Figur, Härten, Anlassen, Glühen und Gusseisen stehen jetzt
+    auf den beiden neuen Seiten und werden verlinkt; neu (verwandt) „Vom Erz zum Stahl“ mit den beiden
+    Reduktionsgleichungen und „Was die Legierungselemente bewirken“; Stahlsorten wörtlich wie vorher; drei Aufgaben
+    (CO₂ 1,18 t je t Eisen, Wasserstoff 54 kg je t, Stahlwahl).
+  - `LEGIERUNGEN_UND_ZUSTANDSDIAGRAMME` (20:40): eutektoid → Verweis auf „Das Eisen-Kohlenstoff-Diagramm“.
+  - `WERKSTOFFPRUEFUNG_HAERTE_ZAEHIGKEIT_ERMUEDUNG` (20:41): Einsatzhärten → Verweis auf „Wärmebehandlung des Stahls“.
+- **Abschluss Eisen-Kohlenstoff 20:43 bis 20:46:** Link-Durchgang (eine Anmeldung, Abmelden 204): drei Links auf der
+  Diagramm-Seite, zurückgelesen 1 von 1 gleich, zweiter Probelauf 0. Alle 15 Werkstoffkunde-Skripte neu erzeugt
+  und mit dem Pi verglichen: 15 von 15 gleich. Doku: Konzept 4b (Zeile Eisen-Kohlenstoff vorhanden, Stand),
+  `blockcontent.md` neuer Abschnitt „Was beim Umbau von „Eisen und Stahl“ aufgefallen ist“ (fünf Punkte),
+  `setup.md` privater Block mit ids, Gedächtnis (Stand 20:43).
+- **Vorgemerkt 20:45** (`vormerken.sh`): Dateien unter `docu/`; Treffer geheimer Werte: 0; HEAD weiter `e131ab4`,
+  nichts committet. Kein Code geändert, kein Bau. Punkt 4 des Auftrags ist damit fertig.
+- **Punkt 5 des Auftrags, Plan, 20:48.** Geprüft: Zur ART gibt es nichts; vorhanden und nur verlinkt: SRT (Postulate,
+  Zeitdilatation, Lorentz-Transformation, Doppler, Energie), „Vierervektoren: Index oben, Index unten und die Metrik“
+  (g_μν aus Basisvektoren, η_μν; ohne mein Skript, Gleichungen deshalb über ihre GUIDs), „Gravitation und
+  Kepler-Gesetze“, Feldstärketensor, Satz von Schwarz, Kurvenintegrale. Neues Kapitel
+  `PHYSIK/ALLGEMEINE_RELATIVITAETSTHEORIE` nach der SRT, zehn Seiten (Titel genau so), je mit Figur und Aufgaben:
+  1 „Äquivalenzprinzip und gekrümmte Raumzeit“ (mit Uhren im Schwerefeld und GPS), 2 „Metrik und Abstand in der
+  Raumzeit“, 3 „Geodäten und Christoffel-Symbole“, 4 „Krümmung: Riemann- und Ricci-Tensor“ (mit Gezeitenkräften),
+  5 „Die Einstein-Gleichungen“, 6 „Die Schwarzschild-Lösung und Schwarze Löcher“, 7 „Tests der Allgemeinen
+  Relativitätstheorie“, 8 „Gravitationswellen“, 9 „Kosmologie: die Friedmann-Gleichungen“ (verwandt), 10 „Übungen:
+  Allgemeine Relativitätstheorie“.
+- Berichtigung: Der Eintrag „Plan, 20:48“ entstand um 20:45 (Uhr des Werkzeugs).
+- **Kapitel angelegt 20:46**: `PHYSIK/ALLGEMEINE_RELATIVITAETSTHEORIE` (id 69), Platz 8 in Physik, direkt nach der SRT
+  (Reihenfolge der ids: 27, 60, 68, 61, 62, 63, 24, 69, 51, 67, 64, 65).
+- **Seite 1 fertig 20:52**: „Äquivalenzprinzip und gekrümmte Raumzeit“ (`seite_art_aequivalenz.py`, Gleichungen q1–q4):
+  schwere = träge Masse, Fahrstuhl mit Skizze, Gezeitenkräfte, Lichtablenkung, Rotverschiebung aus dem Doppler-Effekt,
+  dτ/dt ≈ 1 + Φ/c², GPS mit Figur (Gang über der Höhe, Regler; GPS +45,7 / −7,2 / +38,5 µs je Tag, ISS −24,7,
+  Ausgleich bei 3186 km Höhe), sechs Aufgaben. Gemessen in 1300/1000/760: nichts verkleinert, Regler an beiden
+  Enden im Bild. Verweise auf die noch fehlenden ART-Seiten verlinkt der Durchlauf am Kapitelende.
+- Seite auf dem Pi angelegt 20:52 (eine Anmeldung, abgemeldet 204): `AEQUIVALENZPRINZIP_UND_GEKRUEMMTE_RAUMZEIT`,
+  veröffentlicht, 4 `equationGuids` (`01a22e04-38d9-7d64-912d-415397f0dce5_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 4 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 191 Seiten im Kern.
+- **Seite 2 fertig 20:58**: „Metrik und Abstand in der Raumzeit“ (`seite_art_metrik.py`; m1, m2, t1, t2, k1, k2, u1,
+  w1–w3, c1): Linienelement, Eigenzeit, Polarkoordinaten gegen Kugel mit Figur (Umfang eines Breitenkreises, Regler
+  5°–175°), Metrik des schwachen Feldes mit Uhren und Licht, sechs Aufgaben. Signatur (+,−,−,−) wie auf
+  „Vierervektoren“. Außen 11 von 12 Gleichungen sichtbar: die zwölfte steht im zugeklappten Rechenweg.
+- Seite auf dem Pi angelegt 20:58 (eine Anmeldung, abgemeldet 204): `METRIK_UND_ABSTAND_IN_DER_RAUMZEIT`,
+  veröffentlicht, 12 `equationGuids` (`01a22e09-d41c-77fb-906a-6c1a40ea768c_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 11 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 192 Seiten im Kern.
+- **Seite 3 fertig 21:03**: „Geodäten und Christoffel-Symbole“ (`seite_art_geodaeten.py`; e1, e2, g1, g2, v1–v3,
+  p1, p2, s1, n1, n2): größte Eigenzeit am Hochwurf mit Figur (Gipfelhöhe per Regler, Maximum bei gT²/8 = 4,9 m,
+  3,57·10⁻¹⁶ s), Herleitung über Euler-Lagrange im Rechenweg, Polarkoordinaten, Großkreise, Newton als Grenzfall,
+  sechs Aufgaben. Außen 9 von 13 Gleichungen: vier stehen in zugeklappten Rechenwegen. Eine eigene Seite zur
+  Lagrange-Mechanik gibt es nicht; die Euler-Lagrange-Gleichung steht nur im Rechenweg (Kandidat für später).
+- Seite auf dem Pi angelegt 21:03 (eine Anmeldung, abgemeldet 204): `GEODAETEN_UND_CHRISTOFFEL_SYMBOLE`,
+  veröffentlicht, 13 `equationGuids` (`01a22e0e-92ac-7499-b72f-c2d90107e332_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 9 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 193 Seiten im Kern.
+- **Seite 4 fertig 21:09**: „Krümmung: Riemann- und Ricci-Tensor“ (`seite_art_kruemmung.py`; w1, d1, r1, r2, z1, j1,
+  x1–x3, c1, c2): Parallelverschiebung auf der Kugel (Skizze, Achtel der Kugel, 90°), Winkelsumme, kovariante
+  Ableitung, Riemann-Tensor (Indexfolge wie Carroll), Gezeiten als geodätische Abweichung mit Figur (Teilchenwolke,
+  Volumen bleibt zuerst gleich), Ricci-Tensor und Poisson-Gleichung, sechs Aufgaben (u. a. Gauß’ Dreieck 15″,
+  Foucault-Pendel, Gezeiten an Schwarzen Löchern).
+- Seite auf dem Pi angelegt 21:09 (eine Anmeldung, abgemeldet 204): `KRUEMMUNG_RIEMANN_UND_RICCI_TENSOR`,
+  veröffentlicht, 11 `equationGuids` (`01a22e13-cb98-742e-9ff7-08f3e2cce21f_de`), Platz 4. Von außen ohne Anmeldung
+  angesehen: 11 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 194 Seiten im Kern.
+- **Seite 5 fertig 21:14**: „Die Einstein-Gleichungen“ (`seite_art_einstein.py`; t1–t4, e1–e5, k1, l1):
+  Energie-Impuls-Tensor (gab es noch nirgends), Einstein-Tensor und Bianchi-Identität, Feldgleichungen mit κ aus
+  Newtons Grenzfall (Rechenweg), Bedeutung, Krümmungsradius über der Dichte mit Figur (Erde, Sonne, Weißer Zwerg,
+  Neutronenstern), kosmologische Konstante, sechs Aufgaben. Verabredungen wie Landau-Lifschitz: (+,−,−,−),
+  G = +κT. In Figuren zeigt JSXGraph `<sup>` nicht an; Hochzahlen dort als Zeichen ⁰–⁹.
+- Seite auf dem Pi angelegt 21:14 (eine Anmeldung, abgemeldet 204): `DIE_EINSTEIN_GLEICHUNGEN`, veröffentlicht, 11
+  `equationGuids` (`01a22e18-9bd1-7f31-a4ce-f69b955de513_de`), Platz 5. Von außen ohne Anmeldung angesehen: 9
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 195 Seiten im Kern.
+- **Seite 6 fertig 21:20**: „Die Schwarzschild-Lösung und Schwarze Löcher“ (`seite_art_schwarzschild.py`; s1, s2,
+  u1, u2, b1–b4, c1, h1): Metrik, rₛ, Birkhoff, Uhren und Rotverschiebung, effektives Potential mit Figur
+  (Drehimpuls 1,5–2,6 per Regler, Newton gestrichelt, Kreisbahnen markiert), innerste stabile Bahn 3 rₛ,
+  Photonensphäre, Horizont und Singularität, Beobachtungen, sechs Aufgaben.
+- Seite auf dem Pi angelegt 21:20 (eine Anmeldung, abgemeldet 204):
+  `DIE_SCHWARZSCHILD_LOESUNG_UND_SCHWARZE_LOECHER`, veröffentlicht, 10 `equationGuids`
+  (`01a22e1d-9182-7ace-83cb-fc0ecad6cdc4_de`), Platz 6. Von außen ohne Anmeldung angesehen: 8 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 196 Seiten im Kern.
+- **Seite 7 fertig 21:24**: „Tests der Allgemeinen Relativitätstheorie“ (`seite_art_tests.py`; p1, p2, l1, l2, d1):
+  Periheldrehung mit Herleitung und Rosetten-Figur (Regler), S2, Lichtablenkung mit Skizze und γ, Shapiro, Uhren,
+  Gravity Probe B, Doppelpulsare, sechs Aufgaben. Gelernt: `''` für Bogensekunden beendet den Python-String,
+  deshalb `^{\prime\prime}`.
+- Seite auf dem Pi angelegt 21:24 (eine Anmeldung, abgemeldet 204): `TESTS_DER_ALLGEMEINEN_RELATIVITAETSTHEORIE`,
+  veröffentlicht, 5 `equationGuids` (`01a22e21-b81c-7f59-ac23-f236a223d5e0_de`), Platz 7. Von außen ohne Anmeldung
+  angesehen: 4 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 197 Seiten im Kern.
+- **Seite 8 fertig 21:29**: „Gravitationswellen“ (`seite_art_wellen.py`; h1–h4, q1–q3, c1, c2): Störung der Metrik und
+  Wellengleichung (verlinkt „Wellen: Grundbegriffe“), Polarisationen mit Figur (Ring, Phase und +/× per Regler),
+  Quadrupolformel, Doppelsterne, Hulse-Taylor, Chirp mit Figur (Chirp-Masse 15–60), Nachweis (Michelson aus
+  „Interferenz“), GW150914, GW170817, sechs Aufgaben.
+- Seite auf dem Pi angelegt 21:29 (eine Anmeldung, abgemeldet 204): `GRAVITATIONSWELLEN`, veröffentlicht, 9
+  `equationGuids` (`01a22e26-4c86-7a0e-bf11-82c20025df68_de`), Platz 8. Von außen ohne Anmeldung angesehen: 9
+  Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 198 Seiten im Kern.
+- **Seite 9 fertig 21:36**: „Kosmologie: die Friedmann-Gleichungen“ (`seite_art_kosmologie.py`; f0, f0b, hb, z1, f1–f3,
+  n1, r1, r1b, r2, r3, l2): FLRW-Metrik, Hubble, Rotverschiebung, Friedmann mit Herleitung nach Newton, Verdünnung,
+  kritische Dichte und Anteile, a(t) mit Figur (Anteil Λ 0–0,9; Alter 13,8 Mrd. Jahre, Beschleunigung seit 6,1),
+  heißer Anfang, sechs Aufgaben. Bei 760 waren drei Gleichungen verkleinert; geteilt, danach keine.
+- Seite auf dem Pi angelegt 21:36 (eine Anmeldung, abgemeldet 204): `KOSMOLOGIE_DIE_FRIEDMANN_GLEICHUNGEN`,
+  veröffentlicht, 13 `equationGuids` (`01a22e2c-1b16-7d5a-a783-ea8923bea21e_de`), Platz 9. Von außen ohne Anmeldung
+  angesehen: 12 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 199 Seiten im Kern.
+- **Seite 10 fertig 21:40**: „Übungen: Allgemeine Relativitätstheorie“ (`seite_ueb_art.py`, Art `EXERCISE`):
+  21 neue Aufgaben in fünf Typen (Uhren, Metrik und Geodäten, Krümmung und Einstein-Gleichungen, Schwarze Löcher,
+  Gravitationswellen und Kosmologie); die Gezeiten Sonne/Mond stehen schon auf „Gravitation und Kepler-Gesetze“ und
+  kommen nicht doppelt. Alle zehn Seiten des Kapitels stehen; 200 Seiten im Kern.
+- Seite auf dem Pi angelegt 21:40 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_ALLGEMEINE_RELATIVITAETSTHEORIE`,
+  veröffentlicht, 4 `equationGuids` (`01a22e30-3773-7403-8698-adcc5f75032c_de`), Platz 10, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 4 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 200 Seiten im Kern.
+- **Link-Durchlauf ART fertig 21:45**: Probelauf 27 neue Links auf 12 Seiten (21 Vorwärtsverweise innerhalb der ART,
+  6 von Hand: „Zeitdilatation …“ → Äquivalenzprinzip, „Relativistischer Doppler-Effekt“ → Kosmologie, „Gravitation
+  und Kepler-Gesetze“ → Schwarzschild und Krümmung, „Vierervektoren …“ → Metrik, „Interferenz“ → Gravitationswellen);
+  angewendet (eine Anmeldung, abgemeldet 204), 12 von 12 zurückgelesen und gleich; zweiter Probelauf 0. Dieselben
+  Änderungen in `seite_srt_dilatation.py`, `seite_srt_doppler.py`, `seite_mech_gravitation.py`,
+  `seite_wo_interferenz.py`; `pi_vergleich.py`: 14 von 14 gleich, 91 Links. 200 Seiten, 33 Übungsseiten.
+- **Doku fertig**: Konzept 4b (Zeile ART „vorhanden“, Absatz zum Kapitel, „jedes Thema der Liste vom 16:35 hat
+  Seiten“), `blockcontent.md` neuer Abschnitt „Allgemeine Relativitätstheorie“ (sechs Punkte), `setup.md` privater
+  Block mit allen ids, Regel `knowledge-base-module` (Stand 21:45). Berichtigung: Der Eintrag zum Link-Durchlauf
+  hieß zuerst „21:50“, echte Zeit 21:45.
+- **Vorgemerkt 21:46** (`vormerken.sh`): Dateien unter `docu/`; Treffer geheimer Werte: 0; HEAD weiter `e131ab4`,
+  nichts committet. Kein Code geändert, kein Bau. **Auftrag vom 16:35 damit ganz erledigt** (Fourier, Plasmonen und
+  Bänder, Thermodynamik, Eisen-Kohlenstoff, ART). Nicht selbst gesehen: Regler auf dem Pi bedient, Links dort
+  angeklickt, Telefon, Chrome.
+- **21:47 Bericht gegeben.** Nächster Auftrag: Abschnitt „2026-11-30 21:53“ darüber.
+
+## 2026-11-30 09:13 – Ansage: aufräumen, jedes Kapitel nur einmal, Verweise als klickbarer Link auf die Seite
+
+- Ansage (auf meine Frage, ob ich das überzählige leere Unterkapitel „Komplexe Zahlen“ in der Datenbank löschen
+  soll): „ja räume auf ein kapitel bitte nur einmal, wir referenzieren uns sonst auf die seite wenn wir das
+  benötigen. also immer al klickbarer link auf die jeweilige seite“
+- Verstanden als: (1) die leere Zeile löschen; (2) Regel für immer: Jedes Kapitel oder Thema gibt es nur einmal;
+  wird es an anderer Stelle gebraucht, wird auf die Seite verwiesen, und zwar immer als klickbarer Link auf diese
+  Seite. Deutung von mir: Das gilt für jede Nennung einer anderen Seite im Text, also auch für die vorhandenen
+  Seiten (dort steht der Titel bisher als Text, klickbar ist nur das Zeichen „(↗)“ an einer Gleichung, und manche
+  Nennungen haben gar keinen Link).
+- Plan:
+  1. Zeile `knowledge_section` id 57 auf dem Pi löschen, von außen prüfen.
+  2. Regel in `Vollidiot` festhalten.
+  3. Seiten-Helfer: Baustein für den Link auf eine Seite (die Schreibweise `[Text](/wissen/…)` gibt es im Format
+     schon, kein Code nötig); ab jetzt in jeder neuen Seite verwenden.
+  4. Vorhandene Seiten: jede Nennung „Seite „Titel““ in einen Link verwandeln. Erst trocken zählen und ansehen,
+     dann in einer Anmeldung ändern, von außen prüfen.
+- (1) Erledigt 09:12: per SSH auf dem Pi, erst nur gelesen (Zeilen 31 und 57 angesehen, 38 Zeilen), dann in einer
+  Transaktion gelöscht (`delete … where id = 57 and … GRUNDLAGEN … KOMPLEXE_ZAHLEN`, Gegenprüfung auf 37 Zeilen
+  und auf Zeile 31, sonst Abbruch ohne Änderung). Von außen: 37 Punkte, „Komplexe Zahlen“ nur noch in Analysis 1,
+  Grundlagen hat „Vektoren“ und „Koordinaten“. Kein Neustart nötig, die Gliederung wird frisch gelesen. Die beiden
+  Hilfsskripte auf dem Pi unter `/tmp` sind wieder gelöscht.
+- (2) Regel festgehalten: `Vollidiot/one-topic-once-link-pages.md` mit Zeile im Index.
+- (3) Seiten-Helfer: Die Schreibweise für Links gibt es im Format schon (`[Text](Adresse)`, eine Adresse, die mit
+  `/` beginnt, bleibt in der App; `InlineMarkupParser`, `InlineTextView`), kein Code geändert. Neu im Helfer:
+  `page_address`, `page_link`, `register_page`, `addresses_by_title` (mit Kurztiteln wie „Vierervektoren“) und
+  `link_pages_in_text`; `write_page` verwandelt ab jetzt jede Nennung „Seite „Titel““ von selbst in einen Link.
+- (4) Vorhandene Seiten nachgezogen mit dem neuen Werkzeug `pi_seitenlinks.py`: erst trocken (88 Seiten gelesen,
+  78 mit zusammen 276 Nennungen; 12 Stellen ohne Titel wie „auf der nächsten Seite“ von Hand benannt; kein Titel
+  ohne Seite), die Darstellung an „Satz von Stokes“ in der Vorschau angesehen (Titel unterstrichen als Link, das
+  Zeichen „(↗)“ bleibt daneben), dann 09:28 in EINER Anmeldung 78 Seiten geändert (je ein PUT nur mit dem Feld
+  `content`), abgemeldet 204. Zurückgelesen: 78 von 78 gleich. Gegenprüfung: zweiter Lauf findet 0; alle 276
+  Adressen gehören zu vorhandenen Seiten; drei Seiten von außen angesehen (Stokes, Jordan-Normalform,
+  Wasserstoffatom): Gleichungen und Figuren wie vorher, keine Fehler. Die 12 Stellen auch in den lokalen Skripten
+  nachgezogen; alle 56 Skripte erzeugen genau den Inhalt, der auf dem Pi steht.
+- NICHT gesehen: einen Klick auf einen Link auf dem Pi (in der Vorschau nur die Darstellung). Nicht verlinkt sind
+  Nennungen ohne das Wort „Seite“ (z. B. „wie beim Satz von Gauß“ als Name des Satzes).
+- Offen als Hinweis an den Nutzer: Die Adresse enthält die Keys; ändert er einen Key, müssen die Links auf diese
+  Seite nachgezogen werden (das Werkzeug findet sie nicht von selbst wieder, weil der Titel dann schon ein Link
+  ist).
+- **Fertig 09:31** (alle vier Punkte). Weiter im Eintrag darunter: Funktionentheorie, Seite 6.
+
+## 2026-11-29 22:50 – Auftrag: alle Themen der Liste schreiben, um verwandte Themen ergänzt
+
+- Ansage (auf meine Frage „Womit soll ich anfangen?“): „mach direkt alle und ergänze die themen noch mit related
+  themen wenn es welche gibt“
+- Verstanden als: jedes fehlende oder nur angefangene Thema der Liste bekommt Seiten (Theorie und Übungen wie
+  bisher), dazu die Themen, die fachlich dazugehören. Reihenfolge von mir gewählt (der Nutzer hat keine genannt;
+  mein Vorschlag „zuerst Relativitätstheorie“ stand in der Frage), Voraussetzungen zuerst:
+1. **Spezielle Relativitätstheorie** (Kapitel gibt es, eine Seite): Postulate und Gleichzeitigkeit, Zeitdilatation
+   und Längenkontraktion, Lorentz-Transformation, Addition von Geschwindigkeiten, viele Übungsaufgaben. Ergänzt:
+   Doppler-Effekt, Energie und Impuls (E = mc²), Minkowski-Diagramm.
+2. **Komplexe Zahlen und Funktionentheorie** (Mathe, neu): Residuensatz. Ergänzt: komplexe Zahlen und Euler-Formel
+   (fehlen als Grundlage, auch für Schwingkreise und Quantenmechanik), holomorphe Funktionen, Cauchy-Integralsatz
+   und Integralformel, Laurentreihen, reelle Integrale mit dem Residuensatz.
+3. **Statistik** (Mathe, neu): Erwartungswert, Normalverteilung, andere Verteilungen. Ergänzt: Zufallsgrößen und
+   Varianz, Binomial- und Poisson-Verteilung, zentraler Grenzwertsatz, Fehlerfortpflanzung bei Messungen.
+4. **Mechanik** (Physik, neu; die Seite „Bewegung“ zieht dorthin oder bleibt in Grundlagen): Newtonsche Gesetze,
+   Arbeit und Energie, Impuls und Stöße, Drehbewegung mit Trägheitsmoment, Schwingungen. Ergänzt: Gravitation und
+   Kepler-Gesetze.
+5. **Elektrizitätslehre** (Physik, neu): Kondensator, Spule, Kirchhoff mit Maschengleichung, Schwingkreise.
+   Ergänzt: Feld, Potential und Spannung, Ohmsches Gesetz, Ein- und Ausschalten (RC, RL), Wechselstrom mit
+   komplexen Widerständen.
+6. **Elektrodynamik** (Physik, neu): elektromagnetische Felder, Wellen, Hertzscher Dipol, Feldtheorie. Ergänzt:
+   vollständige Maxwell-Gleichungen mit Verschiebungsstrom, Wellengleichung, Energie und Poynting-Vektor,
+   Potentiale, Feldstärketensor (schließt an die Relativitätstheorie an).
+7. **Wellen und Optik** (Physik, neu): Beugung. Ergänzt: Überlagerung und stehende Wellen, Interferenz am
+   Doppelspalt, Gitter, Auflösungsvermögen.
+8. **Quantenmechanik** (Kapitel gibt es): Zeeman-Effekt. Ergänzt: Drehimpuls und magnetisches Moment, Spin und
+   Stern-Gerlach-Versuch, Feinstruktur.
+9. **Festkörperphysik** (Physik, neu, „gesamte“): Kristallgitter, reziprokes Gitter und Bragg-Bedingung,
+   Gitterschwingungen, spezifische Wärme, freies Elektronengas, Bändermodell, Halbleiter. Ergänzt: Supraleitung,
+   Magnetismus im Festkörper.
+10. **Werkstoffkunde** (neu; als Kapitel in Physik, solange der Nutzer keine eigene Rubrik will): E-Modul und
+    Hookesches Gesetz, Zugversuch, Biegung mit Biegesteifigkeit, Torsion. Ergänzt: Querkontraktion und Schubmodul,
+    Flächenträgheitsmoment, Knickung, Aufbau der Metalle, Zustandsdiagramme.
+- Arbeitsweise wie bisher: je Seite schreiben, nachrechnen, Figuren ansehen, bei drei Breiten messen, Ergebnis
+  ansehen, dann anlegen, von außen prüfen, hier eintragen. Nur das nächste Kapitel wird genau geplant; die
+  Seitenlisten der späteren Kapitel sind Richtung. Stand je Kapitel: `docu/konzept-wissensdatenbank.md`,
+  Abschnitt 4a.
+- Vorhandene Seite `VIERERVEKTOREN` gelesen: Metrik mit den Vorzeichen (+, −, −, −), x^μ = (ct, x, y, z); sie
+  enthält schon Viererimpuls, E² = (pc)² + (mc²)² und die kinetische Energie. Plan für das Kapitel (ohne
+  Unterkapitel, Plätze): 1 Postulate und Gleichzeitigkeit, 2 Zeitdilatation und Längenkontraktion, 3 Übungen dazu,
+  4 Lorentz-Transformation (mit Minkowski-Diagramm), 5 Addition von Geschwindigkeiten, 6 Übungen dazu,
+  7 Doppler-Effekt, 8 Vierervektoren (vorhanden), 9 Energie und Masse (Anwendungen), 10 Übungen dazu.
+- Seite 1 „Die Postulate und die Gleichzeitigkeit“ geschrieben und ohne Pi geprüft: 5 Gleichungen, 1 Figur (Wagen
+  mit Blitz in der Mitte, vom Bahnsteig aus, Regler für die Zeit). Nachgerechnet: beide Treffzeiten, ihr
+  Unterschied, das Beispiel mit dem wirklichen Zug (6,7 · 10⁻¹⁴ s). Figur gesehen (Beschriftung gekürzt). Gemessen
+  bei 1300, 1000 und 760 Pixeln: 5 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite 1 auf dem Pi angelegt 22:53 (eine Anmeldung, abgemeldet 204): `POSTULATE_UND_GLEICHZEITIGKEIT`,
+  veröffentlicht, 5 `equationGuids` (`01a2294c-9c22-7622-ac25-07aca3f561d4_de`), Platz 1; `VIERERVEKTOREN` ist von
+  selbst auf Platz 2 gerückt. Von außen ohne Anmeldung angesehen: 5 Gleichungen, Figur gezeichnet, keine Fehler.
+  Neues Werkzeug `anlegen.sh` (anlegen, ansehen, spiegeln, Plätze zeigen) und `protokoll.py`.
+- Seite 2 „Zeitdilatation und Längenkontraktion“ geschrieben und ohne Pi geprüft: 8 Gleichungen, 2 Figuren (bewegte
+  Lichtuhr mit Regler für die Geschwindigkeit; γ über v mit Umrechnung für eine Stunde und einen Meter).
+  Nachgerechnet: alle genannten Werte von γ, Auto und Raumstation (γ − 1), Pythagoras der Lichtuhr, Myonen (660 m,
+  15,8, 10,4 km), Satellit 7,2 µs pro Tag, Zwillinge 20 und 12 Jahre, Werte der Figuren. Figuren gesehen (zwei
+  Beschriftungen gekürzt, eine brach um). Gemessen bei 1300, 1000 und 760 Pixeln: 8 Zeilen, nichts verkleinert.
+  Erst dann angelegt.
+- Seite 2 auf dem Pi angelegt 22:57 (eine Anmeldung, abgemeldet 204): `ZEITDILATATION_UND_LAENGENKONTRAKTION`,
+  veröffentlicht, 8 `equationGuids` (`01a22950-10ef-748e-b237-c251c8610deb_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 8 Gleichungen, 2 Figuren gezeichnet, keine Fehler.
+- Seite 3 „Übungen: Zeitdilatation und Längenkontraktion“ geschrieben und ohne Pi geprüft: 19 selbst geschriebene
+  Aufgaben in vier Typen (Faktor γ, Zeitdilatation, Längenkontraktion, beide Bezugssysteme), 13 Gleichungen in den
+  Lösungen. Nachgerechnet: alle Zahlen aller Aufgaben; die Probe fand eine Rundung in Aufgabe 4 („etwa 13
+  Nanosekunden“, richtig 12,5) → im Text berichtigt. Gemessen mit 38 geöffneten Aufklappern bei 1300, 1000 und
+  760 Pixeln: 13 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:02 (eine Anmeldung, abgemeldet 204):
+  `UEBUNGEN_ZEITDILATATION_UND_LAENGENKONTRAKTION`, veröffentlicht, 13 `equationGuids`
+  (`01a22954-97b0-7739-9cf7-2d5672b40964_de`), Platz 3, Art `EXERCISE`. Von außen ohne Anmeldung angesehen: 0
+  Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 74 Seiten im Kern.
+  (Null sichtbare Gleichungen ist richtig: Die Aufgaben sind Text, die Gleichungen stehen in den Lösungen.)
+- Seite 4 „Lorentz-Transformation“ geschrieben und ohne Pi geprüft: 17 Gleichungen, 1 Figur (Minkowski-Diagramm:
+  Achsen von S′ kippen mit dem Regler, Einheiten auf den gekippten Achsen, ein Ereignis mit seinen Koordinaten in
+  beiden Systemen). Verweist auf die vorhandene Seite „Vierervektoren“ (GUID vom Pi gelesen). Nachgerechnet:
+  beide Rechenbeispiele mit Umkehrung und Abstand in der Raumzeit (630 000 in beiden Systemen), Zug und Tunnel
+  (−0,4 µs, 200 m), die Invarianz allgemein, die Herleitung von γ, die Punkte und Projektionen der Figur für drei
+  Geschwindigkeiten. Figur gesehen.
+- Beim Messen wurde Gleichung 13 bei 760 Pixeln auf 0,96 verkleinert → lange linke Seite in eine eigene Zeile;
+  danach bei 1300, 1000 und 760 Pixeln: 17 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:07 (eine Anmeldung, abgemeldet 204): `LORENTZ_TRANSFORMATION`, veröffentlicht, 17
+  `equationGuids` (`01a22959-36e8-731b-a23b-a246ffeba953_de`), Platz 4. Von außen ohne Anmeldung angesehen: 17
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 75 Seiten im Kern.
+- Seite 5 „Addition von Geschwindigkeiten“ geschrieben und ohne Pi geprüft: 12 Gleichungen, 1 Figur (u über u′ mit
+  zwei Reglern, Gerade von Galilei und Grenze c). Ergänzt um verwandte Themen: Geschwindigkeiten quer zur Bewegung
+  und Aberration, Rapidität, Versuch von Fizeau. Nachgerechnet: die Beispiele (0,976 c; 0,8 c; 0,994 c), Licht
+  bleibt c, Umkehrung, Herleitung über x/t, quer laufendes Licht, Additionssatz des Tangens hyperbolicus, cosh und
+  sinh, Näherung für strömendes Wasser (43 %). Figur in zwei Stellungen gesehen (die Beschriftung der Grenze war
+  von der Linie durchgestrichen → ans rechte Ende gesetzt). Gemessen bei 1300, 1000 und 760 Pixeln: 12 Zeilen,
+  nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:10 (eine Anmeldung, abgemeldet 204): `ADDITION_VON_GESCHWINDIGKEITEN`,
+  veröffentlicht, 12 `equationGuids` (`01a2295c-310a-7b5a-8e6d-806e340c03a7_de`), Platz 5. Von außen ohne Anmeldung
+  angesehen: 12 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 76 Seiten im Kern.
+- Seite 6 „Übungen: Lorentz-Transformation und Geschwindigkeiten“ geschrieben und ohne Pi geprüft: 17 selbst
+  geschriebene Aufgaben in drei Typen (Ereignisse umrechnen, zwei Ereignisse, Geschwindigkeiten), 13 Gleichungen
+  in den Lösungen. Nachgerechnet: alle Zahlen aller Aufgaben (eine gerundete Zwischenzahl berichtigt: 0,5493
+  statt 0,549). Gemessen mit 34 geöffneten Aufklappern bei 1300, 1000 und 760 Pixeln: 13 Zeilen, nichts
+  verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:14 (eine Anmeldung, abgemeldet 204):
+  `UEBUNGEN_LORENTZ_TRANSFORMATION_UND_GESCHWINDIGKEITEN`, veröffentlicht, 13 `equationGuids`
+  (`01a22960-1f75-7107-9700-120481db4189_de`), Platz 6, Art `EXERCISE`. Von außen ohne Anmeldung angesehen: 0
+  Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 77 Seiten im Kern.
+- Seite 7 „Relativistischer Doppler-Effekt“ (verwandtes Thema, ergänzt) geschrieben und ohne Pi geprüft:
+  10 Gleichungen, 1 Figur (Frequenz bei Annäherung, Entfernung und quer über der Geschwindigkeit, mit Regler).
+  Nachgerechnet: Herleitung, geometrisches Mittel der beiden Schallformeln, die Winkelformel in den drei
+  Grenzfällen, Galaxie (0,095 c, 28 500 km/s), Radar 4800 Hz, das Zählen der Signale bei den Zwillingen (40 und
+  32). Figur gesehen. Beim Messen war die Zeile mit beiden Schallformeln bei 760 Pixeln auf 0,82 verkleinert →
+  in zwei Gleichungen geteilt; danach bei 1300, 1000 und 760 Pixeln: 10 Zeilen, nichts verkleinert. Erst dann
+  angelegt.
+- Seite auf dem Pi angelegt 23:19 (eine Anmeldung, abgemeldet 204): `RELATIVISTISCHER_DOPPLER_EFFEKT`,
+  veröffentlicht, 10 `equationGuids` (`01a22964-2563-7c5b-b527-bf357ab86a61_de`), Platz 7. Von außen ohne Anmeldung
+  angesehen: 10 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 78 Seiten im Kern.
+- Seite 9 „Energie und Masse“ (verwandtes Thema, ergänzt; schließt an die vorhandene Seite „Vierervektoren“ an, vier
+  ihrer Gleichungen als Verweisziel) geschrieben und ohne Pi geprüft: 11 Gleichungen, 1 Figur (kinetische Energie
+  über der Geschwindigkeit, relativistisch und nach Newton, mit Regler). Nachgerechnet: Elektron nach 1 MV (2,957;
+  0,941 c; nach Newton 1,98 c), Protonen im Beschleuniger, 1 kg = 9 · 10¹⁶ J = 25 TWh, erwärmtes Wasser,
+  Massendefekt von Helium (0,030376 u; 28,3 MeV; 7,1 MeV je Baustein; 0,75 %), Sonne (4,3 · 10⁹ kg/s; 0,07 %),
+  Spaltung, Stoß (2,5 m), Zerfall des Pions (109,8; 4,1; 29,8 MeV, Impulsprobe). Figur gesehen: Die Beschriftung
+  „E_kin“ wurde als Index gelesen → ausgeschrieben. Gemessen bei 1300, 1000 und 760 Pixeln: 11 Zeilen, nichts
+  verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:22 (eine Anmeldung, abgemeldet 204): `ENERGIE_UND_MASSE`, veröffentlicht, 11
+  `equationGuids` (`01a22967-2f3c-7371-b27e-24864378f267_de`), Platz 9. Von außen ohne Anmeldung angesehen: 11
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 79 Seiten im Kern.
+- Seite 10 „Übungen: Doppler-Effekt, Energie und Impuls“ geschrieben und ohne Pi geprüft: 16 selbst geschriebene
+  Aufgaben in vier Typen (Doppler-Effekt; Energie, Impuls und Geschwindigkeit; Masse und Energie; Stöße und
+  Zerfälle), 9 Gleichungen in den Lösungen. Nachgerechnet: alle Zahlen aller Aufgaben. Gemessen mit 32 geöffneten
+  Aufklappern bei 1300, 1000 und 760 Pixeln: 9 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:26 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_DOPPLER_EFFEKT_ENERGIE_UND_IMPULS`,
+  veröffentlicht, 9 `equationGuids` (`01a2296a-cfd3-7429-aff0-a1c7045e8813_de`), Platz 10, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 0 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 80 Seiten im Kern.
+- **Kapitel 1 der Reihenfolge (Spezielle Relativitätstheorie) steht:** zehn Seiten, davon drei Übungsseiten mit
+  zusammen 52 Aufgaben. Offen bleibt dort die Feldtheorie (Feldstärketensor); sie kommt nach der Elektrodynamik
+  (Kapitel 6 der Reihenfolge). NICHT gesehen (alle neuen Seiten): Regler und Aufklapper auf dem Pi bedient, Nummern
+  und Symbole in der Übersicht, Handy, Chrome.
+- Doku nachgezogen (23:28): `docu/konzept-wissensdatenbank.md` (Stand Kapitel 1), `docu/setup.md`,
+  `docu/blockcontent.md` (fünf Punkte aus der Relativitätstheorie), Regel `knowledge-base-module`; Werkzeuge
+  gespiegelt, mit `git add -A code docu` vorgemerkt (neues Werkzeug `vormerken.sh`), 0 Treffer geheimer Werte.
+- Gliederung angelegt 23:29 (eine Anmeldung, abgemeldet 204): Kapitel `MATHE/FUNKTIONENTHEORIE` (id 58, Platz 6 in
+  Mathe) und Unterkapitel `MATHE/GRUNDLAGEN/KOMPLEXE_ZAHLEN` (id 57).
+- **FEHLER von mir:** Das Unterkapitel „Komplexe Zahlen“ gab es schon, leer, in Analysis 1
+  (`MATHE/ANALYSIS_EINS/KOMPLEXE_ZAHLEN`, id 31, Platz 3; aus der Gliederung von Analysis 1 vom Vormittag). Ich habe
+  vor dem Anlegen nicht in die Gliederung gesehen. Jetzt gibt es zwei: Die Seiten kommen in das vorhandene (id 31);
+  das neue unter Grundlagen (id 57) ist leer und überzählig. Löschen kann ich es nicht: Für Punkte der Gliederung
+  gibt es keinen Endpunkt zum Löschen (`KnowledgeSectionAdminController` hat nur Anlegen, Ändern, Key,
+  Reihenfolge). **OFFEN, dem Nutzer melden:** entweder die Zeile `knowledge_section` id 57 direkt in der Datenbank
+  des Pi löschen (leer, keine Seite hängt daran) oder ein Löschen für leere Punkte bauen. Bis dahin steht in
+  Mathe → Grundlagen ein leeres „Komplexe Zahlen“.
+- Lehre: vor jedem Anlegen in der Gliederung die ganze Gliederung der Rubrik ansehen.
+- Seite „Komplexe Zahlen“ geschrieben und ohne Pi geprüft: 11 Gleichungen, 1 Figur (Zahlenebene mit z über zwei
+  Regler, Spiegelbild, fester Zahl w und Summe). Nachgerechnet mit komplexer Arithmetik: Produkt, Division,
+  Potenzen von i, beide Lösungen der quadratischen Gleichung, alle Rechenregeln an beliebigen Zahlen. Figur
+  gesehen. Gemessen bei 1300, 1000 und 760 Pixeln: 11 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:32 (eine Anmeldung, abgemeldet 204): `KOMPLEXE_ZAHLEN`, veröffentlicht, 11
+  `equationGuids` (`01a22970-10f6-73e8-9eb1-84901653ba43_de`), Platz 1. Von außen ohne Anmeldung angesehen: 11
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 81 Seiten im Kern.
+- Seite „Polarform und Euler-Formel“ geschrieben und ohne Pi geprüft: 14 Gleichungen, 3 Figuren (Einheitskreis mit
+  Winkel-Regler; Multiplizieren als Drehen und Strecken mit zwei Reglern; die n Lösungen von zⁿ = 1 als n-Eck).
+  Verweist auf die Herleitung der Euler-Formel auf der vorhandenen Seite „Taylorreihe“ (GUID vom Pi gelesen).
+  Nachgerechnet mit komplexer Arithmetik: Winkel von −1 + i, besondere Werte, das Produktbeispiel (2√2, 75°),
+  (1 + i)⁸ = 16, die drei dritten Wurzeln aus 8, Additionstheoreme, Kosinus und Sinus über Exponentialfunktionen,
+  die Summe zweier Schwingungen (5 und 53,1°). Figuren gesehen (ein Dezimalpunkt in einer Beschriftung → Komma).
+  Gemessen bei 1300, 1000 und 760 Pixeln: 14 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:35 (eine Anmeldung, abgemeldet 204): `POLARFORM_UND_EULER_FORMEL`, veröffentlicht, 14
+  `equationGuids` (`01a22973-4f3d-7cce-bccb-3dab243b488e_de`), Platz 2. Von außen ohne Anmeldung angesehen: 14
+  Gleichungen, 3 von 3 Figuren gezeichnet, keine Fehler; 82 Seiten im Kern.
+- Seite „Übungen: Komplexe Zahlen“ geschrieben und ohne Pi geprüft: 21 selbst geschriebene Aufgaben in fünf Typen
+  (Rechnen, Zahlenebene, Gleichungen, Polarform, Euler-Formel und Schwingungen), 17 Gleichungen. Nachgerechnet:
+  alle Aufgaben mit komplexer Arithmetik. Gemessen mit 42 geöffneten Aufklappern bei 1300, 1000 und 760 Pixeln:
+  17 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:38 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_KOMPLEXE_ZAHLEN`, veröffentlicht, 17
+  `equationGuids` (`01a22976-0a5e-744a-a050-c9b2fcac4944_de`), Platz 3, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 6 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 83 Seiten im Kern.
+- Unterkapitel „Komplexe Zahlen“ (Analysis 1, id 31) steht mit drei Seiten.
+- Seite „Holomorphe Funktionen“ geschrieben und ohne Pi geprüft: 11 Gleichungen, 1 Figur (Bilder der Geraden x = c
+  und y = c unter w = z², Regler für c). Nachgeprüft mit komplexer Arithmetik: Zerlegung von z² und e^z, die
+  Ableitung als Grenzwert aus vier Richtungen, das Konjugieren (1 und −1), Cauchy-Riemann und Laplace für e^z über
+  Differenzen, Kosinus und Sinus, Periode, Logarithmus, Schnittpunkt und rechter Winkel der Figur. Figur gesehen:
+  Die Parabeln liefen durch Regler und Text und der Schnittpunkt aus dem Bild → Kurven am Rand abgeschnitten,
+  Regler begrenzt; noch einmal angesehen. Gemessen bei 1300, 1000 und 760 Pixeln: 11 Zeilen, nichts verkleinert.
+  Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:42 (eine Anmeldung, abgemeldet 204): `HOLOMORPHE_FUNKTIONEN`, veröffentlicht, 11
+  `equationGuids` (`01a22979-34a6-7bbd-8410-50d289e7b901_de`), Platz 1. Von außen ohne Anmeldung angesehen: 11
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 84 Seiten im Kern.
+- Seite „Komplexe Kurvenintegrale und der Satz von Cauchy“ geschrieben und ohne Pi geprüft: 13 Gleichungen, 1 Figur
+  (Kreis als Integrationsweg, der sich über die Ausnahmestelle schieben lässt: 2πi oder 0). Nachgerechnet mit
+  numerischen Kurvenintegralen (neuer Helfer `contour` in `flussprobe.py`): Beispiel mit Strecke, Musterintegral
+  für zwei Radien, die anderen Potenzen, Cauchy für eine holomorphe Funktion um eine Ellipse, verformter Weg,
+  beide Lagen der Figur, beide Beispiele zur Integralformel (2πe·i und −πi), die Formel für die dritte Ableitung,
+  der Mittelwert, und dass der Imaginärteil das Umlaufintegral des Wirbelfelds ist. Figur gesehen.
+- Beim Messen waren zwei Gleichungen zu breit (bei 760 Pixeln auf 0,91 und 0,66) → zweizeilig gesetzt; danach bei
+  1300, 1000 und 760 Pixeln: 13 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 23:45 (eine Anmeldung, abgemeldet 204): `KOMPLEXE_KURVENINTEGRALE_UND_SATZ_VON_CAUCHY`,
+  veröffentlicht, 13 `equationGuids` (`01a2297c-63e7-7d96-9a5a-2e1fb782f6da_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 13 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 85 Seiten im Kern.
+- Seite „Laurentreihen und Singularitäten“ geschrieben und ohne Pi geprüft: 15 Gleichungen, 1 Figur (Kreis der
+  Konvergenz der Reihe von 1/(1 + z²) um einen verschiebbaren Punkt, er reicht bis zu den Stellen ±i).
+  Nachgerechnet: alle fünf Reihen gegen die Funktion an einer Stelle, beide Kreisringe von 1/(z(z − 1)), alle
+  genannten Residuen über numerische Kurvenintegrale, die Regel für Pole höherer Ordnung an zwei Beispielen.
+  Figur gesehen. Beim Messen war die Regel für Pole der Ordnung m bei 760 Pixeln auf 0,87 verkleinert → kürzer
+  gefasst (mit Hilfsfunktion g); danach bei 1300, 1000 und 760 Pixeln: 15 Zeilen, nichts verkleinert. Erst dann
+  angelegt.
+- Seite auf dem Pi angelegt 23:49 (eine Anmeldung, abgemeldet 204): `LAURENTREIHEN_UND_SINGULARITAETEN`,
+  veröffentlicht, 15 `equationGuids` (`01a2297f-a148-7b89-949b-84a50aaafbfe_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 15 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 86 Seiten im Kern.
+- Seite „Residuensatz“ (Thema aus der Liste des Nutzers) geschrieben und ohne Pi geprüft: 8 Gleichungen, 1 Figur
+  (drei Pole mit Residuen, kreisförmiger Weg mit Regler für den Radius: die Summe im Inneren springt beim
+  Einschließen eines Pols). Nachgerechnet mit numerischen Kurvenintegralen: die vier Lagen der Figur, alle fünf
+  Rechenbeispiele (2πi(e − 1), 0, π, πi, −4πi), Integralformel als Sonderfall, Nullstellen zählen (3 und 1),
+  Umlaufsinn und doppelter Umlauf. Figur gesehen. Beim Messen war die Gleichung zum Nullstellenzählen bei
+  760 Pixeln auf 0,84 verkleinert → Anzahl als N geschrieben; danach bei 1300, 1000 und 760 Pixeln: 8 Zeilen,
+  nichts verkleinert. Erst dann angelegt.
+- **Abbruch 2026-11-29, 23:52: Der Laptop ging mitten im Anlegen aus** (Befehl endete mit Code 137; Sitzung des
+  Rechners laut `last` bis 23:52, neu gestartet am 2026-11-30 um 09:03). Geprüft am 2026-11-30, 09:05:
+  - Die Seite `RESIDUENSATZ` ist angelegt (`01a22982-a357-7b81-b8d2-f6da972badc3_de`, Zeit aus der id 23:52:37),
+    Platz 4, 8 `equationGuids`; 87 Seiten im Kern.
+  - Der Arbeitsordner unter `/tmp` war weg. Wiederhergestellt aus der dauerhaften Kopie; das Skript der Seite
+    fehlte dort (das Spiegeln kam nicht mehr dran) und ist aus dem Mitschnitt der Sitzung zurückgeholt. Der daraus
+    erzeugte Inhalt ist Zeichen für Zeichen gleich dem auf dem Pi.
+  - Von außen ohne Anmeldung angesehen (09:07): 8 Gleichungen, 1 Figur gezeichnet, keine Fehler.
+  - NICHT belegt: ob das Abmelden noch lief. Möglicherweise ist eine Sitzung unter dem Konto des Nutzers offen
+    geblieben; sie läuft mit ihrem Token ab.
+- Seite „Reelle Integrale mit dem Residuensatz“ geschrieben und ohne Pi geprüft: 12 Gleichungen, 1 Figur
+  (Halbkreis-Weg mit Regler für den Radius: Anteil der reellen Achse und des Bogens, zusammen immer π).
+  Nachgerechnet: alle Integrale numerisch über die reelle Achse (π, π/6, π/2, π·e^(−k) für zwei k, 2π/√3), die
+  beiden Anteile der Figur für zwei Radien, alle Residuen, die Umformung auf den Einheitskreis. Figur gesehen.
+  Gemessen bei 1300, 1000 und 760 Pixeln: 12 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 09:10 (eine Anmeldung, abgemeldet 204): `REELLE_INTEGRALE_MIT_DEM_RESIDUENSATZ`,
+  veröffentlicht, 12 `equationGuids` (`01a22b81-4c95-7564-bf78-9d99c93567c3_de`), Platz 5. Von außen ohne Anmeldung
+  angesehen: 12 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 88 Seiten im Kern.
+- Weiter im Eintrag darüber (Ansage des Nutzers vom 2026-11-30); danach hier: Funktionentheorie, Seite 6
+  „Übungen: Funktionentheorie“, dann Kapitel 3 der Reihenfolge (Statistik).
+- Seite „Übungen: Funktionentheorie“ geschrieben und ohne Pi geprüft: 20 selbst geschriebene Aufgaben in fünf
+  Typen (holomorphe Funktionen; Kurvenintegrale und Cauchy; Laurentreihen und Residuen; Residuensatz; reelle
+  Integrale), 26 Gleichungen; die fünf Seitenverweise im Vorspann sind Links (von `write_page` gesetzt).
+  Nachgerechnet: alle Aufgaben mit komplexer Arithmetik, numerischen Kurvenintegralen und numerischen reellen
+  Integralen. Gemessen mit 40 geöffneten Aufklappern bei 1300, 1000 und 760 Pixeln: 26 Zeilen, nichts
+  verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 09:37 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_FUNKTIONENTHEORIE`, veröffentlicht, 26
+  `equationGuids` (`01a22b99-bea0-7452-a763-d11e11c22b7c_de`), Platz 6, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 14 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 89 Seiten im Kern.
+- **Kapitel 2 der Reihenfolge (Komplexe Zahlen und Funktionentheorie) steht:** neun Seiten (Analysis 1 → Komplexe
+  Zahlen: drei; Kapitel Funktionentheorie: sechs), davon zwei Übungsseiten mit zusammen 41 Aufgaben.
+- Vor dem Anlegen die ganze Gliederung von Mathe angesehen (38 Punkte) und die Seitenliste nach verwandten Titeln
+  durchsucht: Statistik gab es weder als Kapitel noch als Seite. Kapitel `MATHE/STATISTIK` angelegt 09:38
+  (id 59, Platz 7; eine Anmeldung, abgemeldet 204). Plan für das Kapitel (ohne Unterkapitel): 1 Wahrscheinlichkeit
+  und Zufallsgrößen, 2 Erwartungswert und Varianz, 3 Binomial- und Poisson-Verteilung, 4 Normalverteilung (mit
+  zentralem Grenzwertsatz), 5 Weitere Verteilungen, 6 Messunsicherheit und Fehlerfortpflanzung (ergänzt),
+  7 Übungen.
+- Seite 1 „Wahrscheinlichkeit und Zufallsgrößen“ geschrieben und ohne Pi geprüft: 11 Gleichungen, 2 Figuren (drei
+  Versuchsreihen: Anteil der Sechsen nach n Würfen, mit festem Startwert erzeugt; Augensumme zweier Würfel als
+  Balken mit Regler für „höchstens k“). Nachgerechnet durch Abzählen aller 36 Paare: jede Balkenhöhe, jede
+  aufsummierte Wahrscheinlichkeit, das Beispiel zum Satz von Bayes (1/3) auf zwei Wegen. Figuren dreimal gesehen
+  (Beschriftungen zu lang oder abgeschnitten → gekürzt, Rand vergrößert). Beim Messen war eine Gleichung mit Text
+  bei 760 Pixeln auf 0,98 verkleinert → Text in den Satz davor; danach bei 1300, 1000 und 760 Pixeln: 11 Zeilen,
+  nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 09:41 (eine Anmeldung, abgemeldet 204): `WAHRSCHEINLICHKEIT_UND_ZUFALLSGROESSEN`,
+  veröffentlicht, 11 `equationGuids` (`01a22b9d-e5d6-71c6-a96f-9274ee753837_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 11 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 90 Seiten im Kern.
+- Seite 2 „Erwartungswert und Varianz“ geschrieben und ohne Pi geprüft: 17 Gleichungen, 1 Figur (genaue Verteilung
+  des Mittelwerts von 1, 2, 5 und 20 Würfeln, durch Falten berechnet). Der Verweis auf Seite 1 ist ein Link (von
+  `write_page` gesetzt). Nachgerechnet mit Brüchen: Würfel (3,5; 91/6; 35/12; 1,71), Roulette (−1/37), Summe und
+  Produkt zweier Würfel, die Regeln für aX + b und für Summen, Tschebyschow, Erwartungswert und Varianz des
+  Mittelwerts von 20 Würfeln genau (35/12 durch 20), Kovarianz an einem Beispiel. Die Formelprüfung fand einen
+  Schreibfehler (`\muX`) → berichtigt. Figur gesehen (abgeschnittene Achsenbeschriftung entfernt). Beim Messen
+  waren die beiden Gleichungen zur Kovarianz bei 760 Pixeln verkleinert (0,74 und 0,95) → zweizeilig; danach bei
+  1300, 1000 und 760 Pixeln: 17 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 09:45 (eine Anmeldung, abgemeldet 204): `ERWARTUNGSWERT_UND_VARIANZ`, veröffentlicht, 17
+  `equationGuids` (`01a22ba1-2f78-7d8b-a36d-52ce83fe5c1e_de`), Platz 2. Von außen ohne Anmeldung angesehen: 17
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 91 Seiten im Kern.
+- Seite 3 „Binomial- und Poisson-Verteilung“ geschrieben und ohne Pi geprüft: 9 Gleichungen, 2 Figuren (Balken der
+  Binomialverteilung mit Reglern für n und p; Balken der Poisson-Verteilung mit Regler für λ; neuer Baustein
+  `dynamic_bars` im Seiten-Helfer). Nachgerechnet: zwei Sechsen bei zehn Würfen (0,291), Erwartungswert und
+  Varianz beider Verteilungen durch Aufsummieren, die drei Werte zum Zählrohr (0,018; 0,195; 0,051), der Vergleich
+  0,2252 gegen 0,2240, der Grenzwert.
+- **Fehler in der Figur gefunden beim Ansehen:** Die Balken waren falsch (Binomial alle null, Poisson viel zu
+  hoch). Ursache in einer Probe-Figur eingegrenzt: Eine Funktion, die sich in JessieCode selbst aufruft, rechnet
+  falsch (log(5!) kam als 5,61 statt 4,79 heraus). Eingebaut vorhanden und richtig: `binomial`, `factorial`,
+  `pow`, `erf`, `ln`, `cosh` (`gamma` ist NICHT die Gammafunktion). Umgestellt, Figuren noch einmal angesehen:
+  stimmen.
+- Zwei Vorwärtsverweise stehen mit Titel da („Normalverteilung“, „Weitere Verteilungen“); sie werden Links, sobald
+  es die Seiten gibt und `pi_seitenlinks.py` am Ende des Kapitels läuft.
+- Gemessen bei 1300, 1000 und 760 Pixeln: 9 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 09:49 (eine Anmeldung, abgemeldet 204): `BINOMIAL_UND_POISSON_VERTEILUNG`,
+  veröffentlicht, 9 `equationGuids` (`01a22ba5-30c0-7c57-914c-b02dc855569a_de`), Platz 3. Von außen ohne Anmeldung
+  angesehen: 9 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 92 Seiten im Kern.
+- Seite 4 „Normalverteilung“ geschrieben und ohne Pi geprüft: 10 Gleichungen, 3 Figuren (Dichte mit Reglern für μ
+  und σ; gefüllte Fläche innerhalb von ±k Standardabweichungen mit Anteil in Prozent; Balken der
+  Binomialverteilung mit der passenden Glockenkurve, Regler für n). Nachgerechnet: alle Werte von Φ, die
+  Sigma-Regeln, 5σ, beide Rechenbeispiele (0,043 und 0,012), 100 Münzwürfe (0,0287 gegen genau 0,0284), Fläche,
+  Erwartungswert, Varianz und Wendepunkte der Dichte numerisch, Balken gegen Glocke bei n = 30. Figuren dreimal
+  gesehen: Die gefüllte Fläche reichte erst nicht bis zur Achse (die Kurve mit Sprung wurde an der Sprungstelle
+  getrennt) → als geschlossener Zug ohne Sprung gebaut. Beim Messen war eine Gleichung bei 760 Pixeln auf 0,91
+  verkleinert → zweizeilig; danach bei 1300, 1000 und 760 Pixeln: 10 Zeilen, nichts verkleinert. Erst dann
+  angelegt.
+- Seite auf dem Pi angelegt 09:54 (eine Anmeldung, abgemeldet 204): `NORMALVERTEILUNG`, veröffentlicht, 10
+  `equationGuids` (`01a22ba9-5bd7-7eaa-9d7c-cba070160c67_de`), Platz 4. Von außen ohne Anmeldung angesehen: 10
+  Gleichungen, 3 von 3 Figuren gezeichnet, keine Fehler; 93 Seiten im Kern.
+- Seite 5 „Weitere Verteilungen“ geschrieben und ohne Pi geprüft: 10 Gleichungen, 2 Figuren (Exponentialverteilung
+  mit Regler für die mittlere Wartezeit, Erwartungswert und Halbwertszeit markiert; Chi-Quadrat-Dichte mit Regler
+  für die Freiheitsgrade). Sechs Verweise auf andere Seiten, alle als Link (unter anderem auf „Reelle Integrale
+  mit dem Residuensatz“ für die Fläche der Lorentz-Kurve und auf die Resonanzkurve). Nachgerechnet durch
+  numerisches Integrieren: Erwartungswert und Varianz von Gleich-, Exponential- und Chi-Quadrat-Verteilung, kein
+  Gedächtnis, Median, E(Z²) = 1 und Var(Z²) = 2, Fläche und halbe Breite der Lorentz-Kurve, alle acht Faktoren
+  der Student-Verteilung, die Gammaformel der Figur gegen die Gammafunktion. Figuren gesehen (Achsenbeschriftung
+  entzerrt, Legende gekürzt). Beim Messen war eine Gleichung bei 760 Pixeln auf 0,88 verkleinert → zweizeilig;
+  danach bei 1300, 1000 und 760 Pixeln: 10 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 09:58 (eine Anmeldung, abgemeldet 204): `WEITERE_VERTEILUNGEN`, veröffentlicht, 10
+  `equationGuids` (`01a22bac-f4ea-7c38-8e61-dacbb0392a34_de`), Platz 5. Von außen ohne Anmeldung angesehen: 10
+  Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 94 Seiten im Kern.
+- Seite 6 „Messunsicherheit und Fehlerfortpflanzung“ (verwandtes Thema, ergänzt) geschrieben und ohne Pi geprüft:
+  13 Gleichungen, 1 Figur (zwei Beiträge als kurze Seiten eines rechtwinkligen Dreiecks, die gesamte Unsicherheit
+  als lange Seite, zwei Regler). Vorher nachgesehen, was es schon gibt (jedes Thema nur einmal): Das totale
+  Differential mit dem Pendel steht auf „Totale Ableitung und Tangentialebene“; die neue Seite verlinkt es und
+  leitet nichts doppelt her; ein Beispiel (Widerstand aus Spannung und Strom) gab es dort schon als Übung, deshalb
+  hier die Dichte eines Zylinders. Nachgerechnet: die Messreihe (2,010; 0,031; 0,014), g aus dem Pendel (9,772;
+  0,0140; 0,14, auch über die partiellen Ableitungen), Dichte (8,053; 0,021; 0,17), Vergleich mit dem
+  Literaturwert, gewichteter Mittelwert (9,818; 0,063), die Regeln für Produkt, Quotient und Potenz gegen das
+  allgemeine Gesetz. Die Probe fand eine falsch gerundete Zahl (0,0141 statt 0,0140) → berichtigt. Figur gesehen
+  (leeren Raum verkleinert). Beim Messen war das Gesetz bei 760 Pixeln auf 0,99 verkleinert → zweizeilig als
+  Quadrat; danach bei 1300, 1000 und 760 Pixeln: 13 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 10:02 (eine Anmeldung, abgemeldet 204): `MESSUNSICHERHEIT_UND_FEHLERFORTPFLANZUNG`,
+  veröffentlicht, 13 `equationGuids` (`01a22bb0-bfa4-76a1-99cb-db34bffd9ff9_de`), Platz 6. Von außen ohne Anmeldung
+  angesehen: 13 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 95 Seiten im Kern.
+- Seite 7 „Übungen: Statistik“ geschrieben und ohne Pi geprüft: 22 selbst geschriebene Aufgaben in vier Typen
+  (Wahrscheinlichkeit; Erwartungswert und Varianz; Verteilungen; Messunsicherheit), 10 Gleichungen, sechs
+  Seitenlinks im Vorspann. Nachgerechnet: alle 22 Aufgaben (Abzählen, Brüche, Verteilungsformeln, die genaue
+  Binomialsumme zu Aufgabe 15). Gemessen mit 44 geöffneten Aufklappern bei 1300, 1000 und 760 Pixeln: 10 Zeilen,
+  nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 10:05 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_STATISTIK`, veröffentlicht, 10
+  `equationGuids` (`01a22bb3-e448-7fa3-8f96-b62f82cfe260_de`), Platz 7, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 1 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 96 Seiten im Kern.
+- Vorwärtsverweise nachgezogen 10:07 mit `pi_seitenlinks.py --anwenden` (eine Anmeldung, abgemeldet): auf
+  „Binomial- und Poisson-Verteilung“ sind die beiden Nennungen der später geschriebenen Seiten jetzt Links;
+  zurückgelesen gleich, und das Skript erzeugt denselben Inhalt.
+- **Kapitel 3 der Reihenfolge (Statistik) steht:** sieben Seiten im neuen Kapitel `MATHE/STATISTIK` (id 59), davon
+  eine Übungsseite mit 22 Aufgaben. 96 Seiten im Kern, 20 Übungsseiten.
+- Vor dem Anlegen die Gliederung von Physik angesehen (Spezielle Relativitätstheorie 1, Grundlagen 2,
+  Quantenmechanik 3; kein Kapitel Mechanik) und die vorhandene Seite „Bewegung“ gelesen (Ort, Geschwindigkeit,
+  Beschleunigung, gleichmäßig beschleunigte Bewegung, Vektoren). Die bleibt, wo sie ist, und wird verlinkt statt
+  wiederholt. Kapitel `PHYSIK/MECHANIK` angelegt 10:13 (id 60, Platz 4; eine Anmeldung, abgemeldet 204). Plan für
+  das Kapitel (ohne Unterkapitel): 1 Wurf und Kreisbewegung, 2 Die Newtonschen Gesetze, 3 Arbeit, Energie und
+  Leistung, 4 Impuls und Stöße, 5 Drehbewegung, 6 Schwingungen (verlinkt die Lösung der Schwingungsgleichung),
+  7 Gravitation und Kepler-Gesetze (ergänzt), 8 Übungen. Die Reihenfolge der Kapitel in Physik (Mechanik steht
+  jetzt hinter Quantenmechanik) frage ich den Nutzer am Ende, wenn alle Kapitel da sind.
+- Seite 1 „Wurf und Kreisbewegung“ geschrieben und ohne Pi geprüft: 11 Gleichungen, 2 Figuren (Wurfbahn mit Reglern
+  für Winkel und Geschwindigkeit; Kreis mit Geschwindigkeits- und Beschleunigungspfeil, Regler für den Winkel).
+  Vier Seitenlinks (dreimal „Bewegung“, einmal „Kurven und Bogenlänge“). Nachgerechnet: Bahnkurve, Flugzeit,
+  Höhe, Weite an beliebigen Werten, bester Winkel, beide Zahlenbeispiele, Geschwindigkeit und Beschleunigung der
+  Kreisbewegung über Differenzen, Auto, Äquator, Raumstation. Figuren gesehen. Gemessen bei 1300, 1000 und
+  760 Pixeln: 11 Zeilen, nichts verkleinert. Erst dann angelegt.
+- Seite auf dem Pi angelegt 10:15 (eine Anmeldung, abgemeldet 204): `WURF_UND_KREISBEWEGUNG`, veröffentlicht, 11
+  `equationGuids` (`01a22bbd-0829-7071-ba20-168cb30606cf_de`), Platz 1. Von außen ohne Anmeldung angesehen: 11
+  Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 97 Seiten im Kern.
+- **Mechanik, Seite 2 „Die Newtonschen Gesetze“** (`NEWTONSCHE_GESETZE`, `/wissen/physik/mechanik/newtonsche-gesetze`): Kraft und Masse, die drei Gesetze (mit dem Hinweis, dass ein Kräftepaar an verschiedenen Körpern angreift), die wichtigsten Kräfte, das Rezept mit dem Freischneiden, vier Beispiele (schiefe Ebene mit Regler für den Neigungswinkel, zwei Massen an der Rolle, Kurvenfahrt, Waage im Aufzug), Scheinkräfte, die Bewegungsgleichung als Differentialgleichung. Nichts doppelt: Fall mit Reibung, Schwingungsgleichung, zweimal integrieren, Zentripetalbeschleunigung und Inertialsystem sind Links auf die vorhandenen Seiten (6 Links auf 5 Seiten). Geprüft: Formeln ohne Fehler, Figur angesehen (α = 50° und 30°), alle Zahlen nachgerechnet (3,21 m/s²; 1,96 m/s² und 23,5 N; 90 und 64 km/h; 827 N), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 10:21 (eine Anmeldung, abgemeldet 204): `NEWTONSCHE_GESETZE`, veröffentlicht, 13
+  `equationGuids` (`01a22bc2-8e06-7946-9d32-0d4f65698ad4_de`), Platz 2. Von außen ohne Anmeldung angesehen: 13
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 98 Seiten im Kern.
+- **Mechanik, Seite 3 „Arbeit, Energie und Leistung“** (`ARBEIT_ENERGIE_UND_LEISTUNG`, `/wissen/physik/mechanik/arbeit-energie-und-leistung`): Arbeit (auch als Kurvenintegral), kinetische Energie mit hergeleitetem Arbeitssatz, potentielle Energie (Schwerkraft, Feder), Energieerhaltung mit und ohne Reibung, Figur „Bahn mit Tal und Hügel“ (Regler für den Ort, blauer und roter Strich für potentielle und kinetische Energie), drei Beispiele (Looping mit 5/2 R, Federkanone, Bremsweg), Leistung und Wirkungsgrad. Nichts doppelt: Kurvenintegral, konservative Kraft/Potential, Federkraft, zweites Gesetz und relativistische Energie sind Links (5 Links auf 4 Seiten); die Seiten „Drehbewegung“ und „Gravitation und Kepler-Gesetze“ sind mit ihrem künftigen Titel genannt und werden am Ende des Kapitels zu Links. Geprüft: Formeln ohne Fehler, Figur angesehen (x = 8,3 m: 2,02 m, 12,51 m/s, 20 % / 80 %), alle Zahlen nachgerechnet, eine Zeile mit zwei Textstücken umgebaut (Wörter in den Satz davor), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 10:26 (eine Anmeldung, abgemeldet 204): `ARBEIT_ENERGIE_UND_LEISTUNG`, veröffentlicht,
+  16 `equationGuids` (`01a22bc6-ef3b-7037-a97a-be34539cb3e3_de`), Platz 3. Von außen ohne Anmeldung angesehen: 16
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 99 Seiten im Kern.
+- **Mechanik, Seite 4 „Impuls und Stöße“** (`IMPULS_UND_STOESSE`, `/wissen/physik/mechanik/impuls-und-stoesse`): Impuls und Kraftstoß, Impulserhaltung, Schwerpunkt (mit Erde und Mond), Einteilung der Stöße, vollkommen inelastischer Stoß mit Energieverlust und ballistischem Pendel, elastischer Stoß mit Herleitung („die Relativgeschwindigkeit kehrt sich um“) und Sonderfällen, Figur „Stoß auf eine ruhende Kugel“ (Regler für das Massenverhältnis 0,2 bis 5), Stöße in der Ebene (rechter Winkel bei gleichen Massen), dazu als verwandtes Thema die Raketengleichung. Nichts doppelt: zweites und drittes Gesetz, Energieerhaltung, Schwerpunkt als Integral und Trennung der Variablen sind Links (5 Links auf 4 Seiten). Geprüft: Formeln ohne Fehler, Figur in drei Stellungen angesehen (gleiche Massen: Pfeil von Kugel 1 verschwindet; 5-fach: Kugel 1 prallt zurück; 0,28-fach: beide laufen weiter), alle Zahlen nachgerechnet (die Formeln für den elastischen Stoß an drei Fällen gegen Impuls- und Energiesatz, die Raketengleichung in 200 000 kleinen Schritten), gemessen bei 1300/1000/760: keine Zeile verkleinert. Lektion: Zwei Brüche untereinander in einer Gleichung brauchen mehr Zeilenabstand (`\\[0.6em]` zwischen den Zeilen; MathLive nimmt das an). - Seite auf dem Pi angelegt 10:32 (eine Anmeldung, abgemeldet 204): `IMPULS_UND_STOESSE`, veröffentlicht, 14
+  `equationGuids` (`01a22bcc-654a-7b5d-982c-e9421a0ac140_de`), Platz 4. Von außen ohne Anmeldung angesehen: 14
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 100 Seiten im Kern.
+- **Mechanik, Seite 5 „Drehbewegung“** (`DREHBEWEGUNG`, `/wissen/physik/mechanik/drehbewegung`): Winkelgrößen, Drehmoment mit Hebelarm, Gleichgewicht (Wippe, Brett auf zwei Stützen), Trägheitsmoment mit den wichtigsten Werten und dem Satz von Steiner, Grundgesetz der Drehung, Rotationsenergie und Rollen, Figur „Wettrennen am Hang“ (Regler für die Zeit; rutschender Körper, Kugel, Vollzylinder, Ring), Looping mit rollender Kugel (2,7 R), Drehimpuls und seine Erhaltung (Pirouette, Planeten, Neutronenstern), als verwandtes Thema Kreisel und Präzession, Gegenüberstellung geradlinig/Drehung. Nichts doppelt: Kreuzprodukt (M = r × F), die Integrale für Zylinder und Kugel, Schwerpunkt, Energieerhaltung, Looping und die Kreisbewegung sind Links (8 Links auf 6 Seiten); „Gravitation und Kepler-Gesetze“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler, eine eigene Klammer um zwei Verweise entfernt, Figur angesehen (t = 1,5 s: 5 m, 3,94 m, 3,68 m, 2,76 m), alle Zahlen nachgerechnet (Stab-Integral in 200 000 Stücken, Brett 221 N und 564 N, Präzession 12,07 s), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 10:36 (eine Anmeldung, abgemeldet 204): `DREHBEWEGUNG`, veröffentlicht, 13
+  `equationGuids` (`01a22bd0-0b86-7763-baa8-afcea88d6a29_de`), Platz 5. Von außen ohne Anmeldung angesehen: 13
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 101 Seiten im Kern.
+- **Mechanik, Seite 6 „Schwingungen“** (`SCHWINGUNGEN`, `/wissen/physik/mechanik/schwingungen`): vorher nachgelesen, was „Lineare Differentialgleichungen zweiter Ordnung“ schon hat (Lösung der Schwingungsgleichung, drei Fälle der Dämpfung mit Figur, Resonanzkurve mit Figur) und „Polarform und Euler-Formel“ (umlaufender Zeiger); das steht hier nicht noch einmal, sondern ist verlinkt (13 Links auf 8 Seiten). Neu auf dieser Seite: Federpendel mit Amplitude, Phase, Periodendauer; Geschwindigkeit und Energie mit Figur 1 (Regler für die Zeit, Auslenkung und Geschwindigkeit, Anteile der Energie); Faden-, physikalisches und Drehpendel; kleine Schwingungen um jedes Energieminimum; Dekrement und Güte; die drei Bereiche der Resonanz; Schwebung mit Figur 2 (Regler für die zweite Frequenz, Einhüllende gestrichelt); gekoppelte Pendel mit zwei Eigenschwingungen. Geprüft: Formeln ohne Fehler, beide Figuren in zwei Stellungen angesehen (Kurve der Schwebung war zu grob abgetastet, jetzt `doAdvancedPlot: false` mit 2000 Punkten), alle Zahlen nachgerechnet (Periodendauer bei 30° und 90° über das arithmetisch-geometrische Mittel und zur Gegenprobe in kleinen Zeitschritten; Eigenfrequenzen der gekoppelten Pendel über die Eigenwerte), Zeile (1) war bei 760 auf 0,74 verkleinert → geteilt, danach bei 1300/1000/760 keine Zeile verkleinert. - Seite auf dem Pi angelegt 10:42 (eine Anmeldung, abgemeldet 204): `SCHWINGUNGEN`, veröffentlicht, 14
+  `equationGuids` (`01a22bd5-720d-7518-b597-b69894513f72_de`), Platz 6. Von außen ohne Anmeldung angesehen: 14
+  Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 102 Seiten im Kern.
+- **Mechanik, Seite 7 „Gravitation und Kepler-Gesetze“** (`GRAVITATION_UND_KEPLER_GESETZE`, `/wissen/physik/mechanik/gravitation-und-kepler-gesetze`): Gravitationsgesetz, Kugel wirkt wie Punktmasse, Fallbeschleunigung und ihre Abnahme mit der Höhe, potentielle Energie und Fluchtgeschwindigkeit (mit dem Radius, bei dem Licht nicht mehr entkommt), Kreisbahnen (erdnah, Raumstation, geostationär), die drei Kepler-Gesetze mit Figur „Ellipsenbahn“ (zwei Regler: Exzentrizität und Zeit; gefüllt die Fläche, die der Fahrstrahl in T/12 überstreicht), Mars, „die Sonne wiegen“, Halleyscher Komet, als verwandtes Thema die Gezeiten. Nichts doppelt: Feld einer Kugel (Satz von Gauß), konservative Kraft, Energieerhaltung, Drehimpuls, Zentripetalbeschleunigung und Schwerelosigkeit sind Links (6 Links auf 6 Seiten). Geprüft: Formeln ohne Fehler; Figur in zwei Stellungen angesehen (sonnenfern: 1,6 a und 0,5-fache Kreisbahngeschwindigkeit; sonnennah: Fläche kurz und breit); die Kepler-Gleichung in der Figur löse ich mit drei Newton-Schritten über vier Funktionen, von denen keine sich selbst aufruft (Fehler höchstens 5·10⁻⁹, Flächensatz an acht Stellungen nachgerechnet); alle Zahlen nachgerechnet, dabei eine berichtigt (Halleyscher Komet im sonnennächsten Punkt 54,4 statt 54,6 km/s); gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 10:47 (eine Anmeldung, abgemeldet 204): `GRAVITATION_UND_KEPLER_GESETZE`,
+  veröffentlicht, 14 `equationGuids` (`01a22bda-08f3-7111-8fd6-e0e50b414f1a_de`), Platz 7. Von außen ohne Anmeldung
+  angesehen: 14 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 103 Seiten im Kern.
+- **Mechanik, Seite 8 „Übungen: Mechanik“** (`UEBUNGEN_MECHANIK`, `/wissen/physik/mechanik/uebungen-mechanik`, Art Übung): 28 selbst geschriebene Aufgaben mit Ansatz und Lösung zum Aufklappen in sieben Typen (Wurf und Kreisbewegung 3, Kräfte 4, Arbeit und Energie 4, Impuls und Stöße 4, Drehbewegung 5, Schwingungen 4, Gravitation 4); jeder Ansatz verweist auf die Gleichung der Theorieseite (45 Verweise), die sieben Theorieseiten sind oben verlinkt. Geprüft: Formeln ohne Fehler; jede Zahl jeder Lösung nachgerechnet, dabei eine Rundung berichtigt (Satellit in 800 km Höhe: 7456 statt 7455 m/s, Umlauf 6043 statt 6044 s); Zeile (20) war bei 760 auf 0,92 verkleinert → in zwei Gleichungen geteilt, danach bei 1300/1000/760 keine der 35 Zeilen verkleinert. - Seite auf dem Pi angelegt 10:56 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_MECHANIK`, veröffentlicht, 35
+  `equationGuids` (`01a22be2-146f-716b-8afd-77a708da55bd_de`), Platz 8, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 0 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 104 Seiten im Kern.
+- **Kapitel 4 (Mechanik) abgeschlossen, 10:57 bis 11:05.** `pi_seitenlinks.py --anwenden`: vier Vorwärtsverweise auf drei Seiten sind jetzt Links (eine Anmeldung, abgemeldet 204, zurückgelesen und gleich: 3 von 3); zweiter Probelauf findet 0. Alle acht Skripte neu laufen lassen und mit dem Pi verglichen: 8 von 8 gleich (Links je Seite: 5, 6, 7, 5, 9, 13, 6, 7). Nachgezogen: `docu/konzept-wissensdatenbank.md` (Abschnitt 4a: Zeile „Mechanik allgemein“ auf vorhanden, Stand Kapitel 4, Kapitel 5 als Nächstes), `docu/blockcontent.md` (neuer Abschnitt „Was an den Seiten zur Mechanik aufgefallen ist“, acht Lehren), `docu/setup.md` (privat: ids der acht Seiten), Regel-Datei `knowledge-base-module.md` (Stand 10:57). Stand auf dem Pi: 104 Seiten, 21 Übungsseiten. Nicht gesehen: Regler und Aufklapper auf dem Pi bedient, Klick auf einen Seitenlink auf dem Pi, Telefon, Chrome.
+- **Vorgemerkt 11:05** (`vormerken.sh`): `docu/arbeitsprotokoll.md`, `docu/blockcontent.md`, `docu/konzept-wissensdatenbank.md`, `docu/solr-cores/KNOWLEDGE.md`; Treffer geheimer Werte in neuen Zeilen: 0; HEAD weiter `e131ab4`, nichts committet. Kein Code geändert, also kein Bau auf dem Pi.
+- **Kapitel 5 (Elektrizitätslehre), Plan, 11:06.** Vorher angesehen: die ganze Gliederung von Physik (Kapitel: Spezielle Relativitätstheorie 1, Grundlagen 2, Quantenmechanik 3, Mechanik 4; kein Kapitel und keine Seite zur Elektrizität) und die Stellen, an denen Elektrisches schon steht und die deshalb nur verlinkt werden: Gaußsches Gesetz und Feld der Kugel („Satz von Gauß“), Durchflutungs- und Induktionsgesetz („Satz von Stokes“), Maxwell-Gleichungen für ruhende Ladungen („Divergenz und Rotation“), Potential („Gradientenfelder und Potential“), Lorentzkraft als Kreuzprodukt („Kreuzprodukt“), Einschwingen mit Zeitkonstante („Lineare Differentialgleichungen erster Ordnung“), Schwingungsgleichung, Dämpfung, Resonanz („Lineare Differentialgleichungen zweiter Ordnung“), Güte und Schwebung („Schwingungen“), komplexe Zeiger („Polarform und Euler-Formel“). Neues Kapitel `PHYSIK/ELEKTRIZITAETSLEHRE` (wird hinten angehängt, Platz 5), ohne Unterkapitel. Seiten: 1 „Ladung, elektrisches Feld und Potential“, 2 „Kondensator“, 3 „Strom, Widerstand und Leistung“, 4 „Kirchhoffsche Regeln und Netzwerke“ (Knoten- und Maschengleichung), 5 „Magnetfeld und Lorentzkraft“, 6 „Induktion und Spule“, 7 „Ein- und Ausschaltvorgänge“ (RC, RL), 8 „Schwingkreis“, 9 „Wechselstrom“ (komplexe Widerstände, Filter, Transformator), 10 „Übungen: Elektrizitätslehre“. Wellen, Maxwell-Gleichungen mit Zeitabhängigkeit und Hertzscher Dipol kommen in Kapitel 6.
+- **Kapitel `PHYSIK/ELEKTRIZITAETSLEHRE` angelegt 11:06** (id 61, Platz 5 in Physik, 201, abgemeldet 204; von außen: 40 Punkte in der Gliederung).
+- **Elektrizitätslehre, Seite 1 „Ladung, elektrisches Feld und Potential“** (`LADUNG_FELD_UND_POTENTIAL`, `/wissen/physik/elektrizitaetslehre/ladung-feld-und-potential`): Ladung, Coulomb-Gesetz (mit Vergleich zur Gravitation), Feld als Kraft je Ladung, Figur „Feld zweier Ladungen“ (96 Pfeile, Regler für die zweite Ladung von −1 bis +1), Feldlinien und Dipol, Potential, Spannung, Elektronenvolt, homogenes Feld, Beschleunigen und Ablenken von Ladungen, Leiter im Feld, Faradayscher Käfig. Nichts doppelt: Gaußsches Gesetz und Feld der Kugel, wirbelfreies Feld, konservative Kraft, Kurvenintegral, Gravitationsgesetz, Wurfparabel, Arbeitssatz und relativistische Energie sind Links (9 Links auf 8 Seiten). Geprüft: Formeln ohne Fehler; Figur in drei Stellungen angesehen (Dipol: Pfeile von Rot nach Blau; nur eine Ladung; gleiche Ladungen: feldfreier Punkt in der Mitte); alle Zahlen nachgerechnet (0,9 N; Verhältnis 2,3·10³⁹; 27,2 V; 5,9·10⁶ m/s; Ablenkung 2 mm über beide Formen der Formel); eine Bedingung aus der Formel in den Satz davor genommen; gemessen bei 1300/1000/760: keine Zeile verkleinert. Die Seite ist mit 56 000 Zeichen größer als die anderen, weil die Figur jeden der 96 Pfeile einzeln beschreibt. - Seite auf dem Pi angelegt 11:11 (eine Anmeldung, abgemeldet 204): `LADUNG_FELD_UND_POTENTIAL`, veröffentlicht, 9
+  `equationGuids` (`01a22bf0-45ab-778b-9754-6f023bf09a97_de`), Platz 1. Von außen ohne Anmeldung angesehen: 9
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 105 Seiten im Kern.
+- **Elektrizitätslehre, Seite 2 „Kondensator“** (`KONDENSATOR`, `/wissen/physik/elektrizitaetslehre/kondensator`): Kapazität, Plattenkondensator mit Herleitung, Figur (Regler für den Plattenabstand; Kapazität, dazu Spannung und Energie bei fester Ladung und Ladung und Energie bei fester Spannung), Kugel und Koaxialkabel, Energie und Energiedichte des Felds, „abgetrennt oder an der Quelle“, Kraft zwischen den Platten, Dielektrikum, Parallel- und Reihenschaltung. Links: Feld an der Leiteroberfläche (Seite 1), Gaußsches Gesetz; die Seiten „Kirchhoffsche Regeln und Netzwerke“, „Ein- und Ausschaltvorgänge“ und „Wechselstrom“ sind mit ihrem künftigen Titel genannt. Geprüft: Formeln ohne Fehler, Figur angesehen (3,5 mm: 25,3 pF, 395 V, 1,98 µJ, 2,53 nC, 0,13 µJ, mit den Formeln nachgerechnet), alle Zahlen nachgerechnet (88,5 pF; 113 km²; 709 µF; 8 J; 40 J/m³; Kraft 0,56 mN auch als Ableitung der Energie), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 11:14 (eine Anmeldung, abgemeldet 204): `KONDENSATOR`, veröffentlicht, 8 `equationGuids`
+  (`01a22bf2-daa4-7abd-a48b-f825477d595f_de`), Platz 2. Von außen ohne Anmeldung angesehen: 8 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 106 Seiten im Kern.
+- **Elektrizitätslehre, Seite 3 „Strom, Widerstand und Leistung“** (`STROM_WIDERSTAND_UND_LEISTUNG`, `/wissen/physik/elektrizitaetslehre/strom-widerstand-und-leistung`): Stromstärke, Driftgeschwindigkeit, Ohmsches Gesetz und seine Grenzen, Figur „Kennlinien“ (Regler für die Spannung; Widerstand 6 Ω als Gerade, Glühlampe 12 V / 24 W gekrümmt, je mit Strom, Widerstand und Leistung), spezifischer Widerstand, Stromdichte und Leitfähigkeit, Temperaturgang, Supraleitung, elektrische Leistung, Leitungsverluste und Hochspannung, Messen. Links: Arbeit im Feld (Seite 1), Leistung und Kilowattstunde (Mechanik); „Wechselstrom“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler, Figur angesehen (3 V: 0,5 A und 1,5 W; Lampe 0,93 A, 3,22 Ω, 2,8 W), alle Zahlen nachgerechnet, dabei den Wortlaut berichtigt (50 K wärmer sind bei Kupfer 19,5 %, also „knapp 20 %“), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 11:17 (eine Anmeldung, abgemeldet 204): `STROM_WIDERSTAND_UND_LEISTUNG`, veröffentlicht,
+  8 `equationGuids` (`01a22bf5-7fae-7f27-8bc3-901593de4bd2_de`), Platz 3. Von außen ohne Anmeldung angesehen: 8
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 107 Seiten im Kern.
+- **Elektrizitätslehre, Seite 4 „Kirchhoffsche Regeln und Netzwerke“** (`KIRCHHOFFSCHE_REGELN_UND_NETZWERKE`, `/wissen/physik/elektrizitaetslehre/kirchhoffsche-regeln-und-netzwerke`; Punkt „Kirchhoff, Maschengleichung“ der Liste des Nutzers): Knotenregel und Maschenregel (Maschengleichung) mit Regeln für die Vorzeichen, Reihen- und Parallelschaltung, Spannungs- und Stromteiler, gemischte Schaltung schrittweise, wirkliche Quelle mit Innenwiderstand und Leistungsanpassung (Figur 1: Leistung im Verbraucher über dem Widerstand, Regler), Netzwerk mit zwei Maschen und zwei Quellen ganz durchgerechnet (Figur 2: Schaltbild mit Regler für die rechte Quelle; ab 8 V liefert auch sie Strom), Regel für die Zahl der Gleichungen, Brückenschaltung. Links: Spannung als Potentialunterschied (Seite 1), Regeln für Kondensatoren (Seite 2). Geprüft: Formeln ohne Fehler, beide Figuren angesehen (5 Ω: 1,71 A, 8,57 V, 14,69 W, 71 %; 10 V: 1,43 A, 0,86 A, 2,29 A, 9,14 V), das Netzwerk mit Brüchen exakt nachgerechnet (18/7, −6/7, 12/7 A; Knoten- und beide Maschengleichungen erfüllt; Leistung 180/7 W = 1260/49 W), ein Textstück aus einer Formel in den Satz genommen, gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 11:21 (eine Anmeldung, abgemeldet 204): `KIRCHHOFFSCHE_REGELN_UND_NETZWERKE`,
+  veröffentlicht, 13 `equationGuids` (`01a22bf9-86b9-798d-91aa-e4c42810f7ce_de`), Platz 4. Von außen ohne Anmeldung
+  angesehen: 13 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 108 Seiten im Kern.
+- **Elektrizitätslehre, Seite 5 „Magnetfeld und Lorentzkraft“** (`MAGNETFELD_UND_LORENTZKRAFT`, `/wissen/physik/elektrizitaetslehre/magnetfeld-und-lorentzkraft`): Lorentzkraft mit Rechte-Hand-Regel, Kreisbahn mit Figur (zwei Regler: Geschwindigkeit und Feld; Radius wächst mit v/B, die Umlaufzeit hängt nur vom Feld ab), Zyklotron, Schraubenbahn, Geschwindigkeitsfilter, spezifische Ladung des Elektrons, Massenspektrometer, Kraft auf einen Leiter, Drehmoment auf eine Schleife (Elektromotor, magnetisches Moment), Hall-Effekt, Felder von Draht, Spule und Schleife, Kraft zwischen zwei Drähten, Eisen im Feld. Nichts doppelt: Kreuzprodukt (F = q v × B), Durchflutungsgesetz und Feld des geraden Drahts (Satz von Stokes), quellenfreies Feld, Zentripetalbeschleunigung, Arbeit, Drehmoment sind Links (8 Links auf 8 Seiten). Geprüft: Formeln ohne Fehler, Figur in zwei Stellungen angesehen (v = 1,5 und B = 0,5: Radius 3, Umlaufzeit 2), alle Zahlen nachgerechnet (3,4 cm; 36 ns; e/m 1,76·10¹¹ C/kg auch über die Herleitung; Hall 0,7 µV; Spule 12,6 mT), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 11:25 (eine Anmeldung, abgemeldet 204): `MAGNETFELD_UND_LORENTZKRAFT`, veröffentlicht,
+  10 `equationGuids` (`01a22bfd-1812-7ed9-9a16-dbedbbe7b977_de`), Platz 5. Von außen ohne Anmeldung angesehen: 10
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 109 Seiten im Kern.
+- **Elektrizitätslehre, Seite 6 „Induktion und Spule“** (`INDUKTION_UND_SPULE`, `/wissen/physik/elektrizitaetslehre/induktion-und-spule`; Punkt „Spulen“ der Liste des Nutzers): magnetischer Fluss, Induktionsgesetz, Lenzsche Regel und Wirbelströme, bewegter Leiter (auf zwei Wegen, mit Energiebilanz), Generator mit Figur (Regler für den Drehwinkel; links die Schleife von der Seite im Feld, rechts Fluss und Spannung), Selbstinduktion, Induktivität der langen Spule, Energie und Energiedichte des Magnetfelds, Vergleich Spule und Kondensator. Links: Induktionsgesetz als Feldgleichung (Satz von Stokes), Lorentzkraft, Kraft auf den Leiter und Feld der Spule (Seite 5), Energie des Kondensators (Seite 2); „Schwingkreis“, „Ein- und Ausschaltvorgänge“, „Wechselstrom“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler, eine eigene Klammer um einen Verweis entfernt, Figur angesehen (150°: Fluss −0,87, Spannung 0,5; Normale und Schleife stehen richtig), alle Zahlen nachgerechnet (157 V; 6,3 mH; 12,6 mJ auch über die Energiedichte mal Volumen; 400 kJ/m³), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 11:28 (eine Anmeldung, abgemeldet 204): `INDUKTION_UND_SPULE`, veröffentlicht, 8
+  `equationGuids` (`01a22bff-d138-7c18-8929-4ef8469f9e35_de`), Platz 6. Von außen ohne Anmeldung angesehen: 8
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 110 Seiten im Kern.
+- **Elektrizitätslehre, Seite 7 „Ein- und Ausschaltvorgänge“** (`EIN_UND_AUSSCHALTVORGAENGE`, `/wissen/physik/elektrizitaetslehre/ein-und-ausschaltvorgaenge`): Kondensator laden (Gleichung aus der Maschenregel, Figur mit Regler für den Widerstand: Spannung am Kondensator und am Widerstand, Tangente trifft den Endwert bei τ) und entladen, Halbwertszeit, „die Hälfte der Energie geht immer verloren“, Spule ein- und ausschalten, Spannungsspitze und Freilaufdiode, das Rezept Anfangswert/Endwert/Zeitkonstante, Anwendungen. Nichts doppelt: Die Lösung von y′ + a·y = b steht nur auf „Lineare Differentialgleichungen erster Ordnung“ und ist verlinkt; dazu Maschenregel, Q = C·U, Selbstinduktion (4 Links auf 4 Seiten); „Wechselstrom“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler, Figur angesehen (4 kΩ: τ = 0,4 s), alle Zahlen nachgerechnet (die halbe Energie im Widerstand als Integral für zwei verschiedene Widerstände; Lösung in die Gleichung eingesetzt; 1260 V; 8,3 V), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 11:31 (eine Anmeldung, abgemeldet 204): `EIN_UND_AUSSCHALTVORGAENGE`, veröffentlicht, 8
+  `equationGuids` (`01a22c02-5e00-79fe-a8e0-97e4b15fdf1a_de`), Platz 7. Von außen ohne Anmeldung angesehen: 8
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 111 Seiten im Kern.
+- **Elektrizitätslehre, Seite 8 „Schwingkreis“** (`SCHWINGKREIS`, `/wissen/physik/elektrizitaetslehre/schwingkreis`; Punkt „Schwingkreise“ der Liste des Nutzers): Schwingungsgleichung aus der Maschenregel, Thomson-Formel, Ablauf in Viertelperioden mit Figur (Schaltbild mit Vorzeichen der Platten und Strompfeil, zwei Balken für die Energie im Kondensator und in der Spule, Regler für die Zeit), Wörterbuch Mechanik – Elektrizität, Dämpfung mit Grenzwiderstand und Güte, Resonanz mit Spannungsüberhöhung und Bandbreite, Senderwahl mit Drehkondensator, Rückkopplung, Quarz, offener Schwingkreis als Antenne. Nichts doppelt: Lösung der Schwingungsgleichung, Dämpfungsfälle und Resonanzkurve („Lineare Differentialgleichungen zweiter Ordnung“), Federpendel und Güte („Schwingungen“), Maschenregel, Q = C·U, Selbstinduktion, beide Energien sind Links (10 Links auf 5 Seiten); „Wechselstrom“ mit künftigem Titel genannt. Auf dieser Seite heißt die Ladung q, damit Q für die Güte frei bleibt. Geprüft: Formeln ohne Fehler; Figur in drei Stellungen angesehen (0,25 T: Kondensator leer, Strom am größten, 100 % magnetisch; 0,62 T: Platten umgeladen, Pfeil nach links); Vorzeichen des Stroms in Figur und Text in Einklang gebracht (die Figur zeigt die Stärke, der Pfeil die Richtung; der Text erklärt das Minuszeichen); alle Zahlen nachgerechnet (5,0 kHz; 0,32 A; 63 Ω; Güte 16; 320 Hz; 449 pF und 49 pF); gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 11:35 (eine Anmeldung, abgemeldet 204): `SCHWINGKREIS`, veröffentlicht, 8
+  `equationGuids` (`01a22c05-e931-77d6-b535-d8f110af0d54_de`), Platz 8. Von außen ohne Anmeldung angesehen: 8
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 112 Seiten im Kern.
+- **Elektrizitätslehre, Seite 9 „Wechselstrom“** (`WECHSELSTROM`, `/wissen/physik/elektrizitaetslehre/wechselstrom`): Scheitel- und Effektivwert, Phasenlage und Blindwiderstand von Spule und Kondensator, komplexe Widerstände, Reihenschaltung aus R, L und C mit Figur „Zeigerdiagramm“ (Regler für die Frequenz von 10 bis 150 Hz; Spannungen an Widerstand, Spule und Kondensator als Zeiger, ihre Summe bleibt auf dem Kreis von 230 V), durchgerechnetes Beispiel, Wirkleistung und Leistungsfaktor, Kompensation, Tief- und Hochpass mit Grenzfrequenz, Transformator, Drehstrom. Nichts doppelt: komplexe Zeiger („Polarform und Euler-Formel“), Rechnen mit komplexen Zahlen, Resonanzfrequenz („Schwingkreis“), Regeln des Gleichstroms, Zeitkonstante, Induktionsgesetz, Leitungsverluste sind Links (9 Links auf 8 Seiten). Geprüft: Formeln ohne Fehler; Figur in zwei Stellungen angesehen (50 Hz: 0,9 A, 257 Ω, −39°, 179/141/285 V; 120 Hz: 0,73 A, 316 Ω, +51°); das Beispiel mit komplexen Zahlen nachgerechnet (Zeigersumme genau 230 V; Wirkleistung als Mittelwert von u·i über eine Periode = U·I·cos φ = R·I²); Tiefpass bei der Grenzfrequenz 1/√2; gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 11:39 (eine Anmeldung, abgemeldet 204): `WECHSELSTROM`, veröffentlicht, 11
+  `equationGuids` (`01a22c09-b428-7ada-9c2b-0637a13001c3_de`), Platz 9. Von außen ohne Anmeldung angesehen: 11
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 113 Seiten im Kern.
+- **Elektrizitätslehre, Seite 10 „Übungen: Elektrizitätslehre“** (`UEBUNGEN_ELEKTRIZITAETSLEHRE`, `/wissen/physik/elektrizitaetslehre/uebungen-elektrizitaetslehre`, Art Übung): 32 selbst geschriebene Aufgaben mit Ansatz und Lösung zum Aufklappen in acht Typen (Feld und Potential 4, Kondensator 3, Strom/Widerstand/Leistung 3, Kirchhoffsche Regeln 5 mit einem Netzwerk aus zwei Maschen, Magnetfeld 4, Induktion 4, Schaltvorgänge 3, Schwingkreis und Wechselstrom 6); jeder Ansatz verweist auf die Gleichung der Theorieseite (55 Verweise), die neun Theorieseiten sind oben verlinkt. Geprüft: Formeln ohne Fehler; jede Zahl jeder Lösung nachgerechnet, dabei eine Rundung berichtigt (Potential in 10 cm Abstand mit der angegebenen Konstante 450 V statt 449 V); gemessen bei 1300/1000/760: keine der 29 Zeilen verkleinert. - Seite auf dem Pi angelegt 11:47 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_ELEKTRIZITAETSLEHRE`, veröffentlicht,
+  29 `equationGuids` (`01a22c11-5678-7b15-a12d-723bf8b4cbeb_de`), Platz 10, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 0 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 114 Seiten im Kern.
+- **Kapitel 5 (Elektrizitätslehre) abgeschlossen, 11:50 bis 11:55.** `pi_seitenlinks.py --anwenden`: neun Vorwärtsverweise auf fünf Seiten sind jetzt Links (eine Anmeldung, abgemeldet 204, zurückgelesen und gleich: 5 von 5); zweiter Probelauf findet 0. Alle zehn Skripte neu laufen lassen und mit dem Pi verglichen: 10 von 10 gleich, 70 Links im Kapitel. Nachgezogen: `docu/konzept-wissensdatenbank.md` (Abschnitt 4a: Zeilen „Schwingkreise, Spulen, Kondensator“ und „Kirchhoff, Maschengleichung“ auf vorhanden, Stand Kapitel 5, Kapitel 6 als Nächstes), `docu/blockcontent.md` (neuer Abschnitt „Was an den Seiten zur Elektrizitätslehre aufgefallen ist“, sieben Lehren), `docu/setup.md` (privat: ids der zehn Seiten), Regel-Datei `knowledge-base-module.md` (Stand 11:50). Stand auf dem Pi: 114 Seiten, 22 Übungsseiten. Nicht gesehen: Regler und Aufklapper auf dem Pi bedient, Klick auf einen Seitenlink auf dem Pi, Telefon, Chrome.
+- **Vorgemerkt 11:56** (`vormerken.sh`): dieselben vier Dateien unter `docu/`; Treffer geheimer Werte in neuen Zeilen: 0; HEAD weiter `e131ab4`, nichts committet. Kein Code geändert, also kein Bau auf dem Pi.
+- **Kapitel 6 (Elektrodynamik), Plan, 11:57; Kapitel `PHYSIK/ELEKTRODYNAMIK` angelegt 11:57 (id 62, Platz 6, 201, abgemeldet 204).** Vorher angesehen: Gliederung von Physik (kein Kapitel dazu) und was schon steht und nur verlinkt wird: Maxwell-Gleichungen für ruhende Ladungen und die Regeln „Rotation des Gradienten ist null“ usw. („Divergenz und Rotation“), Gaußsches Gesetz („Satz von Gauß“), Durchflutungs- und Induktionsgesetz in Integralform („Satz von Stokes“), Metrik mit Vorzeichen (+,−,−,−), Vierervektoren und Viererimpuls („Vierervektoren“), Lorentz-Transformation als Matrix („Lorentz-Transformation“), Energiedichten der Felder („Kondensator“, „Induktion und Spule“), offener Schwingkreis („Schwingkreis“). Neues Kapitel `PHYSIK/ELEKTRODYNAMIK` (hinten angehängt, Platz 6), ohne Unterkapitel. Seiten: 1 „Die Maxwell-Gleichungen“ (mit Verschiebungsstrom und Kontinuitätsgleichung), 2 „Elektromagnetische Wellen“, 3 „Energie und Impuls des Feldes“ (Poynting-Vektor, Strahlungsdruck), 4 „Potentiale und Eichung“, 5 „Der Hertzsche Dipol“ (Punkt der Liste des Nutzers), 6 „Feldtheorie: der Feldstärketensor“ (Punkt „Feldtheorie“ der Liste; schließt an die Relativitätstheorie an), 7 „Übungen: Elektrodynamik“.
+- **Elektrodynamik, Seite 1 „Die Maxwell-Gleichungen“** (`MAXWELL_GLEICHUNGEN`, `/wissen/physik/elektrodynamik/maxwell-gleichungen`): die vier Gleichungen vollständig in Differential- und Integralform mit Deutung, Lorentzkraft, Verschiebungsstrom am Kondensator mit Figur (Regler für die Zeit beim Laden: ebene Fläche im Umlauf und ausgebeulte Fläche durch den Spalt; Leitungsstrom und Verschiebungsstrom sind immer gleich groß), Kontinuitätsgleichung als Folge, Symmetrie der Gleichungen, Felder in Stoffen. Nichts doppelt: die Gleichungen für ruhende Ladungen und „Divergenz der Rotation ist null“ („Divergenz und Rotation“), die Integralsätze, Lorentzkraft, Induktionsgesetz, Feld im Kondensator sind Links (7 Links auf 6 Seiten); „Elektromagnetische Wellen“ und „Feldtheorie: der Feldstärketensor“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler, eine eigene Klammer um zwei Verweise entfernt, Figur angesehen (t = τ: Strom 0,37, Feld 0,63), Zahlen nachgerechnet (Verschiebungsstrom = Leitungsstrom beim Laden als Ableitung; 0,1 mA; 4·10⁻¹⁰ T; 3,00·10⁸ m/s), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 12:00 (eine Anmeldung, abgemeldet 204): `MAXWELL_GLEICHUNGEN`, veröffentlicht, 12
+  `equationGuids` (`01a22c1c-d77e-7dfd-903b-57b98dd26ea5_de`), Platz 1. Von außen ohne Anmeldung angesehen: 12
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 115 Seiten im Kern.
+- **Elektrodynamik, Seite 2 „Elektromagnetische Wellen“** (`ELEKTROMAGNETISCHE_WELLEN`, `/wissen/physik/elektrodynamik/elektromagnetische-wellen`; Punkt „Wellen, EM-Felder“ der Liste des Nutzers): Herleitung der Wellengleichung aus den Maxwell-Gleichungen, Lichtgeschwindigkeit aus den Feldkonstanten, warum f(x − ct) eine Welle ist, ebene Welle mit Figur (Regler für die Zeit; elektrisches Feld senkrecht, Magnetfeld quer dazu in Schrägansicht, beide im Takt), Spektrum, Polarisation und Gesetz von Malus, Wellen in Stoffen. Links: Maxwell-Gleichungen (Seite 1), Laplace-Operator („Divergenz und Rotation“); „Der Hertzsche Dipol“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler; Zahlen nachgerechnet; mit Zahlen geprüft, dass die ebene Welle Induktions- und Durchflutungsgesetz erfüllt, dass f(x − ct) die Wellengleichung löst und dass „rot rot = grad div − Δ“ an einem Beispielfeld stimmt; Figur zweimal angesehen und nachgebessert (in der ersten Schrägansicht faltete sich die Kurve des Magnetfelds über sich selbst; jetzt steilere Schrägrichtung, Beschriftung „Ausbreitung“ ans freie Ende); gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 12:04 (eine Anmeldung, abgemeldet 204): `ELEKTROMAGNETISCHE_WELLEN`, veröffentlicht, 7
+  `equationGuids` (`01a22c20-689e-7a62-9184-6391c09189d0_de`), Platz 2. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 116 Seiten im Kern.
+- **Elektrodynamik, Seite 3 „Energie und Impuls des Feldes“** (`ENERGIE_UND_IMPULS_DES_FELDES`, `/wissen/physik/elektrodynamik/energie-und-impuls-des-feldes`): Energiedichte, Poynting-Vektor, Satz von Poynting als Energiebilanz, Intensität, Abstandsgesetz mit Figur (Regler für den Abstand; Intensität fällt wie 1/r², das Feld nur wie 1/r), Zahlen für Sonnenlicht, Laserpointer und Rundfunksender, Energiefluss am stromdurchflossenen Draht (der Poynting-Vektor zeigt in den Draht hinein und liefert genau U·I), Impuls des Felds, Strahlungsdruck, Sonnensegel. Links: Energiedichten von Kondensator und Spule, Maxwell-Gleichungen und Kontinuitätsgleichung, E = c·B, Feld um den Draht, elektrische Leistung, E = p·c (8 Links auf 7 Seiten). Geprüft: Formeln ohne Fehler, Figur angesehen (4 m: 0,5 W/m², 19,36 V/m), alle Zahlen nachgerechnet, dabei eine Rundung berichtigt (Feld des Senders 0,24 statt 0,25 V/m), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 12:07 (eine Anmeldung, abgemeldet 204): `ENERGIE_UND_IMPULS_DES_FELDES`, veröffentlicht,
+  8 `equationGuids` (`01a22c23-4896-7da0-a38f-d8ac6621dd03_de`), Platz 3. Von außen ohne Anmeldung angesehen: 8
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 117 Seiten im Kern.
+- **Elektrodynamik, Seite 4 „Potentiale und Eichung“** (`POTENTIALE_UND_EICHUNG`, `/wissen/physik/elektrodynamik/potentiale-und-eichung`): Vektorpotential und skalares Potential aus den beiden Maxwell-Gleichungen ohne Quellen, Beispiele (homogenes Feld, ebene Welle), lange Spule mit Figur (Regler für den Abstand von der Achse: außen kein Magnetfeld, aber ein Vektorpotential), Eichfreiheit mit Coulomb- und Lorenz-Eichung, Wellengleichungen mit Quellen, Poisson-Gleichung, retardierte Potentiale, wozu die Potentiale gut sind (Relativitätstheorie, Aharonov-Bohm-Effekt). Links: „Divergenz der Rotation ist null“ und „Rotation des Gradienten ist null“, Maxwell-Gleichungen, Potential der Elektrostatik, Satz von Stokes, Feld der Spule, ebene Welle und Wellengleichung (9 Links auf 6 Seiten); „Der Hertzsche Dipol“ und „Feldtheorie: der Feldstärketensor“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler; mit Zahlen nachgerechnet: Rotation beider Vektorpotentiale des homogenen Felds, ihr Unterschied als Gradient, Felder der ebenen Welle aus dem Potential, Eichtransformation ändert das elektrische Feld nicht, Umlauf des Vektorpotentials der Spule = Fluss; Figur angesehen; Zeile (3) war bei 760 auf 0,87 verkleinert → Nachrechnung in den Satz genommen, danach bei 1300/1000/760 keine Zeile verkleinert. - Seite auf dem Pi angelegt 12:11 (eine Anmeldung, abgemeldet 204): `POTENTIALE_UND_EICHUNG`, veröffentlicht, 10
+  `equationGuids` (`01a22c26-b8ed-7d28-bf57-e97c047da48b_de`), Platz 4. Von außen ohne Anmeldung angesehen: 10
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 118 Seiten im Kern.
+- **Elektrodynamik, Seite 5 „Der Hertzsche Dipol“** (`HERTZSCHER_DIPOL`, `/wissen/physik/elektrodynamik/hertzscher-dipol`; Punkt „Hertz-Dipol“ der Liste des Nutzers): schwingendes Dipolmoment, Nahfeld und Fernfeld, Fernfeld mit seinen Faktoren (sin θ, 1/r, ω², Beschleunigung zur früheren Zeit), Richtcharakteristik mit Figur (Regler für den Winkel zur Dipolachse; Intensität und Feldstärke als Abstand vom Mittelpunkt), abgestrahlte Leistung, Strahlungswiderstand, Halbwellendipol, Himmelsblau und Abendrot, Larmor-Formel, Bremsstrahlung, Synchrotronstrahlung, Instabilität des klassischen Atoms. Links: retardierte Potentiale, E = c·B, Malus, Intensität und Abstandsgesetz, offener Schwingkreis, Flächenstück der Kugel (7 Links auf 5 Seiten). Geprüft: Formeln ohne Fehler; die Formeln gegeneinander nachgerechnet (Intensität aus dem Feld, Leistung als Integral über die Kugel in 200 000 Schritten, Strahlungswiderstand gegen die Leistungsformel, Larmor-Formel gegen den Dipol: Verhältnis 1 bis auf Rundung der Maschine); Zahlen nachgerechnet (789 Ω; 0,88 Ω; 44 W; 4,4; Fallzeit des klassischen Atoms 1,6·10⁻¹¹ s); Figur zweimal angesehen (der Strahl lief zuerst aus dem Bild, jetzt endet er am äußeren Punkt); gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 12:14 (eine Anmeldung, abgemeldet 204): `HERTZSCHER_DIPOL`, veröffentlicht, 7
+  `equationGuids` (`01a22c29-fbd6-723b-b983-8a73d635d5e6_de`), Platz 5. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 119 Seiten im Kern.
+- **Elektrodynamik, Seite 6 „Feldtheorie: der Feldstärketensor“** (`FELDSTAERKETENSOR`, `/wissen/physik/elektrodynamik/feldstaerketensor`; Punkt „Feldtheorie“ der Liste des Nutzers): Vierergradient, Viererstrom, Viererpotential, d’Alembert-Operator, Feldstärketensor aus dem Potential mit seiner Matrix, Maxwell-Gleichungen in zwei Zeilen, Ladungserhaltung aus der Antisymmetrie, Lorentzkraft in Viererschreibweise, Transformation der Felder (reines Magnetfeld → elektrisches Feld im bewegten System; Magnetfeld als elektrisches Feld aus anderem Bezugssystem), die beiden Invarianten, Feld einer bewegten Ladung mit Figur (Regler für v/c: quer verstärkt um γ, längs geschwächt um 1/γ²), Ausblick Lagrangedichte. Metrik (+,−,−,−) wie auf „Vierervektoren“. Links: Vierervektoren und Metrik, Lorentz-Transformation als Matrix, Kontinuitätsgleichung, Lorenz-Eichung, Wellengleichungen der Potentiale, Maxwell-Gleichungen, Lorentzkraft, E = c·B, Coulomb-Gesetz (10 Links auf 7 Seiten). Geprüft: Formeln ohne Fehler; mit Zahlen nachgerechnet (eigene Rechnung mit beliebigen glatten Potentialen und zufälligen Feldern): Tensor aus dem Potential = angegebene Matrix, Transformationsformeln = Λ F Λᵀ, beide Invarianten bleiben, Raum- und Zeitanteil der Lorentzkraft, Feld der bewegten Ladung aus der Transformation (Betrag und radiale Richtung), Lagrangedichte = ½ε₀E² − B²/(2μ₀); Figur angesehen (0,85 c: quer 1,9, längs 0,28); die Matrix zweimal nachgebessert (Einträge mit Schrägstrich statt kleiner Brüche; ohne vorangestelltes Formelzeichen, weil sie bei 760 sonst auf 0,89 verkleinert wurde); gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 12:20 (eine Anmeldung, abgemeldet 204): `FELDSTAERKETENSOR`, veröffentlicht, 14
+  `equationGuids` (`01a22c2e-f7f4-7498-b8c5-15c2cfdedbdc_de`), Platz 6. Von außen ohne Anmeldung angesehen: 14
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 120 Seiten im Kern.
+- **Elektrodynamik, Seite 7 „Übungen: Elektrodynamik“** (`UEBUNGEN_ELEKTRODYNAMIK`, `/wissen/physik/elektrodynamik/uebungen-elektrodynamik`, Art Übung): 20 selbst geschriebene Aufgaben mit Ansatz und Lösung zum Aufklappen in sechs Typen (Maxwell-Gleichungen 4, Wellen 4, Energie/Intensität/Strahlungsdruck 4, Potentiale 2, Hertzscher Dipol 3, Felder in bewegten Bezugssystemen 3); jeder Ansatz verweist auf die Gleichung der Theorieseite (40 Verweise), die sechs Theorieseiten sind oben verlinkt. Geprüft: Formeln ohne Fehler; jede Zahl jeder Lösung nachgerechnet (alle stimmen), dazu die Vorzeichen der Felder aus dem Vektorpotential und das Bezugssystem ohne elektrisches Feld über Transformation und Invariante; gemessen bei 1300/1000/760: keine der 16 Zeilen verkleinert. - Seite auf dem Pi angelegt 12:25 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_ELEKTRODYNAMIK`, veröffentlicht, 16
+  `equationGuids` (`01a22c33-a53d-79be-8e50-fe1aa3477d92_de`), Platz 7, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 0 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 121 Seiten im Kern.
+- **Kapitel 6 (Elektrodynamik) abgeschlossen, 12:26 bis 12:39.** Auf „Schwingkreis“ stand „davon handelt das Kapitel Elektrodynamik“ ohne Link; jetzt „(Seite „Der Hertzsche Dipol“)“ als Link (Pi und Skript). `pi_seitenlinks.py --anwenden` 12:27: sechs Verweise auf vier Seiten sind jetzt Links (eine Anmeldung, abgemeldet 204, zurückgelesen und gleich: 4 von 4). Der Probelauf danach lief wegen langsamer Leitung über sechs Minuten und rutschte in den Hintergrund; ich habe nur den hängenden Leseprozess beendet (der Pi antwortete zu der Zeit wieder in 0,8 s), der Rest lief durch. Wiederholt 12:39: 0 neue Links. Verglichen: 8 von 8 Skripten (sieben des Kapitels und „Schwingkreis“) geben den Inhalt auf dem Pi genau wieder; 55 Links im Kapitel. Nachgezogen: `docu/konzept-wissensdatenbank.md` (Abschnitt 4a: Zeilen „Lorentz-Transformation … Feldtheorie“ und „Wellen, elektromagnetische Felder, Hertzscher Dipol“ auf vorhanden, Stand Kapitel 6, Kapitel 7 als Nächstes), `docu/blockcontent.md` (neuer Abschnitt „Was an den Seiten zur Elektrodynamik aufgefallen ist“, sechs Lehren), `docu/setup.md` (privat: ids der sieben Seiten), Regel-Datei `knowledge-base-module.md` (Stand 12:39). Stand auf dem Pi: 121 Seiten, 23 Übungsseiten. Nicht gesehen: Regler und Aufklapper auf dem Pi bedient, Klick auf einen Seitenlink auf dem Pi, Telefon, Chrome.
+- **Vorgemerkt 12:39** (`vormerken.sh`): dieselben vier Dateien unter `docu/`; Treffer geheimer Werte in neuen Zeilen: 0; HEAD weiter `e131ab4`, nichts committet. Kein Code geändert, also kein Bau auf dem Pi.
+- **Kapitel 7 (Wellen und Optik), Plan, 12:40.** Vorher angesehen: Gliederung von Physik (kein Kapitel dazu) und die Seitenliste (nichts zu Interferenz, Beugung, Linsen). Schon vorhanden und deshalb nur verlinkt: ebene Welle, Wellengleichung aus den Maxwell-Gleichungen, Spektrum, Polarisation („Elektromagnetische Wellen“), Intensität und Abstandsgesetz („Energie und Impuls des Feldes“), Schwebung, gekoppelte Schwingungen, Resonanz („Schwingungen“), Addieren von Zeigern („Polarform und Euler-Formel“), Doppler-Effekt mit den beiden Formeln für den Schall („Relativistischer Doppler-Effekt“). Neues Kapitel `PHYSIK/WELLEN_UND_OPTIK` (hinten angehängt, Platz 7), ohne Unterkapitel. Seiten: 1 „Wellen: Grundbegriffe“ (Seil, Schall, Wellengleichung, Intensität und Dezibel, Huygens), 2 „Überlagerung und stehende Wellen“ (Eigenfrequenzen von Saite und Pfeife, Dispersion und Gruppengeschwindigkeit), 3 „Reflexion und Brechung“ (Snellius, Totalreflexion, Prisma), 4 „Linsen und optische Abbildung“, 5 „Interferenz“ (Doppelspalt, dünne Schichten, Interferometer), 6 „Beugung“ (Punkt der Liste des Nutzers: Einzelspalt, Gitter, Auflösungsvermögen, Bragg), 7 „Übungen: Wellen und Optik“.
+- **Kapitel `PHYSIK/WELLEN_UND_OPTIK` angelegt 12:40** (id 63, Platz 7 in Physik, 201, abgemeldet 204).
+- **Wellen und Optik, Seite 1 „Wellen: Grundbegriffe“** (`WELLEN_GRUNDBEGRIFFE`, `/wissen/physik/wellen-und-optik/wellen-grundbegriffe`): Arten von Wellen, harmonische Welle mit Figur „Seilwelle“ (Regler für die Zeit: die Punkte des Seils gehen nur auf und ab, der Wellenberg läuft), Wellengleichung, Geschwindigkeit auf dem Seil, Schall, Intensität und Dezibel, Huygenssches Prinzip, Machscher Kegel. Nichts doppelt: Wellengleichung und f(x − ct), Abstandsgesetz, Energie der Schwingung, zweites Newtonsches Gesetz und die beiden Doppler-Formeln für den Schall sind Links (7 Links auf 5 Seiten); „Reflexion und Brechung“, „Interferenz“, „Beugung“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler, Zahlen nachgerechnet (418 m/s; 343 m/s; 11 nm bei 60 dB; 30°), Figur zweimal angesehen (der Text unter dem Regler brach um und ist gekürzt), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 12:43 (eine Anmeldung, abgemeldet 204): `WELLEN_GRUNDBEGRIFFE`, veröffentlicht, 8
+  `equationGuids` (`01a22c44-4399-725f-a099-d9a2cd055211_de`), Platz 1. Von außen ohne Anmeldung angesehen: 8
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 122 Seiten im Kern.
+- **Wellen und Optik, Seite 2 „Überlagerung und stehende Wellen“** (`UEBERLAGERUNG_UND_STEHENDE_WELLEN`, `/wissen/physik/wellen-und-optik/ueberlagerung-und-stehende-wellen`): Superposition, Verstärkung und Auslöschung über den Gangunterschied (Beispiel zwei Lautsprecher), stehende Welle aus zwei gegenläufigen Wellen, Knoten und Bäuche, festes und loses Ende, Eigenschwingungen der Saite mit Figur (zwei Regler: Nummer der Eigenschwingung und Zeit), offenes und einseitig geschlossenes Rohr, Klangfarbe, Wellenpaket, Dispersion, Phasen- und Gruppengeschwindigkeit (Wasserwellen, Glasfaser). Nichts doppelt: Schwebung („Schwingungen“), Addieren von Zeigern, Wellengleichung und Geschwindigkeit auf der Saite, Eigenwertgleichung der Quantenmechanik sind Links (5 Links auf 4 Seiten). Geprüft: Formeln ohne Fehler, Zahlen nachgerechnet (1,5 Wellenlängen; 322 Hz; 500 und 250 Hz; Dünung 12,5 und 6,2 m/s; Gruppengeschwindigkeit als Ableitung), Figur angesehen (Nr. 4: fünf Knoten), zwei Wörter aus einer Formelzeile in den Satz genommen, gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 12:46 (eine Anmeldung, abgemeldet 204): `UEBERLAGERUNG_UND_STEHENDE_WELLEN`,
+  veröffentlicht, 6 `equationGuids` (`01a22c47-19b8-7fff-8e43-4599d9771075_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 6 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 123 Seiten im Kern.
+- **Wellen und Optik, Seite 3 „Reflexion und Brechung“** (`REFLEXION_UND_BRECHUNG`, `/wissen/physik/wellen-und-optik/reflexion-und-brechung`): Lichtstrahlen, Reflexionsgesetz und Spiegelbild, Brechungsgesetz aus dem Wellenbild, Figur „Grenzfläche Luft/Glas“ (zwei Regler: Einfallswinkel und ob das Licht aus der Luft oder aus dem Glas kommt; über dem Grenzwinkel verschwindet der gebrochene Strahl), scheinbare Tiefe, Totalreflexion mit Glasfaser, reflektierter Anteil, Phasensprung, Brewster-Winkel, Dispersion mit Prisma und Regenbogen, Fermatsches Prinzip. Links: Huygens (Seite 1), Lichtgeschwindigkeit im Stoff und Polarisation („Elektromagnetische Wellen“), festes Ende (Seite 2); „Interferenz“ und „Linsen und optische Abbildung“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler, Zahlen nachgerechnet (32°; 48,8°, 41,8°, 24,4°; 4 % und 2 %; 56,3° und 53,1°; am Brewster-Winkel stehen die beiden Strahlen senkrecht), Figur in drei Stellungen angesehen (aus Luft 40° → 25,37°; aus Glas 30° → 48,59°; aus Glas 55°: Totalreflexion), gemessen bei 1300/1000/760: keine Zeile verkleinert. Ein Bild der ganzen Seite habe ich erst nach dem Anlegen angesehen (in Ordnung). Auf dem Pi angelegt 12:49 (eine Anmeldung, abgemeldet 204): `REFLEXION_UND_BRECHUNG`, veröffentlicht, 7 `equationGuids` (`01a22c4a-38ae-7cb5-9182-6b3ac6623b09_de`), Platz 3. Von außen ohne Anmeldung angesehen: 7 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 124 Seiten im Kern.
+- **Wellen und Optik, Seite 4 „Linsen und optische Abbildung“** (`LINSEN_UND_OPTISCHE_ABBILDUNG`, `/wissen/physik/wellen-und-optik/linsen-und-optische-abbildung`; verwandtes Thema zur Optik): Sammel- und Zerstreuungslinse, Brennweite aus Form und Glas, Brechkraft, Bildkonstruktion mit Figur (Regler für die Gegenstandsweite; Parallel- und Mittelpunktsstrahl; reelles Bild rechts oder virtuelles Bild links mit gestrichelten Verlängerungen), Abbildungsgleichung, Abbildungsmaßstab, die vier Fälle, Auge und Fehlsichtigkeit, Lupe, Mikroskop, Fernrohr, Abbildungsfehler, Hohlspiegel. Links: Brechungsgesetz und Dispersion (Seite 3); „Beugung“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler, Zahlen nachgerechnet (Kamera 51,3 mm und 46 mm; Projektor 5,1 m und 50-fach; Mikroskop 400-fach), Bildpunkt der Figur als Schnitt beider Strahlen in drei Stellungen nachgerechnet, Figur angesehen und nachgebessert (der Mittelpunktsstrahl lief bei der Lupe durch die Beschriftung; jetzt enden beide Strahlen darüber), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 12:54 (eine Anmeldung, abgemeldet 204): `LINSEN_UND_OPTISCHE_ABBILDUNG`, veröffentlicht,
+  6 `equationGuids` (`01a22c4d-fbaa-7402-a0dd-5a5cd54623ae_de`), Platz 4. Von außen ohne Anmeldung angesehen: 6
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 125 Seiten im Kern.
+- **Wellen und Optik, Seite 5 „Interferenz“** (`INTERFERENZ`, `/wissen/physik/wellen-und-optik/interferenz`): Kohärenz, Doppelspalt mit Gangunterschied, Bedingungen, Streifenabstand und Intensität, Figur (zwei Regler: Wellenlänge 400 bis 700 nm mit Farbname und Spaltabstand; Helligkeit auf dem Schirm), dünne Schichten mit Phasensprung (Seifenhaut, schwarze Haut), Entspiegelung, Michelson-Interferometer (Michelson und Morley, Gravitationswellen), Ausblick auf das Gitter und auf Materiewellen. Links: Gangunterschied und Amplitude der Summe (Seite 2), Huygens (Seite 1), Phasensprung (Seite 3), Postulate der Relativitätstheorie (6 Links auf 4 Seiten); „Beugung“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler, Zahlen nachgerechnet (6,3 mm; 532 nm; 100 nm; 31,65 µm; mittlere Intensität = 2 I₀), Figur zweimal angesehen (die Beschriftung der Achse brach um; Figur nach rechts verbreitert), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 12:57 (eine Anmeldung, abgemeldet 204): `INTERFERENZ`, veröffentlicht, 7 `equationGuids`
+  (`01a22c51-8556-769a-b72b-0e5ba5ef8fe4_de`), Platz 5. Von außen ohne Anmeldung angesehen: 7 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 126 Seiten im Kern.
+- **Wellen und Optik, Seite 6 „Beugung“** (`BEUGUNG`, `/wissen/physik/wellen-und-optik/beugung`; Punkt „Beugung“ der Liste des Nutzers): Beugung als Interferenz vieler Elementarwellen, Einzelspalt (Minima durch paarweises Auslöschen, Helligkeitsverteilung, Breite des Hauptmaximums) mit Figur 1 (Regler für die Spaltbreite), Doppelspalt mit endlicher Spaltbreite, Gitter mit Figur 2 (Regler für die Zahl der Spalte: Hauptmaxima bleiben, werden schmaler; N − 2 Nebenmaxima), Auflösungsvermögen des Gitters, Rayleigh-Kriterium für Auge, Fernrohr und Mikroskop, Bragg-Bedingung für Kristalle, Poisson-Fleck. Links: Huygens (Seite 1), Bedingungen und Intensität am Doppelspalt (Seite 5), Vergrößerung (Seite 4), komplexe Zeiger (5 Links auf 4 Seiten). Geprüft: Formeln ohne Fehler; Zahlen nachgerechnet (Nebenmaxima 4,72 % und 1,65 % als Maxima der Kurve gesucht; 25 mm; 19,1° und 40,9°; höchstens 3 Ordnungen; Auge 2,2·10⁻⁴ rad; 1,4″ und 0,06″; Bragg 15,8°); für die Gitter-Formel der Figur Höchstwert N², Nullstellen und die Zahl der Nebenmaxima gezählt; beide Figuren angesehen (0,2 mm: Minimum bei 6,33 mm; N = 6: vier Nebenmaxima); gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 13:01 (eine Anmeldung, abgemeldet 204): `BEUGUNG`, veröffentlicht, 7 `equationGuids`
+  (`01a22c54-ac2e-789f-bf5b-8b64796dee9a_de`), Platz 6. Von außen ohne Anmeldung angesehen: 7 Gleichungen, 2 von 2
+  Figuren gezeichnet, keine Fehler; 127 Seiten im Kern.
+- **Wellen und Optik, Seite 7 „Übungen: Wellen und Optik“** (`UEBUNGEN_WELLEN_UND_OPTIK`, `/wissen/physik/wellen-und-optik/uebungen-wellen-und-optik`, Art Übung): 24 selbst geschriebene Aufgaben mit Ansatz und Lösung zum Aufklappen in sechs Typen (Wellen 4, Überlagerung und stehende Wellen 4, Reflexion und Brechung 4, Linsen 4, Interferenz 3, Beugung 5); jeder Ansatz verweist auf die Gleichung der Theorieseite (34 Verweise), die sechs Theorieseiten sind oben verlinkt. Geprüft: Formeln ohne Fehler; jede Zahl jeder Lösung nachgerechnet (alle stimmen); gemessen bei 1300/1000/760: keine der 15 Zeilen verkleinert; ein Bild der Vorschau angesehen. - Seite auf dem Pi angelegt 13:05 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_WELLEN_UND_OPTIK`, veröffentlicht, 15
+  `equationGuids` (`01a22c58-d854-718d-a440-44bb9677b846_de`), Platz 7, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 0 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 128 Seiten im Kern.
+- **Kapitel 7 (Wellen und Optik) abgeschlossen, 13:07 bis 13:14.** `pi_seitenlinks.py --anwenden` 13:10: sieben Vorwärtsverweise auf vier Seiten sind jetzt Links (eine Anmeldung, abgemeldet 204, zurückgelesen und gleich: 4 von 4). Alle sieben Skripte neu laufen lassen und mit dem Pi verglichen: 7 von 7 gleich, 42 Links im Kapitel. Nachgezogen: `docu/konzept-wissensdatenbank.md` (Abschnitt 4a: Zeile „Beugung“ auf vorhanden; dabei zwei überholte Zeilen berichtigt, die noch „fehlt“ sagten, obwohl die Kapitel seit heute Morgen stehen: „Statistik“ und „Residuensatz“; Stand Kapitel 7, Kapitel 8 als Nächstes), `docu/blockcontent.md` (neuer Abschnitt „Was an den Seiten zu Wellen und Optik aufgefallen ist“, sechs Lehren), `docu/setup.md` (privat: ids der sieben Seiten), Regel-Datei `knowledge-base-module.md` (Stand 13:13). Stand auf dem Pi: 128 Seiten, 24 Übungsseiten. Nicht gesehen: Regler und Aufklapper auf dem Pi bedient, Klick auf einen Seitenlink auf dem Pi, Telefon, Chrome.
+- **Vorgemerkt 13:14** (`vormerken.sh`): dieselben vier Dateien unter `docu/`; Treffer geheimer Werte in neuen Zeilen: 0; HEAD weiter `e131ab4`, nichts committet. Kein Code geändert, also kein Bau auf dem Pi.
+- **Kapitel 8 (Quantenmechanik, Ergänzungen), Plan, 13:15.** Vorher die vier vorhandenen Seiten des Kapitels `PHYSIK/QUANTENMECHANIK` (id 51) vom Pi gelesen: „Schrödinger-Gleichung als Eigenwertgleichung“ (29 Gleichungen), „Schrödinger-Gleichung in Kugelkoordinaten“ (25), „Kugelflächenfunktionen“ (30; dort stehen schon die Eigenwerte von L² und L_z und die Bedeutung von ℓ und m), „Wasserstoffatom: Radialgleichung und Orbitale“ (30; Energien, Quantenzahlen, Orbitale). Das wird verlinkt, nicht wiederholt. Neue Seiten auf den Plätzen 5 bis 9: 5 „Drehimpuls und magnetisches Moment“ (Vektormodell, Bohrsches Magneton, Larmor-Präzession), 6 „Spin und Stern-Gerlach-Versuch“ (mit Pauli-Prinzip), 7 „Zeeman-Effekt“ (Punkt der Liste des Nutzers; normal und anomal, Landé-Faktor), 8 „Feinstruktur“ (Spin-Bahn-Kopplung, Gesamtdrehimpuls, Feinstrukturkonstante), 9 „Übungen: Drehimpuls, Spin und Zeeman-Effekt“. Kein neues Kapitel in der Gliederung nötig.
+- **Quantenmechanik, Seite 5 „Drehimpuls und magnetisches Moment“** (`DREHIMPULS_UND_MAGNETISCHES_MOMENT`, `/wissen/physik/quantenmechanik/drehimpuls-und-magnetisches-moment`): Quantelung von Betrag und Richtung, Figur „Vektormodell“ (zwei Regler: ℓ und m; Pfeil auf dem Halbkreis, erlaubte Höhen gestrichelt, Winkel zur Achse), Vertauschungsrelationen, magnetisches Moment aus dem Kreisstrom, Bohrsches Magneton, Energie im Feld, Larmor-Präzession, Kraft im inhomogenen Feld. Nichts doppelt: Eigenwerte von L² und L_z („Kugelflächenfunktionen“), Quantenzahlen („Wasserstoffatom“), L = r × p und Kreisel („Drehbewegung“), magnetisches Moment der Leiterschleife sind Links (6 Links auf 5 Seiten); „Zeeman-Effekt“ und „Spin und Stern-Gerlach-Versuch“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler, Zahlen nachgerechnet (9,274·10⁻²⁴ J/T; 5,79·10⁻⁵ eV/T; 14 GHz; ħ·ω_L = μ_B·B; Winkel 45°/90°/135° und 35,3°), dabei eine Vergleichszahl berichtigt („rund 35 000-mal“ statt „zehntausendmal“), Figur angesehen (ℓ = 2, m = 2: 2,45 ħ, 35,26°), gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 13:17 (eine Anmeldung, abgemeldet 204): `DREHIMPULS_UND_MAGNETISCHES_MOMENT`,
+  veröffentlicht, 9 `equationGuids` (`01a22c63-d4f5-780d-a693-e5151716ffee_de`), Platz 5. Von außen ohne Anmeldung
+  angesehen: 9 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 129 Seiten im Kern.
+- **Quantenmechanik, Seite 6 „Spin und Stern-Gerlach-Versuch“** (`SPIN_UND_STERN_GERLACH_VERSUCH`, `/wissen/physik/quantenmechanik/spin-und-stern-gerlach-versuch`): der Versuch mit Erwartung und Ergebnis, Figur (Regler für die Feldänderung; zwei Bahnen durch den Magneten bis zum Schirm, daneben grau, was ohne Quantelung zu erwarten wäre), Spin 1/2, magnetisches Moment mit g ≈ 2, Spinoren und Pauli-Matrizen, hintereinandergeschaltete Messungen mit cos²(θ/2), Pauli-Prinzip und Schalenaufbau, Anwendungen. Links: Kraft im inhomogenen Feld, Quantelung und Vertauschungsrelationen (Seite 5), Quantenzahlen („Wasserstoffatom“), „Eigenwerte und Eigenvektoren“ (5 Links auf 3 Seiten); „Feinstruktur“ und „Zeeman-Effekt“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler; Zahlen nachgerechnet (9,3·10⁻²¹ N; 0,26 mm und 1,3 mm; 54,7°; 64 MHz); Pauli-Matrizen nachgerechnet (Spur 0, Determinante −1, also Eigenwerte ±1; Vertauschungsrelation; Eigenvektor von σ_x); Figur angesehen (1500 T/m: ±1,94 mm); gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 13:21 (eine Anmeldung, abgemeldet 204): `SPIN_UND_STERN_GERLACH_VERSUCH`,
+  veröffentlicht, 6 `equationGuids` (`01a22c66-d074-76c4-bb42-911d3afbc2dc_de`), Platz 6. Von außen ohne Anmeldung
+  angesehen: 6 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 130 Seiten im Kern.
+- **Reihenfolge geändert:** „Feinstruktur“ kommt vor den „Zeeman-Effekt“ (Platz 7 statt 8), weil dort der Gesamtdrehimpuls mit j und m_j eingeführt wird, den der anomale Zeeman-Effekt braucht.
+- **Quantenmechanik, Seite 7 „Feinstruktur“** (`FEINSTRUKTUR`, `/wissen/physik/quantenmechanik/feinstruktur`): Spin-Bahn-Kopplung (Magnetfeld im Ruhesystem des Elektrons), Gesamtdrehimpuls mit j = ℓ ± 1/2 und m_j, Wert von L·S in beiden Fällen, die gelbe Natriumlinie mit Niveauschema (Figur ohne Regler: Dublett 3p, Übergänge D₁ und D₂), Feinstrukturformel des Wasserstoffs, Feinstrukturkonstante, Lamb-Verschiebung, Hyperfeinstruktur (21-cm-Linie, Atomuhr). Links: Energien des Wasserstoffs, Transformation der Felder („Feldtheorie: der Feldstärketensor“), magnetisches Moment des Spins, Quantelung des Drehimpulses, Auflösungsvermögen des Gitters („Beugung“) (5 Links auf 5 Seiten). Geprüft: Formeln ohne Fehler; Zahlen nachgerechnet (1/137; n = 2: 4,5·10⁻⁵ eV = 11 GHz, auch als Differenz aus der Feinstrukturformel; 0,016 nm; Natrium 2,1 meV; 5,9·10⁻⁶ eV und 21 cm; L·S und Zahl der Zustände für ℓ = 1, 2, 3); eine lange Formelzeile mit dem Wort „oder“ geteilt (das Wort in den Satz); Figur zweimal angesehen (zwei Beschriftungen überdeckten sich mit Linien und sind versetzt); gemessen bei 1300/1000/760: keine Zeile verkleinert. - Seite auf dem Pi angelegt 13:24 (eine Anmeldung, abgemeldet 204): `FEINSTRUKTUR`, veröffentlicht, 7
+  `equationGuids` (`01a22c6a-3203-726d-8108-cfdfdc1d140c_de`), Platz 7. Von außen ohne Anmeldung angesehen: 7
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 131 Seiten im Kern.
+- **Quantenmechanik, Seite 8 „Zeeman-Effekt“** (`ZEEMAN_EFFEKT`, `/wissen/physik/quantenmechanik/zeeman-effekt`; Punkt „Zeeman-Effekt“ der Liste des Nutzers): Auffächerung der Niveaus, Auswahlregel, Lorentz-Triplett mit Figur (Regler für das Feld; fünf und drei Stufen, neun Übergänge in drei Farben, darunter das Spektrum mit drei Linien), Verschiebung als Frequenz und Wellenlänge, Polarisation längs und quer zum Feld, anomaler Effekt mit Landé-Faktor, Natriumlinien (vier und sechs Linien), Paschen-Back-Effekt, Anwendungen (Sonnenflecken, Magnetresonanz). Links: Energie im Feld und Larmor-Frequenz (Seite 5), magnetisches Moment des Spins (Seite 6), Gesamtdrehimpuls (Seite 7), Auflösungsvermögen („Beugung“), Polarisation (6 Links auf 5 Seiten). Geprüft: Formeln ohne Fehler; Zahlen nachgerechnet (58 µeV/T; 14,0 GHz/T; 0,019 nm; Auflösung 33 000; 28 GHz/T; 36 T); Landé-Faktoren und die Aufspaltungsbilder mit Brüchen ausgezählt (D₁: 4 Übergänge bei ±2/3, ±4/3; D₂: 6 bei ±1/3, ±1, ±5/3; ohne Spin 9 Übergänge und 3 Energien); Figur angesehen (1,5 T: 86,82 µeV, 21 GHz).
+- **Fehler von mir bei dieser Seite, 13:28:** Ich habe Messen und Anlegen in einem Befehl mit `&&` verkettet. Die Messung meldete bei 760 Pixeln Zeile (5) auf 0,91 verkleinert (Formel für den Landé-Faktor), das Anlegen lief trotzdem. Die Seite stand so etwa eine Minute auf dem Pi. Behoben 13:29: Formel in der kürzeren, gleichwertigen Form (g = 3/2 + …, an vier Fällen nachgerechnet), neu gemessen bei 1300/1000/760 (keine Zeile verkleinert), Inhalt auf dem Pi ersetzt (`pi_pflege.py`: 200, abgemeldet 204), von außen zurückgelesen: Pi = lokale Datei, neue Formel da, alte weg. Seite angelegt 13:28 (201, abgemeldet 204), id `01a22c6d-2933-7b8c-a577-f1042b8350b3_de`, Platz 8, 6 `equationGuids`; 132 Seiten im Kern.
+- **Sperre eingebaut, 13:30, damit das nicht wieder vorkommt:** `fit_alle.py` hält das Ergebnis jeder Messung je Adresse in `pi/messung.json` fest; `anlegen.sh` bricht vor der Anmeldung ab, wenn es für die Adresse keine Messung gibt, wenn die Seiten-Datei jünger ist als die Messung, wenn 760 Pixel nicht gemessen wurden, wenn keine Zeilen gefunden wurden oder wenn eine Zeile verkleinert war. Ausprobiert: „GESPERRT: Für … gibt es keine Messung.“ Werkzeuge in die dauerhafte Kopie gespiegelt.
+- **Quantenmechanik, Seite 9 „Übungen: Drehimpuls, Spin und Zeeman-Effekt“** (`UEBUNGEN_DREHIMPULS_SPIN_UND_ZEEMAN_EFFEKT`, `/wissen/physik/quantenmechanik/uebungen-drehimpuls-spin-und-zeeman-effekt`, Art Übung): 17 selbst geschriebene Aufgaben mit Ansatz und Lösung zum Aufklappen in vier Typen (Drehimpuls und magnetisches Moment 4, Spin 5, Feinstruktur 3, Zeeman-Effekt 5); jeder Ansatz verweist auf die Gleichung der Theorieseite (25 Verweise). Geprüft: Formeln ohne Fehler; jede Zahl jeder Lösung nachgerechnet (alle stimmen; Landé-Faktoren und L·S mit Brüchen, Eigenvektoren von σ_y durch Einsetzen); getrennt gemessen: bei 760 waren zwei Zeilen verkleinert ((6) auf 0,96, (11) auf 0,87) → drei Werte untereinander gesetzt und die Einheit nur einmal geschrieben, danach bei 1300/1000/760 keine der 11 Zeilen verkleinert; ein Bild der Vorschau angesehen; erst dann angelegt (die neue Sperre hat die Messung geprüft). - Seite auf dem Pi angelegt 13:36 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_DREHIMPULS_SPIN_UND_ZEEMAN_EFFEKT`,
+  veröffentlicht, 11 `equationGuids` (`01a22c75-01ec-7ca0-a4b9-6cfff1babfeb_de`), Platz 9, Art `EXERCISE`. Von außen
+  ohne Anmeldung angesehen: 0 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 133 Seiten im Kern.
+- **Kapitel 8 (Quantenmechanik, Ergänzungen) abgeschlossen, 13:41 bis 13:47.** Auf „Magnetfeld und Lorentzkraft“ stand „es beschreibt auch den Magnetismus der Atome“ ohne Link; jetzt mit „(Seite „Drehimpuls und magnetisches Moment“)“ als Link (Pi und Skript). `pi_seitenlinks.py` liest die Seiten jetzt mit sechs Verbindungen gleichzeitig (Probelauf 38 s statt über 200 s). `--anwenden` 13:44: fünf Verweise auf drei Seiten sind jetzt Links (eine Anmeldung, abgemeldet 204, zurückgelesen und gleich: 3 von 3); zweiter Probelauf: 0. Der Vergleich mit den lokalen Skripten brach beim ersten Mal an einer Zeitüberschreitung der Leitung ab (nur lesend); daraus ist das Werkzeug `pi_vergleich.py` mit Wiederholung geworden: 6 von 6 gleich (die fünf neuen Seiten und „Magnetfeld und Lorentzkraft“). Nachgezogen: `docu/konzept-wissensdatenbank.md` (Abschnitt 4a: Zeile „Zeeman-Effekt“ auf vorhanden, Stand Kapitel 8, Kapitel 9 als Nächstes), `docu/blockcontent.md` (neuer Abschnitt mit fünf Lehren, darunter die Sperre), `docu/setup.md` (privat: ids der fünf Seiten), Regel-Datei `knowledge-base-module.md` (Stand 13:45, Werkzeuge). Stand auf dem Pi: 133 Seiten, 25 Übungsseiten. Nicht gesehen: Regler und Aufklapper auf dem Pi bedient, Klick auf einen Seitenlink auf dem Pi, Telefon, Chrome.
+- **Vorgemerkt 13:46** (`vormerken.sh`): dieselben vier Dateien unter `docu/`; Treffer geheimer Werte in neuen Zeilen: 0; HEAD weiter `e131ab4`, nichts committet. Kein Code geändert, also kein Bau auf dem Pi.
+- **Kapitel 9 (Festkörperphysik), Plan, 13:47** (Punkt „gesamte Festkörperphysik“ der Liste des Nutzers). Vorher angesehen: Gliederung von Physik (sieben Kapitel, keines dazu) und die Seitenliste (nichts zu Kristallen, Phononen, Bändern). Schon vorhanden und deshalb nur verlinkt: Bragg-Bedingung („Beugung“), Pauli-Prinzip und Spin („Spin und Stern-Gerlach-Versuch“), magnetisches Moment und Bohrsches Magneton, Teilchen im Potentialtopf („Schrödinger-Gleichung als Eigenwertgleichung“), gekoppelte Schwingungen („Schwingungen“), Gruppengeschwindigkeit („Überlagerung und stehende Wellen“), Leitfähigkeit und Driftgeschwindigkeit („Strom, Widerstand und Leistung“), Hall-Effekt („Magnetfeld und Lorentzkraft“), Verteilungen („Statistik“ in Mathe). Neues Kapitel `PHYSIK/FESTKOERPERPHYSIK` (hinten angehängt, Platz 8), ohne Unterkapitel. Seiten: 1 „Kristallstruktur“, 2 „Reziprokes Gitter und Beugung an Kristallen“, 3 „Bindung in Festkörpern“, 4 „Gitterschwingungen und Phononen“, 5 „Wärmekapazität fester Körper“ (Einstein, Debye), 6 „Freies Elektronengas“ (Drude, Fermi-Energie), 7 „Bändermodell“, 8 „Halbleiter“ (Dotierung, pn-Übergang), 9 „Magnetismus der Festkörper“, 10 „Supraleitung“, 11 „Übungen: Festkörperphysik“.
+- **Kapitel `PHYSIK/FESTKOERPERPHYSIK` angelegt 13:47** (id 64, Platz 8 in Physik, 201, abgemeldet 204).
+- **Festkörperphysik, Seite 1 „Kristallstruktur“** (`KRISTALLSTRUKTUR`, `/wissen/physik/festkoerperphysik/kristallstruktur`): Gitter und Basis, Elementarzelle, die drei kubischen Gitter mit drehbarer Figur (Regler mit drei Stellungen: einfach kubisch, raumzentriert, flächenzentriert; zusätzliche Atome rot), Koordinationszahl und Raumerfüllung, hexagonal dichteste Packung, Dichte aus der Struktur (Kupfer, Eisen), Kochsalz, Cäsiumchlorid, Diamant, Millersche Indizes und Netzebenenabstand, Baufehler (Leerstellen, Versetzungen, Korngrenzen). Link: Bragg-Bedingung („Beugung“); „Halbleiter“ mit künftigem Titel genannt. Geprüft: Formeln ohne Fehler; Zahlen nachgerechnet (52/68/74 %, Diamant 34 %; Kupfer 8,94 und Eisen 7,88 g/cm³; 209 pm; Leerstellen 9·10⁻⁶ bei 1000 K); Figur in drei Stellungen angesehen (die roten Atome verschwinden, wenn sie nicht zur gewählten Zelle gehören); Wörter aus einer Formel in den Satz genommen; getrennt gemessen bei 1300/1000/760: keine Zeile verkleinert; dann angelegt (Sperre hat geprüft). - Seite auf dem Pi angelegt 13:50 (eine Anmeldung, abgemeldet 204): `KRISTALLSTRUKTUR`, veröffentlicht, 5
+  `equationGuids` (`01a22c81-ebc2-72da-b758-cfc7b1029cad_de`), Platz 1. Von außen ohne Anmeldung angesehen: 5
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 134 Seiten im Kern.
+- Festkörperphysik, Seite 2 „Reziprokes Gitter und Beugung an Kristallen“ (`seite_fk_reziprok.py`): 9 Gleichungen
+  (r1 bis r4, l1 Laue, l2, z1 Brillouin-Zone, s1 Strukturfaktor, s2), eine Figur mit Regler in drei Stellungen
+  (welche Reflexe bei einfach kubisch, raumzentriert, flächenzentriert erscheinen; alle drei angesehen). Bragg nicht
+  noch einmal hergeleitet, sondern Link auf „Beugung“; dazu Links auf „Kristallstruktur“, „Interferenz“,
+  „Polarform und Euler-Formel“. Nachgerechnet: a·b = 2π δ, reziprok zu flächenzentriert ist raumzentriert,
+  Auslöschungsregeln aus dem Strukturfaktor (raumzentriert 2, 4, 6, 8, 10, 12; flächenzentriert 3, 4, 8, 11, 12),
+  Neutron 0,18 nm, Kupfer 208,7/180,8/127,8 pm und 21,7°/25,2°/37,1° (im Entwurf stand 25,3°, berichtigt).
+  Erster Entwurf der Figur hatte einen Schreibfehler im Code (zeichnete nicht), neu aufgebaut. Getrennt gemessen
+  13:58 bei 1300/1000/760: nichts verkleinert; Bild bei 760 angesehen.
+- Seite auf dem Pi angelegt 13:59 (eine Anmeldung, abgemeldet 204): `REZIPROKES_GITTER_UND_BEUGUNG`, veröffentlicht,
+  9 `equationGuids` (`01a22c89-9edd-7568-9145-bf17ab14c678_de`), Platz 2. Von außen ohne Anmeldung angesehen: 9
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 135 Seiten im Kern.
+- Vorwärtsverweise auf dieser Seite, noch ohne Link: „Bändermodell“, „Gitterschwingungen und Phononen“.
+- Festkörperphysik, Seite 3 „Bindung in Festkörpern“ (`seite_fk_bindung.py`): 6 Gleichungen (b1 Lennard-Jones, b2
+  Minimum, b3 Feder-Näherung, i1, i2 Ionenkristall, i3 Madelung-Konstante der Kette), eine Figur mit Regler
+  (Paarpotential, Abstoßung und Anziehung einzeln, zwei Atome mit Kraftpfeil; angesehen bei 0,93, 1 und 1,3 r₀).
+  Fünf Bindungsarten mit Energien und Eigenschaften, Kochsalz und festes Argon als Beispiele. Links auf „Spin und
+  Stern-Gerlach-Versuch“, „Arbeit, Energie und Leistung“, „Taylor-Polynom“, „Taylorreihe“, „Schwingungen“,
+  „Kristallstruktur“, „Ladung, elektrisches Feld und Potential“, „Wasserstoffatom“. Nachgerechnet: r₀ = 1,12 σ,
+  U'' = 72 ε/r₀², Argon 382 pm, 0,82 N/m, 1,09 σ = 371 pm, 8,6 ε (im Entwurf stand 0,089 eV, richtig 0,090 eV),
+  Kochsalz 1,53/5,11/7,8 eV, 2 ln 2 = 1,39, Tetraederwinkel 109,5°. Achsenname lief rechts aus der Figur (Figur
+  verbreitert). Erste Messung 14:04: Zeile (6) bei 760 auf 0,81 verkleinert, NICHT hochgeladen; Reihe auf zwei
+  Zeilen gesetzt, zweite Messung 14:06 bei 1300/1000/760: nichts verkleinert; Bild bei 760 angesehen.
+- Seite auf dem Pi angelegt 14:07 (eine Anmeldung, abgemeldet 204): `BINDUNG_IN_FESTKOERPERN`, veröffentlicht, 6
+  `equationGuids` (`01a22c91-3354-76d5-a66f-ea3c19fed787_de`), Platz 3. Von außen ohne Anmeldung angesehen: 6
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 136 Seiten im Kern.
+- Vorwärtsverweise auf dieser Seite, noch ohne Link: „Gitterschwingungen und Phononen“, „Halbleiter“, „Freies
+  Elektronengas“.
+- Festkörperphysik, Seite 4 „Gitterschwingungen und Phononen“ (`seite_fk_phononen.py`): 12 Gleichungen (k1
+  Bewegungsgleichung, k2 Ansatz, k2a im Rechenweg, k3 Dispersionsrelation, k4 Schallgeschwindigkeit, k5
+  Gruppengeschwindigkeit, z1, z2 zwei Atomsorten, p1, p2 Phononen, m1 Neutronen, w1 Wärmeleitung), zwei Figuren:
+  Kette mit Reglern für Wellenzahl und Zeit (Punkt auf der Kurve, Atome darunter; bei q = π/a stehende Welle),
+  zwei Zweige mit Regler für das Massenverhältnis (Lücke grau). Angesehen in drei Stellungen. Wellenzahl der
+  Gitterschwingung heißt hier q. Links auf „Bindung in Festkörpern“, „Schwingungen“, „Polarform und
+  Euler-Formel“, „Überlagerung und stehende Wellen“, „Reziprokes Gitter und Beugung an Kristallen“ (zweimal).
+  Nachgerechnet durch Einsetzen der Welle in die Bewegungsgleichungen (eine und zwei Atomsorten, Determinante
+  null), Werte am Zonenrand, Kupfer 3,7·10¹³ s⁻¹, 5,9 THz, 24 meV, 36 N/m. Legende der zweiten Figur brach um,
+  gekürzt. Getrennt gemessen 14:11 bei 1300/1000/760: nichts verkleinert; Bild bei 1300 angesehen. Von außen 11
+  Gleichungen sichtbar, die zwölfte steht im zugeklappten Rechenweg.
+- Seite auf dem Pi angelegt 14:12 (eine Anmeldung, abgemeldet 204): `GITTERSCHWINGUNGEN_UND_PHONONEN`,
+  veröffentlicht, 12 `equationGuids` (`01a22c96-2354-7d95-b404-c378ca7e6343_de`), Platz 4. Von außen ohne Anmeldung
+  angesehen: 11 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 137 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Wärmekapazität fester Körper“.
+- Festkörperphysik, Seite 5 „Wärmekapazität fester Körper“ (`seite_fk_waerme.py`): 10 Gleichungen (c1, d1
+  Dulong-Petit, e1, e2 Einstein, y1 Zustandsdichte, y1a im Rechenweg, y2 Debye-Frequenz und -Temperatur, y3, y4
+  T³-Gesetz, m1 Metalle), eine Figur mit Regler (Debye als Linienzug aus 80 berechneten Stücken, Einstein als
+  Funktion, klassischer Wert, vier Stoffe bei 300 K; angesehen). Links zweimal auf „Gitterschwingungen und
+  Phononen“. Nachgerechnet: 3R = 24,9; Integral 4π⁴/15; Debye(1) = 0,952, Debye(0,5) = 0,825; Einstein-Formel als
+  Ableitung der Energie; Zahl der Schwingungen bis ω_D ist 3N; Kupfer 2610 m/s, 4,5·10¹³ s⁻¹, 342 K; bei 20 K
+  0,39 J/(mol K) = 1,5 %; Elektronen überwiegen unter 3,8 K. Messwerte im Entwurf berichtigt (Blei 26,7,
+  Silizium 19,8) und der Hinweis ergänzt, dass bei festem Druck gemessen wird. Erste Messung 14:15: Zeile (8)
+  bei 760 auf 0,91 verkleinert, NICHT hochgeladen; Integral auf eine zweite Zeile gesetzt, zweite Messung 14:17
+  bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 14:18 (eine Anmeldung, abgemeldet 204): `WAERMEKAPAZITAET_FESTER_KOERPER`,
+  veröffentlicht, 10 `equationGuids` (`01a22c9b-1547-7a9f-975e-f3ccf0966288_de`), Platz 5. Von außen ohne Anmeldung
+  angesehen: 9 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 138 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Freies Elektronengas“.
+- Festkörperphysik, Seite 6 „Freies Elektronengas“ (`seite_fk_elektronengas.py`): 12 Gleichungen (d1, d2 Drude,
+  f1 Fermi-Wellenzahl, f1a im Rechenweg, f2 Fermi-Energie, f3, z1, z2 Zustandsdichte, v1 Fermi-Verteilung, c1
+  Wärmekapazität der Elektronen, r1 Restwiderstand, w1 Wiedemann-Franz), eine Figur mit Regler (Fermi-Verteilung,
+  Regler ab 0,004 Fermi-Temperaturen = Kupfer bei Zimmertemperatur; angesehen). Driftgeschwindigkeit, Ohmsches
+  Gesetz, Hall-Effekt, Pauli-Prinzip nicht noch einmal geschrieben, sondern Links auf „Strom, Widerstand und
+  Leistung“ (zweimal), „Magnetfeld und Lorentzkraft“, „Spin und Stern-Gerlach-Versuch“; dazu „Bindung in
+  Festkörpern“, „Gitterschwingungen und Phononen“, „Wärmekapazität fester Körper“. Nachgerechnet für Kupfer:
+  τ = 2,5·10⁻¹⁴ s, k_F = 1,36·10¹⁰ m⁻¹, E_F = 7,0 eV, v_F = 1,57·10⁶ m/s, T_F = 81 700 K, ℓ = 39 nm (153
+  Abstände), γ = 0,50 mJ/(mol K²), 0,15 J/(mol K); Natrium 3,2 eV, Aluminium 11,7 eV; L = 2,44·10⁻⁸, Kupfer
+  2,30·10⁻⁸; Wiedemann-Franz aus den Formeln der Seite hergeleitet (Verhältnis 1). Im Entwurf stand „hundertmal
+  weniger“, richtig ist ein Faktor 61 (jetzt „weniger als ein Fünfzigstel“). Getrennt gemessen 14:21 bei
+  1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 14:22 (eine Anmeldung, abgemeldet 204): `FREIES_ELEKTRONENGAS`, veröffentlicht, 12
+  `equationGuids` (`01a22c9f-2038-79c2-9da1-d00e78f42490_de`), Platz 6. Von außen ohne Anmeldung angesehen: 11
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 139 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Bändermodell“ (zweimal).
+- Festkörperphysik, Seite 7 „Bändermodell“ (`seite_fk_baender.py`): 6 Gleichungen (b1 Bloch, g1 stehende Wellen,
+  g2 Lücke, g3 Modell mit zwei Wellen auf zwei Zeilen, m1 Geschwindigkeit und Kraft, m2 effektive Masse), zwei
+  Figuren: Energie über der Wellenzahl mit Regler für die Stärke des Potentials (Lücke grau, effektive Massen
+  als Zahl), feste Skizze der Besetzung bei Metall, Halbleiter, Isolator. Beide angesehen. Links auf „Freies
+  Elektronengas“, „Schrödinger-Gleichung als Eigenwertgleichung“, „Reziprokes Gitter und Beugung an Kristallen“,
+  „Schwingungen“, „Überlagerung und stehende Wellen“, „Magnetfeld und Lorentzkraft“. Nachgerechnet: Formel g3
+  gegen Spur und Determinante der 2×2-Matrix, Lücke 2 V, effektive Massen aus der Krümmung (bei V = 0,3: 0,13 und
+  −0,18), E₁ = 4,2 eV bei 0,3 nm. Nach der ersten Messung (14:25, sauber) die einzeln nummerierte Zeile „2 N“ in
+  den Satz gesetzt; zweite Messung 14:27 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 14:27 (eine Anmeldung, abgemeldet 204): `BAENDERMODELL`, veröffentlicht, 6
+  `equationGuids` (`01a22ca3-b212-79d2-98b7-f4fdde4f6061_de`), Platz 7. Von außen ohne Anmeldung angesehen: 6
+  Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 140 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Halbleiter“.
+- Festkörperphysik, Seite 8 „Halbleiter“ (`seite_fk_halbleiter.py`): 10 Gleichungen (e1 Dichten von Elektronen
+  und Löchern auf zwei Zeilen, e2 effektive Zustandsdichte, e3 Massenwirkungsgesetz, e4 Eigenleitung, l1
+  Leitfähigkeit und Beweglichkeit, d1 Donator, j1 Diffusionsspannung, j2 Kennlinie, j3 Sperrschichtbreite, o1
+  Grenzwellenlänge), eine Figur mit Regler für die Spannung (links Bandkanten des p-n-Übergangs mit
+  Fermi-Niveaus, rechts Kennlinie mit Punkt; angesehen ohne Spannung, bei 0,5 V und bei −0,4 V). Links auf
+  „Bändermodell“, „Freies Elektronengas“ (zweimal), „Strom, Widerstand und Leistung“, „Bindung in Festkörpern“,
+  „Wasserstoffatom“, „Magnetfeld und Lorentzkraft“, „Kondensator“. Nachgerechnet: 2,5·10¹⁹ cm⁻³; n_i =
+  1,08·10¹⁰ cm⁻³ (im Text „rund 10¹⁰“); Verdopplung alle 9,2 K; 3·10⁻⁴ S/m; Donator 0,026 eV und 2,4 nm;
+  dotiert 220 S/m, p = 10⁴ cm⁻³, Fermi-Niveau 0,21 eV unter der Kante; U_D = 0,71 V; 60 mV je Dekade; Sperrschicht
+  0,43 µm; 1107, 873, 365 nm. In der Figur stand „251,35 µA“, jetzt ganze Zahlen ab 10. Erste Messung 14:32:
+  Zeile (9) bei 760 auf 0,95 verkleinert, NICHT hochgeladen; Formel mit Abkürzung 1/N gekürzt, zweite Messung
+  14:33 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 14:34 (eine Anmeldung, abgemeldet 204): `HALBLEITER`, veröffentlicht, 10 `equationGuids`
+  (`01a22ca9-a722-7485-ab79-fab69b09de38_de`), Platz 8. Von außen ohne Anmeldung angesehen: 10 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 141 Seiten im Kern.
+- Festkörperphysik, Seite 9 „Magnetismus der Festkörper“ (`seite_fk_magnetismus.py`): 10 Gleichungen (g1, g2
+  Magnetisierung und Suszeptibilität, d1 Diamagnetismus, p1, p2 Curie-Gesetz, p3 Pauli-Paramagnetismus, f1
+  Austausch, f2 Molekularfeld, f3, f4 Curie-Weiss), zwei Figuren: zeichnerische Lösung der
+  Molekularfeld-Gleichung mit Regler für die Temperatur (rechts die spontane Magnetisierung über T als
+  Linienzug), Hystereseschleife mit Regler für das Koerzitivfeld. Beide angesehen. Bohrsches Magneton,
+  Zeeman-Energien, Landé-Faktor, Induktionsgesetz und Zustandsdichte nicht noch einmal geschrieben, sondern
+  Links auf „Drehimpuls und magnetisches Moment“ (zweimal), „Zeeman-Effekt“ (zweimal), „Induktion und Spule“
+  (zweimal), „Freies Elektronengas“, „Magnetfeld und Lorentzkraft“, „Spin und Stern-Gerlach-Versuch“.
+  Nachgerechnet: μ_B·B/(k_B·T) = 0,002 bei Zimmertemperatur, 0,67 bei 1 K (59 %); Curie-Konstante für Spin 1/2
+  aus der tanh-Formel; Natrium 8·10⁻⁶; Dipol-Energie 0,04 K; Molekularfeld Eisen 1553 T; Eisen 2,2 T;
+  m(0,6) = 0,91; Curie-Weiss aus dem Molekularfeld. Getrennt gemessen 14:38 bei 1300/1000/760: nichts
+  verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 14:39 (eine Anmeldung, abgemeldet 204): `MAGNETISMUS_DER_FESTKOERPER`, veröffentlicht,
+  10 `equationGuids` (`01a22cae-4a41-7034-becd-8bdbe95d3ef4_de`), Platz 9. Von außen ohne Anmeldung angesehen: 10
+  Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 142 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Supraleitung“. Auf „Magnetfeld und Lorentzkraft“ steht
+  ein Absatz über Stoffe im Magnetfeld ohne Link auf diese Seite; beim Kapitelabschluss nachziehen.
+- Festkörperphysik, Seite 10 „Supraleitung“ (`seite_fk_supraleitung.py`): 10 Gleichungen (l1, l2
+  London-Gleichungen, l2a im Rechenweg, l3 Eindringtiefe, c1 kritisches Feld, b1 Energielücke, b2, b3
+  Isotopeneffekt, q1 Flussquant, j1 Josephson-Frequenz), eine Figur mit zwei Reglern (Zustandsdiagramm von Blei,
+  Punkt aus Temperatur und Feld, Text sagt supraleitend oder normalleitend; angesehen). Links auf „Magnetismus
+  der Festkörper“, „Induktion und Spule“, „Freies Elektronengas“, „Die Maxwell-Gleichungen“,
+  „Gitterschwingungen und Phononen“, „Spin und Stern-Gerlach-Versuch“, „Wärmekapazität fester Körper“.
+  Nachgerechnet: Eindringtiefe 53 nm, Flussquant 2,07·10⁻¹⁵ V s, 483,6 GHz je mV, Aluminium 0,36 meV und
+  87 GHz, Blei 52,9 mT bei 4,2 K, Isotopeneffekt Quecksilber 4,146 K. Im Entwurf stand „zehntausendmal weniger
+  als die Fermi-Energie“, richtig ist ein Faktor 32 600 (jetzt „rund dreißigtausendmal“). Getrennt gemessen
+  14:43 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 14:43 (eine Anmeldung, abgemeldet 204): `SUPRALEITUNG`, veröffentlicht, 10
+  `equationGuids` (`01a22cb2-0318-7350-9e7c-a9b4373d6a2f_de`), Platz 10. Von außen ohne Anmeldung angesehen: 9
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 143 Seiten im Kern.
+- Festkörperphysik, Seite 11 „Übungen: Festkörperphysik“ (`seite_ueb_festkoerper.py`, `UEBUNGEN_FESTKOERPERPHYSIK`,
+  `/wissen/physik/festkoerperphysik/uebungen-festkoerperphysik`, Art Übung): 37 selbst geschriebene Aufgaben mit
+  Ansatz und Lösung zum Aufklappen in sechs Typen (Kristallstruktur und Beugung 6, Bindung 3, Gitterschwingungen
+  und Wärmekapazität 8, Elektronen in Metallen 5, Bänder und Halbleiter 8, Magnetismus und Supraleitung 7); 23
+  Gleichungen in den Lösungen; jeder Ansatz verweist mit Link auf die Seite des Kapitels (40 Links). Alle Zahlen
+  vorab in einem Zug ausgerechnet und in die Lösungen übernommen. Im Entwurf verwies Aufgabe 19 auf „Aufgabe 23“
+  statt 18 (berichtigt). Erste Messung 14:52: Zeile (4) bei 760 auf 0,83 verkleinert, NICHT hochgeladen;
+  Strukturfaktor auf zwei Zeilen, zweite Messung 14:53 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- **Beim Anlegen um 14:54 fiel die Namensauflösung aus** (`Temporary failure in name resolution` mitten in der
+  Anmeldung). Das Werkzeug meldete „Anlegen nicht bestätigt, Abmelden nicht bestätigt“, weil es nur die letzten
+  vier Zeilen der Ausgabe aufhob und dort die Fehlermeldung stand. Geprüft statt angenommen: (1) Seite steht im
+  Kern, Platz 11, Art `EXERCISE`, 23 `equationGuids`, id `01a22cbb-d9c2-719d-84ee-821c6b24be78_de`; von außen
+  angesehen ohne Fehler; Inhalt auf dem Pi gleich dem lokalen Stand (`pi_vergleich.py`: gleich, 40 Links); 144
+  Seiten im Kern, 26 Übungsseiten. (2) Abmelden: auf dem Pi nur gelesen (Skript per `scp`, als Docker-Benutzer
+  `psql`, ohne Token, Skript wieder gelöscht): von der Anmeldung um 14:54 lebt keine Sitzung; das Abmelden hat
+  also geklappt. Lebende Sitzungen des Kontos um 14:58: Platz 2 (Beginn 24.11. 10:40, zuletzt erneuert 14:50, die
+  des Nutzers) und Platz 3 (Beginn 29.11. 16:17, nie erneuert; woher, ist nicht belegt). Nichts geändert.
+- Werkzeuge danach fester gemacht: `pi_session.py` versucht einen Aufruf bis zu fünfmal neu, wenn (und nur wenn)
+  die Namensauflösung ausfällt, denn dann ist nichts abgeschickt worden; `anlegen.sh` hebt die ganze Ausgabe auf
+  (`pi/pflege.txt`) und liest die Bestätigungen aus allen Zeilen. Syntax geprüft, Werkzeuge gespiegelt.
+- **Kapitel 9 (Festkörperphysik) abgeschlossen, 14:59 bis 15:06.** Vier lose Sätze auf älteren Seiten von Hand
+  benannt (Liste `BY_HAND` und die lokalen Skripte): „Strom, Widerstand und Leistung“ (Halbleiter, Supraleitung),
+  „Magnetfeld und Lorentzkraft“ (Hall-Sonden → „Halbleiter“, Dauermagnet → „Magnetismus der Festkörper“).
+  Probelauf: 16 neue Links auf 10 Seiten, keine Nennung ohne Seite. `--anwenden` 15:02: eine Anmeldung,
+  abgemeldet 204, geändert 10, Fehler 0, zurückgelesen und gleich 10 von 10. Zweiter Probelauf: 0 neue Links.
+  Alle 13 Skripte neu erzeugt und mit dem Pi verglichen (`pi_vergleich.py`): gleich 13 von 13, 126 Links, 144
+  Seiten im Kern, 26 Übungsseiten.
+- Doku nachgezogen: `konzept-wissensdatenbank.md` Abschnitt 4a (Zeile „Gesamte Festkörperphysik“ vorhanden, Stand
+  Kapitel 9, Kapitel 10 als Nächstes), `blockcontent.md` (neuer Abschnitt „Was an den Seiten zur Festkörperphysik
+  aufgefallen ist“, zehn Punkte), `setup.md` (privat: ids der elf Seiten, die Lese-Abfrage der Sitzungen), Regel
+  `knowledge-base-module` (Stand 15:02, Werkzeuge).
+- Nicht gesehen: Regler und Aufklapper auf dem Pi bedient, ein Klick auf einen Seitenlink auf dem Pi, Telefon,
+  Chrome. Für den Bericht an den Nutzer: Auf seinem Konto lebt neben seiner Sitzung (Platz 2) eine vom 29.11.
+  16:17 ohne Erneuerung (Platz 3); woher sie stammt, ist nicht belegt.
+- **Vorgemerkt 15:07** (`vormerken.sh`): dieselben vier Dateien unter `docu/`. Erster Lauf: 1 Treffer der Prüfung
+  auf geheime Werte. Nachgesehen, ohne den Wert auszugeben: kein Kennwort, sondern der Name des Docker-Benutzers
+  auf dem Pi in meiner neuen Protokollzeile; Zeile ohne den Namen gefasst, zweiter Lauf: 0 Treffer. HEAD weiter
+  `e131ab4`, nichts committet. Kein Code geändert, also kein Bau auf dem Pi.
+- **Kapitel 10 (Werkstoffkunde), Plan, 15:07** (Punkte „emodul biegung, das modul werkstoffkunde, torsion
+  biegesteifigkeit“ der Liste des Nutzers). Vorher angesehen: Gliederung von Physik (acht Kapitel, keines dazu)
+  und die Seitenliste (nichts zu Spannung und Dehnung, Biegung, Torsion, Gefüge, Zustandsdiagrammen). Schon
+  vorhanden und deshalb nur verlinkt: Federkraft („Die Newtonschen Gesetze“), Trägheitsmoment und Drehmoment
+  („Drehbewegung“), Drehpendel („Schwingungen“), Feder zwischen Atomen („Bindung in Festkörpern“), Gitter und
+  Leerstellen („Kristallstruktur“). Als Kapitel in Physik, wie im Konzept festgehalten, solange der Nutzer keine
+  eigene Rubrik will (Frage steht für den Schluss). Seiten (Titel genau so, damit Vorwärtsverweise zu Links
+  werden): 1 „Spannung, Dehnung und Hookesches Gesetz“, 2 „Zugversuch und Werkstoffkennwerte“, 3 „Schub und
+  Torsion“, 4 „Biegung: Spannungen im Balken“, 5 „Biegelinie und Biegesteifigkeit“, 6 „Knickung“, 7 „Aufbau und
+  Gefüge der Metalle“, 8 „Legierungen und Zustandsdiagramme“, 9 „Eisen und Stahl“, 10 „Werkstoffprüfung: Härte,
+  Zähigkeit, Ermüdung“, 11 „Kunststoffe, Keramik und Verbundwerkstoffe“, 12 „Korrosion“, 13 „Übungen:
+  Werkstoffkunde“.
+- **Kapitel `PHYSIK/WERKSTOFFKUNDE` angelegt 15:07** (id 65, 201, abgemeldet 204).
+- Werkstoffkunde, Seite 1 „Spannung, Dehnung und Hookesches Gesetz“ (`seite_wk_hooke.py`): 10 Gleichungen (s1
+  Spannung, s2 Dehnung, h1 Hooke, h2 Verlängerung, q1 Querkontraktion, q2 Volumenänderung, k1 Kompressionsmodul,
+  w1 Energie, t1 Wärmespannung, b1 Beispiel), eine Figur mit zwei Reglern (Stab an der Wand, Kraft und Werkstoff
+  einstellbar, Verlängerung 125-fach vergrößert; angesehen). Federkraft, Feder zwischen Atomen und Federenergie
+  nicht noch einmal geschrieben, sondern Links auf „Die Newtonschen Gesetze“, „Bindung in Festkörpern“
+  (zweimal), „Gitterschwingungen und Phononen“, „Arbeit, Energie und Leistung“. Nachgerechnet: Figur (78,54 mm²,
+  102 MPa, 0,049 %, 0,97 mm bei Stahl und 8 kN), Kupfer 31 N/m, Kompressionsmodul Stahl 175 GPa, Schiene 126 MPa,
+  Draht 125 MPa, 0,06 %, 1,2 mm, 0,18 µm, 0,037 J/cm³; Volumenänderung und Kompressionsmodul aus kleinen
+  Dehnungen. Getrennt gemessen 15:09 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:10 (eine Anmeldung, abgemeldet 204): `SPANNUNG_DEHNUNG_UND_HOOKESCHES_GESETZ`,
+  veröffentlicht, 10 `equationGuids` (`01a22ccb-4a63-7081-b918-b09783fe9924_de`), Platz 1. Von außen ohne Anmeldung
+  angesehen: 10 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 145 Seiten im Kern.
+- Vorwärtsverweise auf dieser Seite, noch ohne Link: „Zugversuch und Werkstoffkennwerte“, „Schub und Torsion“.
+- Werkstoffkunde, Seite 2 „Zugversuch und Werkstoffkennwerte“ (`seite_wk_zugversuch.py`): 4 Gleichungen (n1
+  Nennspannung und Dehnung, d1 Bruchdehnung und Brucheinschnürung, w1 wahre Spannung, z1 zulässige Spannung),
+  eine Figur mit Regler (Spannungs-Dehnungs-Diagramm, Punkt wandert, Entlastung gestrichelt, bleibende Dehnung
+  als dicker Strich; angesehen elastisch, plastisch, in der Einschnürung). Link auf „Spannung, Dehnung und
+  Hookesches Gesetz“. Nachgerechnet: Auswertung der Probe (300 MPa, 460 MPa, 24 %, 31,2 mm², 60 %, 529 MPa),
+  Auslegung (157 MPa, 319 mm², 20,2 mm; im Entwurf stand der Bruch mit dem gerundeten Wert, jetzt mit dem
+  ungerundeten), Kurve der Figur stetig an den Nahtstellen. Ein Text der Figur brach um, gekürzt. Getrennt
+  gemessen 15:15 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:15 (eine Anmeldung, abgemeldet 204): `ZUGVERSUCH_UND_WERKSTOFFKENNWERTE`,
+  veröffentlicht, 4 `equationGuids` (`01a22ccf-8533-7bf9-b9d3-f3f7c95e8bc2_de`), Platz 2. Von außen ohne Anmeldung
+  angesehen: 4 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 146 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Aufbau und Gefüge der Metalle“.
+- Werkstoffkunde, Seite 3 „Schub und Torsion“ (`seite_wk_torsion.py`): 11 Gleichungen (s1 Schubspannung und
+  Schubwinkel, s2 Hooke für Schub, s3 Schubmodul, t1 bis t5 Torsion der Welle mit Herleitung, h1 Hohlwelle, p1
+  Leistung, p2 Auslegung), eine Figur mit zwei Reglern (Welle in Seitenansicht und Stirnfläche, Drehmoment und
+  Durchmesser einstellbar, Verdrehung fünffach vergrößert; angesehen). Drehmoment, Drehpendel und Polarkoordinaten
+  nicht noch einmal geschrieben, sondern Links auf „Drehbewegung“, „Schwingungen“, „Transformationsformel und
+  Polarkoordinaten“; dazu „Spannung, Dehnung und Hookesches Gesetz“ (zweimal), „Zugversuch und
+  Werkstoffkennwerte“. Nachgerechnet: Schubmodul 81/44/26 GPa, Integral für I_p, Faktoren der Figur (7205 und
+  5093), Rohr 148 400 gegen 32 600 mm⁴ (4,6-fach), Welle 157 s⁻¹, 318 N m, 34,3 mm (im Entwurf stand 34,4),
+  0,027 rad = 1,5°, Drehpendel 5,0·10⁻⁴ N m und 8,9 s. Getrennt gemessen 15:18 bei 1300/1000/760: nichts
+  verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:19 (eine Anmeldung, abgemeldet 204): `SCHUB_UND_TORSION`, veröffentlicht, 11
+  `equationGuids` (`01a22cd2-dd9d-7758-90c8-fa7c4ff8c776_de`), Platz 3. Von außen ohne Anmeldung angesehen: 11
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 147 Seiten im Kern.
+- Werkstoffkunde, Seite 4 „Biegung: Spannungen im Balken“ (`seite_wk_biegung.py`): 10 Gleichungen (b1 Dehnung
+  der Faser, b2 Moment aus den Spannungen, b3 Spannungsverteilung, b4 Widerstandsmoment, f1 Rechteck, f1a im
+  Rechenweg, f2 Kreis, f3 Steiner, q1 Schub, x1 Beispiel), eine Figur mit zwei Reglern (Rechteckquerschnitt mit
+  einstellbarer Breite und Höhe, daneben die Spannungsverteilung mit Zug und Druck; angesehen). Gleichgewicht
+  und Satz von Steiner nicht noch einmal geschrieben, sondern Links auf „Drehbewegung“ (zweimal); dazu
+  „Spannung, Dehnung und Hookesches Gesetz“ (zweimal), „Schub und Torsion“, „Zugversuch und
+  Werkstoffkennwerte“. Nachgerechnet: Integral des Rechtecks, Kreis als Hälfte des polaren Werts, Brett 6,7 und
+  167 cm⁴ (25-fach), Quadratstab 68 cm⁴ gegen IPE 200 (28,7-fach), Träger 10 kN m und 52 MPa, Holzbalken
+  114,5 × 229 mm, Zahlen der Figur. Getrennt gemessen 15:21 (vor dem Anlegen um 15:22) bei 1300/1000/760: nichts verkleinert; Bild
+  angesehen.
+- Seite auf dem Pi angelegt 15:22 (eine Anmeldung, abgemeldet 204): `BIEGUNG_SPANNUNGEN_IM_BALKEN`, veröffentlicht,
+  10 `equationGuids` (`01a22cd5-edf4-77e9-941d-1b437200a160_de`), Platz 4. Von außen ohne Anmeldung angesehen: 9
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 148 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Biegelinie und Biegesteifigkeit“.
+- Werkstoffkunde, Seite 5 „Biegelinie und Biegesteifigkeit“ (`seite_wk_biegelinie.py`): 8 Gleichungen (d1
+  Differentialgleichung, k1 Herleitung Kragarm, k2, z1, z2, z3 Lastfälle, l1 Leichtbau, x1 Beispiel), eine Figur
+  mit Schalter und zwei Reglern (Kragarm oder zwei Stützen, Länge und Kraft; Biegelinie dreifach vergrößert).
+  Links auf „Biegung: Spannungen im Balken“ (dreimal), „Die Newtonschen Gesetze“, „Schwingungen“. Nachgerechnet:
+  alle vier Lastfälle durch numerisches zweimaliges Integrieren des Momentenverlaufs, Faktor 16, Kennzahlen
+  √E/ρ (1,8; 3,1; 7,4; 7,7), Träger 3,3 mm, Holzbalken 8,8 mm, Lineal 21 mm und 0,03 mm, Zahlen der Figur.
+- **Fehler in der Figur, beim Ansehen bemerkt und behoben:** Beim Umschalten auf „zwei Stützen“ blieb die Wand
+  als graue Fläche stehen. Eine Fläche (`polygon`), deren Ecken auf 0/0 gesetzt werden, wird nicht neu gezeichnet;
+  das Ausblenden über 0/0 taugt nur für Punkte, Strecken und Pfeile. Jetzt liegen die nicht gebrauchten Flächen
+  bei x = −50 außerhalb des Bildes. Zahl der Durchbiegung ab 10 mm ohne Nachkommastellen. Danach getrennt
+  gemessen 15:26 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:27 (eine Anmeldung, abgemeldet 204): `BIEGELINIE_UND_BIEGESTEIFIGKEIT`,
+  veröffentlicht, 8 `equationGuids` (`01a22cda-2f9e-78e2-8abc-356fc3aef222_de`), Platz 5. Von außen ohne Anmeldung
+  angesehen: 8 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 149 Seiten im Kern.
+- Werkstoffkunde, Seite 6 „Knickung“ (`seite_wk_knickung.py`): 8 Gleichungen (e1 Gleichung der ausgebogenen
+  Lage, e2 Lösung, e3 Eulersche Knicklast, e4 Knicklänge, s1 Schlankheit, s2 Knickspannung, s3 Grenzschlankheit,
+  x1 Beispiel), eine Figur mit zwei Reglern (links Knickfigur des gewählten Lagerungsfalls, rechts Knickspannung
+  über der Schlankheit für S235 mit Fließen, Tetmajer-Gerade und Euler-Kurve; in vier Stellungen angesehen).
+  Schwingungsgleichung nicht noch einmal gelöst, sondern Link auf „Lineare Differentialgleichungen zweiter
+  Ordnung“; dazu „Biegelinie und Biegesteifigkeit“, „Biegung: Spannungen im Balken“, „Zugversuch und
+  Werkstoffkennwerte“. Nachgerechnet: Rundstab 491 mm⁴, 1,0 kN, 13 MPa, Schlankheit 400; Rohr 6146 mm⁴, 12,7 kN
+  (12,5-fach), Schlankheit 113; Holzstütze 100,5 kN (im Text jetzt „rund 100 kN“) und 25 kN; Grenzschlankheit
+  104; Tetmajer und Euler treffen sich dort; Fall 3 (tan kl = kl, 0,70, Randbedingungen der Form); Sinus-Form
+  erfüllt die Gleichung. In der Figur lief die gestrichelte Kurve durch eine Beschriftung und „235“ stand neben
+  dem „F“; beides versetzt. Getrennt gemessen 15:31 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:31 (eine Anmeldung, abgemeldet 204): `KNICKUNG`, veröffentlicht, 8 `equationGuids`
+  (`01a22cde-9201-7d2f-93b2-13768e166bab_de`), Platz 6. Von außen ohne Anmeldung angesehen: 8 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 150 Seiten im Kern.
+- Werkstoffkunde, Seite 7 „Aufbau und Gefüge der Metalle“ (`seite_wk_gefuege.py`): 7 Gleichungen (t1
+  theoretische Schubfestigkeit, s1 Schmid, v1 Kaltverfestigung, h1 Hall-Petch, o1 Ausscheidungen, r1
+  Rekristallisationstemperatur, d1 Diffusion), eine Figur mit Regler (links Körner als Quadrate, rechts
+  Streckgrenze über 1/√d; Korngröße von 1 bis 200 µm; angesehen bei 2 und 20 µm). Gitter und Leerstellen nicht
+  noch einmal geschrieben, sondern Links auf „Kristallstruktur“ (zweimal); dazu „Schub und Torsion“, „Zugversuch
+  und Werkstoffkennwerte“. Nachgerechnet: 13 GPa gegen 20 MPa (Faktor 600), Versetzungslänge 10 bis 1000 km je
+  cm³, Kaltverfestigung 100 und 1000 MPa, Hall-Petch 144/235/304/810 MPa, Striche und Gerade der Figur,
+  Ausscheidungen 150 MPa, Rekristallisationstemperaturen von fünf Metallen, Diffusion 0,47 mm in einer Stunde
+  bei 700 °C und 0,26 µm in einem Jahr bei 20 °C. Die Zahl der Körner stand als „251189“ in der Figur, jetzt
+  „251 000“. Getrennt gemessen 15:35 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:36 (eine Anmeldung, abgemeldet 204): `AUFBAU_UND_GEFUEGE_DER_METALLE`,
+  veröffentlicht, 7 `equationGuids` (`01a22ce2-683e-7e45-874a-7d78f933b736_de`), Platz 7. Von außen ohne Anmeldung
+  angesehen: 7 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 151 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Legierungen und Zustandsdiagramme“.
+- Werkstoffkunde, Seite 8 „Legierungen und Zustandsdiagramme“ (`seite_wk_zustand.py`): 5 Gleichungen (g1
+  Phasenregel, h1 Mengenbilanz, h2 Hebelgesetz, x1, x2 Beispiele), eine Figur mit zwei Reglern (Zustandsdiagramm
+  Blei-Zinn mit geraden Linien; Zinngehalt und Temperatur einstellbar; der Text nennt die Phasen, ihre
+  Zusammensetzungen und den Anteil nach dem Hebelgesetz, ein dicker Strich zeigt die Konode; in fünf Stellungen
+  gezeichnet, zwei angesehen). Links auf „Aufbau und Gefüge der Metalle“ (zweimal). Nachgerechnet: Hebelgesetz
+  aus der Mengenbilanz, Kupfer-Nickel 32 %, Blei-Zinn 50 %, Festpunkte der Figur, Werte der Figur bei 40 %/220 °C
+  (13,6 %, 46 %, 19 %) und 80 %/200 °C (75,1 %, 98,6 %, 21 %), Linien treffen sich in den Festpunkten. Das Skript
+  brach beim ersten Lauf ab (Prozentzeichen im Figurentext trafen auf das Einsetzen mit `%`), behoben mit
+  `replace`. Getrennt gemessen 15:41 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:41 (eine Anmeldung, abgemeldet 204): `LEGIERUNGEN_UND_ZUSTANDSDIAGRAMME`,
+  veröffentlicht, 5 `equationGuids` (`01a22ce7-c118-7de4-b14d-c4769815df86_de`), Platz 8. Von außen ohne Anmeldung
+  angesehen: 5 Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 152 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Eisen und Stahl“.
+- Werkstoffkunde, Seite 9 „Eisen und Stahl“ (`seite_wk_stahl.py`): 1 Gleichung (x1 Perlitanteil), eine Figur mit
+  zwei Reglern (Stahlecke des Eisen-Kohlenstoff-Diagramms mit geraden Linien; Kohlenstoffgehalt und Temperatur
+  einstellbar; der Text nennt Gefüge und Anteile; in fünf Stellungen gezeichnet, zwei angesehen). Inhalt:
+  Ferrit, Austenit, Zementit, Perlit, Abkühlen eines Stahls mit 0,4 % Kohlenstoff, Härten und Martensit,
+  Anlassen, Vergüten, Einsatzhärten, Glühverfahren, Bezeichnungen der Stähle, Gusseisen. Hebelgesetz, Diffusion,
+  Rekristallisation, Curie-Temperatur und Packungsdichte nicht noch einmal geschrieben, sondern Links auf
+  „Legierungen und Zustandsdiagramme“ (zweimal), „Aufbau und Gefüge der Metalle“ (zweimal), „Magnetismus der
+  Festkörper“, „Kristallstruktur“, „Zugversuch und Werkstoffkennwerte“. Nachgerechnet: Perlit 49 %, Ferrit im
+  Perlit 88 %, Zementit 7 % bei 1,2 %, Linien der Figur (819 °C bei 0,4 %, Treffpunkte), Werte der Figur,
+  Einsatzhärten √(D·t) = 0,35 mm nach vier Stunden (im Entwurf stand „ein halber Millimeter“, jetzt „einige
+  Zehntel Millimeter“). Graue Zeile der Figur brach um, gekürzt. Getrennt gemessen 15:46 bei 1300/1000/760:
+  nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:46 (eine Anmeldung, abgemeldet 204): `EISEN_UND_STAHL`, veröffentlicht, 1
+  `equationGuids` (`01a22cec-0cf1-7f93-a902-2843f4b2f207_de`), Platz 9. Von außen ohne Anmeldung angesehen: 1
+  Gleichungen, 1 von 1 Figuren gezeichnet, keine Fehler; 153 Seiten im Kern.
+- Vorwärtsverweis auf dieser Seite, noch ohne Link: „Korrosion“.
+- Werkstoffkunde, Seite 10 „Werkstoffprüfung: Härte, Zähigkeit, Ermüdung“ (`seite_wk_pruefung.py`): 9 Gleichungen
+  (h1 Brinell, h2 Vickers, h3 Rockwell, h4 Härte und Zugfestigkeit, k1 Kerbschlagarbeit, w1 Zeitfestigkeit, w2
+  Formzahl, b1 Spannungsintensität, b2 kritische Risslänge), zwei Figuren mit Regler: Kerbschlagarbeit über der
+  Temperatur (Baustahl mit Übergang, austenitischer Stahl flach), Wöhler-Kurve mit einstellbarem
+  Spannungsausschlag (Lastwechsel bis zum Bruch und Stunden bei 1500 je Minute). Beide angesehen. Dazu Kriechen,
+  Bruchmechanik, zerstörungsfreie Prüfung. Lageenergie und Diffusion nicht noch einmal geschrieben, sondern
+  Links auf „Arbeit, Energie und Leistung“, „Aufbau und Gefüge der Metalle“ (zweimal); dazu „Zugversuch und
+  Werkstoffkennwerte“, „Eisen und Stahl“. Nachgerechnet: Brinell 229 und 800 MPa, die Vorfaktoren 0,102 und
+  0,1891, Hammer 300 J und 120 J, 20 % mehr Spannung kosten 60 % Lebensdauer, 655 000 Lastwechsel = 7,28
+  Stunden, Punkte der Wöhler-Figur, Risslängen 7 mm und 60 µm, Modell der Kerbschlag-Figur. Getrennt gemessen
+  15:50 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:50 (eine Anmeldung, abgemeldet 204): `WERKSTOFFPRUEFUNG_HAERTE_ZAEHIGKEIT_ERMUEDUNG`,
+  veröffentlicht, 9 `equationGuids` (`01a22cef-afe8-7169-afae-b0ee81ad7de7_de`), Platz 10. Von außen ohne Anmeldung
+  angesehen: 9 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 154 Seiten im Kern.
+- Werkstoffkunde, Seite 11 „Kunststoffe, Keramik und Verbundwerkstoffe“ (`seite_wk_nichtmetalle.py`): 4
+  Gleichungen (g1 Gummielastizität, t1 Temperaturwechsel, m1, m2 Mischungsregel längs und quer), zwei Figuren mit
+  Regler: E-Modul eines Thermoplasten über der Temperatur (Glasübergang, gummiartiger Bereich, Fließen;
+  gestrichelt der vernetzte Fall), Mischungsregel mit einstellbarem Faseranteil (längs und quer). Beide
+  angesehen. Links auf „Bindung in Festkörpern“, „Spannung, Dehnung und Hookesches Gesetz“ (zweimal), „Aufbau und
+  Gefüge der Metalle“, „Werkstoffprüfung: Härte, Zähigkeit, Ermüdung“, „Biegelinie und Biegesteifigkeit“.
+  Nachgerechnet: Gummi 0,4 MPa (ein Zweihunderttausendstel von Stahl), Temperaturwechsel 90 K und 590 K,
+  Faserverbund 139 GPa längs und 7,36 GPa quer (Faktor 19), Mischungsregel aus Federn. In der ersten Fassung lief
+  die Kurve der ersten Figur unter die Achse und zwei Beschriftungen lagen auf Linien; behoben. Getrennt
+  gemessen 15:54 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:54 (eine Anmeldung, abgemeldet 204): `KUNSTSTOFFE_KERAMIK_UND_VERBUNDWERKSTOFFE`,
+  veröffentlicht, 4 `equationGuids` (`01a22cf3-910f-78e9-81f1-5d0e112aa973_de`), Platz 11. Von außen ohne Anmeldung
+  angesehen: 4 Gleichungen, 2 von 2 Figuren gezeichnet, keine Fehler; 155 Seiten im Kern.
+- Werkstoffkunde, Seite 12 „Korrosion“ (`seite_wk_korrosion.py`): 6 Gleichungen (r1 bis r3 Teilreaktionen, f1
+  Faraday, f2 Abtragsgeschwindigkeit, z1 Verzundern), eine Figur mit zwei Reglern (Spannungsreihe als
+  Zahlenstrahl mit neun Metallen; zwei Metalle wählbar; der Text nennt, welches sich auflöst, und die Spannung;
+  angesehen). Dazu Passivität, Erscheinungsformen, Korrosionsschutz. Links auf „Strom, Widerstand und Leistung“,
+  „Eisen und Stahl“, „Aufbau und Gefüge der Metalle“, „Werkstoffprüfung: Härte, Zähigkeit, Ermüdung“.
+  Nachgerechnet: 10 µA/cm² auf Eisen = 0,12 mm im Jahr, Opferanode 1 kg Zink bei 50 mA = 1,9 Jahre, Zink-Kupfer
+  1,10 V. Getrennt gemessen 15:57 bei 1300/1000/760: nichts verkleinert; Bild angesehen.
+- Seite auf dem Pi angelegt 15:58 (eine Anmeldung, abgemeldet 204): `KORROSION`, veröffentlicht, 6 `equationGuids`
+  (`01a22cf6-9804-756a-925e-d6fb31e23ef3_de`), Platz 12. Von außen ohne Anmeldung angesehen: 6 Gleichungen, 1 von 1
+  Figuren gezeichnet, keine Fehler; 156 Seiten im Kern.
+- Werkstoffkunde, Seite 13 „Übungen: Werkstoffkunde“ (`seite_ueb_werkstoffkunde.py`, `UEBUNGEN_WERKSTOFFKUNDE`,
+  `/wissen/physik/werkstoffkunde/uebungen-werkstoffkunde`, Art Übung): 46 selbst geschriebene Aufgaben mit Ansatz
+  und Lösung zum Aufklappen in sieben Typen (Spannung, Dehnung, Hookesches Gesetz 6; Zugversuch 5; Schub und
+  Torsion 7; Biegung, Spannungen 6; Biegelinie und Knickung 7; Gefüge, Legierungen, Stahl 7; Prüfung,
+  Nichtmetalle, Korrosion 8); 15 Gleichungen in den Lösungen; jeder Ansatz verweist mit Link auf die Seite des
+  Kapitels (55 Verweise). Alle Zahlen vorab in einem Zug ausgerechnet und gegen den Text abgeglichen.
+- **Lücke im Messwerkzeug, an dieser Seite bemerkt und behoben:** Die erste Messung (16:05) meldete „offene
+  Aufklapper: 80“ und 13 Zeilen, die Seite hat aber 92 Aufklapper und 15 Gleichungen. `fit_alle.py` öffnete
+  höchstens 80 Aufklapper; zwei Gleichungen (Aufgaben 42 und 45) waren also nicht gemessen. NICHT hochgeladen.
+  Jetzt öffnet es bis zu 600, zeigt „x von y“ und trägt es als Problem ein, wenn einer zu bleibt (dann sperrt
+  `anlegen.sh`); Bilder bis 24 Stück je Seite. Zweite Messung 16:08: 92 von 92 offen, 15 Zeilen, bei
+  1300/1000/760 nichts verkleinert; Bild aus dem hinteren Teil (Aufgaben 41 bis 44) angesehen. Frühere
+  Übungsseiten hatten höchstens 37 Aufgaben (74 Aufklapper) und waren nicht betroffen.
+- Seite auf dem Pi angelegt 16:08 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_WERKSTOFFKUNDE`, veröffentlicht, 15
+  `equationGuids` (`01a22d00-0a00-73c1-af06-a9acb8d97ff9_de`), Platz 13, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 0 Gleichungen, 0 von 0 Figuren gezeichnet, keine Fehler; 157 Seiten im Kern.
+- **Kapitel 10 (Werkstoffkunde) abgeschlossen, 16:09 bis 16:15.** Vier lose Sätze auf älteren Seiten von Hand
+  benannt (Liste `BY_HAND` und die lokalen Skripte): „Kristallstruktur“ (Versetzungen → „Aufbau und Gefüge der
+  Metalle“), „Bindung in Festkörpern“ (Steifigkeit → „Spannung, Dehnung und Hookesches Gesetz“; verformbare
+  Metalle → „Aufbau und Gefüge der Metalle“), „Die Newtonschen Gesetze“ (Federkraft → „Spannung, Dehnung und
+  Hookesches Gesetz“). Probelauf: 11 neue Links auf 9 Seiten, keine Nennung ohne Seite. `--anwenden` 16:11: eine
+  Anmeldung, abgemeldet 204, geändert 9, Fehler 0, zurückgelesen und gleich 9 von 9. Zweiter Probelauf: 0 neue
+  Links. Alle 16 Skripte neu erzeugt und mit dem Pi verglichen (`pi_vergleich.py`): gleich 16 von 16, 133 Links,
+  157 Seiten im Kern, 27 Übungsseiten.
+- Doku nachgezogen: `konzept-wissensdatenbank.md` Abschnitt 4a (Zeile „Werkstoffkunde“ vorhanden, Stand Kapitel
+  10, „jedes Thema der Liste hat Seiten“), `blockcontent.md` (neuer Abschnitt „Was an den Seiten zur
+  Werkstoffkunde aufgefallen ist“, neun Punkte), `setup.md` (privat: ids der dreizehn Seiten), Regel
+  `knowledge-base-module` und ihre Zeile im Index (Stand 16:11, Werkzeug, offene Fragen).
+- **Der Auftrag „mach direkt alle und ergänze die Themen noch mit related Themen“ ist damit abgearbeitet:** zehn
+  Kapitel in der von mir gewählten Reihenfolge, zuletzt Festkörperphysik (11 Seiten) und Werkstoffkunde (13
+  Seiten). Nicht gesehen und deshalb im Bericht genannt: Regler und Aufklapper auf dem Pi bedient, ein Klick auf
+  einen Seitenlink auf dem Pi, Telefon, Chrome. Offene Fragen an den Nutzer (nummeriert stellen): Reihenfolge der
+  Kapitel in Physik; Werkstoffkunde als eigene Rubrik oder Kapitel in Physik.
+- **Vorgemerkt 16:14** (`vormerken.sh`): dieselben vier Dateien unter `docu/`; Treffer geheimer Werte in neuen
+  Zeilen: 0; HEAD weiter `e131ab4`, nichts committet. Kein Code geändert, also kein Bau auf dem Pi.
+- **Index der Regeln gekürzt, 16:14 bis 16:16** (Hinweis des Systems: `MEMORY.md` war mit 22,2 kB nahe an der
+  Lesegrenze): 29 Zeilen kürzer gefasst, jetzt 17,1 kB, weiter eine Zeile je Regel, keine Regel gestrichen. Vor
+  dem Kürzen geprüft, dass die herausgenommenen Einzelheiten (Liste der globalen Bausteine, Wege der
+  Galerie-Freigabe, Tunnel und Werkzeuge des Laptops, Push-Regeln, Start-Runner, Pi-Zugang und weitere) in den
+  jeweiligen Regel-Dateien stehen; alle Verweise zeigen auf vorhandene Dateien.
+- Bericht an den Nutzer 16:17 gegeben, die zwei Fragen gestellt; Antworten im Eintrag von 16:35.
+
+## 2026-11-29 22:33 – Themenliste des Nutzers: „Dinge, die wir nicht vergessen dürfen“
+
+- Ansage (mitten in meiner Arbeit an Unterkapitel 6): „mach deine teil fertig, danach: DINGE DIE WIR NICHT VERGESSEN
+  DÜRFEN: statistik erwartungswert normalverteilung andere verteilungen, residuensatz, taylorentwicklungen,
+  zeemaneffekt, beugung, mechanik allgemein kirchhoff maschengleichung, schwingkreise spulen,kondensator wellen
+  emfelder herz dipol, gesamte festkörperphysik, emodul biegung, das modul werkstoffkunde, torsion
+  biegesteifigkeit, lienienintegral, feldtheorie lorenztrafo sämtliche dilatationen mit vielen üaufgaben. es kann
+  sein dass wir schon was davon haben, ist mir nur gerade eingefallen“
+- Verstanden als: erst Unterkapitel 6 zu Ende (zwei Stücke fehlen: Systeme, Übungsseite), dann die Liste
+  festhalten, mit dem Bestand abgleichen (was gibt es schon, was fehlt) und berichten. Kein Auftrag, alles sofort
+  zu schreiben; die Reihenfolge legt der Nutzer fest.
+- Plan:
+  1. Sofort: Wortlaut hier und in der Regel `knowledge-base-module` sichern (erledigt mit diesem Eintrag).
+  2. Unterkapitel 6 fertig schreiben (Eintrag darunter).
+  3. Liste je Thema dem Bestand gegenüberstellen, in `docu/konzept-wissensdatenbank.md` als eigenen Abschnitt
+     aufnehmen, Bericht mit Vorschlag, wohin jedes Thema gehört.
+- Abgleich mit dem Bestand (22:41, 71 Seiten, über die öffentliche Liste gelesen) steht in
+  `docu/konzept-wissensdatenbank.md`, Abschnitt „4a. Themenliste des Nutzers“: vorhanden sind Taylor (vier Seiten)
+  und das Linienintegral (Unterkapitel „Kurven und Kurvenintegrale“ und „Satz von Stokes“); angefangen sind
+  Relativitätstheorie (eine Seite), Mechanik (eine Seite) und Schwingkreise (nur die Mathematik dahinter); alles
+  andere fehlt. **Fertig 22:43** (Schritte 1 bis 3). Offen: Der Nutzer sagt, womit es losgeht.
+
+## 2026-11-29 22:14 – Analysis 2, Unterkapitel 6 „Gewöhnliche Differentialgleichungen“
+
+- Ansage: weiter aus dem stehenden Auftrag „Analysis 2 von vorn füllen, Unterkapitel für Unterkapitel“ („mach
+  erstmal so“, zuletzt „mach weiter“); Unterkapitel 5 ist seit 22:12 vollständig, 6 ist das letzte und noch leer.
+- Plan, fünf Stücke im Unterkapitel `GEWOEHNLICHE_DIFFERENTIALGLEICHUNGEN` (id 56), jedes für sich fertig; erst
+  messen, das Ergebnis ansehen, dann anlegen:
+  1. `TRENNUNG_DER_VARIABLEN`, Platz 1: was eine Differentialgleichung ist (Ordnung, Lösungsschar, Anfangswert),
+     Richtungsfeld mit Figur, Trennung der Variablen mit Rechenbeispielen (Wachstum und Zerfall, Lösung, die in
+     endlicher Zeit unendlich wird, logistisches Wachstum), Existenz und Eindeutigkeit.
+  2. `LINEARE_DIFFERENTIALGLEICHUNGEN_ERSTER_ORDNUNG`, Platz 2: homogen, Variation der Konstanten, Aufbau
+     „eine Lösung + alle homogenen“, Beispiele.
+  3. `LINEARE_DIFFERENTIALGLEICHUNGEN_ZWEITER_ORDNUNG`, Platz 3: konstante Koeffizienten, charakteristische
+     Gleichung, drei Fälle, gedämpfte Schwingung mit Figur, rechte Seite und Resonanz.
+  4. `SYSTEME_LINEARER_DIFFERENTIALGLEICHUNGEN`, Platz 4: Lösung über Eigenwerte und Eigenvektoren, Anschluss an
+     die Jordan-Normalform, Bilder der Lösungen in der Ebene.
+  5. Übungsseite, Platz 5, Art `EXERCISE`.
+- Plan beim Schreiben geändert: Die Grundbegriffe mit Richtungsfeld und die Trennung der Variablen sind zusammen zu
+  lang für eine Seite. Deshalb sechs Stücke statt fünf: zuerst `DIFFERENTIALGLEICHUNG_UND_RICHTUNGSFELD` (Platz 1),
+  dann `TRENNUNG_DER_VARIABLEN` (Platz 2); die übrigen rücken um einen Platz.
+- Stück 1, Seite „Differentialgleichung und Richtungsfeld“ geschrieben und ohne Pi geprüft: 11 Gleichungen,
+  2 Figuren (Richtungsfeld von y′ = x − y mit der Lösung durch einen verschiebbaren Anfangswert; Euler-Verfahren
+  mit einstellbarer Schrittweite gegen die genaue Lösung). Nachgerechnet: die vier Euler-Schritte, der genaue Wert
+  1,271, die drei Fehler (0,146, 0,070, 0,028), die geschlossene Form der Ecken für die Figur, alle Proben durch
+  Einsetzen über Differenzen. Figuren in je zwei Reglerstellungen gesehen: Die Achse lief durch Regler und
+  Beschriftung, Striche lagen unter den Zahlen → eigene kurze Achsen, Raster um einen halben Schritt versetzt,
+  echtes Minuszeichen in der Anzeige; danach noch einmal angesehen.
+- Gemessen bei 1300, 1000 und 760 Pixeln: 11 Zeilen, nichts verkleinert, 2 Figuren. Erst dann angelegt.
+- Stück 1 auf dem Pi angelegt 22:19 (eine Anmeldung, abgemeldet 204): `DIFFERENTIALGLEICHUNG_UND_RICHTUNGSFELD`,
+  veröffentlicht, 11 `equationGuids` (`01a2292d-7bad-7f22-9d16-7667bbd4eec0_de`), Unterkapitel
+  `GEWOEHNLICHE_DIFFERENTIALGLEICHUNGEN` Platz 1. Von außen ohne Anmeldung angesehen: 11 Gleichungen, 2 Figuren
+  gezeichnet, keine Fehler. **Stück 1 fertig.**
+- Stück 2, Seite „Trennung der Variablen“ geschrieben und ohne Pi geprüft: 15 Gleichungen, 2 Figuren (Lösung von
+  y′ = y², die bei x = 1/y(0) endet, mit Regler für den Anfangswert; logistisches Wachstum mit Regler für den
+  Anfangswert). Nachgerechnet durch Einsetzen über Differenzen: Wachstum und Zerfall, Halbwertszeit, Anteil 0,30
+  bei Kohlenstoff-14, die endende Lösung mit beliebigem Anfangswert, beide Halbkreise, die Partialbrüche und die
+  logistische Lösung für drei Anfangswerte (unter K/2, über K/2, über K). Figuren in drei Reglerstellungen
+  gesehen: Die Vergleichskurve lief durch Regler und Text, die Linie bei K durch ihre Beschriftung → Regler und
+  Text in einen Streifen unter das Bild, Beschriftung links der Achse (neuer Helfer `own_axes` für eigene kurze
+  Achsen, mit `y_labels_left`); danach noch einmal angesehen.
+- Gemessen bei 1300, 1000 und 760 Pixeln: 15 Zeilen, nichts verkleinert, 2 Figuren. Erst dann angelegt.
+- Stück 2 auf dem Pi angelegt 22:24 (eine Anmeldung, abgemeldet 204): `TRENNUNG_DER_VARIABLEN`, veröffentlicht,
+  15 `equationGuids` (`01a22931-98fb-7404-b424-0cb9a7a68508_de`), Platz 2. Von außen ohne Anmeldung angesehen:
+  15 Gleichungen, 2 Figuren gezeichnet, keine Fehler. **Stück 2 fertig.**
+- Stück 3, Seite „Lineare Differentialgleichungen erster Ordnung“ geschrieben und ohne Pi geprüft: 16 Gleichungen,
+  1 Figur (Fall mit Reibung: Annäherung an die Endgeschwindigkeit, Regler für die Zeitkonstante, Tangente am
+  Anfang). Nachgerechnet durch Einsetzen über Differenzen: beide Rechenbeispiele mit Anfangswert, die
+  Stammfunktion von x·eˣ, konstante Koeffizienten, der Fall mit Reibung, 63 % und 95 %, die Lösungsformel an
+  einem Beispiel mit a = cos x und b = x (Integral numerisch). Figur gesehen.
+- Gemessen bei 1300, 1000 und 760 Pixeln: 16 Zeilen, nichts verkleinert, 1 Figur. Erst dann angelegt.
+- Stück 3 auf dem Pi angelegt 22:27 (eine Anmeldung, abgemeldet 204): `LINEARE_DIFFERENTIALGLEICHUNGEN_ERSTER_ORDNUNG`,
+  veröffentlicht, 16 `equationGuids` (`01a22934-69c8-7260-84e5-7505fde05c5d_de`), Platz 3. Von außen ohne
+  Anmeldung angesehen: 16 Gleichungen, 1 Figur gezeichnet, keine Fehler. **Stück 3 fertig.**
+- Stück 4, Seite „Lineare Differentialgleichungen zweiter Ordnung“ geschrieben und ohne Pi geprüft: 20 Gleichungen,
+  2 Figuren (gedämpfte Schwingung mit Regler für die Dämpfung: Schwingfall, Grenzfall, Kriechfall; Resonanzkurve
+  mit Regler für die Dämpfung). Nachgerechnet über zweite Differenzen: die drei Beispiele mit Anfangswerten, die
+  zweite Lösung bei doppelter Nullstelle, die Lösung der Figur für sechs Dämpfungen (Gleichung, Anfangsort, Start
+  aus der Ruhe), Amplitude und Phase, das inhomogene Beispiel, erzwungene Schwingung, Resonanzlösung, die
+  Amplitudenformel der gedämpften Gleichung über den Ansatz mit Kosinus und Sinus, die Höchstwerte 2,55 und 5,03
+  der Resonanzkurve. Figuren in drei Reglerstellungen gesehen (Zeilenabstand unter der ersten vergrößert).
+- Beim Messen wurde Gleichung 9 bei 760 Pixeln auf 0,93 verkleinert → die drei Beispielgleichungen zweizeilig
+  gesetzt; danach bei 1300, 1000 und 760 Pixeln: 20 Zeilen, nichts verkleinert, 2 Figuren. Erst dann angelegt.
+- Stück 4 auf dem Pi angelegt 22:32 (eine Anmeldung, abgemeldet 204):
+  `LINEARE_DIFFERENTIALGLEICHUNGEN_ZWEITER_ORDNUNG`, veröffentlicht, 20 `equationGuids`
+  (`01a22939-17b2-7918-9a6c-63af26ae257b_de`), Platz 4. Von außen ohne Anmeldung angesehen: 20 Gleichungen,
+  2 Figuren gezeichnet, keine Fehler. **Stück 4 fertig.**
+- Stück 5, Seite „Systeme linearer Differentialgleichungen“ geschrieben und ohne Pi geprüft: 15 Gleichungen,
+  1 Figur (Bahnen in der Ebene für fünf Arten von Eigenwerten, Regler zum Wählen, Pfeile für die Richtung).
+  Die Seite verweist auf fünf Gleichungen älterer Seiten (Eigenwertgleichung, Diagonalisierbarkeit mit ihrem
+  Beispiel, Matrix-Exponentialfunktion auf „Wofür die Jordan-Normalform gut ist“); deren GUIDs habe ich vom Pi
+  gelesen, weil die alten Seiten-Skripte fehlen. Das Rechenbeispiel benutzt die Matrix der Seite
+  „Diagonalisierbarkeit“. Nachgerechnet über Differenzen: das Beispiel mit Anfangswert, die Zerlegung nach
+  Eigenvektoren, die Determinante des umgeschriebenen Systems, die Drehung mit Drehsinn, der Jordan-Block, das
+  Entkoppeln (S⁻¹AS), alle fünf Bahnformeln der Figur. Figur in vier Stellungen gesehen: Der Strudel war mit
+  −0,3 ± i zu dicht gewickelt → −0,5 ± i.
+- Gemessen bei 1300, 1000 und 760 Pixeln: 15 Zeilen, nichts verkleinert, 1 Figur. Erst dann angelegt.
+- Stück 5 auf dem Pi angelegt 22:38 (eine Anmeldung, abgemeldet 204): `SYSTEME_LINEARER_DIFFERENTIALGLEICHUNGEN`,
+  veröffentlicht, 15 `equationGuids` (`01a2293e-664b-7c43-b138-bc74c6c25769_de`), Platz 5. Von außen ohne Anmeldung
+  angesehen: 15 Gleichungen, 1 Figur gezeichnet, keine Fehler; die fünf Ziele der Verweise auf ältere Seiten
+  stehen dort in `equationGuids` (über die öffentliche Liste geprüft). **Stück 5 fertig.**
+- Stück 6, Übungsseite geschrieben und ohne Pi geprüft: 20 selbst geschriebene Aufgaben in fünf Typen (Begriffe,
+  Einsetzen und Richtungsfeld; Trennung der Variablen mit Abkühlen und Halbwertszeit; lineare Gleichungen erster
+  Ordnung; zweiter Ordnung mit gedämpfter Schwingung; Systeme), 39 Gleichungen, keine Figur. Nachgerechnet: alle
+  20 Aufgaben (Lösungen durch Einsetzen über Differenzen, Anfangswerte, Euler-Schritte, 42,9 °C, 9,3 Jahre,
+  3,46 s⁻¹, Eigenwerte). Gemessen mit 40 geöffneten Aufklappern bei 1300, 1000 und 760 Pixeln: 39 Zeilen, nichts
+  verkleinert. Erst dann angelegt.
+- Stück 6 auf dem Pi angelegt 22:41 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_DIFFERENTIALGLEICHUNGEN`,
+  veröffentlicht, 39 `equationGuids` (`01a22941-d158-75f4-9fdc-ecc1e7667d50_de`), Platz 6, Art `EXERCISE`. Von
+  außen ohne Anmeldung: Plätze 1 bis 6 stimmen, 71 Seiten im Kern, 14 Übungsseiten, Analysis 2 hat 33 Seiten;
+  Seite angesehen: 13 Gleichungen (die Aufgabenstellungen), keine Fehler. **Stück 6 fertig.**
+- NICHT gesehen (alle sechs Seiten): Regler auf dem Pi bewegt, Aufklapper auf dem Pi geöffnet, die Nummern 5.6.1
+  bis 5.6.6 und das Symbol „Übung“ in der Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md` (mit dem neuen Abschnitt „Themenliste“),
+  `docu/blockcontent.md`, Regel `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit
+  `git add -A code docu`, nicht committet.
+- **Fertig 22:43** (sechs Seiten; Unterkapitel 6 und damit das Kapitel Analysis 2 sind vollständig: sechs
+  Unterkapitel, 33 Seiten). Wie es weitergeht, hängt an der Themenliste des Nutzers (Eintrag darüber).
+
+## 2026-11-29 21:52 – Analysis 2, Unterkapitel 5 zu Ende: „Satz von Gauß“, „Satz von Stokes“, Übungsseite
+
+- Ansage: weiter aus „mach weiter“ (mein Bericht davor nannte für das Unterkapitel: „Oberflächenintegrale und
+  Fluss“, „Divergenz und Rotation“, „die beiden Sätze und eine Übungsseite“); die ersten beiden Seiten stehen seit
+  21:47.
+- Plan, drei Stücke im Unterkapitel `VEKTORANALYSIS` (id 55), jedes für sich fertig; erst messen, das Ergebnis
+  ansehen, dann anlegen:
+  1. `SATZ_VON_GAUSS`, Platz 3: der Satz (Fluss durch eine geschlossene Fläche = Integral der Divergenz), warum er
+     gilt (Quader nachgerechnet; Zerlegung in Zellen, innere Wände heben sich auf, Figur zum Auseinanderziehen),
+     Rechenbeispiele (Kugel, Würfel, Volumen aus der Oberfläche, Halbkugel und ihr Schatten), die Punktquelle
+     (Divergenz 0 und trotzdem Fluss 4π), Gaußsches Gesetz mit geladener Kugel (Figur mit Regler).
+  2. `SATZ_VON_STOKES`, Platz 4: Green in der Ebene, Stokes im Raum, Anschluss an „Rotation null“ und an die
+     doppelte Fläche, Rechenbeispiele, Ausblick Induktionsgesetz.
+  3. `UEBUNGEN_VEKTORANALYSIS`, Platz 5, Art `EXERCISE`: selbst geschriebene Aufgaben zu allen vier Seiten.
+- Stück 1, Seite „Satz von Gauß“ geschrieben und ohne Pi geprüft: 14 Gleichungen, 2 Figuren (vier Zellen zum
+  Auseinanderziehen: innen stehen sich je zwei Pfeile gegenüber; Feldstärke einer gleichmäßig geladenen Kugel mit
+  Regler für den Radius der Hüllfläche). Nachgerechnet in reinem Python (`numpy` gibt es auf dem Laptop nicht; neuer
+  Helfer `flussprobe.py`): Fluss von (x, y, z) und von (x³, y³, z³) durch die Kugel direkt gegen 4πR³ und 12πR⁵/5,
+  Würfel direkt und über die Divergenz (3), Kappe und Boden der Halbkugel (±πR²), Volumen von Kugel und Kegel als
+  Fluss (Mantel 0), Punktquelle durch ein verschobenes Ellipsoid (4π), durch eine Kugel neben dem Ursprung (0),
+  die Rechnung für den Quader an einem beliebigen Feld, Werte der Figur. Beide Figuren in zwei Reglerstellungen
+  gesehen; eine Beschriftung reichte bis an den Rand → gekürzt.
+- Beim Ansehen der Vorschau: `\oiint` wird zwar gezeichnet, aber klein (das Zeichen fehlt in den großen Schriften
+  von MathLive) → auf `\oint` umgestellt, im Text gesagt, dass manche Bücher das doppelte Zeichen schreiben. Erste
+  Messung traf keine Seite (Adresse mit Unterstrichen statt Bindestrichen: 0 Zeilen, 0 Figuren; daran erkannt).
+  Danach gemessen bei 1300, 1000 und 760 Pixeln: 14 Zeilen, nichts verkleinert, 2 Figuren. Erst dann angelegt.
+- Stück 1 auf dem Pi angelegt 22:00 (eine Anmeldung, abgemeldet 204): `SATZ_VON_GAUSS`, veröffentlicht,
+  14 `equationGuids` (`01a2291b-f881-7f23-8fda-a7ac4193fa0f_de`), Platz 3 über das normale Ändern in derselben
+  Anmeldung. Von außen ohne Anmeldung: Plätze 1 bis 3 stimmen, 63 Seiten im Kern; Seite angesehen: 14 Gleichungen,
+  2 Figuren gezeichnet, keine Fehler. **Stück 1 fertig.**
+- Stück 2, Seite „Satz von Stokes“ geschrieben und ohne Pi geprüft: 18 Gleichungen, 2 Figuren (vier Zellen mit
+  Umlauf zum Auseinanderziehen; Kappe über einem festen Randkreis, Regler für die Höhe: der Inhalt wächst, der
+  Fluss der Rotation bleibt 2π). Nachgerechnet: Green am Beispiel (Umlauf direkt und Integral der Rotation, π/2),
+  Ellipse πab, Rechteck an einem beliebigen Feld, Rotation und Umlauf der beiden Beispiele im Raum (πR² auch durch
+  die Halbkugel; Dreieck −3/2 über die Fläche und über die drei Kanten, Umlaufsinn gegen die Normale geprüft),
+  Wirbelfeld um eine verschobene Ellipse (2π) und neben dem Ursprung (0), Fluss der Rotation durch die Kappe bei
+  drei Höhen, Inhalt der Kappe gegen ein Integral (5,33 und 9,04), Draht. Figuren in zwei Reglerstellungen
+  gesehen: Die beiden Beschriftungen unter der räumlichen Figur lagen auf dem Boden des Würfels → tiefer gesetzt,
+  Figur höher gemacht; in der Vorschau noch einmal angesehen.
+- Gemessen bei 1300, 1000 und 760 Pixeln: 18 Zeilen, nichts verkleinert, 2 Figuren. Erst dann angelegt.
+- Stück 2 auf dem Pi angelegt 22:06 (eine Anmeldung, abgemeldet 204): `SATZ_VON_STOKES`, veröffentlicht,
+  18 `equationGuids` (`01a22921-92db-7cb8-bd9f-39b4f2ffe7da_de`), Platz 4. Von außen ohne Anmeldung: Plätze 1 bis 4
+  stimmen, 64 Seiten im Kern; Seite angesehen: 18 Gleichungen, 2 Figuren gezeichnet, keine Fehler.
+  **Stück 2 fertig.**
+- Stück 3, Übungsseite geschrieben und ohne Pi geprüft: 19 selbst geschriebene Aufgaben in fünf Typen (Flächen und
+  ihr Inhalt, Fluss direkt, Divergenz und Rotation, Satz von Gauß, Green und Stokes), 45 Gleichungen, keine Figur.
+  Nachgerechnet: alle 19 Aufgaben (Flüsse und Inhalte über numerische Oberflächenintegrale, Umläufe über
+  numerische Kurvenintegrale, Divergenz und Rotation über Differenzen, das Potential über seinen Gradienten, der
+  Quader über seine sechs Seiten, das Dreieck über seine drei Kanten). Gemessen mit 38 geöffneten Aufklappern bei
+  1300, 1000 und 760 Pixeln: 45 Zeilen, nichts verkleinert. Ein doppelter Rechenschritt in Aufgabe 16 ersetzt,
+  danach noch einmal gemessen. Erst dann angelegt.
+- Stück 3 auf dem Pi angelegt 22:12 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_VEKTORANALYSIS`, veröffentlicht,
+  45 `equationGuids` (`01a22927-1b02-785c-bdaa-6c5cf6195844_de`), Platz 5, Art `EXERCISE`. Von außen ohne
+  Anmeldung: Plätze 1 bis 5 stimmen, 65 Seiten im Kern, 13 Übungsseiten, Analysis 2 hat 27 Seiten; Seite
+  angesehen: 13 Gleichungen (die Aufgabenstellungen; die Lösungen sind zugeklappt), keine Fehler.
+  **Stück 3 fertig.**
+- NICHT gesehen (alle drei Seiten): Regler auf dem Pi bewegt, Aufklapper auf dem Pi geöffnet, die Nummern 5.5.3 bis
+  5.5.5 und das Symbol „Übung“ in der Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 22:14** (drei Seiten; Unterkapitel 5 „Vektoranalysis“ ist mit fünf Seiten vollständig). Als Nächstes
+  Unterkapitel 6 „Gewöhnliche Differentialgleichungen“ (id 56, leer), zuerst „Trennung der Variablen“.
+
+## 2026-11-29 21:41 – Analysis 2, Unterkapitel 5: „Oberflächenintegrale und Fluss“, danach „Divergenz und Rotation“
+
+- Ansage: „mach weiter“ (auf meinen Bericht: „Als Nächstes kommt das fünfte Unterkapitel, „Vektoranalysis“. Ich würde
+  mit „Oberflächenintegrale und Fluss“ anfangen, weil die Sätze von Gauß und Stokes darauf aufbauen; danach
+  „Divergenz und Rotation“, die beiden Sätze und eine Übungsseite.“)
+- Plan, zwei Stücke im Unterkapitel `VEKTORANALYSIS` (id 55, noch leer), jedes für sich fertig; erst messen, das
+  Ergebnis ansehen, dann anlegen:
+  1. `OBERFLAECHENINTEGRALE_UND_FLUSS`, Platz 1: parametrisierte Flächen (Graph, Kugel, Zylinder), Tangentenvektoren
+     und Normalenvektor als Kreuzprodukt (für die Kugel ausgerechnet), Flächeninhalt, Integral einer Funktion über
+     eine Fläche, Fluss eines Vektorfelds mit Figur (gekipptes Flächenstück im gleichmäßigen Feld), Rechenbeispiele
+     (Kugel, Feld einer Punktquelle, Halbkugel, Ebene).
+  2. `DIVERGENZ_UND_ROTATION`, Platz 2: Nabla, Divergenz als Quellstärke, Rotation als Wirbelstärke, Figur mit
+     wählbarem Feld, Rechenregeln (rot grad = 0, div rot = 0, div grad = Δ), Rechenbeispiele, Ausblick Maxwell.
+- Stück 1, Seite „Oberflächenintegrale und Fluss“ geschrieben und ohne Pi geprüft (21:44): 16 Gleichungen, 1 räumliche
+  Figur (gekipptes Flächenstück im gleichmäßigen Feld mit Normale, Regler für den Kippwinkel, Fluss 4·cos α).
+  Nachgerechnet über numerische Oberflächenintegrale mit dem Normalenvektor aus Differenzen: Normalenvektor der
+  Kugel, Kugeloberfläche, Schale 5,33, Halbkugelschale πR³, Fluss 4πR³, Punktquelle 4π, Halbkugel πR², Ebene ½.
+  Beim Messen wurde die Definition des Flusses bei 760 Pixeln auf 0,96 verkleinert → als Kette gesetzt (ebenso
+  das Integral einer Funktion); danach bei 1300, 1000 und 760 Pixeln nichts verkleinert. Figur bei 30° und 75°
+  gesehen.
+- Stück 1 auf dem Pi angelegt 21:44 (eine Anmeldung, abgemeldet 204): `OBERFLAECHENINTEGRALE_UND_FLUSS`,
+  veröffentlicht, 16 `equationGuids` (`01a2290d-acaf-722c-9982-f7a646a5f673_de`), Unterkapitel `VEKTORANALYSIS`
+  Platz 1, Art `THEORY`. Von außen ohne Anmeldung angesehen: 16 Gleichungen, Figur gezeichnet, keine Fehler.
+  **Stück 1 fertig.**
+- Stück 2, Seite „Divergenz und Rotation“ geschrieben und ohne Pi geprüft: 15 Gleichungen, 1 Figur (vier wählbare
+  Felder als 24 Pfeile, die mit dem Regler wechseln; dazu Divergenz, Rotation und ein Satz zur Deutung).
+  Nachgerechnet über Differenzen: Divergenz und Rotation des Rechenbeispiels, die Punktquelle (Divergenz 0, erste
+  Ableitung, Rotation 0), die drei Regeln (rot grad = 0, div rot = 0, div grad = Δ) an beliebigen Funktionen, die
+  Werte der vier Felder der Figur. Figur mit Feld 1 und Feld 3 gesehen. Erst gemessen (1300, 1000, 760 Pixel:
+  nichts verkleinert), dann angelegt.
+- Stück 2 auf dem Pi angelegt 21:47 (eine Anmeldung, abgemeldet 204): `DIVERGENZ_UND_ROTATION`, veröffentlicht,
+  15 `equationGuids` (`01a22910-63c8-770b-902f-c80ec124e91b_de`), Platz 2, Art `THEORY`. Von außen ohne Anmeldung
+  angesehen: 15 Gleichungen, Figur gezeichnet, keine Fehler.
+- NICHT gesehen (beide Seiten): Regler auf dem Pi bewegt, die Nummern 5.5.1 und 5.5.2 in der Übersicht, Handy,
+  Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 21:48** (zwei Seiten). Als Nächstes im selben Unterkapitel: „Satz von Gauß“ (Fluss durch eine geschlossene
+  Fläche = Integral der Divergenz), „Satz von Stokes“ (mit Green in der Ebene), dann die Übungsseite.
+
+## 2026-11-29 21:27 – Analysis 2, Unterkapitel 4: „Dreifachintegrale“, danach Übungsseite
+
+- Ansage: „mach weiter“ (auf meinen Bericht: „Als Nächstes kommt „Dreifachintegrale“ (Zylinder- und Kugelkoordinaten,
+  Masse, Schwerpunkt, Trägheitsmoment), danach die Übungsseite zum Unterkapitel.“)
+- Plan, zwei Stücke, jedes für sich fertig; jeweils erst messen, das Ergebnis ansehen, dann anlegen:
+  1. `DREIFACHINTEGRALE`, Platz 3: Fubini im Raum (Würfel mit Dichte, Tetraeder), Zylinderkoordinaten (Kegelvolumen,
+     Trägheitsmoment des Zylinders), Kugelkoordinaten (Masse mit radialer Dichte, Trägheitsmoment der Kugel,
+     Schwerpunkt der Halbkugel, Normierung des Grundzustands von Wasserstoff), welche Koordinaten wann. Figur:
+     Volumenstück in Kugelkoordinaten mit Reglern für r und θ. Die Dichte heißt dort μ, weil ρ der Abstand von der
+     Achse ist.
+  2. `UEBUNGEN_MEHRFACHINTEGRALE`, Platz 4, Art Übung.
+- Stück 1, Seite „Dreifachintegrale“ geschrieben und ohne Pi geprüft (21:31): 14 Gleichungen, 1 räumliche Figur
+  (Volumenstück in Kugelkoordinaten aus zwölf Kanten, Regler für r und θ, genaues Volumen gegen r² sin θ Δr Δθ Δφ).
+  Alle acht Rechenbeispiele numerisch nachgerechnet (Würfel 3/2, Tetraeder 1/6, Kegel, Zylinder ½MR², Kugel mit
+  abnehmender Dichte, Kugel ⅖MR², Halbkugel 3R/8, Normierung des Grundzustands). In der Figur stand die Näherung
+  zuerst am Eckpunkt (0,13 gegen genau 0,21) → mit r und θ aus der Mitte des Stücks (0,21 gegen 0,21). Beim Messen
+  wurde die allgemeine Formel bei 760 Pixeln auf 0,79 verkleinert → ohne geschachtelte Klammern gesetzt; danach
+  bei 1300, 1000 und 760 Pixeln nichts verkleinert. Figur in zwei Reglerstellungen gesehen.
+- Stück 1 auf dem Pi angelegt 21:31 (eine Anmeldung, abgemeldet 204): `DREIFACHINTEGRALE`, veröffentlicht,
+  14 `equationGuids` (`01a22901-8bbc-7be1-9d41-82a404974d22_de`), Platz 3, Art `THEORY`. Von außen ohne Anmeldung
+  angesehen: 14 Gleichungen, Figur gezeichnet, keine Fehler. **Stück 1 fertig.**
+- Stück 2, Übungsseite geschrieben und geprüft: 14 Aufgaben in vier Typen, 26 Gleichungen, 28 Aufklapper, keine
+  Formelfehler. Alle 14 Lösungen numerisch nachgerechnet. Die Probe zu Aufgabe 14 (Ellipse, 27π/2) schlug zuerst
+  an: Abweichung genau an der Toleranz, weil die Streifensumme an den Rändern der Ellipse langsam konvergiert;
+  feiner gerechnet (Abweichung 2·10⁻⁷) und auf einem zweiten Weg (Polarkoordinaten im Einheitskreis) bestätigt.
+  Erst gemessen (1300, 1000, 760 Pixel mit allen Aufklappern offen: nichts verkleinert), dann angelegt.
+- Stück 2 auf dem Pi angelegt 21:34 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_MEHRFACHINTEGRALE`, veröffentlicht,
+  26 `equationGuids` (`01a22904-1d71-73a6-b48f-26cfa5c5ca1e_de`), Platz 4, Art `EXERCISE`. Von außen ohne Anmeldung
+  angesehen: 7 Gleichungen der Aufgabenstellungen sichtbar (sieben Aufgaben haben keine eigene), keine Fehler.
+- **Unterkapitel „Mehrfachintegrale“ ist damit vollständig:** drei Theorie-Seiten, eine Übungsseite. Analysis 2
+  hat jetzt 22 Seiten in vier vollständigen Unterkapiteln.
+- NICHT gesehen: Regler auf dem Pi bewegt, die Nummern und Symbole in der Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 21:35.** Als Nächstes Unterkapitel 5 „Vektoranalysis“: Divergenz und Rotation, Satz von Gauß, Satz von
+  Stokes (mit dem Satz von Green in der Ebene), Übungsseite. Dafür fehlen noch Oberflächenintegrale; sie gehören
+  an den Anfang dieses Unterkapitels.
+
+## 2026-11-29 21:15 – Analysis 2, Unterkapitel 4: „Doppelintegrale und der Satz von Fubini“, danach „Transformationsformel“
+
+- Ansage: „mach weiter“ (auf meinen Bericht: „Als Nächstes kommt das vierte, „Mehrfachintegrale“: Doppelintegrale
+  und der Satz von Fubini, die Transformationsformel mit Polarkoordinaten, Dreifachintegrale in Zylinder- und
+  Kugelkoordinaten, dazu eine Übungsseite.“)
+- Plan, zwei Stücke im Unterkapitel `MEHRFACHINTEGRALE` (id 54, noch leer), jedes für sich fertig; jeweils erst
+  messen, das Ergebnis ansehen, dann anlegen:
+  1. `DOPPELINTEGRALE_UND_FUBINI`, Platz 1: Idee (Säulen addieren; räumliche Figur mit Treppenfläche und Regler),
+     Satz von Fubini mit der Deutung über Schnittflächen, Bereiche zwischen zwei Graphen (Figur mit Streifen),
+     Rechenbeispiele einschließlich „Reihenfolge vertauschen macht das Integral lösbar“, Anwendungen.
+  2. `TRANSFORMATIONSFORMEL`, Platz 2: von der Substitutionsregel zur Formel mit der Funktionaldeterminante,
+     Polarkoordinaten (Figur zur Fläche einer Gitterzelle), Rechenbeispiele bis zum Gauß-Integral, Ellipse.
+- Stück 1, Seite „Doppelintegrale und der Satz von Fubini“ geschrieben und ohne Pi geprüft (21:18): 14 Gleichungen,
+  2 Figuren (räumlich: Säulen als Treppenfläche unter der Fläche, Regler für die Zahl der Säulen, Summe gegen den
+  genauen Wert; eben: Bereich zwischen Parabel und Gerade mit verschiebbarem Streifen). Alle Integrale numerisch
+  nachgerechnet (8; die Säulensummen 8 + 1/n² für n = 1 bis 8; Schnittfläche; (e² − 1)/2; 1/24 in beiden
+  Reihenfolgen; (e − 1)/2; Schwerpunkt). Räumliche Figur zuerst zu groß (ragte in die Texte) → Höhe auf zwei
+  Drittel gestaucht. Figuren in je zwei Reglerstellungen gesehen. Gemessen bei 1300, 1000 und 760 Pixeln: nichts
+  verkleinert.
+- Stück 1 auf dem Pi angelegt 21:18 (eine Anmeldung, abgemeldet 204): `DOPPELINTEGRALE_UND_FUBINI`, veröffentlicht,
+  14 `equationGuids` (`01a228f5-a001-7fc9-83d7-888c15358570_de`), Unterkapitel `MEHRFACHINTEGRALE` Platz 1, Art
+  `THEORY`. Von außen ohne Anmeldung angesehen: 14 Gleichungen, beide Figuren gezeichnet, keine Fehler.
+  **Stück 1 fertig.**
+- Stück 2, Seite „Transformationsformel und Polarkoordinaten“ geschrieben und ohne Pi geprüft: 14 Gleichungen,
+  1 Figur (Zelle im Polargitter, Regler für den Radius, genaue Fläche gegen die Näherung r·Δr·Δφ). Alle Integrale
+  numerisch nachgerechnet (Kreisfläche; 8π in Polar- und in kartesischen Koordinaten; Paraboloid 8π; halbe
+  Kreisscheibe 2R³/3; Gauß-Integral √π; Ellipse πab), dazu die Zahlen der Figur. Ein Verweis in einen zugeklappten
+  Aufklapper der Übungsseite durch die Nummer der Aufgabe ersetzt. Figur bei r = 1,5 und 3 gesehen. Erst gemessen
+  (1300, 1000, 760 Pixel: nichts verkleinert), dann angelegt.
+- Stück 2 auf dem Pi angelegt 21:21 (eine Anmeldung, abgemeldet 204): `TRANSFORMATIONSFORMEL`, veröffentlicht,
+  14 `equationGuids` (`01a228f8-64a1-7a0e-88b5-bd0e3acae186_de`), Platz 2, Art `THEORY`. Von außen ohne Anmeldung
+  angesehen: 14 Gleichungen, Figur gezeichnet, keine Fehler.
+- NICHT gesehen (beide Seiten): Regler auf dem Pi bewegt, die Nummern 5.4.1 und 5.4.2 in der Übersicht, Handy,
+  Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 21:22** (zwei Seiten). Als Nächstes im selben Unterkapitel: „Dreifachintegrale“ (Fubini im Raum, Zylinder-
+  und Kugelkoordinaten, Masse, Schwerpunkt, Trägheitsmoment), dann die Übungsseite.
+
+## 2026-11-29 21:03 – Analysis 2, Unterkapitel 3: „Gradientenfelder und Potential“, danach Übungsseite
+
+- Ansage: „mach weiter“ (auf meinen Bericht: „Als Nächstes kommt „Gradientenfelder und Potential“: woran man einem
+  Feld ansieht, ob die Arbeit vom Weg abhängt. Die beiden Beispielpaare von eben laufen genau darauf zu. Danach
+  folgt die Übungsseite zum Unterkapitel.“)
+- Plan, zwei Stücke, jedes für sich fertig:
+  1. `GRADIENTENFELDER_UND_POTENTIAL`, Platz 3: Hauptsatz für Kurvenintegrale mit Beweis; drei gleichwertige
+     Eigenschaften (Gradientenfeld, wegunabhängig, geschlossene Wege geben null); der Test ∂P/∂y = ∂Q/∂x und wann er
+     ausreicht (Gegenbeispiel mit Loch); Potential ausrechnen als Rezept mit zwei Beispielen; Physik (konservative
+     Kraft, potentielle Energie). Zwei Figuren mit demselben Aufbau: Weg mit verschiebbarer Ecke in einem
+     Gradientenfeld (Arbeit bleibt gleich) und im Feld (−y, x) (Arbeit ändert sich).
+  2. `UEBUNGEN_KURVEN_UND_KURVENINTEGRALE`, Platz 4, Art Übung.
+- Stück 1, Seite „Gradientenfelder und Potential“ geschrieben und geprüft: 12 Gleichungen, 2 Figuren (Weg von A
+  nach B über eine Ecke, die der Regler hebt und senkt, im Feld (y, x) und im Feld (−y, x), jeweils mit der Arbeit
+  über die Strecke und über die Ecke). Nachgerechnet: beide Figuren durch numerische Kurvenintegrale (0,75 über jede
+  Ecke; −0,75 und −3·h), das Feld mit Loch (Bedingung erfüllt, Umlauf 2π, Umlauf ohne den Ursprung 0), das
+  Potential des Rechenbeispiels (Gradient, Integral 13 über zwei Wege), das Beispiel im Raum.
+- **Mein Fehler im Ablauf:** Ich habe das Anlegen (21:06) im selben Befehl wie das Messen gestartet; das Messen
+  zeigte danach eine Zeile bei 760 Pixeln auf 0,96 verkleinert (Potential als „φ = Integral = Ergebnis“). Die Seite
+  stand also wenige Minuten mit dieser Zeile auf dem Pi. Als Kette gesetzt, neu gemessen (1300, 1000, 760: nichts
+  verkleinert), Seite auf dem Pi geändert (21:07, eine Anmeldung, abgemeldet 204) und den Inhalt zurückgelesen: gleich
+  dem berichtigten. Künftig wieder: erst messen, dann anlegen.
+- Stück 1 auf dem Pi: `GRADIENTENFELDER_UND_POTENTIAL` (`01a228ea-36be-7833-ab57-7a9a7fcb57ab_de`), Platz 3, Art
+  `THEORY`, 12 `equationGuids`. Von außen ohne Anmeldung angesehen: 12 Gleichungen, beide Figuren gezeichnet, keine
+  Fehler. **Stück 1 fertig.**
+- Stück 2, Übungsseite geschrieben und geprüft: 14 Aufgaben in fünf Typen, 26 Gleichungen, 28 Aufklapper, keine
+  Formelfehler. Alle 14 Lösungen numerisch nachgerechnet (Längen über feine Streckenzüge, Integrale und Arbeit
+  über numerische Kurvenintegrale, Potentiale über den Gradienten und einen zweiten Weg). Erst gemessen (1300,
+  1000, 760 Pixel mit allen Aufklappern offen: nichts verkleinert), dann angelegt.
+- Stück 2 auf dem Pi angelegt 21:10 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_KURVEN_UND_KURVENINTEGRALE`,
+  veröffentlicht, 26 `equationGuids` (`01a228ed-e101-7475-ac01-3bbd7d7cbaec_de`), Platz 4, Art `EXERCISE`. Von
+  außen ohne Anmeldung angesehen: 8 Gleichungen der Aufgabenstellungen sichtbar (sechs Aufgaben haben keine eigene
+  Gleichung), keine Fehler.
+- **Unterkapitel „Kurven und Kurvenintegrale“ ist damit vollständig:** drei Theorie-Seiten, eine Übungsseite.
+- NICHT gesehen: Regler auf dem Pi bewegt, die Nummern und Symbole in der Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, Regel `knowledge-base-module`, Kopie der
+  Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 21:10.** Als Nächstes Unterkapitel 4 „Mehrfachintegrale“: Doppelintegrale und Satz von Fubini,
+  Transformationsformel (Polarkoordinaten), Dreifachintegrale in Zylinder- und Kugelkoordinaten, Übungsseite.
+
+## 2026-11-29 20:53 – Analysis 2, Unterkapitel 3: „Kurven und Bogenlänge“, danach „Kurvenintegrale“
+
+- Ansage: „mach weiter“ (auf meinen Bericht: „Als Nächstes kommt das dritte, „Kurven und Kurvenintegrale“: Kurven und
+  Bogenlänge, Kurvenintegrale (Arbeit entlang eines Wegs), Gradientenfelder und Potential, dazu eine Übungsseite.“)
+- Plan, zwei Stücke im Unterkapitel `KURVEN_UND_KURVENINTEGRALE` (id 53, noch leer), jedes für sich fertig:
+  1. `KURVEN_UND_BOGENLAENGE`, Platz 1: parametrisierte Kurven mit Beispielen (Strecke, Kreis, Schraubenlinie,
+     Graph); Tangentenvektor und Geschwindigkeit (Figur: Ellipse mit Regler, Geschwindigkeitspfeil); Bogenlänge
+     über Streckenzüge (Figur: Halbkreis mit Regler für die Zahl der Strecken) und als Integral; vier
+     Rechenbeispiele (Kreis, Schraubenlinie, Graph, Zykloide); Länge hängt nicht von der Parametrisierung ab.
+  2. `KURVENINTEGRALE`, Platz 2: Integral einer Funktion längs einer Kurve (Masse eines Drahts); Integral eines
+     Vektorfelds (Arbeit) mit Figur; Rechenbeispiele, darunter eines, bei dem zwei Wege dasselbe ergeben, und
+     eines, bei dem nicht; Eigenschaften (Richtung, Zusammensetzen).
+- Stück 1, Seite „Kurven und Bogenlänge“ geschrieben und ohne Pi geprüft (20:55): 13 Gleichungen, 2 Figuren (Ellipse mit
+  Regler für t, Tangentenvektor und Tempo; Halbkreis mit Streckenzug, Regler für die Zahl der Strecken und der
+  Länge). Alle Längen numerisch über feine Streckenzüge nachgerechnet (Kreis, Schraubenlinie 10π, Graph 14/3,
+  Zykloide 8, doppelt so schnell durchlaufener Kreis), dazu die Längen der Streckenzüge (2; 3,06; 3,14). Figuren in
+  zwei Reglerstellungen gesehen. Vorschau bei 1300, 1000 und 760 Pixeln: nichts verkleinert.
+- Stück 1 auf dem Pi angelegt 20:55 (eine Anmeldung, abgemeldet 204): `KURVEN_UND_BOGENLAENGE`, veröffentlicht,
+  13 `equationGuids` (`01a228e0-ae2b-7ec1-93af-9c4cc5c80c3a_de`), Unterkapitel `KURVEN_UND_KURVENINTEGRALE`
+  Platz 1, Art `THEORY`. Von außen ohne Anmeldung angesehen: 13 Gleichungen, beide Figuren gezeichnet, keine
+  Fehler. **Stück 1 fertig.**
+- Stück 2, Seite „Kurvenintegrale“ geschrieben und ohne Pi geprüft: 14 Gleichungen, 1 Figur (Kraftfeld (−y, x) als
+  Pfeile, Kreis um (1, 0), Regler für t, zurückgelegter Teil hervorgehoben, Kraft und Wegrichtung im Punkt, Arbeit
+  bis dorthin). Alle Integrale numerisch nachgerechnet (Draht 2 und 7,5; Kreis 4,5π samt der Stammfunktion der
+  Figur; (y, x) über Strecke und Parabel je 1; (−y, x) über beide Halbkreise π und −π; Schwerkraft −8π·mg). Figur
+  bei 60° und 200° gesehen. Vorschau bei 1300, 1000 und 760 Pixeln: nichts verkleinert.
+- Stück 2 auf dem Pi angelegt 20:58 (eine Anmeldung, abgemeldet 204): `KURVENINTEGRALE`, veröffentlicht,
+  14 `equationGuids` (`01a228e3-948e-73da-939b-04e7e97203e6_de`), Platz 2, Art `THEORY`. Von außen ohne Anmeldung
+  angesehen: 14 Gleichungen, Figur gezeichnet, keine Fehler.
+- NICHT gesehen (beide Seiten): Regler auf dem Pi bewegt, die Nummern 5.3.1 und 5.3.2 in der Übersicht, Handy,
+  Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 21:02** (zwei Seiten). Als Nächstes im selben Unterkapitel: „Gradientenfelder und Potential“ (wann das
+  Integral nicht vom Weg abhängt; die beiden Beispiele der Seite „Kurvenintegrale“ laufen darauf zu), dann die
+  Übungsseite; danach Unterkapitel 4 „Mehrfachintegrale“.
+
+## 2026-11-29 20:44 – Analysis 2, Unterkapitel 2: „Implizite Funktionen und Umkehrsatz“, danach zweite Übungsseite
+
+- Ansage: „mach weiter“ (auf meinen Bericht: „Als Nächstes kommt „Implizite Funktionen und Umkehrsatz“, danach eine
+  zweite Übungsseite (totale Ableitung, Taylor, Extrema, Lagrange). Damit wäre das zweite Unterkapitel vollständig.“)
+- Plan, zwei Stücke, jedes für sich fertig:
+  1. `IMPLIZITE_FUNKTIONEN_UND_UMKEHRSATZ`, Platz 7 (vor den Übungen): der Kreis als Beispiel (wo lässt sich nach y
+     auflösen; Figur mit Regler), Satz über implizite Funktionen mit der Formel y′ = −F_x/F_y und ihrer Herleitung,
+     implizit ableiten an drei Beispielen (Kreis; x³ + y³ = 3xy mit Figur; y + ln y = x samt Näherung zweiter
+     Ordnung), Flächen F(x, y, z) = 0, Umkehrsatz als Sonderfall mit Anschluss an „Jacobi-Matrix“.
+  2. `UEBUNGEN_NAEHERUNG_UND_EXTREMA`, ans Ende (Platz 9), Art Übung: Aufgaben zu Tangentialebene und totalem
+     Differential, Taylor, Extrema, Lagrange, impliziten Funktionen.
+- Stück 1, Seite „Implizite Funktionen und Umkehrsatz“ geschrieben und ohne Pi geprüft (20:47): 15 Gleichungen,
+  2 Figuren (Kreis mit Fenster um den Punkt, Tangente und Regler; kartesisches Blatt mit Tangente, senkrechter
+  Tangente und Kreuzungspunkt). Nachgerechnet: Steigung am Kreis; Punkt, Ableitungen und Steigung 0,8 am Blatt
+  (auch numerisch über die gelöste Kurve); der Punkt mit senkrechter Tangente; g′ = ½ und g″ = ⅛ für
+  y + ln y = x; Kugel und ihre Tangentialebene. **Die Probe fand einen Fehler in meinem Text:** Als „genauen
+  Wert“ bei x = 1,2 hatte ich 1,1024 geschrieben; richtig ist 1,10246 (gerundet 1,1025). Berichtigt. Figur 1 bei
+  55° und 0° gesehen. Vorschau bei 1300, 1000 und 760 Pixeln: nichts verkleinert.
+- Stück 1 auf dem Pi angelegt 20:47 (eine Anmeldung, abgemeldet 204): `IMPLIZITE_FUNKTIONEN_UND_UMKEHRSATZ`,
+  veröffentlicht, 15 `equationGuids` (`01a228d9-50ce-7753-885d-3bb8192a68b6_de`), in derselben Anmeldung auf Platz 7
+  gesetzt (200). Von außen ohne Anmeldung angesehen: 15 Gleichungen, beide Figuren gezeichnet, keine Fehler.
+  **Stück 1 fertig.**
+- Stück 2, Übungsseite geschrieben und geprüft: 15 Aufgaben in fünf Typen, 38 Gleichungen, 30 Aufklapper, keine
+  Formelfehler. Alle 15 Lösungen numerisch nachgerechnet (Ableitungen über Differenzen, Extrema durch Absuchen,
+  implizite Funktionen über die numerisch gelöste Gleichung). Vorschau bei 1300, 1000 und 760 Pixeln mit allen
+  Aufklappern offen: nichts verkleinert.
+- Stück 2 auf dem Pi angelegt 20:50 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_NAEHERUNG_UND_EXTREMA`,
+  veröffentlicht, 38 `equationGuids` (`01a228dc-333b-76ea-b98d-92b97f693995_de`), Platz 9, Art `EXERCISE`. Von
+  außen ohne Anmeldung angesehen: 15 Gleichungen der Aufgabenstellungen sichtbar, keine Fehler.
+- **Unterkapitel „Mehrdimensionale Differentialrechnung“ ist damit vollständig:** sieben Theorie-Seiten (Plätze 1
+  bis 7) und zwei Übungsseiten (8 und 9).
+- NICHT gesehen: Regler auf dem Pi bewegt, die Nummern und Symbole in der Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 20:51.** Als Nächstes Unterkapitel 3 „Kurven und Kurvenintegrale“: Kurven und Bogenlänge, Kurvenintegrale
+  (über Skalar- und Vektorfelder), Gradientenfelder und Potential, Übungsseite.
+
+## 2026-11-29 20:32 – Analysis 2, Unterkapitel 2: „Hesse-Matrix und Extrema“, danach „Extrema mit Nebenbedingungen“
+
+- Ansage: „mach weiter“ (auf meinen Bericht: „Als Nächstes kommt „Hesse-Matrix und Extrema“ (Minimum, Maximum oder
+  Sattel aus der quadratischen Näherung), danach „Extrema mit Nebenbedingungen (Lagrange)“.“)
+- Plan, zwei Stücke, jedes für sich fertig:
+  1. `HESSE_MATRIX_UND_EXTREMA`, Platz 5 (hinter Taylor, vor den Übungen): notwendige Bedingung Gradient null;
+     die quadratische Form entscheidet (positiv definit, negativ definit, indefinit; räumliche Figur mit Reglern
+     für a, b, c); Kriterium mit der Determinante für zwei Veränderliche samt Herleitung (quadratisch ergänzen);
+     Eigenwerte und Anschluss an die Lineare Algebra; Vorgehen; drei Rechenbeispiele (darunter x³ + y³ − 3xy mit
+     Figur und der Fall Determinante null); Rand bei kompakten Mengen.
+  2. `EXTREMA_MIT_NEBENBEDINGUNGEN`, Platz 6: Idee (Höhenlinie berührt die Kurve, Gradienten parallel; Figur),
+     Lagrange-Bedingungen und Lagrange-Funktion, drei Rechenbeispiele, Bedeutung von λ, Grenzen des Verfahrens.
+- Stück 1, Seite „Hesse-Matrix und Extrema“ geschrieben und ohne Pi geprüft (20:34): 14 Gleichungen, 2 räumliche
+  Figuren (quadratische Form mit Reglern für a, b, c und dem Urteil; x³ + y³ − 3xy mit Sattel, Minimum und zwei
+  Schnitten). Nachgerechnet: quadratische Ergänzung an 2000 Zufallswerten; das Kriterium mit der Determinante
+  gegen direktes Abtasten der Form in allen 729 Fällen eines Gitters (eine erste, zu grobe Probe schlug bei
+  Determinante null an: die Nullrichtung lag nicht auf dem Abtastgitter; mit berichtigter Probe 0 Abweichungen);
+  Eigenwerte gegen Determinante und Spur; alle drei Rechenbeispiele; die Schnitte der Figur; der Rand 4 − 4 cos t.
+  Figur 1 als Schüssel und als Sattel gesehen. Vorschau: Ergebnis in der nächsten Zeile.
+- Vorschau bei 1300, 1000 und 760 Pixeln: nichts verkleinert. Stück 1 auf dem Pi angelegt 20:35 (eine Anmeldung,
+  abgemeldet 204): `HESSE_MATRIX_UND_EXTREMA`, veröffentlicht, 14 `equationGuids`
+  (`01a228cd-cb65-77e8-bc08-12de28f3753e_de`), in derselben Anmeldung auf Platz 5 gesetzt (200). Von außen ohne
+  Anmeldung angesehen: 14 Gleichungen, beide Figuren gezeichnet, keine Fehler. **Stück 1 fertig.**
+- Stück 2, Seite „Extrema mit Nebenbedingungen“ geschrieben und ohne Pi geprüft: 11 Gleichungen, 1 Figur (Kreis,
+  Punkt mit Regler für den Winkel, Höhenlinie durch den Punkt, beide Gradienten; Urteil „parallel“ oder „nicht
+  parallel“). Alle vier Rechenbeispiele durch Absuchen nachgerechnet (Kreis ±√2; Ellipse ±2 in (±2, ±1); Rechteck
+  5 × 5 mit λ = 2,5 und dem Zuwachs 2,56; Ebene: Punkt (1, 2, 2), Abstand 3). Figur zuerst mit verdecktem Pfeil
+  und Höhenlinie durch die Legende → neu angeordnet (Texte unter dem Bild, eigene kurze Achsen, Pfeile
+  verschieden lang); bei 100° und 45° gesehen. Vorschau bei 1300, 1000 und 760 Pixeln: nichts verkleinert.
+- Stück 2 auf dem Pi angelegt 20:39 (eine Anmeldung, abgemeldet 204): `EXTREMA_MIT_NEBENBEDINGUNGEN`,
+  veröffentlicht, 11 `equationGuids` (`01a228d1-b1aa-7c6b-b4f9-743873bbf202_de`), in derselben Anmeldung auf Platz 6
+  gesetzt (200). Reihenfolge im Unterkapitel: Partielle Ableitungen, Totale Ableitung, Jacobi-Matrix, Taylor,
+  Hesse-Matrix und Extrema, Extrema mit Nebenbedingungen, Übungen (Platz 7). Von außen ohne Anmeldung angesehen:
+  11 Gleichungen, Figur gezeichnet, keine Fehler.
+- NICHT gesehen (beide Seiten): Regler auf dem Pi bewegt, die Nummern in der Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 20:40** (zwei Seiten). Als Nächstes: „Implizite Funktionen und Umkehrsatz“ (Platz 7), dann die Übungsseite
+  zu totaler Ableitung, Taylor, Extrema und Lagrange; damit wäre Unterkapitel 2 vollständig.
+
+## 2026-11-29 20:22 – Analysis 2, Unterkapitel 2: „Totale Ableitung und Tangentialebene“
+
+- Ansage: „weiter“ (auf meinen Bericht: „Als Nächstes geht es im zweiten Unterkapitel weiter. Dort fehlen noch „Totale
+  Ableitung und Tangentialebene“, „Taylor in mehreren Veränderlichen“, „Hesse-Matrix und Extrema“, „Extrema mit
+  Nebenbedingungen (Lagrange)“ und „Implizite Funktionen und Umkehrsatz“. Ich fange mit der totalen Ableitung an.“)
+- Plan: `TOTALE_ABLEITUNG_UND_TANGENTIALEBENE` in `MATHE/ANALYSIS_ZWEI/MEHRDIMENSIONALE_DIFFERENTIALRECHNUNG`, Art
+  Theorie. Die Seite gehört zwischen „Partielle Ableitungen“ (Platz 1) und „Jacobi-Matrix“: nach dem Anlegen über
+  das normale Ändern auf Platz 2 setzen; die Übungsseite rückt damit ans Ende. Inhalt: von der Tangente zur
+  Tangentialebene (räumliche Figur: Fläche mit Ebene, Regler für den Punkt); Definition „total differenzierbar“
+  (Fehler klein gegen den Abstand); was daraus folgt und was nicht (Kette der Begriffe); Kriterium „stetige
+  partielle Ableitungen“; Rechenbeispiel Tangentialebene und Näherungswert; Nachweis mit der Definition; totales
+  Differential mit Fehlerrechnung am Pendel; Gegenbeispiel √|xy| (Figur) mit Rechnung.
+- Seite geschrieben und ohne Pi geprüft (20:24): 16 Gleichungen, 2 räumliche Figuren (Fläche mit Tangentialebene, Regler
+  für den Punkt; √|xy| mit dem Knick über der Winkelhalbierenden). Nachgerechnet: Tangentialebene und Näherungswert
+  13,1 gegen genau 13,129, Normalenform, Zerlegung im Nachweis, partielle Ableitungen des Pendels und die
+  Halb-Prozent-Regel, Rest des Gegenbeispiels 1/√2. Figur 1 in zwei Reglerstellungen gesehen. Vorschau bei 1300,
+  1000 und 760 Pixeln: nichts verkleinert. `pi_pflege.py` kann jetzt in derselben Anmeldung den Platz setzen
+  (`"places": {pageKey: Platz}`, über das normale Ändern).
+- Auf dem Pi angelegt 20:25 (eine Anmeldung, abgemeldet 204): `TOTALE_ABLEITUNG_UND_TANGENTIALEBENE`,
+  veröffentlicht, 16 `equationGuids` (`01a228c4-a506-738e-a8f0-bb7fa98cabec_de`), danach in derselben Anmeldung
+  über das normale Ändern auf Platz 2 gesetzt (200). Reihenfolge im Unterkapitel jetzt: Partielle Ableitungen,
+  Totale Ableitung und Tangentialebene, Jacobi-Matrix, Übungen. Von außen ohne Anmeldung angesehen: 16 Gleichungen,
+  beide Figuren gezeichnet, keine Fehler. **Diese Seite fertig.**
+- Gleich weiter: `TAYLOR_IN_MEHREREN_VERAENDERLICHEN` (Platz 4, vor den Übungen). Inhalt: Taylor entlang einer
+  Geraden (g(t) = f(a + t·h)), daraus die quadratische Näherung; Hesse-Matrix und die Kurzform mit hᵀHh; zwei
+  Rechenbeispiele (eˣ·cos y im Ursprung; x²y + 3y² in (1, 2) mit genauem Rest); Größe des Fehlers (Schritt halbiert,
+  Fehler ein Achtel); Figur: Funktion, lineare und quadratische Näherung entlang einer Richtung mit Regler.
+- Seite „Taylor in mehreren Veränderlichen“ geschrieben und ohne Pi geprüft: 18 Gleichungen, 1 Figur (Funktion,
+  lineare und quadratische Näherung entlang einer Richtung, Regler für die Richtung). Nachgerechnet: Zahlen von
+  Beispiel 1 (1,0831; Fehler 0,017 und 0,0019; halber Schritt 0,00023, Verhältnis 8,05), alle Ableitungen im
+  Ursprung, Beispiel 2 samt genauem Rest h₁²h₂, die Form hᵀHh, Steigung und Krümmung der Figur. Zuerst liefen die
+  Kurven durch die Beschriftung und zwei Zeilen wurden bei 760 Pixeln auf 0,94 verkleinert → Kurven auf das
+  Bildfeld begrenzt, Zeilen geteilt; danach bei 1300, 1000 und 760 Pixeln nichts verkleinert. Figur bei 0°, 45° und
+  90° gesehen.
+- Auf dem Pi angelegt 20:29 (eine Anmeldung, abgemeldet 204): `TAYLOR_IN_MEHREREN_VERAENDERLICHEN`, veröffentlicht,
+  18 `equationGuids` (`01a228c8-ccfb-77f3-8280-6ce834653a0f_de`), in derselben Anmeldung auf Platz 4 gesetzt (200).
+  Reihenfolge jetzt: Partielle Ableitungen, Totale Ableitung und Tangentialebene, Jacobi-Matrix, Taylor in mehreren
+  Veränderlichen, Übungen. Von außen ohne Anmeldung angesehen: 18 Gleichungen, Figur gezeichnet, keine Fehler.
+- NICHT gesehen (beide Seiten): Regler auf dem Pi bewegt, die Nummern in der Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regeln
+  `knowledge-base-module` und `page-tools-durable-copy`, Kopie der Werkzeuge. Vorgemerkt, nicht committet.
+- **Fertig 20:30** (zwei Seiten). Als Nächstes im selben Unterkapitel: „Hesse-Matrix und Extrema“ (Platz 5), dann
+  „Extrema mit Nebenbedingungen (Lagrange)“, „Implizite Funktionen und Umkehrsatz“, eine zweite Übungsseite.
+
+## 2026-11-29 20:09 – Analysis 2, Unterkapitel 1: „Stetigkeit in mehreren Veränderlichen“, danach Übungsseite
+
+- Ansage: „und weiter“ (auf meinen Bericht: „Als Nächstes kommt „Stetigkeit in mehreren Veränderlichen“ (mit dem Satz
+  vom Maximum und der Begründung der Faustregel), danach die Übungsseite zum Unterkapitel.“)
+- Plan, zwei Stücke, jedes für sich fertig:
+  1. `STETIGKEIT_IN_MEHREREN_VERAENDERLICHEN`, Platz 4, Art Theorie: Definition mit ε und δ und mit Folgen;
+     Bausteine (Summen, Produkte, Quotienten, Verkettungen); Gegenbeispiel xy/(x² + y²) entlang von Geraden und in
+     Polarkoordinaten (räumliche Figur mit Regler für die Richtung); x²y/(x⁴ + y²): entlang jeder Geraden 0, entlang
+     der Parabel ½ (Figur mit zwei Gleitpunkten); Stetigkeit nachweisen durch Abschätzen; Vorgehen; Urbilder offener
+     Mengen und damit die Faustregel der Seite „Offene und abgeschlossene Mengen“; Satz vom Maximum und Minimum mit
+     Beweis und Rechenbeispiel.
+  2. `UEBUNGEN_TOPOLOGIE_UND_STETIGKEIT`, Platz 5, Art Übung: Aufgaben zu allen vier Seiten des Unterkapitels.
+- Stück 1, Seite „Stetigkeit in mehreren Veränderlichen“ geschrieben und ohne Pi geprüft (20:13): 17 Gleichungen,
+  2 Figuren (räumlich: xy/(x² + y²) als Fläche in Polargitter mit Regler für die Richtung, über jeder Geraden eine
+  feste Höhe; eben: Parabel und Gerade mit je einem Gleitpunkt und dem Wert von x²y/(x⁴ + y²) dort). Nachgerechnet:
+  Werte entlang der Geraden und in Polarkoordinaten, Werte von g entlang Geraden und Parabel, die Abschätzung
+  |h| ≤ |y| ≤ r an 5000 Zufallspunkten, Maximum √2 von x + y auf der Kreisscheibe. Figuren in drei
+  Reglerstellungen gesehen; die Gleitpunkte nicht verschoben. Vorschau bei 1300, 1000 und 760 Pixeln: nichts
+  verkleinert.
+- Stück 1 auf dem Pi angelegt 20:14 (eine Anmeldung, abgemeldet 204): `STETIGKEIT_IN_MEHREREN_VERAENDERLICHEN`,
+  veröffentlicht, 17 `equationGuids`, Unterkapitel `TOPOLOGIE_UND_STETIGKEIT` Platz 4, Art `THEORY`
+  (`01a228ba-94f6-7f55-9626-38490d7aac8d_de`). Von außen ohne Anmeldung angesehen: 17 Gleichungen, beide Figuren
+  gezeichnet, keine Fehler. **Stück 1 fertig.**
+- Stück 2, Übungsseite geschrieben und geprüft: 20 Aufgaben in sechs Typen, 37 Gleichungen, 40 Aufklapper, keine
+  Formelfehler. 19 Lösungen numerisch nachgerechnet (Aufgabe 8, die Strecke in der Ebene, ist eine reine
+  Begründung). Vorschau bei 1300, 1000 und 760 Pixeln mit allen Aufklappern offen: nichts verkleinert.
+- Stück 2 auf dem Pi angelegt 20:18 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_TOPOLOGIE_UND_STETIGKEIT`,
+  veröffentlicht, 37 `equationGuids`, Platz 5, Art `EXERCISE` (`01a228be-8faa-7552-baa7-ba1002b2c85a_de`). Von außen
+  ohne Anmeldung angesehen: 20 Gleichungen der Aufgabenstellungen sichtbar, keine Fehler.
+- **Unterkapitel „Topologie und Stetigkeit“ ist damit vollständig:** vier Theorie-Seiten und eine Übungsseite auf
+  den Plätzen 1 bis 5.
+- NICHT gesehen: Regler, Gleitpunkte und ziehbare Punkte auf dem Pi bewegt, die Nummern und Symbole in der
+  Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 20:19.** Als Nächstes Unterkapitel 2 „Mehrdimensionale Differentialrechnung“ weiter: „Totale Ableitung und
+  Tangentialebene“, „Taylor in mehreren Veränderlichen“, „Hesse-Matrix und Extrema“, „Extrema mit Nebenbedingungen
+  (Lagrange)“, „Implizite Funktionen und Umkehrsatz“, Übungsseite.
+
+## 2026-11-29 19:59 – Analysis 2, Unterkapitel 1: „Offene und abgeschlossene Mengen“
+
+- Ansage: „weiter“ (auf meinen Bericht: „Analysis 2 geht von vorn weiter. Die nächste Seite ist „Offene und
+  abgeschlossene Mengen“, danach „Folgen und Kompaktheit im ℝⁿ“, „Stetigkeit in mehreren Veränderlichen“ und eine
+  Übungsseite zum Unterkapitel.“)
+- Plan: `OFFENE_UND_ABGESCHLOSSENE_MENGEN` in `MATHE/ANALYSIS_ZWEI/TOPOLOGIE_UND_STETIGKEIT`, Platz 2, Art Theorie.
+  Inhalt: innere Punkte, Randpunkte, äußere Punkte über die ε-Kugel (Figur: Punkt ziehen, Regler für ε); offen und
+  abgeschlossen mit Beispielen, „nicht offen“ ist nicht „abgeschlossen“; Beweis „die offene Kugel ist offen“ mit
+  der Dreiecksungleichung; Komplement; Vereinigung und Durchschnitt mit je einem Gegenbeispiel; abgeschlossen heißt
+  „Grenzwerte bleiben drin“; Faustregel mit < und ≤; Rechenbeispiele (Skizze mit drei Mengen); beschränkt als
+  Ausblick auf Kompaktheit. Schreiben, ohne Pi prüfen, anlegen, von außen ansehen, eintragen.
+- Seite geschrieben und ohne Pi geprüft (20:02): 13 Gleichungen, 2 Figuren (Kreisscheibe mit ziehbarem Punkt und Regler
+  für ε: innerer Punkt, Randpunkt oder äußerer Punkt, und ob die gezeichnete Kugel hineinpasst; Skizze mit drei
+  Mengen: offen, abgeschlossen, keins von beiden). Figur 1 mit ε = 0,6 und 1,5 gesehen; die Stellung „Randpunkt“
+  nicht (der Punkt lässt sich im Prüfer nicht ziehen). In der Vorschau zuerst eine Zeile bei 760 Pixeln verkleinert
+  (Inneres, Rand und Abschluss nebeneinander, 0,87) → als Liste gesetzt; danach bei 1300, 1000 und 760 Pixeln nichts
+  verkleinert.
+- Auf dem Pi angelegt 20:03 (eine Anmeldung, abgemeldet 204): `OFFENE_UND_ABGESCHLOSSENE_MENGEN`, veröffentlicht,
+  13 `equationGuids`, Unterkapitel `TOPOLOGIE_UND_STETIGKEIT` Platz 2, Art `THEORY`
+  (`01a228b0-6826-7587-a36f-35ff16d1203c_de`). Von außen ohne Anmeldung angesehen: 13 Gleichungen, beide Figuren
+  gezeichnet, keine Fehler. **Diese Seite fertig.**
+- Gleich weiter mit der nächsten Seite desselben Unterkapitels: `FOLGEN_UND_KOMPAKTHEIT` (Platz 3). Inhalt: Folgen
+  von Punkten und Konvergenz je Komponente (mit der Kette der Normen), Beispiele samt Spirale (Figur mit ε-Kugel:
+  nur endlich viele Glieder liegen außerhalb), Cauchy-Folgen und Vollständigkeit, Satz von Bolzano und Weierstraß
+  mit Beweisidee (Figur: Folge mit zwei Häufungspunkten), kompakt = jede Folge hat eine in der Menge konvergente
+  Teilfolge, im ℝⁿ genau abgeschlossen und beschränkt (beide Richtungen begründet), Rechenbeispiele, Ausblick Satz
+  vom Maximum.
+- Seite „Folgen und Kompaktheit“ geschrieben und ohne Pi geprüft (20:07): 10 Gleichungen, 2 Figuren (Spirale aus 60
+  Folgengliedern mit ε-Kugel und Regler: Zahl der Glieder außerhalb; Folge mit zwei Häufungspunkten in zwei
+  Farben). Nachgerechnet: Grenzwert (2, 0, e), Abstand der Spirale 3/√k, die Zahl der Glieder außerhalb für vier
+  Werte von ε gegen die Formel der Figur, beide Teilfolgen, die Folgen der Rechenbeispiele. Figur 1 mit ε = 1 und
+  1,7 gesehen. In der Vorschau zuerst die Cauchy-Bedingung bei 760 Pixeln auf 0,93 verkleinert → Wortlaut in den
+  Satz davor, Gleichung kurz; danach nichts verkleinert (Ergebnis in der nächsten Zeile).
+- Auf dem Pi angelegt 20:07 (eine Anmeldung, abgemeldet 204): `FOLGEN_UND_KOMPAKTHEIT`, veröffentlicht,
+  10 `equationGuids`, Unterkapitel `TOPOLOGIE_UND_STETIGKEIT` Platz 3, Art `THEORY`
+  (`01a228b4-7c1f-79c8-b9f6-941e031b7479_de`). Vorschau davor bei 1300, 1000 und 760 Pixeln: nichts verkleinert.
+  Von außen ohne Anmeldung angesehen: 10 Gleichungen, beide Figuren gezeichnet, keine Fehler.
+- NICHT gesehen (beide Seiten): ziehbaren Punkt und Regler auf dem Pi bewegt, die Stellung „Randpunkt“ der ersten
+  Figur, die Nummern 5.1.2 und 5.1.3 in der Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 20:08** (zwei Seiten). Als Nächstes im selben Unterkapitel: „Stetigkeit in mehreren Veränderlichen“, dann die
+  Übungsseite; danach Unterkapitel 2 weiter (totale Ableitung, Taylor, Extrema, Lagrange, implizite Funktionen).
+
+## 2026-11-29 19:45 – Wasserstoffatom, danach Gliederung von Analysis 2 anlegen und von vorn füllen
+
+- Ansage: „mach erstmal so“ (auf meine zwei Rückfragen: „1. Soll ich diese Gliederung so anlegen, oder weicht deine
+  Vorlesung davon ab …? 2. Was zuerst: das Wasserstoffatom … oder gleich Analysis 2 füllen? Ich würde erst das
+  Wasserstoffatom schreiben, weil dann die Reihe abgeschlossen ist, und danach Analysis 2 von vorn.“)
+- Verstanden als: Gliederung wie vorgeschlagen (vorläufig, „erstmal“), Reihenfolge wie empfohlen.
+- Plan in drei Stücken, jedes für sich fertig:
+  1. Seite `WASSERSTOFFATOM` in `PHYSIK/QUANTENMECHANIK`, Platz 4: Radialgleichung mit u = r·R als Gleichung in
+     einer Veränderlichen mit effektivem Potential; Bohr-Radius und Rydberg-Energie als Einheiten; Ansatz
+     ρ^(ℓ+1)·e^(−κρ) einsetzen und Koeffizienten vergleichen (Grundzustand, −13,6 eV); alle Energien −E_R/n² (die
+     Rekursion zum Aufklappen); Zahl der Zustände n²; Spektrallinie als Zahlenbeispiel; Radialfunktionen und
+     radiale Aufenthaltswahrscheinlichkeit (Maximum beim Bohr-Radius); Orbitale als Produkt. Figuren: effektives
+     Potential mit Energiestufen, radiale Wahrscheinlichkeit (1s bis 3d), Wellenfunktion über der x-z-Ebene.
+  2. Gliederung von Analysis 2 auf dem Pi: fünf neue Unterkapitel, Reihenfolge 1 Topologie des ℝⁿ und Stetigkeit,
+     2 Mehrdimensionale Differentialrechnung (gibt es), 3 Kurven und Kurvenintegrale, 4 Mehrfachintegrale,
+     5 Vektoranalysis, 6 Gewöhnliche Differentialgleichungen.
+  3. Analysis 2 von vorn: erste Seite im Unterkapitel 1.
+- Stück 1, Seite „Wasserstoffatom: Radialgleichung und Orbitale“ geschrieben und ohne Pi geprüft (19:50):
+  30 Gleichungen, 1 Aufklapper (Rekursion für alle Zustände), 3 Figuren (effektives Potential mit erlaubten
+  Energien und Regler für ℓ; radiale Aufenthaltswahrscheinlichkeit 1s bis 3d; Betrag der Wellenfunktion über der
+  x-z-Ebene für 1s, 2s, 2p_z, 3s, 3p_z, 3d_z²). Nachgerechnet mit den Naturkonstanten: a₀ = 0,529 · 10⁻¹⁰ m,
+  E_R = 13,598 eV, Linie 3 → 2 mit 1,889 eV und 656,5 nm; Normierung aller sechs Radialfunktionen, alle sechs lösen
+  die Gleichung mit ε = −1/n²; Umformung mit u = r·R; Ansatz (Ableitungen, Koeffizientenvergleich); Rekursion am 3s;
+  Maximum bei a₀, Mittel 1,5 a₀; ψ₁₀₀ und ψ₂₁₀ als Produkt. Figuren in drei Reglerstellungen gesehen. Vorschau bei
+  1300, 1000 und 760 Pixeln: nichts verkleinert. Gelernt: In einer Funktion der Figur sind Zuweisungen an
+  Hilfsgrößen nicht erlaubt (Fehler „Invalid left-hand side of assignment“) → verschachtelte Funktionen; die Achsen
+  der räumlichen Ansicht lassen sich mit `<< xAxis: << name: 'x' >>, … >>` benennen.
+- Stück 1 auf dem Pi angelegt 19:50 (eine Anmeldung, abgemeldet 204): `WASSERSTOFFATOM`, veröffentlicht,
+  30 `equationGuids`, `PHYSIK/QUANTENMECHANIK` Platz 4, Art `THEORY`. Von außen ohne Anmeldung angesehen: 27
+  Gleichungen sichtbar (3 im Aufklapper), alle drei Figuren gezeichnet, keine Fehler. **Stück 1 fertig.**
+- Stück 2 auf dem Pi 19:51 (eine Anmeldung, abgemeldet 204): Unterkapitel von `MATHE/ANALYSIS_ZWEI` angelegt,
+  `knowledge_section` ids 52 `TOPOLOGIE_UND_STETIGKEIT` „Topologie und Stetigkeit“, 53 `KURVEN_UND_KURVENINTEGRALE`,
+  54 `MEHRFACHINTEGRALE`, 55 `VEKTORANALYSIS`, 56 `GEWOEHNLICHE_DIFFERENTIALGLEICHUNGEN`; Reihenfolge mit einer
+  Anfrage gesetzt (`PUT /api/admin/knowledge-section/listing-position`, 200): 52, 50, 53, 54, 55, 56. Ohne
+  Anmeldung nachgelesen: Plätze 1 bis 6 stimmen. Die drei vorhandenen Seiten heißen damit 5.2.1 bis 5.2.3.
+  Neues Werkzeug `pi_gliederung.py` (anlegen und ordnen, neu startbar). **Stück 2 fertig 19:52.**
+- Stück 3, Seite „Norm und Metrik“ geschrieben und ohne Pi geprüft (19:56): 22 Gleichungen, 1 Aufklapper (Beweis der
+  Dreiecksungleichung über Cauchy und Schwarz), 2 Figuren (Dreiecksungleichung mit zwei ziehbaren Vektoren;
+  Einheitskreise der p-Normen mit Regler für p und ziehbarem Punkt mit seinen vier Normen). Nachgerechnet:
+  Beispiele, die Kette ‖·‖∞ ≤ ‖·‖₂ ≤ ‖·‖₁ ≤ n‖·‖∞ an 5000 Zufallsvektoren, p-Norm für p = 1, 2 und große p,
+  Kurve der Figur, beide Gegenbeispiele, diskrete Metrik. Figur 2 für p = 1, 2 und 8 gesehen. Vorschau bei 1300,
+  1000 und 760 Pixeln: nichts verkleinert.
+- Stück 3 auf dem Pi angelegt 19:56 (eine Anmeldung, abgemeldet 204): `NORM_UND_METRIK`, veröffentlicht,
+  22 `equationGuids`, `MATHE/ANALYSIS_ZWEI/TOPOLOGIE_UND_STETIGKEIT` Platz 1 (in der Übersicht also 5.1.1), Art
+  `THEORY`. Von außen ohne Anmeldung angesehen: 20 Gleichungen sichtbar (2 im Aufklapper), beide Figuren
+  gezeichnet, keine Fehler.
+- NICHT gesehen (alle drei Stücke): Regler und ziehbare Punkte auf dem Pi selbst bewegt (andere Stellungen nur im
+  Prüfer), die Nummern in der Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 19:57** (Stücke 1 bis 3). Der Auftrag „Analysis 2 von vorn füllen“ läuft weiter; als Nächstes im
+  Unterkapitel „Topologie und Stetigkeit“: „Offene und abgeschlossene Mengen“, dann „Folgen und Kompaktheit im ℝⁿ“,
+  dann „Stetigkeit in mehreren Veränderlichen“, dann eine Übungsseite.
+
+## 2026-11-29 19:33 – Seite „Kugelflächenfunktionen“; Frage zu Analysis 2
+
+- Ansage: „ja mach diese punkte! warst du eigentlich ernsthaft schon fertig mit analysis 2“ (auf meinen Vorschlag:
+  „Als Nächstes würde ich „Kugelflächenfunktionen“ schreiben: die θ-Gleichung lösen, die Funktionen für ℓ = 0, 1, 2
+  angeben und sie als drehbare räumliche Figuren zeigen. Das sind dann schon die Formen der s-, p- und d-Orbitale.“)
+- Zur Frage (sofort beantwortet): Nein. In Analysis 2 stehen nur ein Unterkapitel und drei Seiten (das Stück um die
+  Jacobi-Matrix). Der Rest der Gliederung ist nicht angelegt; das habe ich in den Berichten nicht deutlich genug
+  gesagt. Am Ende dieser Runde: Vorschlag für die Gliederung von Analysis 2 vorlegen, er entscheidet.
+- Plan Seite `KUGELFLAECHENFUNKTIONEN` in `PHYSIK/QUANTENMECHANIK`, Platz 3, Art Theorie:
+  (1) θ-Gleichung mit x = cos θ zur Legendre-Gleichung umformen, jede Umformung einzeln; (2) Potenzreihenansatz,
+  Rekursion, Abbruch nur für ganzes ℓ (Bedingung an den Polen), Legendre-Polynome mit Figur; (3) m ≠ 0: zugeordnete
+  Legendre-Funktionen, warum |m| ≤ ℓ; (4) die Funktionen für ℓ = 0, 1, 2 mit Normierung (eine vorgerechnet),
+  Eigenwerte von L² und L_z; (5) räumliche Figuren: |Y|² je Richtung (Auswahl per Regler) und die reellen
+  Kombinationen p_x, p_y, p_z und die d-Formen mit Vorzeichen in zwei Farben; (6) Probe für Y₂₀ zum Aufklappen.
+  Vorher prüfen: Läuft eine räumliche Gitterfläche mit einem Regler mit? Dafür im Prüfer den Regler per Skript
+  verstellen (bisher zeigt das Prüfbild nur die Startstellung).
+- Prüfer erweitert (19:39): `pruefe_figuren` verstellt mit `REGLER="Figur:Regler=Wert,…"` vor dem Bild die Regler (über
+  `setValue` am Zeichenbrett). Probe: Eine räumliche Gitterfläche, deren Radius von einem Regler abhängt, läuft mit
+  (Kugel → Hantel → Ring). Damit lassen sich ab jetzt auch andere Reglerstellungen ansehen, nicht nur der Start.
+- Seite geschrieben und ohne Pi geprüft: 30 Gleichungen, 1 Aufklapper, 3 Figuren (Legendre-Polynome mit Regler für ℓ;
+  |Y|² je Richtung mit Reglern für ℓ und |m|; reelle Kombinationen p und d in zwei Farben). Nachgerechnet:
+  Normierung und Orthogonalität aller neun Funktionen bis ℓ = 2, Λ Y = −ℓ(ℓ+1) Y und L_z Y = m Y für alle neun,
+  Rekursion (ℓ = 2 und 3), P₀ bis P₄ in der Legendre-Gleichung, zugeordnete Funktionen, Umrechnung der Ableitung,
+  p_x und p_y als reelle Kombinationen. Figuren in drei Reglerstellungen gesehen (ℓ = 2, 3, 4; (1,0), (2,1), (1,1)
+  mit Hinweis bei zu großem |m|; p_x, d_z², d_xy). Vorschau bei 1300, 1000 und 760 Pixeln: nichts verkleinert.
+- Auf dem Pi angelegt 19:39 (eine Anmeldung, abgemeldet 204): `KUGELFLAECHENFUNKTIONEN`, veröffentlicht,
+  30 `equationGuids`, `PHYSIK/QUANTENMECHANIK` Platz 3, Art `THEORY`.
+- Von außen ohne Anmeldung angesehen (Firefox ohne Fenster, 1300 Pixel): 27 Gleichungen sichtbar (3 im zugeklappten
+  Aufklapper), alle drei Figuren gezeichnet, keine Fehler. NICHT gesehen: die Regler auf dem Pi bewegt (die anderen
+  Stellungen nur im Prüfer, mit denselben Einstellungen des Zeichenbretts), die Nummer 3.3 in der Übersicht, wie
+  flüssig sich die beiden räumlichen Figuren auf einem Handy drehen, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regeln
+  `knowledge-base-module` und `page-tools-durable-copy`, Kopie der Werkzeuge. Vorgemerkt, nicht committet.
+- Dem Nutzer vorgelegt: was in Analysis 2 fehlt, als Vorschlag für die Gliederung; zwei Rückfragen (Gliederung so
+  anlegen? erst Wasserstoffatom oder erst Analysis 2?). Antwort steht aus.
+- **Fertig 19:40.**
+
+## 2026-11-29 19:25 – Seite „Schrödinger-Gleichung in Kugelkoordinaten“
+
+- Ansage: „mach“ (auf meinen Vorschlag: „Als Nächstes würde ich „Schrödinger-Gleichung in Kugelkoordinaten“
+  schreiben: den Laplace-Operator in Kugelkoordinaten und die Trennung in Radial- und Winkelteil. Daraus fallen
+  danach die Kugelflächenfunktionen heraus.“)
+- Plan: `SCHROEDINGER_GLEICHUNG_IN_KUGELKOORDINATEN` in `PHYSIK/QUANTENMECHANIK`, Platz 2, Art Theorie.
+  Inhalt: (1) Laplace-Operator in Kugelkoordinaten aus den Längen 1, r, r sin θ der Seite „Zylinder- und
+  Kugelkoordinaten“, jeder der drei Beiträge einzeln, zwei Proben (r² und z); (2) Winkelteil Λ abspalten, Ansatz
+  ψ = R(r)·Y(θ, φ), jede Umformung einzeln bis „links nur r, rechts nur Winkel“, Trennkonstante ℓ(ℓ+1);
+  Winkelgleichung als Eigenwertgleichung, Radialgleichung mit Zentrifugalterm; (3) Winkelteil noch einmal trennen:
+  Φ = e^{imφ}, m ganzzahlig, weil sich die Welle um die Achse schließen muss (Figur: Welle auf dem Kreis mit Regler
+  für m, auch für nicht erlaubte Werte), θ-Gleichung als Ausgangspunkt der nächsten Seite; Probe mit Y = cos θ.
+  Die Masse heißt auf dieser Seite μ, weil m die Quantenzahl wird.
+- Seite geschrieben und ohne Pi geprüft (19:29): 25 Gleichungen, 1 Figur (cos(mφ) um einen Kreis aufgetragen, Regler für
+  m in Viertelschritten; bei ganzen Zahlen „schließt sich“, sonst roter Sprung bei φ = 0; beide Fälle im Prüfbild
+  gesehen). Nachgerechnet: die Formel für Δ in Kugelkoordinaten gegen die kartesische an einer beliebigen Funktion,
+  beide Proben (r² → 6, z → 0), die getrennten Gleichungen an einer bekannten Lösung (2p-Zustand im
+  Coulomb-Potential: beide Seiten = 2, Radialgleichung in beiden Formen, die Gleichung im Raum), Trennung der
+  Winkel an Θ = sin θ, Φ = e^{iφ}, Λ cos θ = −2 cos θ. In der Vorschau zuerst zwei Zeilen bei 760 Pixeln verkleinert
+  (Beiträge von r und φ mit Begründung daneben, 0,85 und 0,90) → über zwei Zeilen gesetzt, Begründung in den Text;
+  danach bei 1300, 1000 und 760 Pixeln nichts verkleinert.
+- Auf dem Pi angelegt 19:29 (eine Anmeldung, abgemeldet 204): `SCHROEDINGER_GLEICHUNG_IN_KUGELKOORDINATEN`,
+  veröffentlicht, 25 `equationGuids`, `PHYSIK/QUANTENMECHANIK` Platz 2, Art `THEORY`.
+- Von außen ohne Anmeldung angesehen (Firefox ohne Fenster, 1300 Pixel): 25 Gleichungen, Figur gezeichnet, keine
+  Fehler. NICHT gesehen: die Nummer 3.2 in der Übersicht, den Regler der Figur auf dem Pi bewegt, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 19:30.** Als Richtung: „Kugelflächenfunktionen“ (θ-Gleichung lösen, Y für ℓ = 0, 1, 2, Bilder als
+  räumliche Figur), dann „Wasserstoffatom“ (Radialgleichung, Energien, Orbitale).
+
+## 2026-11-29 19:07 – Physik: Kapitel „Quantenmechanik“, Seite „Schrödinger-Gleichung als Eigenwertgleichung“
+
+- Ansage: „ja mach“ (auf meinen Vorschlag: „Als Nächstes würde ich in Physik das Kapitel „Quantenmechanik“ anlegen und
+  die erste Seite schreiben: „Schrödinger-Gleichung als Eigenwertgleichung“. Sie schließt direkt an deine
+  Eigenwert-Seiten aus der Linearen Algebra an.“)
+- Stand vorher: Arbeitsordner da, Git `e131ab4`, vier Doku-Dateien vorgemerkt, Pi erreichbar. In Physik liegen die
+  Seiten bisher direkt im Kapitel (keine Unterkapitel); so auch hier.
+- Plan: Kapitel `QUANTENMECHANIK` „Quantenmechanik“ in `PHYSIK` (ohne Unterkapitel, nur das nächste Stück). Seite
+  `SCHROEDINGER_GLEICHUNG_ALS_EIGENWERTGLEICHUNG`, Art Theorie: Wellenfunktion und Wahrscheinlichkeit; Operatoren
+  (Ort, Impuls, ebene Welle als Eigenfunktion des Impulses); Hamilton-Operator aus der Energie; von der
+  zeitabhängigen zur stationären Gleichung Ĥψ = Eψ (jede Umformung einzeln); Gegenüberstellung mit A·v = λ·v;
+  Rechenbeispiel unendlich hoher Potentialtopf (Randbedingungen → nur bestimmte Energien, Normierung, Zahlenwert
+  für ein Elektron); was die Lineare Algebra dazu sagt (reelle Eigenwerte, senkrechte Eigenfunktionen,
+  Überlagerung); Ausblick drei Dimensionen. Figur: ψₙ und |ψₙ|² mit Regler für n, daneben die Energiestufen.
+  Schreiben, ohne Pi prüfen (Formeln, Figur, Zahlen, Messen bei 1300/1000/760), anlegen, von außen ansehen.
+- Seite geschrieben und ohne Pi geprüft (19:11): 29 Gleichungen, 1 Aufklapper, 1 Figur (Potentialtopf mit Regler für n:
+  ψ und |ψ|², daneben die Energiestufen 1, 4, 9, … mal E₁). Nachgerechnet: E₁ = 6,025 · 10⁻²⁰ J = 0,376 eV für ein
+  Elektron in 1 nm, Übergang 2 → 1 mit 1,128 eV und 1099 nm; Normierung und Orthogonalität numerisch; −ψ″ = k²ψ;
+  Impulsoperator auf die ebene Welle; Produktformel der Sinus. In der Vorschau zuerst eine Zeile bei 760 Pixeln auf
+  0,98 verkleinert (Eigenwertgleichung kurz und ausgeschrieben nebeneinander) → in zwei Gleichungen geteilt; danach
+  bei 1300, 1000 und 760 Pixeln nichts verkleinert.
+- Auf dem Pi angelegt 19:11 (eine Anmeldung, abgemeldet 204): Kapitel `PHYSIK/QUANTENMECHANIK` „Quantenmechanik“
+  (`knowledge_section` id 51, Platz 3), Seite `SCHROEDINGER_GLEICHUNG_ALS_EIGENWERTGLEICHUNG` direkt im Kapitel,
+  veröffentlicht, 29 `equationGuids`, Platz 1, Art `THEORY`.
+- Von außen ohne Anmeldung angesehen (Firefox ohne Fenster, 1300 Pixel): in `/wissen/physik` steht „3
+  Quantenmechanik“ mit „3.1 Schrödinger-Gleichung als Eigenwertgleichung“ und dem Symbol für Theorie; die Seite
+  zeichnet 28 Gleichungen (die 29. im zugeklappten Aufklapper) und die Figur, keine Fehler. NICHT gesehen: den Regler
+  der Figur bewegt (im Prüfbild nur n = 1), Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 19:14.** Als Richtung: Laplace-Operator in Kugelkoordinaten und Trennung der Schrödinger-Gleichung in
+  Radial- und Winkelteil, dann Kugelflächenfunktionen, dann Wasserstoffatom und Orbitale.
+
+## 2026-11-29 18:56 – Seite „Zylinder- und Kugelkoordinaten“
+
+- Ansage: „weiter“ (auf meinen Vorschlag: „Als Nächstes würde ich „Zylinder- und Kugelkoordinaten“ schreiben, in
+  Mathe → Grundlagen → Koordinaten hinter „Koordinatentransformation“, mit räumlicher Figur. Das ist der erste
+  Schritt auf deinem Weg zu den Orbitalen.“)
+- Stand vorher: Arbeitsordner da (Laptop seit 18:38 an), Git `e131ab4`, drei Doku-Dateien vorgemerkt, Pi erreichbar.
+- Plan: `ZYLINDER_UND_KUGELKOORDINATEN` in `MATHE/GRUNDLAGEN/KOORDINATEN`, Art Theorie, Platz 2. Inhalt: wozu,
+  Zylinderkoordinaten (Abstand von der Achse als ρ, damit er sich vom r der Kugel unterscheidet), Kugelkoordinaten
+  in der Schreibweise der Physik (θ von der z-Achse, φ in der x-y-Ebene; dieselbe wie auf „Jacobi-Matrix“),
+  Umrechnen in beide Richtungen mit Beispielen, Volumenelemente mit Kugelvolumen und Kugeloberfläche, die
+  Einheitsvektoren am Punkt (Spalten der Jacobi-Matrix, auf Länge 1 gebracht; gebraucht für Gradient und
+  Laplace-Operator auf dem Weg zur Schrödinger-Gleichung), typische Fehler. Figuren räumlich mit Reglern.
+  Schreiben, ohne Pi prüfen (Formeln, Figuren, Zahlen, Messen bei 1300/1000/760), anlegen, von außen ansehen.
+- Seite geschrieben und ohne Pi geprüft (19:02): 16 Gleichungen, 3 räumliche Figuren mit Reglern (Zylinderkoordinaten
+  mit ρ, φ, z; Kugelkoordinaten mit r, θ, φ samt Schatten, Längen- und Breitenkreis; Einheitsvektoren als drei
+  Pfeile am Punkt auf einer Gitterkugel). Nachgerechnet: beide Umrechnungsbeispiele ((−1, 1, 2) → φ = 135°;
+  (1, 1, √2) → r = 2, θ = φ = 45°), Einheitsvektoren senkrecht und Länge 1, e_r × e_θ = e_φ, Spaltenlängen 1, r,
+  r sin θ, die drei Integrale numerisch. In der Vorschau bei 1300, 1000 und 760 Pixeln keine Zeile verkleinert.
+  Anschluss an „Koordinatentransformation“ über die GUID ihrer Gleichung „x = r cos φ“ (die Seite stammt aus einem
+  älteren Lauf, ihr Skript gibt es nicht mehr).
+- Auf dem Pi angelegt 19:02 (eine Anmeldung, abgemeldet 204): `ZYLINDER_UND_KUGELKOORDINATEN`, veröffentlicht,
+  16 `equationGuids`, Unterkapitel `KOORDINATEN` Platz 2 (hinter „Koordinatentransformation“), Art `THEORY`.
+- Von außen ohne Anmeldung angesehen (Firefox ohne Fenster, 1300 Pixel): 16 Gleichungen, alle drei Figuren
+  gezeichnet, keine Fehler; der Verweis auf „Koordinatentransformation“ steht als Link da. NICHT gesehen: die Nummer
+  1.2.2 in der Übersicht, das Drehen der Figuren mit der Maus und das Ziehen der Regler (im Prüfbild nur die
+  Startstellung), Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/blockcontent.md`, Regel
+  `knowledge-base-module`, Kopie der Werkzeuge. Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 19:04.** Als Richtung: Physik → „Quantenmechanik“ (Schrödinger-Gleichung als Eigenwertgleichung usw.); das
+  Kapitel ist nicht angelegt.
+
+## 2026-11-29 18:42 – Übungsseite zu partiellen Ableitungen und Jacobi-Matrix
+
+- Ansage: „is gepusht mach weiter“ (auf meinen Vorschlag: „Als Nächstes würde ich die Übungsseite zu beiden Seiten
+  schreiben („Übungen: Partielle Ableitungen und Jacobi-Matrix“, mit Ansatz und Lösung zum Aufklappen wie bei der
+  Linearen Algebra).“)
+- Gepusht ist `e131ab4` („solrmapping16“): gegenüber dem Stand auf dem Pi (`707205d`) nur vier Doku-Dateien, kein
+  Code. Also KEIN Bau auf dem Pi.
+- **Vorgefunden 18:42: Der Laptop war neu gestartet (4 Minuten an), der Arbeitsordner unter `/tmp` leer.** Alle
+  Werkzeuge zum Schreiben und Prüfen der Seiten waren weg (Helfer, Prüfer für Formeln und Figuren, Vorschau,
+  Anmeldung am Pi, Pflege-Skript). Pi und Repo sind davon nicht berührt.
+- Wiederhergestellt 18:45 aus dem Mitschnitt der Sitzung (letzte Fassung jeder Datei, spätere Nachbesserungen erneut
+  angewendet). Beleg: Die beiden Seiten von heute neu erzeugt, ihr Inhalt ist Zeichen für Zeichen der auf dem Pi.
+  NICHT wiederhergestellt: die Skripte der älteren Seiten (ihr Inhalt steht auf dem Pi; eine spätere Änderung geht
+  vom Inhalt auf dem Pi aus) und das nachgestellte Backend für die Verwaltung (bei Bedarf aus dem Mitschnitt).
+- Damit das nicht wieder passiert: Kopie der Werkzeuge dauerhaft unter `~/.local/share/gebieter9k-werkzeuge`
+  (`tools`, `pi-bau`, `rettung`), außerhalb des Repos, ohne geheime Werte; nach jeder Änderung an einem Werkzeug
+  nachziehen. Regel `page-tools-durable-copy`.
+- Plan: `UEBUNGEN_PARTIELLE_ABLEITUNGEN_UND_JACOBI_MATRIX` „Übungen: Partielle Ableitungen und Jacobi-Matrix“ im
+  Unterkapitel `MEHRDIMENSIONALE_DIFFERENTIALRECHNUNG`, Art Übung (zum ersten Mal gleich beim Anlegen gesetzt),
+  Platz 3. Aufgaben selbst geschrieben, je mit Ansatz und Lösung zum Aufklappen: partielle Ableitungen rechnen,
+  Gradient und Richtungsableitung, zweite Ableitungen, Jacobi-Matrix aufstellen und auswerten, lineare Näherung,
+  Kettenregel, Funktionaldeterminante (Zylinder- und Kugelkoordinaten), Umkehrbarkeit. Jede Lösung nachrechnen,
+  bei 1300/1000/760 Pixeln messen, anlegen, von außen ansehen.
+- Seite geschrieben und ohne Pi geprüft (18:52): 16 Aufgaben in sieben Typen, 47 Gleichungen, 32 Aufklapper, keine
+  Formelfehler. Alle 16 Lösungen numerisch nachgerechnet (Ableitungen über Differenzenquotienten, Näherungen gegen
+  die genauen Werte, Determinante der Kugelkoordinaten samt beiden Unterdeterminanten). In der Vorschau zuerst eine
+  Zeile bei 760 Pixeln verkleinert (Matrix der Kugelkoordinaten, 0,75) → als Ganzes gesetzt; danach bei 1300, 1000
+  und 760 Pixeln nichts verkleinert. Helfer `write_page` kann jetzt die Art der Seite mitgeben.
+- Auf dem Pi angelegt 18:52 (eine Anmeldung, abgemeldet 204): `UEBUNGEN_PARTIELLE_ABLEITUNGEN_UND_JACOBI_MATRIX`,
+  veröffentlicht, 47 `equationGuids`, Platz 3, Art `EXERCISE` gleich beim Anlegen mitgegeben und so gespeichert
+  (das Anlegen mit Art war bis jetzt ungeprüft; die Vorgabe `THEORY` hatte sich um 17:36 gezeigt).
+- Von außen ohne Anmeldung angesehen (Firefox ohne Fenster, 1300 Pixel): Seite zeichnet, 15 Gleichungen der
+  Aufgabenstellungen sichtbar, die übrigen in den zugeklappten Aufklappern, keine Fehler. NICHT gesehen: das Symbol
+  „Übung“ und die Nummer 5.1.3 in der Übersicht, Handy, Chrome.
+- Nachgezogen: `docu/setup.md`, `docu/konzept-wissensdatenbank.md`, `docu/solr-cores/KNOWLEDGE.md`, Regeln
+  `knowledge-base-module` und `page-tools-durable-copy` (neu). Vorgemerkt mit `git add -A code docu`, nicht committet.
+- **Fertig 18:53.**
+
 ## 2026-11-29 17:24 – Analysis 2: Partielle Ableitungen und Jacobi-Matrix (zwei Seiten)
 
 - Ansage: „weiter“ (auf meinen Vorschlag von 17:22: „Als Nächstes würde ich die Jacobi-Matrix angehen: ein neues

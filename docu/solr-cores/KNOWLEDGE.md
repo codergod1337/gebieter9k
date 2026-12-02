@@ -45,7 +45,32 @@ Stand 2026-11-27 (`solr_field` ids 44–61 und 62 für `equationGuids`, dazu die
 | 19 | `equationGuids` | STRING | ja | ja | ja | ja |  |  |  |  | -1 | ANY | Gleichungen | Die GUIDs der Gleichungen im Inhalt der Seite, je Gleichung ein Wert. Setzt das Backend aus dem Inhalt, bei jedem Anlegen und bei jeder Änderung des Inhalts. Damit löst man zu einer Gleichung ihre Seite auf. |
 | 20 | `pageKind` | STRING | ja | ja |  | ja |  |  |  | ja | -1 | ANY | Art | Art der Seite: THEORY (Theorie) oder EXERCISE (Übung); ohne Wert gilt die Seite als Theorie. Jede Art hat überall dasselbe Symbol. Angelegt am 2026-11-29 (`solr_field` id 63). |
 
-Später, eigener Gang (Nutzer): die aus `content` aufbereiteten Schlagwörter für die Suche als eigenes Feld, das nur das Backend setzt.
+Geplant als Zeile 21, gebaut am 2026-12-02 (im Code, auf dem Pi noch nicht angelegt): `searchText`, TEXT_SUCHE, indexiert,
+gespeichert (für die Ausschnitte), nicht mehrwertig, nicht vom Client, Suchgewicht 1, „Wer liest“ leer (nur Backend),
+Anzeigename „Text für die Suche“. Das Backend setzt es aus `content` (siehe „Suche“). Dazu sollen die Schlagwörter
+(`tags`) den Ngram-Zwilling bekommen, damit auch ein Teil eines Schlagworts trifft. Reihenfolge auf dem Pi: erst die
+Felder im Solr-Manager, dann das neue Backend, sonst scheitert jedes Speichern einer Seite an einem unbekannten Feld.
+
+## Suche (`searchText`, `POST /api/share/knowledge-page/search`)
+
+Vorgabe des Nutzers (2026-12-02): „wir brauchen ein suchmodul auf der wissens hauptseite“.
+
+- Das Backend liest beim Anlegen und bei jeder Änderung des Inhalts den Text aller Elemente aus `content`: Titel von
+  ContentBoxen und Aufklappern, Texte von Absätzen, Überschriften und Hinweisen, Punkte von Listen, je Stück eine Zeile
+  ([`KnowledgeContentReader.readSearchText`](../../code/backend/src/main/java/de/gebiter/knowledge/KnowledgeContentReader.java)).
+  Formeln (`$…$`) werden zu „…“, Verweise auf Gleichungen und Fettdruck fallen weg, Links bleiben mit ihrem Text.
+  Gleichungen und Figuren tragen nichts bei. Muster und Schlüssel stehen in `gebiter.knowledge.content.*`.
+- Gesucht wird über den gemeinsamen Baustein aller Kerne ([`SolrSearchService`](../../code/backend/src/main/java/de/gebiter/solr/service/SolrSearchService.java),
+  siehe [README](README.md)): edismax über die Felder mit Suchgewicht (title 5, tags 4, summary 3, wtf 2, searchText 1),
+  alle Wörter müssen treffen; nur veröffentlichte Seiten der genannten Sprache.
+- Antwort `KnowledgePageSearchResult`: `foundCount` und `hits` (höchstens 50, beste zuerst), je Treffer die Seite ohne
+  Inhalt (`fieldValuesByFieldName`, nach „Wer liest“) und `highlightsByFieldName`: je Feld mit Fundstelle ein
+  Ausschnitt aus `title`, `summary` oder `searchText`, jede Fundstelle zwischen U+0002 und U+0003.
+- Beispiel: `{"language": "de", "searchText": "Brewster Winkel"}` →
+  `{"foundCount": 4, "hits": [{"fieldValuesByFieldName": {"title": "Polarisation, Fresnel-Formeln und Brewster-Winkel", …},
+  "highlightsByFieldName": {"title": "Polarisation, Fresnel-Formeln und \u0002Brewster\u0003-\u0002Winkel\u0003", …}}, …]}`.
+- Bestehende Seiten bekommen `searchText`, sobald man sie einmal mit ihrem Inhalt speichert (`PUT /api/admin/knowledge-page`
+  mit unverändertem `content`).
 
 ## Beispiel-Dokument
 
@@ -103,6 +128,7 @@ Vorgabe des Nutzers (2026-11-27): „stelle dann auch sicher dass eine seite als
 | GET | `/api/share/knowledge-page/field-name-set` | [`KnowledgePageShareController.getKnowledgeSolrFieldNameSet`](../../code/backend/src/main/java/de/gebiter/knowledge/controller/KnowledgePageShareController.java) | `KnowledgeSolrFieldNameSet`: wie die Felder heißen |
 | GET | `/api/share/knowledge-page/{knowledgePageId}` | `KnowledgePageShareController.getPublishedKnowledgePage` | eine veröffentlichte Seite samt Inhalt |
 | POST | `/api/share/knowledge-page/resolve` | `KnowledgePageShareController.resolvePublishedKnowledgePages` | `KnowledgePageResolveRequest`, Liste der veröffentlichten Seiten ohne Inhalt |
+| POST | `/api/share/knowledge-page/search` | `KnowledgePageShareController.searchPublishedKnowledgePages` | `KnowledgePageSearchRequest` (`{"language": "de", "searchText": "…"}`), zurück `KnowledgePageSearchResult` (siehe „Suche“) |
 
 `/api/admin/**` nur für ADMIN, `/api/share/**` ohne Token. Auflösen: exakte Sollwerte (`language`, `rubricKey`, `chapterKey`, `subChapterKey`, `pageKey`, `equationGuid`), ein fehlender Wert filtert nicht; sortiert nach `listingPosition` (der Platz zählt je Kapitel und Unterkapitel; eine Liste über mehrere davon ordnet der Client nach der Gliederung), höchstens `gebiter.knowledge.resolve-max-rows`. Platz leer oder kleiner als 1: 400. Antworten bei Fehlern: fehlender oder unpassender Wert, unbekanntes Kapitel, kein JSON 400; unbekannte id bzw. für Besucher nicht veröffentlicht 404; `pageKey` im Kapitel vergeben 409; Solr nicht erreichbar 503.
 
@@ -115,6 +141,9 @@ Beispiele: Anlegen `{"fieldValuesByFieldName": {"language": "de", "rubricKey": "
 - [`knowledge/service/KnowledgePageSectionKeyService.java`](../../code/backend/src/main/java/de/gebiter/knowledge/service/KnowledgePageSectionKeyService.java): `changeSectionKeyOfKnowledgePages` (ruft nur der `KnowledgeSectionService`)
 - [`knowledge/model/KnowledgePageStatus.java`](../../code/backend/src/main/java/de/gebiter/knowledge/model/KnowledgePageStatus.java), [`knowledge/model/KnowledgePageKind.java`](../../code/backend/src/main/java/de/gebiter/knowledge/model/KnowledgePageKind.java), DTOs [`NewKnowledgePage`](../../code/backend/src/main/java/de/gebiter/knowledge/dto/NewKnowledgePage.java), [`KnowledgePageChangeRequest`](../../code/backend/src/main/java/de/gebiter/knowledge/dto/KnowledgePageChangeRequest.java), [`KnowledgePageResolveRequest`](../../code/backend/src/main/java/de/gebiter/knowledge/dto/KnowledgePageResolveRequest.java), [`KnowledgeSolrFieldNameSet`](../../code/backend/src/main/java/de/gebiter/knowledge/dto/KnowledgeSolrFieldNameSet.java)
 - `application.yaml`: `gebiter.knowledge.*` (Kern, Fassung des Formats, Grenzen, Feldnamen), `gebiter.solr.reader-any-key`
+- Suche (seit 2026-12-02): `KnowledgePageService.searchPublishedKnowledgePages`, Records `KnowledgePageSearchRequest`,
+  `KnowledgePageSearchHit`, `KnowledgePageSearchResult` ([`knowledge/dto/`](../../code/backend/src/main/java/de/gebiter/knowledge/dto/)),
+  `KnowledgeContentReader.readSearchText`
 
 ## Verwendung im Frontend
 
@@ -133,6 +162,15 @@ Beispiele: Anlegen `{"fieldValuesByFieldName": {"language": "de", "rubricKey": "
 - Ordnen direkt in der Wissensdatenbank (seit 2026-11-29, nur für den Admin; Nutzer: „ich kann aber immer noch keine seiten bzw kapitel in der wissensdantenbank erschieben“): In den Übersichten unter `/wissen` haben Kapitel, Unterkapitel und Seiten für den Admin links einen Griff; Besucher und andere User sehen keinen. Gebaut aus den globalen Bausteinen ([`SortableArea`](../../code/frontend/src/components/SortableArea.tsx), [`useSortableItem`](../../code/frontend/src/components/useSortableItem.tsx), [`useListingOrder`](../../code/frontend/src/components/useListingOrder.ts)): Beim Ziehen rücken die anderen Stücke beiseite, das gezogene ist hervorgehoben. [`Knowledge.tsx`](../../code/frontend/src/knowledge/Knowledge.tsx) gibt `mayReorder` (Admin) und `reloadKnowledgeBase` mit. Seiten: [`KnowledgePageList.tsx`](../../code/frontend/src/knowledge/KnowledgePageList.tsx) (`saveKnowledgePageOrder`) mit [`KnowledgePageEntry.tsx`](../../code/frontend/src/knowledge/KnowledgePageEntry.tsx); die gezogene Seite bekommt über `changeKnowledgePage` den gespeicherten Platz der Seite, an deren Stelle sie gezogen wurde (so zählen Entwürfe mit, die beim Lesen nicht zu sehen sind). Eine Seite lässt sich nur innerhalb ihrer Liste ziehen, nicht in ein anderes Unterkapitel. Unterkapitel: [`KnowledgeChapterBox.tsx`](../../code/frontend/src/knowledge/KnowledgeChapterBox.tsx) (`saveKnowledgeSubChapterOrder`) mit [`KnowledgeSubChapterSection.tsx`](../../code/frontend/src/knowledge/KnowledgeSubChapterSection.tsx); geschickt werden ALLE Unterkapitel des Kapitels, auch die ohne Seite, die beim Lesen fehlen: Das gezogene kommt hinter das, das jetzt sichtbar vor ihm steht. Kapitel: [`KnowledgeChapterList.tsx`](../../code/frontend/src/knowledge/KnowledgeChapterList.tsx) (`saveKnowledgeChapterOrder`), der Griff steht vor dem Titel der ContentBox (`titlePrefix` der globalen [`ContentBox`](../../code/frontend/src/components/ContentBox.tsx)). Derselbe Stand lässt sich weiter im Wissensmanager, Reiter „Gliederung“, ordnen (dort auch Unterkapitel ohne Seiten und Seiten in jedem Status).
 - Reiter „Seiten“ (seit 2026-11-29): die Liste aller Seiten ist nach der Gliederung geordnet (Rubrik, Kapitel, Seiten direkt im Kapitel, Unterkapitel, Platz), [`sortKnowledgePagesByOutline.ts`](../../code/frontend/src/knowledgemanager/page/sortKnowledgePagesByOutline.ts); der Platz allein zählt nur je Kapitel und Unterkapitel.
 - Noch NICHT gebaut: eine Seite in ein anderes Kapitel verschieben (das Backend kann es, im Editor fehlt das Feld).
+- Hauptseite mit Suche (seit 2026-12-02, Nutzer: „im frontend musst du wissensdatenbank noch verlinken, denn wir
+  brauchen ein suchmodul auf der wissens hauptseite“): „Wissensdatenbank“ im Subheader ist der Link auf `/wissen`
+  ([`Knowledge.tsx`](../../code/frontend/src/knowledge/Knowledge.tsx)); dort
+  [`KnowledgeStartPage.tsx`](../../code/frontend/src/knowledge/KnowledgeStartPage.tsx): Suchfeld, Suchtext in der Adresse
+  (`?q=…`, `useUrlTextParam`), ohne Suchtext Kacheln der Rubriken, mit Suchtext die Treffer
+  ([`KnowledgeSearchHitList.tsx`](../../code/frontend/src/knowledge/KnowledgeSearchHitList.tsx): Art, Titel, Rubrik ›
+  Kapitel, Ausschnitt; Origin „Suche“), geladen über `useCachedLoadedData('KNOWLEDGE_SEARCH', …)` und
+  `searchPublishedKnowledgePages` in `useKnowledgePage.ts`. Global: [`components/HighlightSnippet.tsx`](../../code/frontend/src/components/HighlightSnippet.tsx)
+  und [`solr/solrSearchHighlight.ts`](../../code/frontend/src/solr/solrSearchHighlight.ts) (Markierzeichen).
 
 ## Format des Inhalts (`content`, Fassung 2)
 
@@ -142,7 +180,7 @@ Der Inhalt ist das allgemeine Format der Plattform für Inhalte aus Elementen (n
 
 2026-11-29, Art der Seite, auf dem Laptop: Backend `clean compile` ohne Fehler (kein Kontextstart; der neue YAML-Schlüssel `gebiter.knowledge.field.page-kind` und sein `@Value` von Hand abgeglichen), Typprüfung und Bau des Frontends ohne Fehler. Im Firefox ohne Fenster gegen das nachgestellte Backend (Kopie der 33 Seiten vom Pi, die sieben Übungsseiten nur in der Kopie als `EXERCISE` markiert): `/wissen/mathe` mit 7 Symbolen „Übung“ und 24 „Theorie“, z. B. vor „4.7.5 Übungen: Eigenwerte und Diagonalisieren“; Reiter „Seiten“ 7 und 26; Box „Seiten“ in „Eigenwerte“ 2 und 7; im Editor in der Zeile „Art“ von Theorie auf Übung gestellt → `PUT /api/admin/knowledge-page` mit `{"pageKind": "EXERCISE"}`, Symbol wechselt. NICHT geprüft: das echte Backend (Feld gibt es im Kern noch nicht), das Anlegen einer Seite mit Art, Handy, Chrome.
 
-2026-11-29, 17:19 bis 17:22, auf dem Pi (Stand `707205d`, gebaut 17:20): Feld `pageKind` über `POST /api/admin/solr-field` angelegt (201, id 63); beim Start des neuen Backends „Solr-Abgleich KNOWLEDGE: 24 Felder in Solr, 0 neu“ (Solr kannte das Feld schon seit dem Anlegen). Unter dem Konto des Nutzers: `PUT /api/admin/knowledge-page` mit `{"pageKind": "QUATSCH"}` → 400 „Die Art QUATSCH einer Seite gibt es nicht.“; die sieben Übungsseiten auf `EXERCISE` gestellt (je 200), danach beim Auflösen 7 Seiten mit `EXERCISE`, 26 ohne Feld. Von außen ohne Anmeldung im Firefox ohne Fenster: `/wissen/mathe` 7 Symbole „Übung“ (2.1.3, 2.8.4, 4.4.3, 4.5.2, 4.6.2, 4.7.5, 4.7.9) und 24 „Theorie“, `/wissen/physik` 2 „Theorie“, keine Griffe. NICHT geprüft: eine Seite mit Art neu anlegen, die Zeile „Art“ im Editor am echten Pi, Handy, Chrome.
+2026-11-29, 17:19 bis 17:22, auf dem Pi (Stand `707205d`, gebaut 17:20): Feld `pageKind` über `POST /api/admin/solr-field` angelegt (201, id 63); beim Start des neuen Backends „Solr-Abgleich KNOWLEDGE: 24 Felder in Solr, 0 neu“ (Solr kannte das Feld schon seit dem Anlegen). Unter dem Konto des Nutzers: `PUT /api/admin/knowledge-page` mit `{"pageKind": "QUATSCH"}` → 400 „Die Art QUATSCH einer Seite gibt es nicht.“; die sieben Übungsseiten auf `EXERCISE` gestellt (je 200), danach beim Auflösen 7 Seiten mit `EXERCISE`, 26 ohne Feld. Von außen ohne Anmeldung im Firefox ohne Fenster: `/wissen/mathe` 7 Symbole „Übung“ (2.1.3, 2.8.4, 4.4.3, 4.5.2, 4.6.2, 4.7.5, 4.7.9) und 24 „Theorie“, `/wissen/physik` 2 „Theorie“, keine Griffe. NICHT geprüft: die Zeile „Art“ im Editor am echten Pi, Handy, Chrome. Nachtrag 2026-11-29: Anlegen ohne Art (17:36, zwei Seiten) speichert `THEORY`; Anlegen mit `"pageKind": "EXERCISE"` (18:52) speichert `EXERCISE`; beides danach ohne Anmeldung gelesen.
 
 2026-11-29, 16:49, auf dem Pi (Stand `dac5ad3`, Frontend gebaut 16:48), Firefox ohne Fenster unter `/wissen/mathe`: ohne Anmeldung 0 Griffe; angemeldet unter dem Konto des Nutzers 42 Griffe. Mit der Maus am Griff: Unterkapitel „Vektorräume“ hinter „Lineare Abbildungen“ und zurück (Griff je nach 1,4 s wieder frei), Seite „Basis“ hinter „Koordinaten und Basiswechsel“ (im Kern nachgelesen), zurück über die Schnittstelle. Danach von außen nachgelesen: Reihenfolge wie vorher. NICHT geprüft: ein Kapitel am Pi in der Lese-Ansicht ziehen, Handy, Chrome.
 

@@ -1,7 +1,10 @@
 import type { KnowledgeSection } from './section/KnowledgeSection.ts'
 
-/** Der Einstieg der Wissensdatenbank, ohne Anmeldung erreichbar; er springt zur ersten Rubrik. */
+/** Die Hauptseite der Wissensdatenbank mit der Suche, ohne Anmeldung erreichbar. */
 export const KNOWLEDGE_PATH = '/wissen'
+
+/** Unter diesem Namen steht der Suchtext in der Adresse der Hauptseite, z. B. `/wissen?q=brewster` (wie die zentrale Suche). */
+export const KNOWLEDGE_SEARCH_PARAM = 'q'
 
 /**
  * Ein Key in der Adresse: klein geschrieben, der Unterstrich als Bindestrich, z. B. `ANALYSIS_EINS` → `analysis-eins`. Ein Key

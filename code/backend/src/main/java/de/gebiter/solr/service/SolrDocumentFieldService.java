@@ -129,6 +129,33 @@ public class SolrDocumentFieldService {
 		return resolvableSolrFieldNames;
 	}
 
+	/**
+	 * READ: Die Felder, die die Freitextsuche durchsucht, mit ihrem Suchgewicht, in der Reihenfolge der Feldtabelle:
+	 * indexierte Felder mit einem Gewicht ab 0 (−1, {@code gebiter.solr.search-weight.min}, heißt nicht durchsucht). Hat
+	 * ein Feld einen Ngram-Zwilling, steht er mit demselben Gewicht dahinter; so trifft auch ein Stück eines Wortes.
+	 * Gesucht wird über das Feld, nicht über sein Leserecht: Was ein Leser sehen darf, regeln die Filter der Abfrage.
+	 */
+	public Map<String, Integer> getSearchFieldWeights(String solrCoreKey) {
+		List<SolrField> solrFieldsOfCore = solrFieldService.getSolrFieldBySolrCoreKey(solrCoreKey);
+		int notSearchedWeight = solrConfig.searchWeightMin();
+		String ngramTwinSuffix = solrConfig.ngramTwinSuffix();
+		Map<String, Integer> searchFieldWeights = new LinkedHashMap<>();
+		for (SolrField solrField : solrFieldsOfCore) {
+			int searchWeight = solrField.getSearchWeight();
+			boolean searched = solrField.isIndexed() && searchWeight > notSearchedWeight;
+			if (!searched) {
+				continue;
+			}
+			String solrFieldName = solrField.getName();
+			searchFieldWeights.put(solrFieldName, searchWeight);
+			if (solrField.isNgramTwin()) {
+				String ngramTwinName = solrFieldName + ngramTwinSuffix;
+				searchFieldWeights.put(ngramTwinName, searchWeight);
+			}
+		}
+		return searchFieldWeights;
+	}
+
 	private Map<String, SolrField> getClientValueAcceptedSolrFieldsByName(String solrCoreKey) {
 		List<SolrField> solrFieldsOfCore = solrFieldService.getSolrFieldBySolrCoreKey(solrCoreKey);
 		Map<String, SolrField> clientValueAcceptedSolrFieldsByName = new LinkedHashMap<>();

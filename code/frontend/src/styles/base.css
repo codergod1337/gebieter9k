@@ -4562,6 +4562,35 @@
     min-width: 0;
   }
 
+  /* ===== Wissensdatenbank, Hauptseite /wissen: Suchfeld oben, darunter Kacheln der Rubriken oder die Treffer ===== */
+  .knowledge-search-input {
+    max-width: 40rem;
+    margin-bottom: 1rem;
+  }
+
+  .knowledge-search-hit-count {
+    margin-bottom: 0.5rem;
+  }
+
+  /* unter dem Titel eines Treffers: wo die Seite steht, klein; darunter der Ausschnitt um die Fundstelle */
+  .knowledge-search-hit-place {
+    font-size: 0.85rem;
+  }
+
+  .knowledge-search-hit-snippet {
+    margin-top: 0.15rem;
+    overflow-wrap: anywhere;
+  }
+
+  .knowledge-search-hits mark {
+    padding: 0;
+  }
+
+  /* „Wissensdatenbank“ im Subheader ist der Link zur Hauptseite */
+  .knowledge-home-link {
+    text-decoration: none;
+  }
+
   /*
    * ===== Wissensmanager, Editor einer Seite (knowledgemanager/page): oben die Felder, darunter der Inhalt als JSON-Text
    * neben seiner Vorschau; auf schmalen Schirmen untereinander. =====

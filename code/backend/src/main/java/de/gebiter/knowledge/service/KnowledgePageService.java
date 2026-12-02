@@ -24,12 +24,17 @@ import org.springframework.stereotype.Service;
 import de.gebiter.knowledge.KnowledgeContentReader;
 import de.gebiter.knowledge.KnowledgeSolrFieldNames;
 import de.gebiter.knowledge.dto.KnowledgePageResolveRequest;
+import de.gebiter.knowledge.dto.KnowledgePageSearchHit;
+import de.gebiter.knowledge.dto.KnowledgePageSearchRequest;
+import de.gebiter.knowledge.dto.KnowledgePageSearchResult;
 import de.gebiter.knowledge.dto.KnowledgeSolrFieldNameSet;
 import de.gebiter.knowledge.model.KnowledgePageKind;
 import de.gebiter.knowledge.model.KnowledgePageStatus;
 import de.gebiter.security.CurrentUsersProvider;
 import de.gebiter.solr.service.SolrDocumentFieldService;
 import de.gebiter.solr.service.SolrDocumentService;
+import de.gebiter.solr.service.SolrSearchService;
+import de.gebiter.solr.dto.SolrSearchPage;
 import de.gebiter.util.Helper;
 import jakarta.persistence.EntityNotFoundException;
 import tools.jackson.core.JacksonException;
@@ -52,7 +57,7 @@ import tools.jackson.databind.ObjectMapper;
  * das nie durchsucht wird), Status, Art der Seite ({@link KnowledgePageKind}: Theorie oder Übung; ohne Angabe Theorie),
  * Schlagwörter, Verweise und was das Backend selbst setzt. Dazu gehört
  * {@code equationGuids}: die GUIDs der Gleichungen im Inhalt ({@link KnowledgeContentReader}), damit sich zu einer
- * Gleichung ihre Seite auflösen lässt.
+ * Gleichung ihre Seite auflösen lässt, und {@code searchText}: der lesbare Text des Inhalts für die Suche.
  * <p>
  * Die Reihenfolge der Seiten (Nutzer 2026-11-29: „per drag and drop das ordnen können und dann in den jeweiligen solr
  * dokumenten speichern“): Jede Seite trägt in {@code listingPosition} ihren Platz unter ihren Geschwistern, ab 1.
@@ -73,6 +78,8 @@ public class KnowledgePageService {
 	private final SolrDocumentService solrDocumentService;
 
 	private final SolrDocumentFieldService solrDocumentFieldService;
+
+	private final SolrSearchService solrSearchService;
 
 	private final KnowledgeSolrFieldNames knowledgeSolrFieldNames;
 
@@ -97,7 +104,8 @@ public class KnowledgePageService {
 	private final List<String> activeLanguageCodes;
 
 	public KnowledgePageService(SolrDocumentService solrDocumentService,
-			SolrDocumentFieldService solrDocumentFieldService, KnowledgeSolrFieldNames knowledgeSolrFieldNames,
+			SolrDocumentFieldService solrDocumentFieldService, SolrSearchService solrSearchService,
+			KnowledgeSolrFieldNames knowledgeSolrFieldNames,
 			KnowledgeContentReader knowledgeContentReader, KnowledgeSectionService knowledgeSectionService, CurrentUsersProvider currentUsersProvider,
 			ObjectMapper objectMapper, @Value("${gebiter.knowledge.solr-core-key}") String solrCoreKey,
 			@Value("${gebiter.knowledge.content-format-version}") long contentFormatVersion,
@@ -106,6 +114,7 @@ public class KnowledgePageService {
 			@Value("${gebiter.language.active-codes}") List<String> activeLanguageCodes) {
 		this.solrDocumentService = solrDocumentService;
 		this.solrDocumentFieldService = solrDocumentFieldService;
+		this.solrSearchService = solrSearchService;
 		this.knowledgeSolrFieldNames = knowledgeSolrFieldNames;
 		this.knowledgeContentReader = knowledgeContentReader;
 		this.knowledgeSectionService = knowledgeSectionService;
@@ -177,6 +186,11 @@ public class KnowledgePageService {
 			String equationGuidsFieldName = knowledgeSolrFieldNames.getEquationGuids();
 			fieldValuesByFieldName.put(equationGuidsFieldName, equationGuids);
 		}
+		String searchText = knowledgeContentReader.readSearchText(content);
+		if (!searchText.isEmpty()) {
+			String searchTextFieldName = knowledgeSolrFieldNames.getSearchText();
+			fieldValuesByFieldName.put(searchTextFieldName, searchText);
+		}
 		solrDocumentService.createSolrDocument(solrCoreKey, fieldValuesByFieldName);
 
 		SolrDocument createdSolrDocument = doGetSolrDocument(id);
@@ -246,6 +260,84 @@ public class KnowledgePageService {
 	 */
 	public List<Map<String, Object>> resolvePublishedKnowledgePages(KnowledgePageResolveRequest resolveRequest) {
 		return doResolveKnowledgePages(resolveRequest, true);
+	}
+
+	/**
+	 * READ: Sucht in den veröffentlichten Seiten einer Sprache, für jeden, auch ohne Anmeldung (Nutzer 2026-12-02: „wir
+	 * brauchen ein suchmodul auf der wissens hauptseite“). Durchsucht werden die Felder mit Suchgewicht im SolrManager
+	 * (Titel, Schlagwörter, Zusammenfassung, Text der Seite); alle Wörter müssen treffen. Die Treffer kommen ohne Inhalt,
+	 * beste zuerst, mit den Feldern, die der Leser lesen darf, und je Feld mit Fundstelle einem Ausschnitt aus Titel,
+	 * Zusammenfassung oder Text der Seite.
+	 *
+	 * @throws IllegalArgumentException wenn die Sprache nicht aktiv ist oder der Suchtext leer oder zu lang
+	 */
+	public KnowledgePageSearchResult searchPublishedKnowledgePages(KnowledgePageSearchRequest searchRequest) {
+		Helper.requireNotNull(searchRequest, "searchRequest");
+		String language = searchRequest.language();
+		Helper.requireNotBlank(language, "language");
+		boolean languageActive = activeLanguageCodes.contains(language);
+		if (!languageActive) {
+			throw new IllegalArgumentException("Die Sprache " + language + " ist nicht aktiv.");
+		}
+		String titleFieldName = knowledgeSolrFieldNames.getTitle();
+		String summaryFieldName = knowledgeSolrFieldNames.getSummary();
+		String searchTextFieldName = knowledgeSolrFieldNames.getSearchText();
+		List<String> highlightFieldNames = List.of(titleFieldName, summaryFieldName, searchTextFieldName);
+		String searchText = searchRequest.searchText();
+		ModifiableSolrParams searchQueryParams = solrSearchService.createSearchQueryParams(solrCoreKey, searchText,
+				highlightFieldNames);
+
+		String languageFieldName = knowledgeSolrFieldNames.getLanguage();
+		String statusFieldName = knowledgeSolrFieldNames.getStatus();
+		String publishedStatusName = KnowledgePageStatus.PUBLISHED.name();
+		String languageFilterQuery = createTermFilterQuery(languageFieldName, language);
+		String publishedFilterQuery = createTermFilterQuery(statusFieldName, publishedStatusName);
+		searchQueryParams.add(CommonParams.FQ, languageFilterQuery);
+		searchQueryParams.add(CommonParams.FQ, publishedFilterQuery);
+		// die Felder, die der Leser lesen darf, aber ohne den Inhalt; die id kommt immer mit (wie beim Auflösen)
+		List<String> readableFieldNames = getReadableFieldNamesForCurrentUsers();
+		String contentFieldName = knowledgeSolrFieldNames.getContent();
+		List<String> listedFieldNames = new ArrayList<>(readableFieldNames);
+		listedFieldNames.remove(contentFieldName);
+		String idFieldName = knowledgeSolrFieldNames.getId();
+		List<String> requestedFieldNames = new ArrayList<>(listedFieldNames);
+		requestedFieldNames.add(idFieldName);
+		String fieldList = String.join(",", requestedFieldNames);
+		searchQueryParams.set(CommonParams.FL, fieldList);
+		SolrSearchPage searchPage = solrSearchService.searchSolrDocuments(solrCoreKey, searchQueryParams);
+
+		SolrDocumentList foundSolrDocuments = searchPage.documents();
+		Map<String, Map<String, List<String>>> highlightsById = searchPage.highlightsById();
+		List<KnowledgePageSearchHit> hits = new ArrayList<>();
+		for (SolrDocument foundSolrDocument : foundSolrDocuments) {
+			Map<String, Object> foundKnowledgePage = toClientDocument(foundSolrDocument, listedFieldNames);
+			String id = readText(foundSolrDocument, idFieldName);
+			Map<String, List<String>> highlightsOfPage = highlightsById.get(id);
+			Map<String, String> highlightsByFieldName = createHighlightsByFieldName(highlightsOfPage,
+					highlightFieldNames);
+			KnowledgePageSearchHit hit = new KnowledgePageSearchHit(foundKnowledgePage, highlightsByFieldName);
+			hits.add(hit);
+		}
+		long foundCount = foundSolrDocuments.getNumFound();
+		return new KnowledgePageSearchResult(foundCount, hits);
+	}
+
+	/** Je Feld mit Fundstelle der erste Ausschnitt; nur aus den Feldern, für die die Suche Ausschnitte bestellt hat. */
+	private static Map<String, String> createHighlightsByFieldName(Map<String, List<String>> highlightsOfPage,
+			List<String> highlightFieldNames) {
+		Map<String, String> highlightsByFieldName = new LinkedHashMap<>();
+		if (highlightsOfPage == null) {
+			return highlightsByFieldName;
+		}
+		for (String highlightFieldName : highlightFieldNames) {
+			List<String> highlights = highlightsOfPage.get(highlightFieldName);
+			boolean hasHighlight = highlights != null && !highlights.isEmpty();
+			if (hasHighlight) {
+				String firstHighlight = highlights.get(0);
+				highlightsByFieldName.put(highlightFieldName, firstHighlight);
+			}
+		}
+		return highlightsByFieldName;
 	}
 
 	/**
@@ -361,6 +453,14 @@ public class KnowledgePageService {
 			} else {
 				newValuesByFieldName.put(equationGuidsFieldName, equationGuids);
 			}
+			// ebenso der Text für die Suche
+			String searchText = knowledgeContentReader.readSearchText(changedContent);
+			String searchTextFieldName = knowledgeSolrFieldNames.getSearchText();
+			if (searchText.isEmpty()) {
+				newValuesByFieldName.put(searchTextFieldName, null);
+			} else {
+				newValuesByFieldName.put(searchTextFieldName, searchText);
+			}
 		}
 		Date now = new Date();
 		String lastChangedAtFieldName = knowledgeSolrFieldNames.getLastChangedAt();
@@ -388,6 +488,7 @@ public class KnowledgePageService {
 		String createdAtFieldName = knowledgeSolrFieldNames.getCreatedAt();
 		String lastChangedAtFieldName = knowledgeSolrFieldNames.getLastChangedAt();
 		String equationGuidsFieldName = knowledgeSolrFieldNames.getEquationGuids();
+		String searchTextFieldName = knowledgeSolrFieldNames.getSearchText();
 		Set<String> backendOwnedFieldNames = new LinkedHashSet<>();
 		backendOwnedFieldNames.add(idFieldName);
 		backendOwnedFieldNames.add(pageGuidFieldName);
@@ -397,6 +498,7 @@ public class KnowledgePageService {
 		backendOwnedFieldNames.add(createdAtFieldName);
 		backendOwnedFieldNames.add(lastChangedAtFieldName);
 		backendOwnedFieldNames.add(equationGuidsFieldName);
+		backendOwnedFieldNames.add(searchTextFieldName);
 		return backendOwnedFieldNames;
 	}
 

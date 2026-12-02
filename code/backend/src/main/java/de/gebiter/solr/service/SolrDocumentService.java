@@ -25,6 +25,7 @@ import org.springframework.stereotype.Service;
 
 import de.gebiter.solr.SolrUnavailableException;
 import de.gebiter.solr.dto.SolrCursorPage;
+import de.gebiter.solr.dto.SolrSearchPage;
 import jakarta.persistence.EntityNotFoundException;
 
 /**
@@ -251,6 +252,30 @@ public class SolrDocumentService {
 			LOGGER.warn("Solr: Abfrage im Kern {} fehlgeschlagen", solrCoreKey, exception);
 			throw new SolrUnavailableException("Die Suche ist gerade nicht erreichbar.", exception);
 		}
+	}
+
+	/**
+	 * READ: Eine Freitextsuche mit fertigen Parametern (gebaut von {@link SolrSearchService#createSearchQueryParams}, vom
+	 * Aufrufer um fq, fl, rows ergänzt): die Dokumente, beste zuerst, und je Dokument-id die Ausschnitte mit der
+	 * Fundstelle je Feld.
+	 *
+	 * @throws SolrUnavailableException wenn Solr nicht antwortet
+	 */
+	public SolrSearchPage searchSolrDocuments(String solrCoreKey, ModifiableSolrParams queryParams) {
+		SolrClient solrClient = solrClientRegistry.getSolrClient(solrCoreKey);
+		QueryResponse queryResponse;
+		try {
+			queryResponse = solrClient.query(queryParams);
+		} catch (SolrServerException | IOException exception) {
+			LOGGER.warn("Solr: Suche im Kern {} fehlgeschlagen", solrCoreKey, exception);
+			throw new SolrUnavailableException("Die Suche ist gerade nicht erreichbar.", exception);
+		}
+		SolrDocumentList documents = queryResponse.getResults();
+		Map<String, Map<String, List<String>>> highlightsById = queryResponse.getHighlighting();
+		if (highlightsById == null) {
+			highlightsById = new LinkedHashMap<>();
+		}
+		return new SolrSearchPage(documents, highlightsById);
 	}
 
 	/**

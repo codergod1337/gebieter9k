@@ -184,6 +184,26 @@ gebiter:
     search-weight:
       min: -1
       max: 10
+    # Die Freitextsuche (SolrSearchService, für jeden Kern gleich): edismax über die Felder mit Suchgewicht ab 0, jedes
+    # mit seinem Gewicht als Faktor, ein Ngram-Zwilling mit demselben Gewicht. Seit 2026-12-02 für die Wissensdatenbank,
+    # die Dateisuche soll denselben Weg nehmen (docu/konzept-file-kern.md, Abschnitt 14).
+    search:
+      # Der Abfrage-Parser von Solr (defType) und die Methode des Highlightings (hl.method).
+      query-parser: edismax
+      highlight-method: unified
+      # Höchstens so viele Zeichen darf ein Suchtext haben.
+      max-search-text-characters: 200
+      # Höchstens so viele Treffer liefert eine Suche.
+      max-rows: 50
+      # Wie viel ein Treffer in einem weiteren Feld zählt (edismax tie): 0 nur das beste Feld, 1 alle Felder voll.
+      tie: 0.1
+      # Wie viele der Suchwörter ein Treffer enthalten muss (edismax mm): 100% heißt alle.
+      minimum-match: 100%
+      # Highlighting wie in der Vorlage (Methode unified): Die Fundstelle steht im Ausschnitt zwischen diesen beiden
+      # Zeichen (Steuerzeichen, kommen in keinem Text vor), das Frontend färbt sie ein. Ein Ausschnitt je Feld, so lang.
+      highlight-start: "\u0002"
+      highlight-end: "\u0003"
+      highlight-fragment-characters: 180
     # „Wer liest“ eines Feldes (SolrField.readerAccessRoleKey) ist sonst der Key eines Rechts. Dieser eine feste Wert
     # ist KEIN Recht: Er heißt „jeder, auch ohne Anmeldung“ (Nutzer 2026-11-27), z. B. für die Felder einer
     # Wissensseite. Ein Recht mit diesem Key darf es nicht geben. Das Frontend nennt denselben Wert
@@ -487,6 +507,9 @@ gebiter:
       # Mehrwertig, setzt nur das Backend aus dem Inhalt: die GUIDs der Gleichungen der Seite. Damit lässt sich zu
       # einer Gleichung ihre Seite auflösen (POST …/knowledge-page/resolve mit equationGuid).
       equation-guids: equationGuids
+      # Setzt nur das Backend aus dem Inhalt (KnowledgeContentReader): der Text der Seite für die Suche, ohne Formeln,
+      # Verweise auf Gleichungen und Auszeichnungen. „Wer liest“ leer: Die Suche liefert nur Ausschnitte daraus.
+      search-text: searchText
     # Wie die Stücke im JSON des Inhalts heißen, die das Backend selbst liest (KnowledgeContentReader); das Format
     # steht in docu/blockcontent.md.
     content:
@@ -494,6 +517,21 @@ gebiter:
       type-key: type
       guid-key: guid
       equation-type: EQUATION
+      # Für die Suche (Feld searchText): Text kommt aus diesen Schlüsseln eines Elements, gleich welcher Art (Titel einer
+      # ContentBox oder eines Aufklappers, Text eines Absatzes, einer Überschrift oder eines Hinweises, Punkte einer
+      # Liste). Formeln (Elemente EQUATION) und Figuren tragen keinen Text bei.
+      title-key: title
+      text-key: text
+      items-key: items
+      # Was im Text kein Wort ist, fällt weg: Formeln zwischen Dollarzeichen, Verweise auf Gleichungen, Fettdruck. Ein
+      # Link [Text](Adresse) wird zu seinem Text (Gruppe 1).
+      inline-formula-pattern: '\$[^$]*\$'
+      # An die Stelle einer Formel tritt im Text für die Suche dieses Zeichen; so bleibt ein Ausschnitt lesbar („etwa … beim
+      # Lineal“). Der Tokenizer von Solr übergeht es.
+      formula-replacement: "…"
+      equation-reference-pattern: '\[\[equation:[^\]]*\]\]'
+      bold-pattern: '\*\*'
+      link-pattern: '\[([^\]]*)\]\([^)]*\)'
   file:
     # Der Solr-Kern der Dateien, er muss in gebiter.solr.core-keys stehen.
     solr-core-key: FILE

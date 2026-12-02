@@ -402,6 +402,9 @@ HEIC/SVG und Apple-Live-Fotos, Video-Vorschau, Kern `STORY`, mehr Upload-Plätze
   Text; das Feld selbst steht nie in der Feldliste der Antwort.
 - Getroffen werden ganze Wörter samt Wortstämmen und Teilen zusammengesetzter Wörter (Feldtyp `text_suche`), kein
   Edge-N-Gram.
+- Seit 2026-12-02 gibt es den Baustein dafür: `SolrSearchService` (edismax über die Suchgewichte, Highlighting wie oben,
+  `docu/solr-cores/README.md`, „Freitextsuche“), zuerst für die Wissensdatenbank gebaut. Die Dateisuche braucht dazu
+  nur ihre Filter (Sichtbarkeit, Leserechte) und ihre Ausschnitt-Felder.
 
 ## 15. Nächste Schritte
 

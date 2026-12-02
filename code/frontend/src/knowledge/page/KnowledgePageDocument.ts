@@ -29,6 +29,11 @@ export type KnowledgeSolrFieldNameSet = {
   equationGuids: string
   /** Die Art der Seite (`THEORY`, `EXERCISE`); ohne Wert gilt sie als Theorie (`knowledgePageKinds.ts`). */
   pageKind: string
+  /**
+   * Der Text der Seite für die Suche; setzt das Backend, kein Leser bekommt ihn. Unter diesem Namen steht in einem
+   * Treffer der Suche der Ausschnitt aus dem Text.
+   */
+  searchText: string
 }
 
 /** Exakte Sollwerte zum Auflösen von Seiten; ein Wert, der fehlt, filtert nicht. */
@@ -40,6 +45,27 @@ export type KnowledgePageResolveRequest = {
   pageKey?: string
   /** Die GUID einer Gleichung: die Seite, in deren Inhalt sie steht. */
   equationGuid?: string
+}
+
+/** Die Anfrage der Suche in den veröffentlichten Seiten: Freitext, alle Wörter müssen treffen. */
+export type KnowledgePageSearchRequest = {
+  language: string
+  searchText: string
+}
+
+/**
+ * Ein Treffer der Suche: die Seite ohne Inhalt und je Feld mit Fundstelle ein Ausschnitt (Titel, Zusammenfassung oder
+ * `searchText`, der Text der Seite), die Fundstellen zwischen den Markierzeichen aus `solr/solrSearchHighlight.ts`.
+ */
+export type KnowledgePageSearchHit = {
+  fieldValuesByFieldName: KnowledgePageDocument
+  highlightsByFieldName: Record<string, string>
+}
+
+/** Die Antwort der Suche: wie viele Seiten insgesamt treffen und die besten davon, beste zuerst. */
+export type KnowledgePageSearchResult = {
+  foundCount: number
+  hits: KnowledgePageSearchHit[]
 }
 
 /** Die Texte eines mehrwertigen Feldes einer Seite, z. B. ihre Schlagwörter; leer, wenn das Dokument das Feld nicht hat. */

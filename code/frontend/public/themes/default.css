@@ -2484,6 +2484,23 @@ body {
   color: var(--ink-muted);
 }
 
+/* Hauptseite der Wissensdatenbank: Ort und Ausschnitt eines Treffers gedämpft, die Fundstelle neongelb auf Bordeaux-Schrift */
+.knowledge-search-hit-place,
+.knowledge-search-hit-snippet {
+  color: var(--ink-muted);
+}
+
+.knowledge-search-hits mark {
+  background: var(--neon-300);
+  color: var(--bordeaux-900);
+}
+
+/* „Wissensdatenbank“ im Subheader als Link: Farbe und Leuchten wie die Statuszelle */
+.knowledge-home-link,
+.knowledge-home-link:hover {
+  color: inherit;
+}
+
 /* die Art einer Seite: Theorie gedämpft, Übung in kräftigem Bordeaux, damit sie in einer Liste sofort auffällt */
 .knowledge-page-kind-theory {
   color: var(--ink-muted);
