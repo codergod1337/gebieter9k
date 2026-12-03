@@ -954,6 +954,31 @@ Hibernate mit loser Kopplung und Dirty Checking; Tabellen im Speicher (z. B. die
 `SolrFieldService`); der SFTP-Verbindungsbroker; Solr über die Felddefinitionen; Übungsseiten. Später ein Kapitel
 TypeScript und React (Hooks, Komponenten, Navigation mit Zustand in der Adresse).
 
+**Zweck der Informatik-Seiten (Nutzer 2026-12-03, 20:47; wörtlich im Arbeitsprotokoll und in der Regel
+`code-chapter-outlook`):** in erster Linie sein Nachschlagewerk, das er an seinen Beispielen durchgehen kann; bei
+Spring alles, was unser Backend braucht, und weitgehend, was die Arbeit braucht; Abläufe („Workflows“) sauber
+erklärt; etwas allgemeiner als nur unser Backend, das Backend als Vorlage; Regeln und Richtlinien sollen dort stehen,
+damit Claude sie liest (bei Unklarheit nachfragen, prüfen, ob die Regelseite reicht); zugleich Kontrolle, ob die
+Umsetzung im Detail seinen Vorstellungen entspricht. Danach kommen Docker und TypeScript.
+
+**Stand 2026-12-03, 20:54:** Statt mit „Der Weg eines Requests“ beginnt das Kapitel auf Wunsch des Nutzers mit den
+Grundlagen (20:10): Unterkapitel `PROJEKT_UND_KONFIGURATION` („Projekt und Konfiguration“) mit drei Seiten, lokal
+fertig und gemessen, nicht auf dem Pi (wartet auf den Push des Elements `CODE`):
+
+1. `MAVEN_UND_ABHAENGIGKEITEN` „Maven und die Abhängigkeiten unseres Backends“ (Figur: Starter und was sie
+   nachziehen; dazu Gradle und `start.spring.io`).
+2. `KONFIGURATION_MIT_APPLICATION_YAML` „Konfiguration mit der application.yaml“ (`@Value`, Platzhalter,
+   `@ConfigurationProperties`, Profile mit „bei uns nicht“).
+3. `UMGEBUNGSVARIABLEN_UND_ENV_DATEI` „Umgebungsvariablen und die .env-Datei“ (Figur: Rangfolge der Quellen).
+
+Aussagen, die die Doku nicht eindeutig hergibt, sind mit den Jars von Spring Boot 4.1.2 geprüft (Arbeitsprotokoll
+20:43). Funde für den Nutzer, einzeln zu melden: (1) Starter `spring-boot-starter-oauth2-resource-server` veraltet
+(gemeldet 20:43, Antwort offen), (2) Spring Boot 4.1.2, neuere stabile Versionen genannt, (3) `.env` ohne
+`[encoding=utf-8]` (zurzeit ohne Folgen, keine Umlaute darin), (4) kein `@ConfigurationProperties`.
+
+Offen gefragt (2026-12-03): welche Themen aus der Arbeit dazukommen; was „Workflows“ meint (Abläufe im Code oder
+Arbeitsabläufe wie Git, Build, Deployment); ob eine Regel auf der Seite oder im Speicher von Claude verbindlich steht.
+
 ## 5. Offene Fragen
 
 1. **Wie liegt der Inhalt im Solr-Dokument?** Gebaut am 2026-11-27 (Fassung 1): ein JSON-Objekt aus den Bausteinen

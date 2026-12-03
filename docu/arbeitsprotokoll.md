@@ -46,7 +46,15 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 - Plan: Regel `code-chapter-outlook` und Konzept 4f nachziehen; die drei Seiten von Kapitel 1 um Allgemeines ergänzen,
   das wir nicht nutzen, das aber üblich ist (Profile, Gradle); offen fragen: Themen der Arbeit, was „Workflows“ heißt,
   wo eine Regel verbindlich steht (Regelseite oder Speicher).
-- **Angefangen 20:47: Regel und Konzept nachziehen.**
+- Regel `code-chapter-outlook` (Zweck, Kontrolle, offene Frage zur verbindlichen Regel; Zeile in `MEMORY.md`) und
+  Konzept 4f (Zweck, Stand Kapitel 1, Funde, offene Fragen) nachgezogen.
+- „Einen Tick allgemeiner“ auf Kapitel 1 angewandt: Seite 1 Box „Anderswo: Gradle und neue Projekte“ (Gradle, Scopes
+  dort, `bootRun`/`bootJar`, `start.spring.io`); Seite 2 Box „Profile: Werte je Umgebung“ (`application-prod.yaml`,
+  `spring.profiles.active`, `---` mit `on-profile`, `@Profile`, „bei uns nicht“, `NETWORK_PROFILE` ist keins) und
+  Aufgabe 5; in Aufgabe 2 eine abgeleitete „Regel“ zu Vorgaben als Beobachtung umgeschrieben (alle 12 Platzhalter mit
+  Vorgabe sind Werte, die fehlen dürfen; `TOTP_ENCRYPTION_KEY` laut Kommentar: ohne ihn geht nur das Einrichten
+  nicht). Seiten 1 und 2 neu gemessen: nichts verkleinert. Werkzeuge gespiegelt.
+- **Angefangen 20:54: Antworten des Nutzers abwarten (Themen der Arbeit, „Workflows“, wo Regeln verbindlich stehen, oauth2-Starter) und seinen Push.**
 
 ## 2026-12-03 20:10 – Nachricht: Spring, erstes Kapitel (Abhängigkeiten, application.yaml, .env)
 
