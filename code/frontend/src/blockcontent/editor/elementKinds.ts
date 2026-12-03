@@ -3,6 +3,7 @@ import { getTextInCurrentLanguage } from '../../language/getTextInCurrentLanguag
 import type { MultilingualText } from '../../language/MultilingualText.ts'
 import type { ElementJsonOfType, ElementType } from '../elements/ElementJson.ts'
 import { BLOCK_CONTENT_EDITOR_TEXTS } from './blockContentEditorTexts.ts'
+import { CodeElementEditor } from './CodeElementEditor.tsx'
 import { CollapsibleElementEditor } from './CollapsibleElementEditor.tsx'
 import { ContentBoxElementEditor } from './ContentBoxElementEditor.tsx'
 import type { ElementEditorProps } from './ElementEditorProps.ts'
@@ -107,7 +108,14 @@ export const ELEMENT_KINDS: ElementKinds = {
     }),
     Editor: FigureElementEditor,
   },
+  CODE: {
+    type: 'CODE',
+    label: BLOCK_CONTENT_EDITOR_TEXTS.codeLabel,
+    topLevelOnly: false,
+    createElement: () => ({ type: 'CODE', language: 'java', title: '', code: '' }),
+    Editor: CodeElementEditor,
+  },
 }
 
 /** In dieser Reihenfolge bietet der Editor die Arten zum Anlegen an. */
-export const ELEMENT_KIND_ORDER: ElementType[] = ['CONTENT_BOX', 'HEADING', 'PARAGRAPH', 'LIST', 'HINT', 'EQUATION', 'COLLAPSIBLE', 'FIGURE']
+export const ELEMENT_KIND_ORDER: ElementType[] = ['CONTENT_BOX', 'HEADING', 'PARAGRAPH', 'LIST', 'HINT', 'EQUATION', 'COLLAPSIBLE', 'FIGURE', 'CODE']

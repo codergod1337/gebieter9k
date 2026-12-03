@@ -905,6 +905,55 @@ Ausgleichsrechnung“), Gleichverteilung („Weitere Verteilungen“), Celsius u
 Gas“), natürliche Einheiten. Link-Durchlauf mit zwölf Sätzen von Hand. 371 Seiten, 61 Übungsseiten. **Damit sind
 alle neun Stücke fertig;** als Nächstes kommt das Suchmodul (Plan im Arbeitsprotokoll vom 2026-12-02 15:03).
 
+**Nachtrag Gase (2026-12-02, 20:10 bis 20:27, Nutzer: „haben wir rumgerechne mit idealem gas? auch das mit f/2 nkt?
+… je molekülform … vibration und rotation … dass es temperaturunabhängig war, wie viel energie in einem raum war …
+auch van der waals zeug prüfen“):** Bestand war gut (ideales Gas, Gleichverteilung mit f = 3, 5, 6, κ, van der Waals
+mit kritischem Punkt und Joule-Thomson; die Raumluft nur als Aufgabe). Neu: „Freiheitsgrade, Molekülform und Energie
+eines Gases“ (`THERMODYNAMIK` Platz 3: 3N−5/3N−6, Messwerte CO₂, H₂O, CH₄, Cl₂, Figur C_V/R über lg T, U = f/2 pV im
+Zimmer), in „Reale Gase und Phasenübergänge“ der Abschnitt „Die Anziehung kostet Energie“ (U = f/2 nRT − an²/V,
+Überströmen ins Vakuum), „Übungen: Ideales Gas, Freiheitsgrade und reale Gase“ (Platz 10, 16 Aufgaben, mit Dalton).
+373 Seiten, 62 Übungsseiten.
+
+**Nachtrag Formelnamen und quadratische Gleichungen (2026-12-02, 21:12 bis 21:24):** Namen von Formeln als Schlagwort
+auf der einführenden Seite (27 Seiten, 39 Namen). Neu „Binomische Formeln und quadratische Gleichungen“ (`MATHE/GRUNDLAGEN`
+direkt, Platz 1: binomische Formeln, Mitternachtsformel mit Herleitung, pq-Formel, Diskriminante, Vieta, Auslöschung,
+Figur Parabel mit Reglern a, b, c); vorher gab es die Mitternachtsformel nirgends. 374 Seiten.
+
+## 4f. Informatik: Spring Boot (Plan, Nutzer 2026-12-02)
+
+Ansage (2026-12-02, wörtlich): „wir machen eine wissensdatenbank informatik und starten mit spring“, danach: „speicher
+den spring plan mal ab das machen wir morgen“. Grundlage ist die Ansage vom 2026-12-01 (Regel `code-chapter-outlook`):
+an unserem eigenen Code erklären, wie wir mit Hooks arbeiten, wie ein Request bearbeitet wird, Controller, Service und
+Repository, den SFTP-Verbindungsbroker, Tokens und Zugriffssteuerung, Tabellen aus Postgres im Speicher; dazu
+Flussdiagramme. Beispiele immer aus dem echten Code, nie Zugangsdaten.
+
+**Stand 2026-12-02, 21:36:**
+
+- Editor: Element `CODE` (Sprache, Titel, Quelltext, gefärbt mit highlight.js 11.12.0) und Code im Satz mit Backticks
+  gebaut (`docu/blockcontent.md`); Typprüfung und `npm run build` ohne Fehler, im Browser noch NICHT angesehen, nicht
+  gepusht, nicht auf dem Pi. Keine vorhandene Seite enthält Backticks, am Bestand ändert sich nichts.
+- Flussdiagramme vorerst als `FIGURE` (Kästen und Pfeile in JSXGraph, ein Regler läuft die Schritte ab); ein eigenes
+  Element erst, wenn das nicht reicht.
+
+**Nächstes Stück (Reihenfolge):**
+
+1. `CODE` im Browser ansehen (lokale Vorschau, eine Probeseite mit Java, YAML und TypeScript), dann vormerken; Push
+   macht der Nutzer; Bau auf dem Pi. Erst danach Seiten mit Code anlegen, sonst kann das alte Frontend sie nicht lesen.
+2. Rubrik `INFORMATIK` („Informatik“, hinter Physik) und Kapitel `SPRING_BOOT` („Spring Boot“) mit `pi_gliederung.py`.
+3. Erste Seite **„Der Weg eines Requests“**, am Beispiel der Suche `/wissen?q=…`: `useUrlTextParam` und
+   `useCachedLoadedData` → `useKnowledgePage.searchPublishedKnowledgePages` → nginx → Spring Security (Filterkette,
+   `/api/share/**` ohne Token) → `KnowledgePageShareController.searchPublishedKnowledgePages` →
+   `KnowledgePageService` → `SolrSearchService` → Solr → JSON zurück → `KnowledgeSearchHitList`. Figur: Flussdiagramm
+   mit Regler, je Schritt der Code-Ausschnitt aus der echten Datei.
+4. Danach je eine Seite: „Controller, Service und Repository“ (unsere Schichtenregeln, `XController`,
+   `XAdminController`, `XShareController`, `@PreAuthorize` an Services), „Konfiguration und Dependency Injection“
+   (Konstruktor, `@Value`, `application.yaml`, keine Konstanten in Klassen).
+
+**Danach als Richtung (wird erst geplant, wenn es dran ist):** Spring Security mit Login, TOTP und Rollen; JPA und
+Hibernate mit loser Kopplung und Dirty Checking; Tabellen im Speicher (z. B. die Felddefinitionen im
+`SolrFieldService`); der SFTP-Verbindungsbroker; Solr über die Felddefinitionen; Übungsseiten. Später ein Kapitel
+TypeScript und React (Hooks, Komponenten, Navigation mit Zustand in der Adresse).
+
 ## 5. Offene Fragen
 
 1. **Wie liegt der Inhalt im Solr-Dokument?** Gebaut am 2026-11-27 (Fassung 1): ein JSON-Objekt aus den Bausteinen

@@ -76,6 +76,7 @@ Jeder Ordner hat eine Aufgabe; die Pfeile zeigen, wer wen kennt.
 | `LIST` | `ordered` (freiwillig), `items` | Punkte untereinander, jeder ein Text mit Auszeichnung. |
 | `EQUATION` | `guid`, `latex` | Eine Gleichung in ihrer eigenen Zeile. Ihre Nummer zählt das Frontend je Inhalt durch (auch in ContentBoxen und Aufklappern); `guid` ist ihre feste Kennung, die bleibt, wenn sich die Nummer verschiebt: An ihr hängen Verweise, ihr Anker in der Adresse und ihre Animation. Hat sie auf oberster Ebene ein Relationszeichen (`=`, `<`, `\approx`, `\Rightarrow` …), steht es in der Mitte der Zeile, also in allen Zeilen untereinander. |
 | `FIGURE` | `code`, `boundingBox`, `aspectRatio` | Eine Figur (Skizze oder Plot): `code` ist ihr Text in der Sprache von JSXGraph (unten), `boundingBox` ihr Ausschnitt `[left, top, right, bottom]` in ihren eigenen Koordinaten, `aspectRatio` Breite durch Höhe des Felds. |
+| `CODE` | `language`, `title`, `code` | Ein Code-Block (seit 2026-12-02, für die Rubrik Informatik): `language` ist ein Key aus [`code/codeLanguages.ts`](../code/frontend/src/blockcontent/code/codeLanguages.ts) (java, typescript, javascript, xml, css, yaml, json, sql, bash, properties, dockerfile, nginx, plaintext), `title` steht darüber (z. B. der Pfad der Datei, darf leer sein), `code` ist der Quelltext. Gefärbt über highlight.js 11.12.0 (nur diese Sprachen registriert, [`code/codeHighlighter.ts`](../code/frontend/src/blockcontent/code/codeHighlighter.ts)); lange Zeilen brechen um, kein eigenes Rollfeld. Für die Suche zählt nur der Titel (`searchText` liest `title`), nicht der Code. |
 
 Die Kennungen (`guid`) von Gleichungen und Aufklappern sind UUIDs; der Editor vergibt sie (`crypto.randomUUID()`), der Leser lehnt Doppelte und alles ab, was keine UUID ist. Ein leerer Titel oder Text ist erlaubt (im Editor entsteht das Element, bevor man es füllt) und wird nicht gezeichnet.
 
@@ -110,7 +111,7 @@ Beispiel („Skalarprodukt“, Zeile (7) in ihrer ersten Form: vier Produkte in 
 
 ### Text mit Auszeichnung
 
-`**fett**`, `*kursiv*` (auch ineinander), `[Text](Adresse)` (nur `https://`, `http://`, `mailto:` und Adressen der App, die mit `/` beginnen), `$LaTeX$` für eine Formel im Satz, `[[equation:<guid>]]` für einen Verweis auf eine Gleichung, `\` vor einem dieser Zeichen nimmt ihm die Bedeutung. Was nicht geschlossen ist, bleibt Text. Ein Satzzeichen direkt hinter einer Formel bleibt an ihr hängen.
+`` `Code` `` (seit 2026-12-02: Code mitten im Satz, z. B. ein Klassenname; darin gilt keine andere Auszeichnung), `**fett**`, `*kursiv*` (auch ineinander), `[Text](Adresse)` (nur `https://`, `http://`, `mailto:` und Adressen der App, die mit `/` beginnen), `$LaTeX$` für eine Formel im Satz, `[[equation:<guid>]]` für einen Verweis auf eine Gleichung, `\` vor einem dieser Zeichen nimmt ihm die Bedeutung. Was nicht geschlossen ist, bleibt Text. Ein Satzzeichen direkt hinter einer Formel bleibt an ihr hängen.
 
 ### Figuren
 

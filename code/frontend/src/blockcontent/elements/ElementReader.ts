@@ -2,6 +2,7 @@ import { BlockContentError } from '../BlockContentError.ts'
 import { InlineMarkupParser } from '../inline/InlineMarkupParser.ts'
 import type { InlineNode } from '../inline/InlineNode.ts'
 import type { FigureBoundingBox } from '../figure/FigureBoundingBox.ts'
+import { findCodeLanguage } from '../code/codeLanguages.ts'
 import type { ContentElement, EquationElement } from './ContentElement.ts'
 import { type JsonObject, requireList, requireNumber, requireObject, requireText, requireTextOrEmpty } from './jsonValues.ts'
 
@@ -104,6 +105,16 @@ export class ElementReader {
           throw new BlockContentError(elementPath + '.aspectRatio: Das Seitenverhältnis (Breite durch Höhe) ist größer als 0.')
         }
         return { type: 'FIGURE', code, boundingBox, aspectRatio }
+      }
+      case 'CODE': {
+        const language = requireText(elementObject.language, elementPath + '.language')
+        const codeLanguage = findCodeLanguage(language)
+        if (codeLanguage === null) {
+          throw new BlockContentError(elementPath + '.language: unbekannte Sprache "' + language + '"')
+        }
+        const title = requireTextOrEmpty(elementObject.title, elementPath + '.title')
+        const code = requireTextOrEmpty(elementObject.code, elementPath + '.code')
+        return { type: 'CODE', language, title, code }
       }
       default:
         throw new BlockContentError(elementPath + '.type: unbekanntes Element "' + elementType + '"')

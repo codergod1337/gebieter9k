@@ -45,11 +45,13 @@ Stand 2026-11-27 (`solr_field` ids 44–61 und 62 für `equationGuids`, dazu die
 | 19 | `equationGuids` | STRING | ja | ja | ja | ja |  |  |  |  | -1 | ANY | Gleichungen | Die GUIDs der Gleichungen im Inhalt der Seite, je Gleichung ein Wert. Setzt das Backend aus dem Inhalt, bei jedem Anlegen und bei jeder Änderung des Inhalts. Damit löst man zu einer Gleichung ihre Seite auf. |
 | 20 | `pageKind` | STRING | ja | ja |  | ja |  |  |  | ja | -1 | ANY | Art | Art der Seite: THEORY (Theorie) oder EXERCISE (Übung); ohne Wert gilt die Seite als Theorie. Jede Art hat überall dasselbe Symbol. Angelegt am 2026-11-29 (`solr_field` id 63). |
 
-Geplant als Zeile 21, gebaut am 2026-12-02 (im Code, auf dem Pi noch nicht angelegt): `searchText`, TEXT_SUCHE, indexiert,
-gespeichert (für die Ausschnitte), nicht mehrwertig, nicht vom Client, Suchgewicht 1, „Wer liest“ leer (nur Backend),
-Anzeigename „Text für die Suche“. Das Backend setzt es aus `content` (siehe „Suche“). Dazu sollen die Schlagwörter
-(`tags`) den Ngram-Zwilling bekommen, damit auch ein Teil eines Schlagworts trifft. Reihenfolge auf dem Pi: erst die
-Felder im Solr-Manager, dann das neue Backend, sonst scheitert jedes Speichern einer Seite an einem unbekannten Feld.
+| 22 | `searchText` | TEXT_SUCHE | ja | ja |  |  |  |  |  |  | 1 | (nur Backend) | Text für die Suche | Der lesbare Text der Seite für die Suche, ohne Formeln, Verweise auf Gleichungen und Auszeichnungen. Setzt das Backend aus dem Inhalt; kein Leser bekommt ihn, die Suche liefert nur Ausschnitte daraus. Angelegt am 2026-12-02 (`solr_field` id 64). |
+
+Seit 2026-12-02 haben auch die Schlagwörter (`tags`, id 56) den Ngram-Zwilling (`tagsNgram`, per copyField): Ein Stück
+eines Schlagworts ab drei Zeichen trifft. Der Titel ist `text_edge` (Wortanfänge) mit Ngram-Zwilling; Zusammenfassung und
+`searchText` sind `text_suche` (klein geschrieben, ganze Wörter samt Wortstamm, zusammengesetzte Wörter in Teilen).
+Reihenfolge beim Einführen: erst die Felder im Solr-Manager, dann das neue Backend, sonst scheitert jedes Speichern
+einer Seite an einem unbekannten Feld.
 
 ## Suche (`searchText`, `POST /api/share/knowledge-page/search`)
 
@@ -70,7 +72,17 @@ Vorgabe des Nutzers (2026-12-02): „wir brauchen ein suchmodul auf der wissens 
   `{"foundCount": 4, "hits": [{"fieldValuesByFieldName": {"title": "Polarisation, Fresnel-Formeln und Brewster-Winkel", …},
   "highlightsByFieldName": {"title": "Polarisation, Fresnel-Formeln und \u0002Brewster\u0003-\u0002Winkel\u0003", …}}, …]}`.
 - Bestehende Seiten bekommen `searchText`, sobald man sie einmal mit ihrem Inhalt speichert (`PUT /api/admin/knowledge-page`
-  mit unverändertem `content`).
+  mit unverändertem `content`). Am 2026-12-02 für alle 373 Seiten getan; dabei bekam jede ein neues `lastChangedAt`.
+- Schlagwörter (Nutzer 2026-12-02: „prüfe die schlagworte ob da sämtliche schlagworte vorhanden sind“): je Seite die fett
+  gesetzten Fachbegriffe und Namen mit den Schlagwörtern abgeglichen, von Hand ausgewählt und um Synonyme ergänzt, die
+  nicht im Text stehen (z. B. „brechungsindex“ zur Brechzahl, „atommüll“, „transitmethode“). 488 Schlagwörter auf 200
+  Seiten dazu, „van der waals“ und „fermigas“ vereinheitlicht. Die Ergänzungen stehen gesammelt in der Werkzeugdatei
+  `zusatz_schlagworte.json`; `write_page` mischt sie in die Schlagwörter jedes Seiten-Skripts. Regel: klein, Grundform,
+  ein Begriff je Schlagwort.
+- Formeln (Nutzer 2026-12-02: „bleib bei wörtern und einheiten. also wenn die formel einen namen hat wie
+  mitternachtsformel oder gasgleichung nimm das als suche“): Formeln selbst kommen nicht in den Suchtext. Hat eine
+  Formel einen Namen, steht er als Schlagwort auf der Seite, die sie einführt (auch gängige andere Namen: abc-Formel,
+  pq-Formel, Zustandsgleichung, e=mc²); auf Seiten, die sie nur benutzen, nicht.
 
 ## Beispiel-Dokument
 
@@ -177,6 +189,15 @@ Beispiele: Anlegen `{"fieldValuesByFieldName": {"language": "de", "rubricKey": "
 Der Inhalt ist das allgemeine Format der Plattform für Inhalte aus Elementen (nicht nur für Wissensseiten): `elements` (ContentBoxen, Abschnitte dazwischen, Absätze, nummerierte Gleichungen als LaTeX, Aufklapper, Figuren) und getrennt davon `animations` (je Gleichung der Übergang zur nächsten). Format, Formeln, Animationen und Editor stehen in [`docu/blockcontent.md`](../blockcontent.md). `contentFormatVersion` trägt das Backend beim Anlegen und bei jeder Änderung des Inhalts ein (`gebiter.knowledge.content-format-version`, seit 2026-11-27 `2`); eine Seite mit einer älteren Fassung zeigt statt ihres Inhalts den Hinweis, dass sie neu geschrieben werden muss.
 
 ## Getestet
+
+2026-12-02, 20:33 bis 20:50, auf dem Pi (Stand `83f50ff`): Feld `searchText` und `tagsNgram` im Solr-Manager angelegt
+(Abgleich: 26 Felder in Solr), Backend und Frontend gebaut (Start 18,1 s, 0 ERROR, 0 WARN), alle 373 Seiten einmal
+gespeichert (danach 373 von 373 mit `searchText`). Ohne Anmeldung: „Brewster“ 4 Treffer, die Polarisationsseite vorn;
+„Energie Raum Luftdruck“ 6, „Freiheitsgrade, Molekülform und Energie eines Gases“ vorn mit Ausschnitt aus dem Text;
+„Brew“ trifft über Titel und Schlagwörter; „Laserkühlung“ auch zerlegt („Laser“ + „kühlung“); leerer Suchtext 400;
+in keinem Treffer stehen `content` oder `searchText`. `/wissen?q=…` im Firefox ohne Fenster angesehen: Treffer mit Art,
+Ort und markierter Fundstelle, „Wissensdatenbank“ im Subheader ist der Link. Schwäche: Wo eine Formel stand, zeigt der
+Ausschnitt „…“.
 
 2026-11-29, Art der Seite, auf dem Laptop: Backend `clean compile` ohne Fehler (kein Kontextstart; der neue YAML-Schlüssel `gebiter.knowledge.field.page-kind` und sein `@Value` von Hand abgeglichen), Typprüfung und Bau des Frontends ohne Fehler. Im Firefox ohne Fenster gegen das nachgestellte Backend (Kopie der 33 Seiten vom Pi, die sieben Übungsseiten nur in der Kopie als `EXERCISE` markiert): `/wissen/mathe` mit 7 Symbolen „Übung“ und 24 „Theorie“, z. B. vor „4.7.5 Übungen: Eigenwerte und Diagonalisieren“; Reiter „Seiten“ 7 und 26; Box „Seiten“ in „Eigenwerte“ 2 und 7; im Editor in der Zeile „Art“ von Theorie auf Übung gestellt → `PUT /api/admin/knowledge-page` mit `{"pageKind": "EXERCISE"}`, Symbol wechselt. NICHT geprüft: das echte Backend (Feld gibt es im Kern noch nicht), das Anlegen einer Seite mit Art, Handy, Chrome.
 

@@ -4863,6 +4863,57 @@
     margin: 0;
   }
 
+  /* ein Code-Block (Element CODE): Titel und Sprache in einer Zeile darüber, darunter der Quelltext. Lange Zeilen brechen
+     um, statt in einem eigenen Feld zu rollen; so breit wie ein Absatz */
+  .blockcontent-code {
+    max-width: 46rem;
+    margin: 0;
+  }
+
+  .blockcontent-code-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .blockcontent-code-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-family: var(--bs-font-monospace);
+  }
+
+  .blockcontent-code-language {
+    flex: 0 0 auto;
+  }
+
+  .blockcontent-code-text {
+    margin: 0;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    tab-size: 4;
+  }
+
+  /* Code mitten im Satz, z. B. ein Klassenname */
+  .blockcontent-inline-code {
+    padding: 0 0.2em;
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  .blockcontent-editor-code-language {
+    width: auto;
+  }
+
+  .blockcontent-editor-code-title {
+    flex: 1 1 16rem;
+    width: auto;
+  }
+
   .blockcontent-figure {
     align-self: center;
     width: 100%;

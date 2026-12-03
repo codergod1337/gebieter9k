@@ -5,6 +5,8 @@ const ESCAPE_SIGN = '\\'
 const BOLD_MARKER = '**'
 const ITALIC_MARKER = '*'
 const FORMULA_MARKER = '$'
+/** Code mitten im Satz: `KnowledgePageService`. Darin gilt keine andere Auszeichnung. */
+const CODE_MARKER = '`'
 /** Ein Verweis auf eine Gleichung: `[[equation:<guid>]]`. */
 const EQUATION_REFERENCE_START = '[[equation:'
 const EQUATION_REFERENCE_END = ']]'
@@ -16,6 +18,7 @@ const EQUATION_REFERENCE_END = ']]'
  * - `[Text](Adresse)` ein Link,
  * - `$r \cos\varphi$` eine Formel mitten im Satz, als LaTeX,
  * - `[[equation:<guid>]]` ein Verweis auf eine Gleichung des Inhalts: Gezeigt wird ihre Nummer, z. B. „(3)“,
+ * - Code zwischen zwei Backticks, z. B. ein Klassen- oder Methodenname; darin bleibt jedes Zeichen, wie es ist,
  * - `\` vor einem dieser Zeichen nimmt ihm die Bedeutung.
  *
  * Nachsichtig: Was nicht geschlossen ist (ein einzelner Stern, eine offene Klammer), bleibt einfach Text. So zeigt die
@@ -42,6 +45,16 @@ export class InlineMarkupParser {
         plainText = plainText + text[position + 1]
         position = position + 2
         continue
+      }
+      if (character === CODE_MARKER) {
+        const codeEnd = text.indexOf(CODE_MARKER, position + 1)
+        if (codeEnd > position + 1) {
+          closePlainText()
+          const code = text.slice(position + 1, codeEnd)
+          nodes.push({ type: 'CODE', code })
+          position = codeEnd + 1
+          continue
+        }
       }
       if (character === FORMULA_MARKER) {
         const formulaEnd = this.findMarker(text, FORMULA_MARKER, position + 1)

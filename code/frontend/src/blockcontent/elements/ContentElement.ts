@@ -66,6 +66,16 @@ export type FigureElement = {
   aspectRatio: number
 }
 
+/** Ein Code-Block: Quelltext in einer Sprache, gefärbt angezeigt, z. B. ein Ausschnitt aus einer Datei des Projekts. */
+export type CodeElement = {
+  type: 'CODE'
+  /** Der Key der Sprache (`code/codeLanguages.ts`), z. B. `java`. */
+  language: string
+  /** Was über dem Block steht, z. B. der Pfad der Datei; leer: nur die Sprache. */
+  title: string
+  code: string
+}
+
 /** Ein Element eines Inhalts, fertig zum Zeichnen. Es entsteht aus seinem JSON ({@link ElementReader}). */
 export type ContentElement =
   | ContentBoxElement
@@ -76,6 +86,7 @@ export type ContentElement =
   | ListElement
   | EquationElement
   | FigureElement
+  | CodeElement
 
 /** Ein Element dieser Art, z. B. `ContentElementOfType<'EQUATION'>`. */
 export type ContentElementOfType<Type extends ContentElement['type']> = Extract<ContentElement, { type: Type }>

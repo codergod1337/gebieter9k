@@ -15,6 +15,8 @@
  *   zählen wir einfach laufend je seite durch“).
  * - `FIGURE`: eine Figur (Skizze oder Plot): ihr Text in der Sprache der Zeichenbibliothek JSXGraph (`code`), ihr
  *   Ausschnitt `[left, top, right, bottom]` in ihren eigenen Koordinaten und ihr Seitenverhältnis (Breite durch Höhe).
+ * - `CODE`: ein Code-Block (seit 2026-12-02, für die Rubrik Informatik): Sprache (`language`, ein Key aus
+ *   `code/codeLanguages.ts`), Titel über dem Block (z. B. der Pfad der Datei) und der Quelltext (`code`).
  *
  * Ein neues Element heißt: hier ein Fall, im {@link ElementReader} ein Fall, eine Anzeige (`elementViews.ts`) und ein
  * Bearbeiten-Teil (`editor/elementKinds.ts`).
@@ -28,6 +30,7 @@ export type ElementJson =
   | { type: 'LIST'; ordered?: boolean; items: string[] }
   | { type: 'EQUATION'; guid: string; latex: string }
   | { type: 'FIGURE'; code: string; boundingBox: [number, number, number, number]; aspectRatio: number }
+  | { type: 'CODE'; language: string; title: string; code: string }
 
 /** Die Art eines Elements, z. B. `EQUATION`. */
 export type ElementType = ElementJson['type']

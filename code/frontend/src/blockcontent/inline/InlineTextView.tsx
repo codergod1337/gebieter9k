@@ -16,7 +16,7 @@ const INTERNAL_ADDRESS_PREFIX = '/'
 const TRAILING_PUNCTUATION_PATTERN = /^[.,;:!?)]+/
 
 /**
- * Zeichnet einen Text mit Auszeichnung: fett, kursiv, Links, Formeln mitten im Satz und Verweise auf Gleichungen. Kein HTML wird eingesetzt, jedes
+ * Zeichnet einen Text mit Auszeichnung: fett, kursiv, Links, Formeln mitten im Satz, Verweise auf Gleichungen und Code. Kein HTML wird eingesetzt, jedes
  * Stück ist ein eigenes Element. Ein Link innerhalb der App bleibt in der App, ein Link nach außen öffnet ein neues
  * Fenster und gibt die Herkunft nicht weiter.
  */
@@ -57,6 +57,12 @@ export function InlineTextView({ nodes }: InlineTextViewProps) {
       }
       case 'EQUATION_REFERENCE':
         return <EquationReferenceLink key={nodeIndex} equationGuid={node.equationGuid} />
+      case 'CODE':
+        return (
+          <code key={nodeIndex} className="blockcontent-inline-code">
+            {node.code}
+          </code>
+        )
       case 'FORMULA': {
         let trailingPunctuation = ''
         const followingNode = nodeIndex + 1 < siblingNodes.length ? siblingNodes[nodeIndex + 1] : null

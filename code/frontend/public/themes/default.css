@@ -2418,6 +2418,91 @@ body {
 }
 
 /* ein Aufklapper: sein Inhalt mit einer zarten Linie am Rand als zusammengehörig erkennbar */
+/*
+ * Code-Block (Element CODE) und Code im Satz: helles Bordeaux als Grund, Titelzeile etwas dunkler. Die Farben der
+ * Wörter (Klassen von highlight.js): Schlüsselwörter Bordeaux, Typen, Namen und Schlüssel dunkles Bordeaux, Texte grün,
+ * Zahlen und Konstanten violett, Annotationen gedämpftes Gold, Kommentare grau.
+ */
+.blockcontent-code {
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--bordeaux-50);
+}
+
+.blockcontent-code-caption {
+  background: var(--bordeaux-100);
+  color: var(--bordeaux-800);
+}
+
+.blockcontent-code-language {
+  color: var(--ink-muted);
+}
+
+.blockcontent-code-text {
+  color: var(--ink);
+}
+
+.blockcontent-inline-code {
+  border-radius: 0.25rem;
+  background: var(--bordeaux-50);
+  color: var(--bordeaux-800);
+}
+
+.blockcontent-code .hljs-keyword,
+.blockcontent-code .hljs-selector-tag,
+.blockcontent-code .hljs-built_in {
+  color: var(--bordeaux-600);
+  font-weight: 600;
+}
+
+.blockcontent-code .hljs-title,
+.blockcontent-code .hljs-type,
+.blockcontent-code .hljs-title.class_,
+.blockcontent-code .hljs-title.function_ {
+  color: var(--bordeaux-800);
+}
+
+.blockcontent-code .hljs-string,
+.blockcontent-code .hljs-template-variable {
+  color: #2f6b2f;
+}
+
+/* Tags in HTML und XML (z. B. <dependency>) */
+.blockcontent-code .hljs-tag,
+.blockcontent-code .hljs-name {
+  color: var(--bordeaux-600);
+}
+
+/* Schlüssel in YAML, JSON und Properties, Attribute in HTML */
+.blockcontent-code .hljs-attr,
+.blockcontent-code .hljs-attribute {
+  color: var(--bordeaux-700);
+}
+
+.blockcontent-code .hljs-number,
+.blockcontent-code .hljs-literal,
+.blockcontent-code .hljs-symbol {
+  color: #5b3a8c;
+}
+
+.blockcontent-code .hljs-meta,
+.blockcontent-code .hljs-meta .hljs-keyword {
+  color: #7a6000;
+  font-weight: 400;
+}
+
+.blockcontent-code .hljs-comment,
+.blockcontent-code .hljs-quote {
+  color: #7a6a70;
+  font-style: italic;
+}
+
+.blockcontent-code .hljs-variable,
+.blockcontent-code .hljs-params {
+  color: var(--ink);
+}
+
 .blockcontent-collapsible-content {
   border-left: 2px solid var(--line);
 }

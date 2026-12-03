@@ -25,6 +25,207 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-12-03 20:47 – Nachricht: Zweck der Informatik-Seiten (für den Nutzer, Regeln für Claude, Kontrolle)
+
+- Ansage (wörtlich): „also nur zum klarstellen, das ganze wissensdatenbank ding, ist in erster linie für mich, sprich
+  dass ich sämtliche dinge dann so ferteinert notieren kann, dass ich die anhand meiner beispiele durchgehen kann und
+  dann "hoffentlich" wieder verstehe. darum würde ich bei spring nun alles zusammenfassen, was für unser aktuelles
+  bakcend und auch weitgehend das für die arbeit relevant ist. sprich irgendwelche workflows und sonstiges will ich da
+  vor allem sauber und erklärend darstellen. ziel ist es auch dann, dass du darauf zugreigen kannst wenn da regel und
+  guidelines aller arten hinterlegt sind. sprich wenn ich mit dir über ein thema rede und etwas unklar sein sollte dann
+  stell rückfragen und überprüfe bei den dingen, ob du anhand der regelseite auch weisst was zu tun ist, denn gerade
+  jetzt bei spring und danach docker und typescript, ist das zum einen für mich zum anderen stelle ich mir schoin vor,
+  dass wir da regeln festhalten die für dich allgemein gültig sind. sprich ich will nicht NUR unser backend erklähren
+  sondern schon einen tick allgmeiner, aber dieses backend dient als sehr gute vorlage. zusätzlich könen wir das als
+  kontrolle machen, also ob das was du im detail implementiert hast auch so ist wie ich es mir vorgestellt habe, denn
+  im detail habe ich das noch nicht kontrolliert“
+- Deutung: Informatik-Seiten (Spring, danach Docker, TypeScript) sind (1) sein Nachschlagewerk an seinen Beispielen,
+  (2) etwas allgemeiner als nur unser Backend, das Backend als Vorlage, dazu, was für die Arbeit wichtig ist,
+  (3) Ort für Regeln und Richtlinien, die ich lese; bei Unklarheit frage ich nach und prüfe, ob die Regelseite reicht,
+  (4) Kontrolle: Abweichungen des Codes von seinen Vorstellungen fallen beim Schreiben auf und werden einzeln gemeldet.
+- Plan: Regel `code-chapter-outlook` und Konzept 4f nachziehen; die drei Seiten von Kapitel 1 um Allgemeines ergänzen,
+  das wir nicht nutzen, das aber üblich ist (Profile, Gradle); offen fragen: Themen der Arbeit, was „Workflows“ heißt,
+  wo eine Regel verbindlich steht (Regelseite oder Speicher).
+- **Angefangen 20:47: Regel und Konzept nachziehen.**
+
+## 2026-12-03 20:10 – Nachricht: Spring, erstes Kapitel (Abhängigkeiten, application.yaml, .env)
+
+- Ansage (wörtlich): „so ich würde in spring gerne basic anfangen. also erst mal mit welche dependencies nutzen wir,
+  dann wie nutzen wir die application yml und wie binden wir eine env datei ein. zweites kapitel dann wie sieht ein
+  controller aus etc das machen wir aber später. für die ganze spring geschichte gild: schau alles auf der jeweiligen
+  doku von spring nach aber kopiere es nicht, sondern schreibe es mit eigenen worten, ich will auch die code beispiele
+  drin haben, aber teilweise dann vereinfacht dass sie für mich verständlciher uznd vor allem konkreter sind, das
+  klären wir aber dann im detail, mach erst mal 1.“
+- Deutung: Rubrik Informatik, Kapitel „Spring Boot“, erstes Unterkapitel „Abhängigkeiten und Konfiguration“ mit drei
+  Seiten: (1) Maven und die Abhängigkeiten unseres Backends (`pom.xml`), (2) Konfiguration mit der `application.yaml`,
+  (3) Umgebungsvariablen und die `.env`-Datei. Zweites Unterkapitel (Controller …) später. Regel für alle Spring-Seiten:
+  in der offiziellen Spring-Doku nachlesen, NICHT abschreiben, mit eigenen Worten; Code-Beispiele aus unserem Projekt,
+  teils vereinfacht und konkreter; nie Zugangsdaten (Beispielwerte statt echter).
+- Plan: (a) Element `CODE` in der lokalen Vorschau ansehen; (b) `pom.xml`, `application.yaml`, `compose.yaml`,
+  `backend/start.sh` lesen; (c) Spring-Doku nachlesen (per `curl`, nur lesen); (d) drei Seiten schreiben, lokal
+  ansehen; (e) Push durch den Nutzer (Element `CODE`), Bau auf dem Pi; (f) Rubrik, Kapitel, Unterkapitel, Seiten anlegen.
+- Scratchpad war nach einem Neustart leer: Werkzeuge aus `~/.local/share/gebieter9k-werkzeuge` zurückgeholt,
+  Gliederung, Feldnamen und Seitenliste (374) frisch vom Pi geladen.
+- (a) Element `CODE` in der lokalen Vorschau angesehen (Probeseite nur im Scratchpad): Java, YAML, Shell gefärbt,
+  Titel mit Dateipfad, Sprache rechts, Code im Satz mit Backticks; berichtigt: Tab-Breite 4 (`base.css`), Schlüssel in
+  YAML/JSON Bordeaux statt grün (Theme). Bau ohne Fehler, vorgemerkt. Push durch den Nutzer möglich.
+- `vormerken.sh` meldete 2 Treffer aus Kommentarzeilen der `.env` in meinem Protokolleintrag; per Hash geprüft (Werte
+  nie ausgegeben): es sind die Dateinamen `backend/start.sh` und `compose.yaml`, kein Geheimnis.
+- (b) gelesen: `pom.xml` (Parent `spring-boot-starter-parent` 4.1.2, Java 25, Starter data-jpa, webmvc, mail,
+  oauth2-resource-server, Treiber postgresql (runtime), spring-security-crypto, dazu jsch, tika, solrj, imageio-jpeg,
+  jsoup mit eigener Version; Test-Starter), `compose.yaml` (Dienst backend: `environment` mit NETWORK_PROFILE=DOCKER und
+  Hosts, `.env` als Datei nach `/.env`), `Dockerfile` (WORKDIR /app), `start.sh` (erkennt NETWORK_PROFILE am Host-Key),
+  Kopf der `application.yaml` (`spring.config.import: optional:file:../.env[.properties]`, Platzhalter mit
+  Vorgabe, verschachtelt). `.env.example` liegt im Repo (Schlüssel ohne echte Werte).
+- (c) Spring-Doku gelesen (docs.spring.io, per curl nur lesend, als Text im Scratchpad `doku-spring/`): externe
+  Konfiguration (Reihenfolge der Quellen, `spring.config.import` mit `optional:` und Endungs-Hinweis `[.properties]`,
+  Kodierung ISO-8859-1 als Vorgabe, Platzhalter mit Vorgabe, YAML → flache Schlüssel, lockere Bindung, Namen von
+  Umgebungsvariablen, Maps mit `[…]`, `@Value` gegen `@ConfigurationProperties`), Build-Systeme (verwaltete Versionen,
+  Starter), Maven-Plugin (was der Parent mitbringt). Funde: (1) Doku nennt 4.1.3 und 4.2.0 stabil, wir haben 4.1.2;
+  (2) `spring-boot-starter-oauth2-resource-server` ist veraltet zugunsten `spring-boot-starter-security-oauth2-resource-server`;
+  (3) `.env` wird als Properties ohne `[encoding=utf-8]` gelesen (Umlaute in Werten würden falsch gelesen). Im Code
+  nichts geändert. Bei uns: 287 `@Value` in 51 Dateien, kein `@ConfigurationProperties`. Starter-POMs aus `~/.m2`
+  gelesen (webmvc → starter, jackson, tomcat, http-converter, webmvc; starter → logging, autoconfigure, snakeyaml).
+- (d) Seite 1 „Maven und die Abhängigkeiten unseres Backends“ (`seite_sp_abhaengigkeiten.py`, MAVEN_UND_ABHAENGIGKEITEN,
+  INFORMATIK/SPRING_BOOT/PROJEKT_UND_KONFIGURATION) geschrieben: Maven, Wrapper, Parent mit Versionsliste, vier
+  Starter mit Figur (Regler wählt Starter, rechts was er nachzieht, aus den POMs in `~/.m2`), Bibliotheken mit eigener
+  Version, Exclusion, Scopes, 4 Aufgaben; Versionen als Code statt Formel. Lokal gemessen: nichts verkleinert, Figur
+  gezeichnet. Werkzeuge: `pruefung/` mit `jsxgraphcore.js` aus der dauerhaften Kopie bzw. aus `node_modules`
+  ergänzt; `vorschau.sh` nimmt jetzt `SECTIONS=` (lokale Gliederung mit Informatik). Theme: Farbe für XML-Tags.
+- (d) Seite 2 „Konfiguration mit der application.yaml“ (`seite_sp_yaml.py`, KONFIGURATION_MIT_APPLICATION_YAML)
+  geschrieben: YAML in Kürze, flache Schlüssel, `spring.*` gegen `gebiter.*`, `@Value` im Konstruktor mit Umwandlung
+  (`int`, `Duration`, `List<String>`, `boolean` aus `gebiter.tika.ocr-enabled`), Platzhalter mit und ohne Vorgabe,
+  kebab-case, Namen mit Punkten in `"[…]"`, `@ConfigurationProperties` als Alternative, 4 Aufgaben. Alle Schlüssel
+  gegen unsere `application.yaml` geprüft. Lokal gemessen (1300/1000/760): nichts verkleinert, Code-Blöcke angesehen.
+- (d) Seite 3 „Umgebungsvariablen und die .env-Datei“ (`seite_sp_env.py`, UMGEBUNGSVARIABLEN_UND_ENV_DATEI)
+  geschrieben: `.env` mit Beispielwerten (keine echte IP, kein echter DB-Name), `spring.config.import` (`file:`,
+  `optional:`, `[.properties]` = Kurzform von `[extension=.properties]`), Rangfolge mit Figur (zwei Regler:
+  Umgebungsvariable und `.env`-Eintrag für `SMTP_PORT`, markiert die gewinnende Quelle), leere Werte, Container
+  (`WORKDIR /app` → `/.env`, `environment` schlägt `.env`, `GEBITER_COOKIE_SECURE`), `NETWORK_PROFILE` mit `start.sh`
+  (vereinfacht), Fallen beim Schreiben der `.env`, `.env.example`, 4 Aufgaben. In Figuren `&#95;` statt `_` (sonst
+  Tiefstellung). Seite 2 ergänzt: fehlender Platzhalter bei `spring.*` gegen `@Value`.
+- Mit den Jars von Spring Boot 4.1.2 geprüft (Scratchpad `versuch-env/`, Kopie in der dauerhaften Werkzeugkopie):
+  `GEBITER_COOKIE_SECURE` wirkt nur als echte Umgebungsvariable, nicht aus der `.env`; Anführungszeichen bleiben im
+  Wert, ein Backslash fällt weg, `Grüße` wird ohne `encoding` zu `GrÃ¼Ãe`; ein leerer Wert verhindert die Vorgabe;
+  ein unauflösbarer Platzhalter bleibt bei `spring.*` als Text stehen, `@Value` bricht ab. Unsere `.env` gezählt (nur
+  Zahlen): 28 Wertzeilen, keine mit Umlaut, Backslash oder Anführungszeichen.
+- Alle drei Seiten lokal gemessen (1300/1000/760): nichts verkleinert, beide Figuren gezeichnet, alle Verweise
+  verlinkt. Werkzeuge in `~/.local/share/gebieter9k-werkzeuge` gespiegelt.
+- **Offen seit 20:43: Push des Elements `CODE` durch den Nutzer abwarten (vorgemerkt), dann Bau auf dem Pi, Gliederung, drei Seiten anlegen.**
+
+## 2026-12-02 20:10 – Nachricht: ideales Gas, Freiheitsgrade, Energie im Raum, van der Waals; dann Suchmodul bauen
+
+- Ansage (wörtlich): „haben wir rumgerechne mit idealem gas? auch das mit f/2 nkt? also die freiheitsgrade, und je
+  molekülform habe ich ja unterschiedliche freiheitsgrade. also vibration und rotation. ich kann mich da auch an eine
+  rechnung erinnern, dss es temperaur unabhängig war, wie viel energie in einem raum war, spndern nur abhängig vom
+  luftdruck, prüfe mal ob wir das haben wenn nein dann nachreichen, auch van der waals zeug prüfen, und dann direkt
+  bitte das suchmodul bauen und gegebenenfalls den solr wissenskern erweitern, so dass die suche vernünftig geht, das
+  müssten wir ja einmal autocpoy in ein edg n gram für die wichtigen worte oder dann ein lowercase und exakt word match
+  reicht für die normalen worte. git ist gepusht“
+- Meine Deutung: (a) Bestand prüfen: Rechnen mit dem idealen Gas, U = f/2 nkT, Freiheitsgrade je Molekülform
+  (Translation, Rotation, Schwingung, Einfrieren), Energie der Luft in einem Raum = f/2 · p · V (bei festem Druck
+  unabhängig von der Temperatur), van der Waals; Fehlendes als Seite oder Abschnitt nachreichen. (b) Dann das
+  Suchmodul auf den Pi bringen (Push ist da): Felder im Solr-Manager, Backend und Frontend bauen, Seiten speichern,
+  prüfen. „Edge-N-Gram für die wichtigen Wörter“ = Titel (schon `text_edge`) und Schlagwörter (Ngram-Zwilling);
+  normale Wörter im Text über `text_suche` (klein geschrieben, ganze Wörter samt Wortstamm).
+- 20:13 Bestand: ideales Gas (pV = nRT mit Figur und Aufgaben, „Temperatur, Wärme und ideales Gas“), Druck aus Stößen,
+  Maxwell, U = f/2 nRT und C_V = f/2 R mit f = 3, 5, 6 und „Schwingung friert ein“ („Kinetische Gastheorie“ e1, e2),
+  κ = (f+2)/f („Erster Hauptsatz …“ c1), Θ_rot/Θ_vib („Rotation und Schwingung von Molekülen“ c1), van der Waals mit
+  kritischem Punkt, reduzierter Form, Figur, Joule-Thomson und Inversionstemperatur („Reale Gase …“), Energie der
+  Raumluft NUR als Aufgabe 6 in „Übungen: Thermodynamik“ (12,5 MJ, temperaturunabhängig). Es fehlen: Freiheitsgrade
+  je Molekülform (linear, gewinkelt, 3N−5/3N−6 Schwingungen, CO₂, H₂O, CH₄), C_V(T) mit Einfrieren als Figur, die
+  Raumenergie als Erklärung, innere Energie des Van-der-Waals-Gases und Ausdehnung ins Vakuum, Partialdrücke.
+  Plan: (A) neue Seite „Freiheitsgrade, Molekülform und Energie eines Gases“ (`seite_th_freiheitsgrade.py`,
+  `THERMODYNAMIK` Platz 3, Figur C_V/R über lg T für H₂, N₂, Cl₂, CO₂, H₂O; Modell in Python gegen Messwerte geprüft:
+  CO₂ 28,7/28,8, H₂O 25,2/25,3, CH₄ 27,3/27,4, Cl₂ 25,5/25,6 J/(mol K)); (B) „Reale Gase …“ um „Die Anziehung kostet
+  Energie“ (U = f/2 nRT − an²/V, Überströmen ins Vakuum, N₂ 1 → 2 L: −3,3 K) mit `pi_pflege`; (C) „Übungen: Ideales
+  Gas, Freiheitsgrade und reale Gase“ (16 Aufgaben, hinter „Reale Gase …“). Danach Link-Durchlauf, dann das Suchmodul.
+- 20:17 „Freiheitsgrade, Molekülform und Energie eines Gases“ (`seite_th_freiheitsgrade.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): `FREIHEITSGRADE_UND_ENERGIE_DER_GASE`, 3 Gleichungen (f1, f2, u1), Platz 3 in `THERMODYNAMIK`.
+  Figur C_V/R über lg T (Gas und Temperatur per Regler; Rotator-Tabelle aus Python, Einstein-Funktion je Schwingung);
+  CO₂ bei 295 K 3,44 R, H₂ zeigt alle drei Stufen. Energie der Raumluft U = f/2 pV (Emden 1938). Gemessen: nichts
+  verkleinert. 372 Seiten.
+- 20:18 „Reale Gase und Phasenübergänge“ mit `pi_pflege.py` ergänzt (eine Anmeldung, abgemeldet 204): Abschnitt „Die
+  Anziehung kostet Energie“ mit w4 (U = f/2 nRT − an²/V) und w5 (Abkühlung beim Überströmen ins Vakuum, N₂ 1 → 2 L:
+  −3,3 K), Abgrenzung zu Joule-Thomson; 7 statt 5 Gleichungen, gemessen nichts verkleinert.
+- 20:21 „Übungen: Ideales Gas, Freiheitsgrade und reale Gase“ (`seite_ueb_gase.py`) auf dem Pi: `UEBUNGEN_IDEALES_GAS_UND_REALE_GASE`,
+  Platz 10, `EXERCISE`, 16 Aufgaben (Dalton als Gleichung), gemessen nichts verkleinert. Link-Durchlauf 9 um 20:27: 5
+  Sätze von Hand → 5 Links (Kinetische Gastheorie, Übungen Thermodynamik Aufgabe 6, Rotation und Schwingung, Erster
+  Hauptsatz, Wellen: Grundbegriffe), zurückgelesen gleich; `pi_vergleich` 8 von 8, zweiter Probelauf 0; 301
+  Handverweise; Werkzeuge gespiegelt. Doku: Konzept (Absatz „Nachtrag Gase“), `setup.md` (IDs). **Nachtrag Gase fertig.**
+  373 Seiten, 62 Übungsseiten.
+- 20:30 Solr-Manager (eine Anmeldung, abgemeldet 204): `searchText` angelegt (id 64), `tags` mit Ngram-Zwilling;
+  Abgleich 26 Felder in Solr. 20:31 bis 20:32 Bau (`83f50ff`): Backend 29 s, Frontend 8 s, Start 18,1 s, 0 ERROR,
+  0 WARN; Hilfsdateien auf dem Pi gelöscht. Endpunkt ohne Anmeldung geprüft (Treffer ohne `content`/`searchText`,
+  leer → 400).
+- 20:33 bis 20:50 alle Seiten einmal gespeichert: Lauf 1 brach an meiner eigenen Grenze (590 s) ab, 236 Seiten, ohne
+  Abmelden (die Sitzung läuft von selbst ab); Lauf 2 mit Zeitbudget 137 Seiten, 0 Fehler, abgemeldet; Solr: 373 von
+  373 mit `searchText`. `lastChangedAt` aller Seiten ist dadurch neu; die alten Werte gesichert
+  (`~/.local/share/gebieter9k-werkzeuge/pi/vor-suchtext-alle-seiten.json`). Suchproben (Brewster, Energie Raum
+  Luftdruck, Nonius, van der Waals, Schrödinger, Eigenwert, Brew, Laserkühlung, Freiheitsgrad) und `/wissen?q=…` im
+  Firefox ohne Fenster: passt. Doku: `KNOWLEDGE.md` (Zeile 22, Ngram der Schlagwörter, Getestet), `setup.md`, Regel.
+  **Suchmodul auf dem Pi.**
+- 20:58 Bericht an den Nutzer geschickt, aber auf Englisch (ebenso mehrere Zwischenmeldungen). Nutzer: „wir reden deutsch
+  du vollidiot“. Regel `always-german` angelegt; Bericht auf Deutsch neu gegeben.
+- 21:00 Nutzer: „1 verstehe ich nicht zu 2. ja prüfe die schlagworte ob da sämtliche schlagworte vorhanden sind, das
+  solltest du ja hinbekommen“. Deutung: (1) mit einem Beispiel aus der Trefferliste neu erklären, dann ja/nein
+  abwarten; (2) für jede Seite prüfen, ob ihre wichtigen Begriffe (fett gesetzte Begriffe, Namen, Titelwörter) als
+  Schlagwort dastehen, Fehlendes ergänzen, Schreibweisen vereinheitlichen. Plan: Liste aller Seiten mit Schlagworten
+  laden, Kandidaten aus dem Inhalt ziehen, ansehen, ergänzen über eine zentrale Liste, die `write_page` einmischt (so
+  bleiben Skripte und Pi gleich), auf dem Pi nur das Feld `tags` ändern.
+- Schlagworte: Bestand 373 Seiten, je 2 bis 20 (Mittel 9), alle klein; Varianten „van der waals/van-der-waals“,
+  „fermigas/fermi-gas“. Fett gesetzte Begriffe ohne Schlagwort: 2118, nach strengem Filter 1204; von Hand je Kapitel
+  ausgewählt (nur Fachbegriffe und Namen, Grundform) und um Synonyme ergänzt: `tools/zusatz_schlagworte.json`, 206
+  Seiten, 528 Einträge; `seiten_helfer.write_page` mischt sie ein (`merged_tags`, keine Dubletten in anderer
+  Schreibweise). 193 Skripte neu erzeugt, 14 frühe Seiten ohne Skript aus den Pi-Schlagworten. 21:05 bis 21:09 auf dem
+  Pi nur das Feld `tags` geändert (eine Anmeldung, abgemeldet 204): 200 Seiten, 488 Schlagworte netto dazu, 0 Fehler,
+  zurückgelesen 200 von 200 gleich. Suchprobe: Brechungsindex, Atommüll, Zwillingsparadoxon, Boyle-Mariotte,
+  Faradayscher Käfig, Transitmethode treffen die richtige Seite. Alter Stand gesichert
+  (`~/.local/share/gebieter9k-werkzeuge/pi/vor-schlagworten-seiten-mit-tags.json`), Werkzeuge gespiegelt, Doku
+  `KNOWLEDGE.md`. **Schlagworte fertig.**
+- 21:12 Nutzer zu Frage 1: „nein weder noch, bleib bei wörtern und einheiten. also wenn die formel einen namen hat wie
+  mitternachtsformel oder gasgleichung nimm das als suche“. Deutung: Formeln nicht als Text in die Suche; gesucht wird
+  über Wörter. Hat eine Formel einen Namen, muss die Seite über diesen Namen gefunden werden (als Schlagwort, auch
+  gängige andere Namen wie abc-Formel, pq-Formel). Plan: alle Gleichungen mit dem Text davor durchgehen, Namen
+  (…formel, …gleichung, …gesetz, …satz, …regel, …relation, Formel/Gesetz/Satz von …) sammeln, gegen die
+  Schlagworte prüfen, fehlende über `zusatz_schlagworte.json` ergänzen, auf dem Pi nur `tags` ändern, Suche prüfen.
+- Formelnamen: aus dem Text vor jeder Gleichung 296 Namen auf 168 Seiten gesammelt; viele nur benutzt (Kettenregel,
+  Spektralsatz), deshalb von Hand nur die Namen auf der einführenden Seite genommen, dazu ein Abgleich mit 43 bekannten
+  Formelnamen. 21:15 auf dem Pi (nur `tags`, eine Anmeldung, abgemeldet 204): 27 Seiten, 39 Namen dazu (z. B.
+  zustandsgleichung, brechungsgesetz, e=mc², cauchy-schwarz-ungleichung, hubble-gesetz, geiger-nuttall-regel), 0 Fehler,
+  zurückgelesen gleich. Suche trifft jeweils die einführende Seite zuerst. Fehlt ganz: Mitternachtsformel (auch abc-,
+  pq-Formel), Satz von Vieta, Linsenschleiferformel; binomische Formeln auf 5 Seiten benutzt, nirgends eingeführt.
+- 21:21 „Binomische Formeln und quadratische Gleichungen“ (`seite_gl_quadratisch.py`) auf dem Pi (eine Anmeldung,
+  abgemeldet 204): `QUADRATISCHE_GLEICHUNGEN`, 8 Gleichungen, MATHE/GRUNDLAGEN direkt Platz 1; Figur Parabel (a, b, c,
+  Nullstellen, Scheitel, Diskriminante, komplexe Lösungen); gemessen nichts verkleinert. Suche: „Mitternachtsformel“,
+  „pq-Formel“, „Satz von Vieta“ finden die Seite. Link-Durchlauf 10 (21:23): 5 Verweise (Komplexe Zahlen, Lineare DGL
+  2. Ordnung, Hyperbelfunktionen, Charakteristisches Polynom, Eigenwerte), zurückgelesen gleich, `pi_vergleich` 4 von 4,
+  zweiter Probelauf 0. Doku: `KNOWLEDGE.md` (Regel Formelnamen), Konzept, `setup.md`. 374 Seiten, 62 Übungsseiten.
+- Bericht 21:29 gegeben. Nutzer: „mit was machen wir weiter“. Antwort nach seiner Ansage vom 2026-12-01 (Regel
+  `code-chapter-outlook`): als Nächstes Spring Boot und TypeScript an unserem eigenen Code, erstes Stück vorgeschlagen;
+  offen aus der Liste vom 2026-11-11: FileClass-Rechte, Dateizugriff besprechen, Dateisuche (Baustein `SolrSearchService`
+  steht jetzt).
+- Nutzer (21:3x): „wir machen eine wissensdatenbank informatik und starten mit spring“. Deutung: neue Rubrik
+  „Informatik“ in der Wissensdatenbank, erstes Kapitel Spring (Spring Boot), an unserem eigenen Code (Regel
+  `code-chapter-outlook`). Plan: Bestand des Formats prüfen (gibt es Code-Blöcke, Inline-Code?), Rubrik und Kapitel
+  anlegen, Seitenplan für das erste Stück ins Konzept (Abschnitt 4f), dann Seite für Seite.
+- Format geprüft: Elemente CONTENT_BOX, COLLAPSIBLE, HEADING, PARAGRAPH, HINT, LIST, EQUATION, FIGURE; KEIN Code-Block,
+  kein Inline-Code (`docu/blockcontent.md`, „Offen“ nennt Bilder und Tabellen). Für Spring-Seiten nötig. Plan erstes
+  Stück: (1) Element `CODE` im Paket `blockcontent` (`language`, `title` z. B. Dateipfad, `code`; Anzeige mit
+  Syntaxfarben über highlight.js, Farben im Theme, Zeilen umbrechen statt Scrollbox; Editor mit Sprache, Titel,
+  Textfeld) und Inline-Code mit Backticks; Format bleibt Fassung 2 (nur ein Element dazu), Code selbst nicht in
+  `searchText`, nur der Titel. (2) Push durch den Nutzer, Bau auf dem Pi. (3) Rubrik `INFORMATIK`, Kapitel
+  `SPRING_BOOT`, Seitenplan im Konzept 4f, erste Seite „Der Weg eines Requests“. Flussdiagramme vorerst als FIGURE.
+- 21:33 bis 21:36 Element `CODE` gebaut: `blockcontent/code/codeLanguages.ts` (13 Sprachen), `code/codeHighlighter.ts`
+  (highlight.js 11.12.0, exakt gepinnt, nur diese Sprachen registriert), Typen, `ElementReader` (unbekannte Sprache →
+  Fehler), `CodeElementView` (Titel, Sprache, Quelltext, Umbruch statt Rollfeld), `CodeElementEditor` (Sprache, Titel,
+  Textfeld), Eintrag in `elementKinds`/`elementViews`, Texte; Code im Satz mit Backticks (`InlineNode`, Parser, Anzeige);
+  Stile in `base.css` und Theme. `tsc -b` und `npm run build` ohne Fehler. NICHT im Browser angesehen. Doku
+  `blockcontent.md` (Zeile CODE, Backticks). Keine Seite enthält Backticks.
+- Nutzer: „speicher den spring plan mal ab das machen wir morgen“. Plan abgelegt: Konzept Abschnitt 4f, Regel
+  `code-chapter-outlook` ergänzt.
+- 2026-12-03: Sitzung neu begonnen, Protokoll gelesen; Stand wie oben.
+
 ## 2026-12-02 15:03 – Nachricht: Brewster-Winkel, Feder, Exoplaneten, erst Seiten, dann Suche mit Link im Frontend
 
 - Ansage (wörtlich): „brewster winkel hätte ich auch gerne erklärt schau mal ob wir den schoin haben, auch feder
@@ -380,7 +581,8 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
   Mit der lokalen Vorschau (Ersatz-Suche im Scratchpad-Werkzeug `vorschau.py`) angesehen: Kacheln, Trefferliste mit
   markierter Fundstelle, Link im Subheader. Doku: `solr-cores/KNOWLEDGE.md` (geplantes Feld, Abschnitt „Suche“,
   Endpunkt, Verwendung), `solr-cores/README.md` („Freitextsuche“), `konzept-file-kern.md` Abschnitt 14.
-- **Angefangen 20:08: vormerken, dann dem Nutzer berichten: Commit und Push macht er; danach auf dem Pi Felder im Solr-Manager anlegen (searchText, Ngram-Zwilling für tags), `git pull`, bauen, starten, alle Seiten einmal speichern, Suche prüfen.**
+- 20:08 Bericht an den Nutzer: Stücke 8 und 9 fertig, Suchmodul gebaut und vorgemerkt; Fragen: (1) Link im
+  Subheader so gemeint? (2) Push?
 
 ## 2026-12-02 06:36 – Nachricht: Matrizen prüfen und ergänzen, Suche, Kern-Teilchen-Astro gründlicher
 

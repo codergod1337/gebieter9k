@@ -32,6 +32,10 @@ export const BLOCK_CONTENT_EDITOR_TEXTS = {
   listLabel: { de: 'Liste' },
   equationLabel: { de: 'Gleichung' },
   figureLabel: { de: 'Figur' },
+  codeLabel: { de: 'Code' },
+  codeLanguage: { de: 'Sprache' },
+  codeTitle: { de: 'Titel über dem Block, z. B. der Pfad der Datei' },
+  codeText: { de: 'Quelltext' },
   /** Felder der Elemente. */
   titleLabel: { de: 'Titel' },
   newContentBoxTitle: { de: 'Neue ContentBox' },

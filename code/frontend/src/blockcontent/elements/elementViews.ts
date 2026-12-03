@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { CodeElementView } from './CodeElementView.tsx'
 import { CollapsibleElementView } from './CollapsibleElementView.tsx'
 import { ContentBoxElementView } from './ContentBoxElementView.tsx'
 import type { ContentElement } from './ContentElement.ts'
@@ -28,4 +29,5 @@ export const ELEMENT_VIEWS: ElementViews = {
   LIST: ListElementView,
   EQUATION: EquationElementView,
   FIGURE: FigureElementView,
+  CODE: CodeElementView,
 }
