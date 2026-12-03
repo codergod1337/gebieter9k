@@ -25,6 +25,50 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
 3. Danach den Dateizugriff besprechen, an echten Datensätzen und konkreten Fällen; dann wird noch einmal umgebaut.
 4. Die Suche kommt nach dem Markt (`konzept-file-kern.md`, Abschnitt 14).
 
+## 2026-12-03 21:10 – Nachricht: Zweck bestätigt, Kontrolle erst nach dem Kapitel; oauth2-Starter auf den neuen umstellen
+
+- Ansage (wörtlich): „ja notiere 1-4 mal so, allerdings 4. erst nachdem wir das komplette spring kapitel
+  abgeschlossen haben! vorher nichts prüfen. zu deinen rückfragen. 1. das sage ich dir dann, das ist nur für dich zum
+  wissen, dass noch "mehr" an themen kommen wird. 2. ich meine beides, das hängt ja auch zwangsläufig zusammen. 3. ja
+  meine idee ist ja dass wir hier in diesem regelwerk das so formulieren können und "vorlagen" hinterlegen können,
+  dass wir in jedem projekt das wir in zukunft zusammen auf die beine stellen werden, unsere wissensdatenbank als
+  regel und vorlagen werk hernehemen können. 4. ja du kannst das umbenennen, allerdings hoffe ich auch dass es dann
+  nicht nur oberflächlich umbenannt ist, sondern sauber niedergeschrieben und auch implementiert ist! eben DAS NEUE!
+  also so benannt UND AUCH SO IMPLEMENTIERT!“
+- Deutung: Punkte 1 bis 3 gelten ab jetzt; Punkt 4 (Kontrolle der Umsetzung, Abweichungen melden) erst nach dem
+  ganzen Spring-Kapitel, vorher keine Prüfung. Themen der Arbeit kommen später vom Nutzer. Workflows = Abläufe im Code
+  UND Arbeitsabläufe. Wissensdatenbank = Regel- und Vorlagenwerk für alle künftigen gemeinsamen Projekte; Regelseite
+  ausführlich, im Speicher je Regel ein Satz mit Link, vor der Arbeit vergleichen. Starter umstellen, und zwar ganz:
+  neuer Name, neue Module, Code und Doku passend.
+- Plan: (a) Regel nachziehen; (b) alten und neuen Starter vergleichen (POMs, Abhängigkeitsbaum), Code auf alte
+  Klassen und Schlüssel durchsuchen, Migrationshinweise von Spring lesen; (c) `pom.xml` umstellen, bauen, Baum
+  vergleichen; (d) Doku und Seite 1 nachziehen; (e) vormerken, Push durch den Nutzer, auf dem Pi prüfen (Anmeldung).
+- (a) Regeln nachgezogen: `code-chapter-outlook` (Punkte 1 bis 3 gelten, Kontrolle erst nach dem Spring-Kapitel,
+  Antworten 1 bis 3, Regel- und Vorlagenwerk), `memory-location` (Regelseiten = ausführliche Fassung), `MEMORY.md`.
+- Dazwischen Nachricht des Nutzers (21:12, wörtlich): „und noch eine info, gerade habe ich in git gepusht! ich möchte
+  nun auch das neue kapitel in der wissensdatenbank auf der pi-webseite sehen! da ist bis jetzt nu mathe und physik“.
+  Push geprüft: `35678c8` und `0448cd5` enthalten Element `CODE`, Theme und Doku. Starter-Umstellung zurückgestellt.
+- Bau nur `frontend` auf dem Pi (Einzelheiten in `setup.md`), neues Werkzeug `pi-bau/gebieter-start.sh`. Gliederung
+  INFORMATIK (78) / SPRING_BOOT (79) / PROJEKT_UND_KONFIGURATION (80). `anlegen.sh`: Sperre „ohne Zeilen“ gilt nur
+  noch für Seiten mit Gleichungen. Drei Seiten angelegt (21:17, 21:22, 21:25), je abgemeldet 204, von außen geprüft
+  (beim ersten Mal fand der Firefox den Namen nicht, zweiter Versuch gut). 377 Seiten. Suche findet sie.
+- (b) Verglichen: Der alte und der neue Starter ziehen dieselben drei Module nach (`spring-boot-starter`,
+  `spring-boot-starter-security`, `spring-boot-security-oauth2-resource-server`; POMs aus `~/.m2` und von Maven
+  Central). Migrationsleitfaden Spring Boot 4.0 (GitHub-Wiki, nur gelesen): alte Namen veraltet, „Each starter has a
+  test starter companion“. Unser Code nutzt nur Klassen von Spring Security (`JwtDecoder`/`JwtEncoder` mit Nimbus,
+  `BearerTokenResolver`, `JwtAuthenticationConverter`), keine Boot-Autokonfiguration, keine Schlüssel
+  `spring.security.oauth2.*`, keine Ausschlüsse; Übersetzen mit Warnungen zu veralteten Schnittstellen: keine.
+- (c) `pom.xml`: `spring-boot-starter-security-oauth2-resource-server` (Kommentar mit altem Namen und Grund) und
+  Test-Starter `spring-boot-starter-security-oauth2-resource-server-test` (Scope `test`). Abhängigkeitsliste vorher
+  232, nachher 236: zur Laufzeit nur der Starter getauscht, für Tests `spring-security-test` und zwei Starter dazu.
+  `./mvnw clean package -DskipTests` ohne Warnungen, Jar enthält dieselben Security-Bibliotheken. Test
+  `contextLoads` NICHT laufen lassen (bräuchte Postgres, Solr, SFTP des Pi); die echte Probe ist die Anmeldung auf dem
+  Pi nach dem Bau.
+- (d) Regel `security-concept` (Pakete: neuer Name, Test-Starter, Grund), Konzept 4f, Seite 1 (Figur, Erklärung mit
+  altem Namen, 16 Abhängigkeiten, Test-Starter mit Code) nachgezogen und lokal gemessen; Seite 1 kommt erst nach dem
+  Bau des Backends auf den Pi, damit Seite und Code übereinstimmen.
+- **Angefangen 21:40: (e) Push des Nutzers abwarten, dann Backend auf dem Pi bauen, Anmeldung prüfen, Seite 1 auf dem Pi ändern.**
+
 ## 2026-12-03 20:47 – Nachricht: Zweck der Informatik-Seiten (für den Nutzer, Regeln für Claude, Kontrolle)
 
 - Ansage (wörtlich): „also nur zum klarstellen, das ganze wissensdatenbank ding, ist in erster linie für mich, sprich
@@ -54,7 +98,7 @@ Nach dem 2026-12-03 diesen Abschnitt löschen (ebenso die Regel `interruptions-u
   Aufgabe 5; in Aufgabe 2 eine abgeleitete „Regel“ zu Vorgaben als Beobachtung umgeschrieben (alle 12 Platzhalter mit
   Vorgabe sind Werte, die fehlen dürfen; `TOTP_ENCRYPTION_KEY` laut Kommentar: ohne ihn geht nur das Einrichten
   nicht). Seiten 1 und 2 neu gemessen: nichts verkleinert. Werkzeuge gespiegelt.
-- **Angefangen 20:54: Antworten des Nutzers abwarten (Themen der Arbeit, „Workflows“, wo Regeln verbindlich stehen, oauth2-Starter) und seinen Push.**
+- **Erledigt bzw. ersetzt: 20:54: Antworten des Nutzers abwarten (Themen der Arbeit, „Workflows“, wo Regeln verbindlich stehen, oauth2-Starter) und seinen Push.**
 
 ## 2026-12-03 20:10 – Nachricht: Spring, erstes Kapitel (Abhängigkeiten, application.yaml, .env)
 

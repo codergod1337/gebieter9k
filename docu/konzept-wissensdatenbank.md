@@ -963,7 +963,8 @@ Umsetzung im Detail seinen Vorstellungen entspricht. Danach kommen Docker und Ty
 
 **Stand 2026-12-03, 20:54:** Statt mit „Der Weg eines Requests“ beginnt das Kapitel auf Wunsch des Nutzers mit den
 Grundlagen (20:10): Unterkapitel `PROJEKT_UND_KONFIGURATION` („Projekt und Konfiguration“) mit drei Seiten, lokal
-fertig und gemessen, nicht auf dem Pi (wartet auf den Push des Elements `CODE`):
+fertig und gemessen; seit 21:25 auf dem Pi (Rubrik id 78, Kapitel id 79, Unterkapitel id 80; ids der Seiten in
+`setup.md`):
 
 1. `MAVEN_UND_ABHAENGIGKEITEN` „Maven und die Abhängigkeiten unseres Backends“ (Figur: Starter und was sie
    nachziehen; dazu Gradle und `start.spring.io`).
@@ -973,11 +974,15 @@ fertig und gemessen, nicht auf dem Pi (wartet auf den Push des Elements `CODE`):
 
 Aussagen, die die Doku nicht eindeutig hergibt, sind mit den Jars von Spring Boot 4.1.2 geprüft (Arbeitsprotokoll
 20:43). Funde für den Nutzer, einzeln zu melden: (1) Starter `spring-boot-starter-oauth2-resource-server` veraltet
-(gemeldet 20:43, Antwort offen), (2) Spring Boot 4.1.2, neuere stabile Versionen genannt, (3) `.env` ohne
+(gemeldet 20:43; am 2026-12-03 umgestellt auf `spring-boot-starter-security-oauth2-resource-server` samt Test-Starter,
+Abhängigkeitsliste verglichen, Seite 1 nachgezogen), (2) Spring Boot 4.1.2, neuere stabile Versionen genannt, (3) `.env` ohne
 `[encoding=utf-8]` (zurzeit ohne Folgen, keine Umlaute darin), (4) kein `@ConfigurationProperties`.
 
-Offen gefragt (2026-12-03): welche Themen aus der Arbeit dazukommen; was „Workflows“ meint (Abläufe im Code oder
-Arbeitsabläufe wie Git, Build, Deployment); ob eine Regel auf der Seite oder im Speicher von Claude verbindlich steht.
+Antworten des Nutzers (21:10): Themen aus der Arbeit nennt er später; „Workflows“ heißt Abläufe im Code UND
+Arbeitsabläufe; die Wissensdatenbank wird das Regel- und Vorlagenwerk für alle künftigen gemeinsamen Projekte (Seite
+ausführlich, im Speicher von Claude je Regel ein Satz mit Link). Die Kontrolle der Umsetzung (Funde melden) kommt
+ERST nach dem ganzen Spring-Kapitel; Fund (1) hat er schon entschieden: auf den neuen Starter umstellen, sauber
+benannt UND implementiert. Funde (2) bis (4) bleiben bis dahin liegen.
 
 ## 5. Offene Fragen
 

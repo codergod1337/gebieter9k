@@ -55,10 +55,12 @@
 			<groupId>org.springframework.security</groupId>
 			<artifactId>spring-security-crypto</artifactId>
 		</dependency>
-		<!-- Wie im Vorlageprojekt: Filterkette, JWT aus Cookie oder Header prüfen (Resource Server), JWT ausstellen (Nimbus). -->
+		<!-- Wie im Vorlageprojekt: Filterkette, JWT aus Cookie oder Header prüfen (Resource Server), JWT ausstellen (Nimbus).
+		     Name seit Spring Boot 4 (passend zum Modul spring-boot-security-oauth2-resource-server); der alte Name
+		     spring-boot-starter-oauth2-resource-server ist veraltet und fällt in einer späteren Version weg. -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+			<artifactId>spring-boot-starter-security-oauth2-resource-server</artifactId>
 		</dependency>
 		<!-- Wie im Vorlageprojekt: SFTP-Client für den Dateispeicher (gepflegter JSch-Fork, pure Java), siehe Paket
 		     de.gebiter.sftp. Version am 2026-11-05 über Maven Central geprüft (neueste stabile). -->
@@ -124,6 +126,12 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- Seit Spring Boot 4 hat jeder Starter einen Test-Starter: dieser gehört zum Resource Server (spring-security-test). -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-oauth2-resource-server-test</artifactId>
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
